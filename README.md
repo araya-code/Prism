@@ -15,7 +15,7 @@ npm run build
 npm run tauri dev
 ```
 
-Build a local installer with `npm run tauri build -- --bundles nsis`. Find it in `src-tauri\target\release\bundle\nsis`. The Windows config embeds the WebView2 offline installer. The release workflow template is in `docs/release-workflow.yml`. To enable native GitHub builds for Windows, macOS, and Linux, place it in `.github/workflows/release.yml` with a workflow-authorized commit. [Tauri installer documentation](https://v2.tauri.app/distribute/windows-installer/)
+Build a local installer with `npm run tauri build -- --bundles nsis`. Find it in `src-tauri\target\release\bundle\nsis`. The Windows config embeds the WebView2 offline installer. The manual **Release builds** workflow can also build the installer on a native GitHub Windows runner. It additionally defines macOS and Linux builds. [Tauri installer documentation](https://v2.tauri.app/distribute/windows-installer/)
 
 ## Optional offline engines
 
