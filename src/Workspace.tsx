@@ -1,20 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Document, HeadingLevel, Packer, Paragraph, TextRun } from 'docx';
-import { jsPDF } from 'jspdf';
-import { saveFile } from './platform';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { desktop, errorMessage, saveFile } from './platform';
+import { getTasks, isDue, newId, subscribeTasks, updateTasks as setTasks, type PlannerTask } from './plannerStore';
+import { checkReminders, getNotificationError, remind, subscribeReminders } from './reminders';
 
 type Tab = 'editor' | 'planner';
 
-type PlannerTask = {
-  id: string;
-  title: string;
-  dueAt: string; // local datetime-local value (YYYY-MM-DDTHH:mm) or ''
-  done: boolean;
-  remindedAt?: string; // ISO timestamp when reminder was surfaced
-};
-
+const TITLE_KEY = 'prism.workspace.editorTitle.v1';
+const STYLE_KEY = 'prism.workspace.editorStyle.v1';
 const DRAFT_KEY = 'prism.workspace.editorDraft.v1';
-const TASKS_KEY = 'prism.workspace.plannerTasks.v1';
 
 const ALLOWED_TAGS = new Set([
   'P',
@@ -34,12 +27,22 @@ const ALLOWED_TAGS = new Set([
   'SPAN',
 ]);
 
-function uid(): string {
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`;
-}
+// Fonts that exist in Windows, Word and every PDF reader, so exports match the editor.
+const FONTS = { Arial: 'helvetica', 'Times New Roman': 'times', 'Courier New': 'courier' } as const;
+const SIZES = [10, 11, 12, 14, 16];
+type DocStyle = { font: keyof typeof FONTS; size: number };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
+function loadStyle(): DocStyle {
+  let saved: Partial<DocStyle> | null = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(STYLE_KEY) ?? 'null');
+  } catch {
+    // use the defaults
+  }
+  return {
+    font: saved?.font && Object.hasOwn(FONTS, saved.font) ? saved.font : 'Arial',
+    size: saved?.size && SIZES.includes(saved.size) ? saved.size : 11,
+  };
 }
 
 function loadString(key: string): string {
@@ -47,14 +50,6 @@ function loadString(key: string): string {
     return localStorage.getItem(key) ?? '';
   } catch {
     return '';
-  }
-}
-
-function saveString(key: string, value: string): void {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // Ignore storage failures (private mode/quota); app remains usable.
   }
 }
 
@@ -118,8 +113,9 @@ function sanitizeHtml(input: string): string {
   return html;
 }
 
+// Editor state is sanitized on load and on every DOM change.
 function htmlToPlainText(html: string): string {
-  const doc = new DOMParser().parseFromString(`<div>${sanitizeHtml(html)}</div>`, 'text/html');
+  const doc = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html');
   const root = doc.body.firstElementChild;
   if (!root) return '';
   // Preserve basic line breaks for exports.
@@ -135,120 +131,6 @@ function htmlToPlainText(html: string): string {
   return (root.textContent ?? '').replace(/\n{3,}/g, '\n\n').trim();
 }
 
-type InlineStyle = { bold?: boolean; italics?: boolean; underline?: boolean };
-
-function collectRuns(node: Node, style: InlineStyle): TextRun[] {
-  if (node.nodeType === Node.TEXT_NODE) {
-    const text = node.textContent ?? '';
-    if (!text) return [];
-    return [new TextRun({ text, bold: style.bold, italics: style.italics, underline: style.underline ? {} : undefined })];
-  }
-  if (node.nodeType !== Node.ELEMENT_NODE) return [];
-  const el = node as HTMLElement;
-  const tag = el.tagName.toUpperCase();
-  const next: InlineStyle = {
-    bold: style.bold || tag === 'B' || tag === 'STRONG',
-    italics: style.italics || tag === 'I' || tag === 'EM',
-    underline: style.underline || tag === 'U',
-  };
-  if (tag === 'BR') return [new TextRun({ text: '\n', ...next, underline: next.underline ? {} : undefined })];
-  const runs: TextRun[] = [];
-  el.childNodes.forEach((child) => runs.push(...collectRuns(child, next)));
-  return runs;
-}
-
-function htmlToDocxParagraphs(html: string): Paragraph[] {
-  const doc = new DOMParser().parseFromString(`<div>${sanitizeHtml(html)}</div>`, 'text/html');
-  const root = doc.body.firstElementChild as HTMLElement | null;
-  if (!root) return [new Paragraph({ children: [new TextRun('')] })];
-
-  const blocks: HTMLElement[] = [];
-  const blockTags = new Set(['P', 'H1', 'H2', 'H3', 'LI']);
-  const walk = (el: HTMLElement) => {
-    el.childNodes.forEach((child) => {
-      if (child.nodeType === Node.ELEMENT_NODE) {
-        const ce = child as HTMLElement;
-        if (blockTags.has(ce.tagName.toUpperCase())) {
-          blocks.push(ce);
-        } else if (['UL', 'OL', 'DIV'].includes(ce.tagName.toUpperCase())) {
-          walk(ce);
-        } else {
-          // inline-only container at top level
-          if (el === root) blocks.push(ce);
-          else walk(ce);
-        }
-      } else if (child.nodeType === Node.TEXT_NODE && child.textContent?.trim()) {
-        // stray text node
-        const p = doc.createElement('p');
-        p.textContent = child.textContent;
-        blocks.push(p);
-      }
-    });
-  };
-  walk(root);
-  if (blocks.length === 0) {
-    const text = root.textContent?.trim() ?? '';
-    return [new Paragraph({ children: [new TextRun(text)] })];
-  }
-
-  let orderedCounter = 0;
-  let lastListParent: Element | null = null;
-  return blocks.map((el) => {
-    const tag = el.tagName.toUpperCase();
-    const runs = collectRuns(el, {});
-    const safeRuns = runs.length ? runs : [new TextRun('')];
-    if (tag === 'H1') return new Paragraph({ heading: HeadingLevel.HEADING_1, children: safeRuns });
-    if (tag === 'H2') return new Paragraph({ heading: HeadingLevel.HEADING_2, children: safeRuns });
-    if (tag === 'H3') return new Paragraph({ heading: HeadingLevel.HEADING_3, children: safeRuns });
-    if (tag === 'LI') {
-      const parent = el.parentElement;
-      if (parent !== lastListParent) {
-        orderedCounter = 0;
-        lastListParent = parent;
-      }
-      if (parent?.tagName.toUpperCase() === 'OL') {
-        orderedCounter += 1;
-        // Use explicit numbering text for predictable export without doc numbering config.
-        const textRuns = safeRuns;
-        return new Paragraph({ children: [new TextRun(`${orderedCounter}. `), ...textRuns] });
-      }
-      return new Paragraph({ bullet: { level: 0 }, children: safeRuns });
-    }
-    return new Paragraph({ children: safeRuns });
-  });
-}
-
-function loadTasks(): PlannerTask[] {
-  try {
-    const raw = localStorage.getItem(TASKS_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    const out: PlannerTask[] = [];
-    for (const item of parsed) {
-      if (!isRecord(item)) continue;
-      const title = typeof item.title === 'string' ? item.title : '';
-      if (!title.trim()) continue;
-      const dueAt = typeof item.dueAt === 'string' ? item.dueAt : '';
-      const done = typeof item.done === 'boolean' ? item.done : false;
-      const remindedAt = typeof item.remindedAt === 'string' ? item.remindedAt : undefined;
-      const id = typeof item.id === 'string' && item.id ? item.id : uid();
-      out.push({ id, title, dueAt, done, remindedAt });
-    }
-    return out;
-  } catch {
-    return [];
-  }
-}
-
-function saveTasks(tasks: PlannerTask[]): void {
-  try {
-    localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
-  } catch {
-    // ignore
-  }
-}
-
 function formatDue(dueAt: string): string {
   if (!dueAt) return 'No date';
   const d = new Date(dueAt);
@@ -262,19 +144,13 @@ function formatDue(dueAt: string): string {
   });
 }
 
-function isDue(dueAt: string, nowMs: number): boolean {
-  if (!dueAt) return false;
-  const t = new Date(dueAt).getTime();
-  return !Number.isNaN(t) && t <= nowMs;
-}
-
-function downloadBlob(name: string, blob: Blob): Promise<void> {
+function downloadBlob(name: string, blob: Blob): Promise<boolean> {
   return saveFile(name, blob);
 }
 
 export function Workspace({ tab }: { tab: Tab }): JSX.Element {
   return (
-    <div className="stack" style={{ display: 'grid', gap: 16 }}>
+    <div className="stack doc-view">
       {tab === 'editor' ? <EditorView /> : <PlannerView />}
     </div>
   );
@@ -283,7 +159,8 @@ export function Workspace({ tab }: { tab: Tab }): JSX.Element {
 function EditorView(): JSX.Element {
   const editorRef = useRef<HTMLDivElement | null>(null);
   const [html, setHtml] = useState<string>(() => sanitizeHtml(loadString(DRAFT_KEY)));
-  const [title, setTitle] = useState<string>('Prism note');
+  const [title, setTitle] = useState(() => loadString(TITLE_KEY) || 'Prism note');
+  const [docStyle, setDocStyle] = useState(loadStyle);
   const [status, setStatus] = useState<string>('');
   const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
 
@@ -297,9 +174,15 @@ function EditorView(): JSX.Element {
 
   // Autosave draft locally.
   useEffect(() => {
-    saveString(DRAFT_KEY, html);
-    setLastSavedAt(Date.now());
-  }, [html]);
+    try {
+      localStorage.setItem(TITLE_KEY, title);
+      localStorage.setItem(DRAFT_KEY, html);
+      localStorage.setItem(STYLE_KEY, JSON.stringify(docStyle));
+      setLastSavedAt(Date.now());
+    } catch {
+      setLastSavedAt(null);
+    }
+  }, [html, title, docStyle]);
 
   const plainText = useMemo(() => htmlToPlainText(html), [html]);
 
@@ -333,34 +216,26 @@ function EditorView(): JSX.Element {
   const onExportDocx = async () => {
     setStatus('');
     try {
-      const paragraphs = htmlToDocxParagraphs(html);
-      const doc = new Document({
-        sections: [
-          {
-            properties: {},
-            children: [
-              new Paragraph({
-                heading: HeadingLevel.TITLE,
-                children: [new TextRun({ text: title.trim() || 'Untitled', bold: true })],
-              }),
-              ...paragraphs,
-            ],
-          },
-        ],
-      });
-      const blob = await Packer.toBlob(doc);
+      const { exportDocx } = await import('./exportDocx');
+      const blob = await exportDocx(html, title, docStyle);
       const name = `${(title.trim() || 'note').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 60)}.docx`;
-      await downloadBlob(name, blob);
-      setStatus('DOCX exported.');
+      const saved = await downloadBlob(name, blob);
+      setStatus(saved ? 'DOCX exported.' : 'Export cancelled.');
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Export failed';
-      setStatus(`DOCX export failed: ${msg}`);
+      setStatus(errorMessage(err, 'Export failed.'));
     }
   };
 
   const onExportPdf = async () => {
     setStatus('');
     try {
+      const root = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html').body.firstElementChild;
+      const blocks = root ? extractStyledBlocks(root) : [];
+      if (![title.trim(), ...blocks.map((b) => b.text)].every(isPdfSafe)) {
+        setStatus('PDF export supports English (Latin) text only. Use DOCX export for other scripts.');
+        return;
+      }
+      const { jsPDF } = await import('jspdf');
       const doc = new jsPDF({ unit: 'pt', format: 'a4' });
       const margin = 48;
       const pageWidth = doc.internal.pageSize.getWidth();
@@ -368,49 +243,46 @@ function EditorView(): JSX.Element {
       const maxWidth = pageWidth - margin * 2;
       let y = margin;
 
-      const writeLines = (text: string, opts: { fontSize: number; bold?: boolean; lineHeight: number; gapAfter?: number }) => {
-        doc.setFont('helvetica', opts.bold ? 'bold' : 'normal');
-        doc.setFontSize(opts.fontSize);
-        const lines = doc.splitTextToSize(text || ' ', maxWidth) as string[];
-        for (const line of lines) {
-          if (y + opts.lineHeight > pageHeight - margin) {
+      const scale = docStyle.size / 11; // sizes below are for 11 pt body text
+      for (const block of [
+        { type: 'title', runs: [{ text: title.trim() || 'Untitled' }] },
+        ...blocks,
+      ]) {
+        const metrics = PDF_BLOCK_STYLE[block.type as keyof typeof PDF_BLOCK_STYLE];
+        const size = metrics.size * scale;
+        const lineHeight = (metrics.size + 5) * scale;
+        doc.setFontSize(size);
+        const selectFont = (run: StyledRun) => {
+          const bold = metrics.bold || run.bold;
+          doc.setFont(FONTS[docStyle.font], bold ? (run.italic ? 'bolditalic' : 'bold') : (run.italic ? 'italic' : 'normal'));
+        };
+        const measure = (run: StyledRun) => { selectFont(run); return doc.getTextWidth(run.text); };
+        for (const line of wrapPdfRuns(block.runs, maxWidth, measure)) {
+          if (y + lineHeight > pageHeight - margin) {
             doc.addPage();
             y = margin;
           }
-          doc.text(line, margin, y);
-          y += opts.lineHeight;
-        }
-        y += opts.gapAfter ?? 0;
-      };
-
-      writeLines(title.trim() || 'Untitled', { fontSize: 18, bold: true, lineHeight: 22, gapAfter: 10 });
-
-      const blocks = htmlToPlainTextBlocks(html);
-      if (blocks.length === 0) {
-        writeLines(' ', { fontSize: 11, lineHeight: 16 });
-      } else {
-        for (const block of blocks) {
-          if (block.type === 'h1') {
-            writeLines(block.text, { fontSize: 16, bold: true, lineHeight: 20, gapAfter: 6 });
-          } else if (block.type === 'h2') {
-            writeLines(block.text, { fontSize: 14, bold: true, lineHeight: 18, gapAfter: 5 });
-          } else if (block.type === 'h3') {
-            writeLines(block.text, { fontSize: 12, bold: true, lineHeight: 16, gapAfter: 4 });
-          } else if (block.type === 'li') {
-            writeLines(`• ${block.text}`, { fontSize: 11, lineHeight: 15, gapAfter: 2 });
-          } else {
-            writeLines(block.text, { fontSize: 11, lineHeight: 15, gapAfter: 6 });
+          let x = margin;
+          for (const run of line) {
+            const width = measure(run);
+            doc.text(run.text, x, y);
+            if (run.underline) {
+              doc.setLineWidth(Math.max(0.4, size / 20));
+              doc.line(x, y + size / 8, x + width, y + size / 8);
+            }
+            x += width;
           }
+          y += lineHeight;
         }
+        y += metrics.gap * scale;
       }
 
       const blob = doc.output('blob');
       const name = `${(title.trim() || 'note').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 60)}.pdf`;
-      await downloadBlob(name, blob);
-      setStatus('PDF exported.');
+      const saved = await downloadBlob(name, blob);
+      setStatus(saved ? 'PDF exported.' : 'Export cancelled.');
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Export failed';
-      setStatus(`PDF export failed: ${msg}`);
+      setStatus(errorMessage(err, 'Export failed.'));
     }
   };
 
@@ -423,20 +295,20 @@ function EditorView(): JSX.Element {
 
   return (
     <section className="panel" aria-label="Editor">
-      <div className="stack" style={{ display: 'grid', gap: 12 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+      <div className="stack view-body">
+        <div className="view-head">
           <div>
-            <h2 style={{ margin: 0 }}>Editor</h2>
-            <p className="muted" style={{ margin: '4px 0 0' }}>
-              Local draft. Formatting is preserved in exports.
+            <h2>Editor</h2>
+            <p className="muted">
+              Local draft. Export to DOCX or PDF.
             </p>
           </div>
-          <div className="muted" style={{ fontSize: 12 }}>
-            {lastSavedAt ? `Saved ${new Date(lastSavedAt).toLocaleTimeString()}` : 'Not saved yet'}
+          <div className="muted view-meta">
+            {lastSavedAt ? `Saved ${new Date(lastSavedAt).toLocaleTimeString()}` : 'Draft not saved. Check local storage.'}
           </div>
         </div>
 
-        <label className="field" style={{ display: 'grid', gap: 6 }}>
+        <label className="field">
           <span className="muted">Title</span>
           <input
             className="field"
@@ -448,10 +320,25 @@ function EditorView(): JSX.Element {
           />
         </label>
 
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <div className="fields">
+          <label className="field">
+            <span>Document font</span>
+            <select value={docStyle.font} onChange={(e) => setDocStyle({ ...docStyle, font: e.target.value as DocStyle['font'] })}>
+              {Object.keys(FONTS).map((name) => <option key={name}>{name}</option>)}
+            </select>
+          </label>
+          <label className="field">
+            <span>Text size</span>
+            <select value={docStyle.size} onChange={(e) => setDocStyle({ ...docStyle, size: Number(e.target.value) })}>
+              {SIZES.map((size) => <option key={size} value={size}>{size} pt</option>)}
+            </select>
+          </label>
+        </div>
+
+        <div className="format-bar">
           <button type="button" className="secondary" onClick={() => exec('bold')} aria-label="Bold"><strong>B</strong></button>
           <button type="button" className="secondary" onClick={() => exec('italic')} aria-label="Italic"><em>I</em></button>
-          <button type="button" className="secondary" onClick={() => exec('underline')} aria-label="Underline"><span style={{ textDecoration: 'underline' }}>U</span></button>
+          <button type="button" className="secondary" onClick={() => exec('underline')} aria-label="Underline"><span className="underlined">U</span></button>
           <button type="button" className="secondary" onClick={() => exec('insertUnorderedList')}>Bullet list</button>
           <button type="button" className="secondary" onClick={() => exec('insertOrderedList')}>Numbered list</button>
           <button type="button" className="secondary" onClick={() => applyHeading('P')}>Paragraph</button>
@@ -463,7 +350,8 @@ function EditorView(): JSX.Element {
 
         <div
           ref={editorRef}
-          className="field"
+          className="field editor-surface"
+          style={{ fontFamily: `"${docStyle.font}"`, fontSize: `${docStyle.size}pt` }}
           contentEditable
           suppressContentEditableWarning
           role="textbox"
@@ -472,26 +360,18 @@ function EditorView(): JSX.Element {
           onInput={syncFromDom}
           onBlur={syncFromDom}
           onPaste={onPaste}
-          style={{
-            minHeight: 260,
-            padding: 12,
-            lineHeight: 1.6,
-            overflow: 'auto',
-            outline: 'none',
-            whiteSpace: 'pre-wrap',
-          }}
         />
 
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+        <div className="button-row">
           <button type="button" className="action" onClick={onExportDocx}>Export DOCX</button>
           <button type="button" className="action" onClick={onExportPdf}>Export PDF</button>
           <button type="button" className="secondary" onClick={onClear}>Clear draft</button>
-          <span className="muted" style={{ fontSize: 12 }}>
+          <span className="muted view-count">
             {plainText.length} chars
           </span>
         </div>
 
-        {status ? <p className="muted" role="status" style={{ margin: 0 }}>{status}</p> : null}
+        {status ? <p className="muted" role="status">{status}</p> : null}
       </div>
     </section>
   );
@@ -499,69 +379,160 @@ function EditorView(): JSX.Element {
 
 type PlainBlock = { type: 'p' | 'h1' | 'h2' | 'h3' | 'li'; text: string };
 
-function htmlToPlainTextBlocks(html: string): PlainBlock[] {
-  const doc = new DOMParser().parseFromString(`<div>${sanitizeHtml(html)}</div>`, 'text/html');
-  const root = doc.body.firstElementChild;
-  if (!root) return [];
-  const blocks: PlainBlock[] = [];
-  const push = (type: PlainBlock['type'], text: string | null | undefined) => {
-    const t = (text ?? '').replace(/\s+/g, ' ').trim();
-    if (t) blocks.push({ type, text: t });
+/** The parts of a DOM node the block extraction reads, so it can run without a DOM in tests. */
+export type BlockNode = {
+  nodeType: number;
+  nodeName: string;
+  textContent: string | null;
+  childNodes: ArrayLike<BlockNode>;
+};
+
+const BLOCK_TYPES: Record<string, PlainBlock['type']> = { P: 'p', H1: 'h1', H2: 'h2', H3: 'h3', LI: 'li' };
+const CONTAINER_TAGS = new Set(['UL', 'OL', 'DIV']);
+
+type StyledRun = { text: string; bold?: boolean; italic?: boolean; underline?: boolean };
+const PDF_BLOCK_STYLE = {
+  title: { size: 18, bold: true, gap: 10 },
+  h1: { size: 16, bold: true, gap: 6 },
+  h2: { size: 14, bold: true, gap: 5 },
+  h3: { size: 12, bold: true, gap: 4 },
+  p: { size: 11, bold: false, gap: 6 },
+  li: { size: 11, bold: false, gap: 2 },
+};
+
+function inlineRuns(node: BlockNode, style: Omit<StyledRun, 'text'> = {}): StyledRun[] {
+  if (node.nodeType === 3) return [{ ...style, text: node.textContent ?? '' }];
+  if (node.nodeType !== 1) return [];
+  const tag = node.nodeName.toUpperCase();
+  if (tag === 'BR') return [{ ...style, text: '\n' }];
+  const next = {
+    bold: style.bold || tag === 'B' || tag === 'STRONG',
+    italic: style.italic || tag === 'I' || tag === 'EM',
+    underline: style.underline || tag === 'U',
   };
-  const walk = (el: Element) => {
-    el.childNodes.forEach((child) => {
-      if (child.nodeType !== Node.ELEMENT_NODE) return;
-      const ce = child as Element;
-      const tag = ce.tagName.toUpperCase();
-      if (tag === 'H1') push('h1', ce.textContent);
-      else if (tag === 'H2') push('h2', ce.textContent);
-      else if (tag === 'H3') push('h3', ce.textContent);
-      else if (tag === 'LI') push('li', ce.textContent);
-      else if (tag === 'P') push('p', ce.textContent);
-      else if (tag === 'UL' || tag === 'OL' || tag === 'DIV') walk(ce);
+  return Array.from(node.childNodes).flatMap(child => inlineRuns(child, next));
+}
+
+export function wrapPdfRuns(runs: StyledRun[], width: number, measure: (run: StyledRun) => number): StyledRun[][] {
+  const lines: StyledRun[][] = [];
+  let line: StyledRun[] = [], word: StyledRun[] = [];
+  let used = 0, space: StyledRun | undefined;
+  const breakLine = () => { lines.push(line); line = []; used = 0; };
+  const add = (run: StyledRun) => {
+    const last = line.at(-1);
+    if (last && last.bold === run.bold && last.italic === run.italic && last.underline === run.underline) last.text += run.text;
+    else line.push({ ...run });
+    used += measure(run);
+  };
+  const flushWord = () => {
+    if (!word.length) return;
+    const total = word.reduce((sum, run) => sum + measure(run), 0);
+    if (used && used + (space ? measure(space) : 0) + total > width) breakLine();
+    if (used && space) add(space);
+    for (const run of word) {
+      if (measure(run) <= width - used) add(run);
+      else for (const char of run.text) {
+        const piece = { ...run, text: char };
+        if (used && used + measure(piece) > width) breakLine();
+        add(piece);
+      }
+    }
+    word = [];
+    space = undefined;
+  };
+  for (const run of runs) {
+    const pieces = run.text.replace(/[\u200b\ufeff]/g, '').match(/\n|[^\S\n]+|[^\s]+/g) ?? [];
+    for (const text of pieces) {
+      if (text === '\n') {
+        flushWord();
+        breakLine();
+        space = undefined;
+      } else if (/^\s+$/.test(text)) {
+        flushWord();
+        space ??= { ...run, text: ' ' };
+      } else {
+        word.push({ ...run, text });
+      }
+    }
+  }
+  flushWord();
+  if (line.length) breakLine();
+  return lines;
+}
+
+function holdsBlocks(node: BlockNode): boolean {
+  return Array.from(node.childNodes).some((child) => {
+    const tag = child.nodeName.toUpperCase();
+    return tag in BLOCK_TYPES || CONTAINER_TAGS.has(tag) || holdsBlocks(child);
+  });
+}
+
+function extractStyledBlocks(root: BlockNode): (PlainBlock & { runs: StyledRun[] })[] {
+  const blocks: (PlainBlock & { runs: StyledRun[] })[] = [];
+  let loose: StyledRun[] = []; // consecutive text and inline nodes that have no block of their own
+  const push = (type: PlainBlock['type'], runs: StyledRun[]) => {
+    const t = runs.map(run => run.text).join('')
+      .replace(/[​﻿]/g, '')
+      .replace(/[^\S\n]+/g, ' ')
+      .replace(/ ?\n ?/g, '\n')
+      .trim();
+    if (!t) return;
+    const hasText = (run: StyledRun) => /[^\s\u200b\ufeff]/.test(run.text);
+    const first = runs.findIndex(hasText);
+    let last = runs.length - 1;
+    while (last > first && !hasText(runs[last])) last--;
+    const visible = runs.slice(first, last + 1);
+    visible[0] = { ...visible[0], text: visible[0].text.trimStart() };
+    visible[visible.length - 1] = { ...visible.at(-1)!, text: visible.at(-1)!.text.trimEnd() };
+    blocks.push({ type, text: t, runs: type === 'li' ? [{ text: '\u2022 ' }, ...visible] : visible });
+  };
+  const flush = () => {
+    push('p', loose);
+    loose = [];
+  };
+  const walk = (el: BlockNode) => {
+    Array.from(el.childNodes).forEach((child) => {
+      const tag = child.nodeName.toUpperCase();
+      if (child.nodeType === 1 && tag in BLOCK_TYPES) {
+        flush();
+        push(BLOCK_TYPES[tag], inlineRuns(child));
+      } else if (child.nodeType === 1 && (CONTAINER_TAGS.has(tag) || holdsBlocks(child))) {
+        flush();
+        walk(child);
+        flush();
+      } else {
+        loose.push(...inlineRuns(child));
+      }
     });
   };
   walk(root);
-  if (blocks.length === 0) {
-    const t = (root.textContent ?? '').trim();
-    if (t) blocks.push({ type: 'p', text: t });
-  }
+  flush();
   return blocks;
 }
 
+// jsPDF's built-in fonts can only draw Windows-1252 characters.
+const OUTSIDE_WINDOWS_1252 = /[^\t\n\r\x20-\x7E\xA0-\xFF€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]/;
+
+export function isPdfSafe(text: string): boolean {
+  return !OUTSIDE_WINDOWS_1252.test(text);
+}
+
+export function extractBlocks(root: BlockNode): PlainBlock[] {
+  return extractStyledBlocks(root).map(({ type, text }) => ({ type, text }));
+}
+
 function PlannerView(): JSX.Element {
-  const [tasks, setTasks] = useState<PlannerTask[]>(() => loadTasks());
+  const tasks = useSyncExternalStore(subscribeTasks, getTasks);
+  const notificationError = useSyncExternalStore(subscribeReminders, getNotificationError);
   const [title, setTitle] = useState('');
   const [dueAt, setDueAt] = useState('');
   const [nowMs, setNowMs] = useState(() => Date.now());
-  const [notices, setNotices] = useState<string[]>([]);
 
-  useEffect(() => {
-    saveTasks(tasks);
-  }, [tasks]);
-
-  // Tick for due-state rendering and in-app reminders.
+  // Keeps the due labels current. Reminders themselves run in reminders.ts on every screen.
   useEffect(() => {
     const id = window.setInterval(() => setNowMs(Date.now()), 30_000);
     return () => window.clearInterval(id);
   }, []);
-
-  // In-app due reminders (no OS notification API used; this is reliable without permissions).
-  useEffect(() => {
-    const dueNow = tasks.filter((t) => !t.done && isDue(t.dueAt, nowMs) && !t.remindedAt);
-    if (dueNow.length === 0) return;
-    const stamp = new Date().toISOString();
-    setTasks((prev) =>
-      prev.map((t) => (dueNow.some((d) => d.id === t.id) ? { ...t, remindedAt: stamp } : t)),
-    );
-    setNotices((prev) => {
-      const next = [...prev];
-      for (const t of dueNow) {
-        next.unshift(`Due: ${t.title}${t.dueAt ? ` (${formatDue(t.dueAt)})` : ''}`);
-      }
-      return next.slice(0, 6);
-    });
-  }, [nowMs, tasks]);
 
   const sorted = useMemo(() => {
     return [...tasks].sort((a, b) => {
@@ -578,7 +549,7 @@ function PlannerView(): JSX.Element {
     const trimmed = title.trim();
     if (!trimmed) return;
     const task: PlannerTask = {
-      id: uid(),
+      id: newId(),
       title: trimmed,
       dueAt: dueAt.trim(),
       done: false,
@@ -586,6 +557,7 @@ function PlannerView(): JSX.Element {
     setTasks((prev) => [...prev, task]);
     setTitle('');
     setDueAt('');
+    checkReminders();
   };
 
   const toggleDone = (id: string) => {
@@ -604,21 +576,21 @@ function PlannerView(): JSX.Element {
 
   return (
     <section className="panel" aria-label="Planner">
-      <div className="stack" style={{ display: 'grid', gap: 12 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+      <div className="stack view-body">
+        <div className="view-head">
           <div>
-            <h2 style={{ margin: 0 }}>Planner</h2>
-            <p className="muted" style={{ margin: '4px 0 0' }}>
-              Tasks are stored locally. Due reminders appear in-app while this workspace is open.
+            <h2>Planner</h2>
+            <p className="muted">
+              Tasks are stored on this PC. Prism reminds you when a task is due, as long as it is open or minimized.
             </p>
           </div>
-          <div className="muted" style={{ fontSize: 12 }}>
+          <div className="muted view-meta">
             {tasks.length} task{tasks.length === 1 ? '' : 's'}{overdueCount ? ` · ${overdueCount} due` : ''}
           </div>
         </div>
 
-        <form onSubmit={addTask} className="stack" style={{ display: 'grid', gap: 10 }}>
-          <label className="field" style={{ display: 'grid', gap: 6 }}>
+        <form onSubmit={addTask} className="stack planner-form">
+          <label className="field">
             <span className="muted">Task</span>
             <input
               className="field"
@@ -630,7 +602,7 @@ function PlannerView(): JSX.Element {
               required
             />
           </label>
-          <label className="field" style={{ display: 'grid', gap: 6 }}>
+          <label className="field">
             <span className="muted">Due date &amp; time (optional)</span>
             <input
               className="field"
@@ -640,31 +612,20 @@ function PlannerView(): JSX.Element {
               aria-label="Due date and time"
             />
           </label>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <div className="button-row">
             <button type="submit" className="action">Add task</button>
             <button type="button" className="secondary" onClick={clearCompleted} disabled={!tasks.some((t) => t.done)}>
               Clear completed
             </button>
+            {desktop ? <button type="button" className="secondary" onClick={() => void remind('Test reminder', 'Reminders from Prism look like this.')}>Test reminder</button> : null}
           </div>
         </form>
 
-        {notices.length > 0 ? (
-          <div className="field" style={{ padding: 10, display: 'grid', gap: 6 }} aria-live="polite">
-            <strong style={{ fontSize: 13 }}>Reminders</strong>
-            <ul style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 4 }}>
-              {notices.map((n, i) => (
-                <li key={`${i}-${n}`} className="muted" style={{ fontSize: 13 }}>{n}</li>
-              ))}
-            </ul>
-            <span className="muted" style={{ fontSize: 12 }}>
-              In-app reminders only (no OS notifications).
-            </span>
-          </div>
-        ) : null}
+        {notificationError ? <p className="muted" role="status">{notificationError}</p> : null}
 
-        <div className="stack" style={{ display: 'grid', gap: 8 }}>
+        <div className="stack task-list">
           {sorted.length === 0 ? (
-            <p className="muted" style={{ margin: 0 }}>No tasks yet. Add one above.</p>
+            <p className="muted">No tasks yet. Add one above.</p>
           ) : (
             sorted.map((task) => {
               const due = isDue(task.dueAt, nowMs);
@@ -672,30 +633,21 @@ function PlannerView(): JSX.Element {
               return (
                 <div
                   key={task.id}
-                  className="field"
-                  style={{
-                    padding: 10,
-                    display: 'flex',
-                    gap: 10,
-                    alignItems: 'flex-start',
-                    justifyContent: 'space-between',
-                    opacity: task.done ? 0.72 : 1,
-                  }}
+                  className={`field task-row ${task.done ? 'done' : ''}`}
                 >
-                  <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', flex: 1, minWidth: 0 }}>
+                  <label>
                     <input
                       type="checkbox"
                       checked={task.done}
                       onChange={() => toggleDone(task.id)}
                       aria-label={`Mark ${task.title} ${task.done ? 'not done' : 'done'}`}
-                      style={{ marginTop: 3 }}
                     />
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ fontWeight: 600, wordBreak: 'break-word', textDecoration: task.done ? 'line-through' : 'none' }}>
+                    <div className="task-body">
+                      <div className="task-title">
                         {task.title}
                       </div>
-                      <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>
-                        <span style={{ color: !task.done && due ? '#b45309' : undefined }}>
+                      <div className="muted task-due">
+                        <span className={!task.done && due ? 'overdue' : undefined}>
                           {!task.done && due ? 'Due now / overdue: ' : 'Due: '}
                           {dueLabel}
                         </span>

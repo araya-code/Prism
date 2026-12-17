@@ -1,0 +1,2837 @@
+{
+  "id": "excel",
+  "title": "Excel",
+  "blurb": "Learn Excel from your first formula to lookups, conditional sums and date reports, with short examples, line-by-line explanations, quizzes and interview questions.",
+  "levels": {
+    "basic": {
+      "title": "Basic",
+      "topics": [
+        {
+          "id": "excel-intro",
+          "title": "Excel Introduction, Cells and Your First Formulas",
+          "intro": "Excel is a spreadsheet where you type data into cells and let formulas calculate results for you. It is used everywhere for marks, fees, attendance and sales registers.",
+          "points": [
+            "A cell address has a column letter and a row number, like B4.",
+            "Every formula starts with an equals sign =.",
+            "A range such as B2:B4 means from B2 down to B4.",
+            "SUM adds the numbers in a range, AVERAGE finds their mean.",
+            "The result appears in the cell and the formula shows in the formula bar."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Subject\nB1: Marks\nA2: Maths\nB2: 85\nA3: Science\nB3: 91\nA4: English\nB4: 76\nA5: Total\nB5: =SUM(B2:B4)\nA6: Average\nB6: =AVERAGE(B2:B4)",
+            "output": "B5 → 252\nB6 → 84"
+          },
+          "lines": [
+            {
+              "code": "A1: Subject",
+              "explain": "Puts the heading Subject in column A, row 1."
+            },
+            {
+              "code": "B1: Marks",
+              "explain": "Puts the heading Marks in B1, so column B will hold numbers."
+            },
+            {
+              "code": "A2: Maths",
+              "explain": "Names the first subject in row 2."
+            },
+            {
+              "code": "B2: 85",
+              "explain": "Enters the Maths marks as a number in B2."
+            },
+            {
+              "code": "A3: Science",
+              "explain": "Names the second subject in row 3."
+            },
+            {
+              "code": "B3: 91",
+              "explain": "Enters the Science marks in B3."
+            },
+            {
+              "code": "A4: English",
+              "explain": "Names the third subject in row 4."
+            },
+            {
+              "code": "B4: 76",
+              "explain": "Enters the English marks in B4."
+            },
+            {
+              "code": "A5: Total",
+              "explain": "Labels the next row as the total."
+            },
+            {
+              "code": "B5: =SUM(B2:B4)",
+              "explain": "Adds B2, B3 and B4, so 85 + 91 + 76 gives 252 in B5."
+            },
+            {
+              "code": "A6: Average",
+              "explain": "Labels the row for the average marks."
+            },
+            {
+              "code": "B6: =AVERAGE(B2:B4)",
+              "explain": "Adds the three marks and divides by 3, giving 84 in B6."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Type the subjects and marks in A2:B4"
+            },
+            {
+              "kind": "step",
+              "text": "B5 = SUM(B2:B4)"
+            },
+            {
+              "kind": "output",
+              "text": "B5 shows 252"
+            },
+            {
+              "kind": "step",
+              "text": "B6 = AVERAGE(B2:B4)"
+            },
+            {
+              "kind": "output",
+              "text": "B6 shows 84"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "If you type 85 in a cell and it moves to the right side, Excel read it as a number and that is correct. Text stays on the left by default.",
+          "mcq": [
+            {
+              "q": "What does every Excel formula start with?",
+              "options": [
+                "the word FORMULA",
+                "an equals sign (=)",
+                "a plus sign (+)",
+                "a hash sign (#)"
+              ],
+              "answer": 1,
+              "why": "You write = first, as in =SUM(B2:B4). Without it, Excel stores SUM(B2:B4) as plain text."
+            },
+            {
+              "q": "What does =SUM(B2:B4) add?",
+              "options": [
+                "B2 and B4 only",
+                "B2, B3 and B4",
+                "every cell in column B",
+                "B3 only"
+              ],
+              "answer": 1,
+              "why": "The colon means from the first cell to the last, so B2, B3 and B4 are all included."
+            },
+            {
+              "q": "In the example, what result appears in B6?",
+              "options": [
+                "252",
+                "250",
+                "84",
+                "76"
+              ],
+              "answer": 2,
+              "why": "85 + 91 + 76 is 252, and 252 divided by 3 is 84."
+            }
+          ]
+        },
+        {
+          "id": "excel-cell-references",
+          "title": "Cell References in Formulas",
+          "intro": "A cell reference is the address you type inside a formula, like B2 or C3. References let formulas react automatically when the data in those cells changes.",
+          "points": [
+            "Write references instead of typing numbers into a formula.",
+            "The multiplication sign in Excel is the asterisk *.",
+            "A formula can use several references, as in =B2*C2.",
+            "Copying a formula moves its relative references down or across.",
+            "Always check that copied references point to the rows you intend."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Item\nB1: Price\nC1: Qty\nD1: Amount\nA2: Pen\nB2: 10\nC2: 4\nD2: =B2*C2\nA3: Notebook\nB3: 45\nC3: 2\nD3: =B3*C3\nA4: Bag\nB4: 750\nC4: 1\nD4: =B4*C4\nD5: =SUM(D2:D4)",
+            "output": "D2 → 40\nD3 → 90\nD4 → 750\nD5 → 880"
+          },
+          "lines": [
+            {
+              "code": "A1: Item",
+              "explain": "Heading for the item names in column A."
+            },
+            {
+              "code": "B1: Price",
+              "explain": "Heading for the price of one unit in column B."
+            },
+            {
+              "code": "C1: Qty",
+              "explain": "Heading for the quantity in column C."
+            },
+            {
+              "code": "D1: Amount",
+              "explain": "Heading for the calculated amount in column D."
+            },
+            {
+              "code": "A2: Pen",
+              "explain": "First item name."
+            },
+            {
+              "code": "B2: 10",
+              "explain": "Price of one pen."
+            },
+            {
+              "code": "C2: 4",
+              "explain": "Number of pens."
+            },
+            {
+              "code": "D2: =B2*C2",
+              "explain": "Multiplies price by quantity, so 10 * 4 gives 40."
+            },
+            {
+              "code": "A3: Notebook",
+              "explain": "Second item name."
+            },
+            {
+              "code": "B3: 45",
+              "explain": "Price of one notebook."
+            },
+            {
+              "code": "C3: 2",
+              "explain": "Number of notebooks."
+            },
+            {
+              "code": "D3: =B3*C3",
+              "explain": "Uses the row 3 prices, so 45 * 2 gives 90."
+            },
+            {
+              "code": "A4: Bag",
+              "explain": "Third item name."
+            },
+            {
+              "code": "B4: 750",
+              "explain": "Price of one bag."
+            },
+            {
+              "code": "C4: 1",
+              "explain": "Number of bags."
+            },
+            {
+              "code": "D4: =B4*C4",
+              "explain": "Uses the row 4 cells, so 750 * 1 gives 750."
+            },
+            {
+              "code": "D5: =SUM(D2:D4)",
+              "explain": "Adds the three amounts, 40 + 90 + 750, giving 880."
+            }
+          ],
+          "tip": "Notice that D2, D3 and D4 all use the same pattern with their own row number. Typing the formula once and copying it down saves work and avoids mistakes.",
+          "mcq": [
+            {
+              "q": "What does the cell reference C3 point to?",
+              "options": [
+                "column 3, row C",
+                "column C, row 3",
+                "the third sheet",
+                "a named range"
+              ],
+              "answer": 1,
+              "why": "A reference is always the column letter followed by the row number, so C3 is column C, row 3."
+            },
+            {
+              "q": "In the example, what result appears in D5?",
+              "options": [
+                "40",
+                "90",
+                "750",
+                "880"
+              ],
+              "answer": 3,
+              "why": "The three amounts are 40, 90 and 750, and their sum is 880."
+            },
+            {
+              "q": "D2 contains =B2*C2. If you copy it down to D3, what does D3 contain?",
+              "options": [
+                "=B2*C2",
+                "=B3*C3",
+                "=$B$3*$C$3",
+                "=B2*C3"
+              ],
+              "answer": 1,
+              "why": "Copying down increases every relative row number by one, so B2*C2 becomes B3*C3."
+            }
+          ]
+        },
+        {
+          "id": "excel-arithmetic",
+          "title": "Arithmetic Operators and Order of Operations",
+          "intro": "Excel can act as a calculator using +, -, *, / and ^. Knowing the order in which Excel calculates, and using brackets, keeps your answers correct.",
+          "points": [
+            "* multiplies and / divides, ^ raises to a power.",
+            "MOD(number, divisor) returns just the remainder.",
+            "Excel calculates brackets first, then ^, then * and /, then + and -. One surprise: a leading minus is applied before ^, so =-2^2 gives 4.",
+            "So =2+3*4 is 14, not 20.",
+            "Use brackets whenever the order could be unclear."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Number\nB1: Value\nA2: First\nB2: 17\nA3: Second\nB3: 5\nB4: =B2+B3\nB5: =B2-B3\nB6: =B2*B3\nB7: =B2/B3\nB8: =MOD(B2,B3)\nB9: =B2^2",
+            "output": "B4 → 22\nB5 → 12\nB6 → 85\nB7 → 3.4\nB8 → 2\nB9 → 289"
+          },
+          "lines": [
+            {
+              "code": "A1: Number",
+              "explain": "Heading for the names of the two numbers."
+            },
+            {
+              "code": "B1: Value",
+              "explain": "Heading for the numbers themselves."
+            },
+            {
+              "code": "A2: First",
+              "explain": "Label for the first number."
+            },
+            {
+              "code": "B2: 17",
+              "explain": "The first number, 17."
+            },
+            {
+              "code": "A3: Second",
+              "explain": "Label for the second number."
+            },
+            {
+              "code": "B3: 5",
+              "explain": "The second number, 5."
+            },
+            {
+              "code": "B4: =B2+B3",
+              "explain": "Addition gives 17 + 5 = 22."
+            },
+            {
+              "code": "B5: =B2-B3",
+              "explain": "Subtraction gives 17 - 5 = 12."
+            },
+            {
+              "code": "B6: =B2*B3",
+              "explain": "Multiplication gives 17 * 5 = 85."
+            },
+            {
+              "code": "B7: =B2/B3",
+              "explain": "Division gives 17 / 5 = 3.4."
+            },
+            {
+              "code": "B8: =MOD(B2,B3)",
+              "explain": "MOD returns the remainder after dividing 17 by 5, which is 2."
+            },
+            {
+              "code": "B9: =B2^2",
+              "explain": "The caret raises 17 to the power 2, giving 289."
+            }
+          ],
+          "tip": "A minus sign before a number works too, for example =B2*-2. Writing =B2-2 means something different, so type the asterisk when you need multiplication.",
+          "mcq": [
+            {
+              "q": "What is the result of =2+3*4?",
+              "options": [
+                "20",
+                "14",
+                "24",
+                "9"
+              ],
+              "answer": 1,
+              "why": "Multiplication happens before addition, so 3*4 is 12 and 2+12 is 14."
+            },
+            {
+              "q": "What does =MOD(17,5) return?",
+              "options": [
+                "3",
+                "3.4",
+                "2",
+                "12"
+              ],
+              "answer": 2,
+              "why": "MOD returns only the remainder, and 17 divided by 5 leaves 2."
+            },
+            {
+              "q": "In the example, what is the result in B7?",
+              "options": [
+                "3",
+                "3.4",
+                "4",
+                "2"
+              ],
+              "answer": 1,
+              "why": "17 divided by 5 is 3.4, and division in Excel keeps the decimal part."
+            }
+          ]
+        },
+        {
+          "id": "excel-sum-average",
+          "title": "SUM, AVERAGE, COUNT and COUNTA",
+          "intro": "These four functions summarise a column of marks or sales in seconds. COUNT and COUNTA help you check that you have the right number of entries.",
+          "points": [
+            "SUM adds all the numbers in a range.",
+            "AVERAGE adds them and divides by how many numbers there are.",
+            "COUNT counts only cells that contain numbers.",
+            "COUNTA counts every cell that is not empty, including text.",
+            "Ranges are written with a colon, like B2:B5."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Student\nB1: Marks\nA2: Asha\nB2: 91\nA3: Rohan\nB3: 78\nA4: Meera\nB4: 85\nA5: Kiran\nB5: 64\nA7: Total\nB7: =SUM(B2:B5)\nA8: Average\nB8: =AVERAGE(B2:B5)\nB9: =COUNT(B2:B5)\nB10: =COUNTA(A2:A5)",
+            "output": "B7 → 318\nB8 → 79.5\nB9 → 4\nB10 → 4"
+          },
+          "lines": [
+            {
+              "code": "A1: Student",
+              "explain": "Heading for student names in column A."
+            },
+            {
+              "code": "B1: Marks",
+              "explain": "Heading for marks in column B."
+            },
+            {
+              "code": "A2: Asha",
+              "explain": "First student."
+            },
+            {
+              "code": "B2: 91",
+              "explain": "Asha scored 91."
+            },
+            {
+              "code": "A3: Rohan",
+              "explain": "Second student."
+            },
+            {
+              "code": "B3: 78",
+              "explain": "Rohan scored 78."
+            },
+            {
+              "code": "A4: Meera",
+              "explain": "Third student."
+            },
+            {
+              "code": "B4: 85",
+              "explain": "Meera scored 85."
+            },
+            {
+              "code": "A5: Kiran",
+              "explain": "Fourth student."
+            },
+            {
+              "code": "B5: 64",
+              "explain": "Kiran scored 64."
+            },
+            {
+              "code": "A7: Total",
+              "explain": "Label for the total marks."
+            },
+            {
+              "code": "B7: =SUM(B2:B5)",
+              "explain": "Adds 91 + 78 + 85 + 64, giving 318."
+            },
+            {
+              "code": "A8: Average",
+              "explain": "Label for the class average."
+            },
+            {
+              "code": "B8: =AVERAGE(B2:B5)",
+              "explain": "Divides the total 318 by 4, giving 79.5."
+            },
+            {
+              "code": "B9: =COUNT(B2:B5)",
+              "explain": "Counts the four cells that hold numbers, giving 4."
+            },
+            {
+              "code": "B10: =COUNTA(A2:A5)",
+              "explain": "Counts the four student names, which are text, giving 4."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Type four students and their marks"
+            },
+            {
+              "kind": "step",
+              "text": "B7 = SUM(B2:B5)"
+            },
+            {
+              "kind": "output",
+              "text": "B7 shows 318"
+            },
+            {
+              "kind": "step",
+              "text": "B8 = AVERAGE(B2:B5) divides by 4"
+            },
+            {
+              "kind": "output",
+              "text": "B8 shows 79.5"
+            },
+            {
+              "kind": "output",
+              "text": "B9 counts 4 numbers and B10 counts 4 names"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "AVERAGE ignores empty cells and text, but a zero is a real number and lowers the average. Leave a mark truly blank only if it was not attempted.",
+          "mcq": [
+            {
+              "q": "Which function counts only cells that contain numbers?",
+              "options": [
+                "COUNTA",
+                "SUM",
+                "COUNT",
+                "COUNTBLANK"
+              ],
+              "answer": 2,
+              "why": "COUNT looks at the range and counts just the numeric entries, ignoring text and blanks."
+            },
+            {
+              "q": "In the example, what is the average in B8?",
+              "options": [
+                "318",
+                "79.5",
+                "80",
+                "78"
+              ],
+              "answer": 1,
+              "why": "318 divided by 4 gives 79.5."
+            },
+            {
+              "q": "What does =AVERAGE(B2:B5) do if one cell in the range holds text?",
+              "options": [
+                "counts it as 0",
+                "gives an error",
+                "counts it as 1",
+                "ignores it"
+              ],
+              "answer": 3,
+              "why": "AVERAGE uses only numbers in the range, so text cells are skipped and not counted in the divisor."
+            }
+          ]
+        },
+        {
+          "id": "excel-min-max-median",
+          "title": "MIN, MAX and MEDIAN",
+          "intro": "These functions tell you about the spread of scores: the lowest, the highest and the middle value. They are handy for quickly judging test results or sales figures.",
+          "points": [
+            "MIN returns the smallest number in a range.",
+            "MAX returns the largest number.",
+            "MEDIAN returns the middle value after sorting.",
+            "For an even count, MEDIAN averages the two middle numbers.",
+            "MAX minus MIN gives the range, a simple measure of spread."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Score\nA2: 45\nA3: 91\nA4: 78\nA5: 62\nA6: 88\nB2: =MIN(A2:A6)\nB3: =MAX(A2:A6)\nB4: =MEDIAN(A2:A6)\nB5: =MAX(A2:A6)-MIN(A2:A6)",
+            "output": "B2 → 45\nB3 → 91\nB4 → 78\nB5 → 46"
+          },
+          "lines": [
+            {
+              "code": "A1: Score",
+              "explain": "Heading for the scores in column A."
+            },
+            {
+              "code": "A2: 45",
+              "explain": "First score."
+            },
+            {
+              "code": "A3: 91",
+              "explain": "Second score."
+            },
+            {
+              "code": "A4: 78",
+              "explain": "Third score."
+            },
+            {
+              "code": "A5: 62",
+              "explain": "Fourth score."
+            },
+            {
+              "code": "A6: 88",
+              "explain": "Fifth score."
+            },
+            {
+              "code": "B2: =MIN(A2:A6)",
+              "explain": "Finds the smallest score, which is 45."
+            },
+            {
+              "code": "B3: =MAX(A2:A6)",
+              "explain": "Finds the largest score, which is 91."
+            },
+            {
+              "code": "B4: =MEDIAN(A2:A6)",
+              "explain": "Sorted scores are 45, 62, 78, 88, 91, so the middle one is 78."
+            },
+            {
+              "code": "B5: =MAX(A2:A6)-MIN(A2:A6)",
+              "explain": "Subtracts the lowest from the highest, 91 - 45, giving the range 46."
+            }
+          ],
+          "tip": "MEDIAN is often fairer than AVERAGE for salaries or house prices, because one very large value can pull the average up but hardly moves the median.",
+          "mcq": [
+            {
+              "q": "Which function returns the middle value of a sorted list?",
+              "options": [
+                "MIN",
+                "MAX",
+                "MEDIAN",
+                "AVERAGE"
+              ],
+              "answer": 2,
+              "why": "MEDIAN places the values in order and returns the one in the centre."
+            },
+            {
+              "q": "In the example, what is the result in B5?",
+              "options": [
+                "45",
+                "91",
+                "78",
+                "46"
+              ],
+              "answer": 3,
+              "why": "The highest is 91 and the lowest is 45, so 91 - 45 gives 46."
+            },
+            {
+              "q": "What is the median of 45, 62, 78, 88 and 91?",
+              "options": [
+                "78",
+                "62",
+                "88",
+                "45"
+              ],
+              "answer": 0,
+              "why": "With five values in order, the third value 78 is exactly in the middle."
+            }
+          ]
+        },
+        {
+          "id": "excel-percentages",
+          "title": "Percentages and Marks Calculations",
+          "intro": "Excel stores a percentage as a decimal, so 75 percent is stored as 0.75. Dividing scored marks by total marks gives that decimal, which you can display as a percentage or multiply by 100.",
+          "points": [
+            "Percentage = scored marks / total marks.",
+            "Excel stores 75% as the number 0.75.",
+            "AVERAGE gives each subject percentage equal weight. For overall marks, divide total scored marks by total possible marks.",
+            "Multiplying by 100 turns the decimal into a number out of 100.",
+            "Percentage format changes how a cell looks, not the value it stores."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Subject\nB1: Scored\nC1: Out of\nD1: Percent\nA2: Maths\nB2: 72\nC2: 80\nD2: =B2/C2\nA3: Science\nB3: 45\nC3: 60\nD3: =B3/C3\nD4: =AVERAGE(D2:D3)\nD5: =D4*100",
+            "output": "D2 → 0.9\nD3 → 0.75\nD4 → 0.825\nD5 → 82.5"
+          },
+          "lines": [
+            {
+              "code": "A1: Subject",
+              "explain": "Heading for subject names."
+            },
+            {
+              "code": "B1: Scored",
+              "explain": "Heading for the marks obtained."
+            },
+            {
+              "code": "C1: Out of",
+              "explain": "Heading for the maximum marks."
+            },
+            {
+              "code": "D1: Percent",
+              "explain": "Heading for the decimal percentage."
+            },
+            {
+              "code": "A2: Maths",
+              "explain": "First subject."
+            },
+            {
+              "code": "B2: 72",
+              "explain": "Scored 72 in Maths."
+            },
+            {
+              "code": "C2: 80",
+              "explain": "Maths is out of 80."
+            },
+            {
+              "code": "D2: =B2/C2",
+              "explain": "Divides 72 by 80, giving 0.9."
+            },
+            {
+              "code": "A3: Science",
+              "explain": "Second subject."
+            },
+            {
+              "code": "B3: 45",
+              "explain": "Scored 45 in Science."
+            },
+            {
+              "code": "C3: 60",
+              "explain": "Science is out of 60."
+            },
+            {
+              "code": "D3: =B3/C3",
+              "explain": "Divides 45 by 60, giving 0.75."
+            },
+            {
+              "code": "D4: =AVERAGE(D2:D3)",
+              "explain": "Averages 0.9 and 0.75, giving 0.825."
+            },
+            {
+              "code": "D5: =D4*100",
+              "explain": "Multiplies 0.825 by 100, giving 82.5."
+            }
+          ],
+          "tip": "Selecting the Percentage format on D2 shows 90% while the cell still stores 0.9. Formulas keep using the decimal, so never retype 90 in place of 0.9.",
+          "mcq": [
+            {
+              "q": "What value does =45/60 store in a cell?",
+              "options": [
+                "60%",
+                "75",
+                "45",
+                "0.75"
+              ],
+              "answer": 3,
+              "why": "Excel divides 45 by 60 to get 0.75, which is the decimal form of 75%."
+            },
+            {
+              "q": "In the example, what is the result in D5?",
+              "options": [
+                "0.825",
+                "82.5",
+                "82",
+                "825"
+              ],
+              "answer": 1,
+              "why": "D4 holds 0.825, and multiplying by 100 gives 82.5."
+            },
+            {
+              "q": "Which number format would show 0.75 as 75%?",
+              "options": [
+                "Currency",
+                "General",
+                "Percentage",
+                "Text"
+              ],
+              "answer": 2,
+              "why": "Percentage format multiplies the display by 100 and adds the percent sign without changing the stored value."
+            }
+          ]
+        },
+        {
+          "id": "excel-countif",
+          "title": "COUNTIF and Conditional Counting",
+          "intro": "COUNTIF counts only the cells that match a condition, such as how many students passed. It turns a long register into a single number you can trust.",
+          "points": [
+            "COUNTIF(range, condition) counts cells that meet the condition.",
+            "Text conditions go inside double quotes, as in \"Pass\".",
+            "Conditions can also compare numbers, like \">40\".",
+            "COUNTIF counts matching cells; it does not add their values.",
+            "COUNTA counts all non-empty cells, whatever they contain."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Student\nB1: Result\nA2: Asha\nB2: Pass\nA3: Rohan\nB3: Fail\nA4: Meera\nB4: Pass\nA5: Kiran\nB5: Pass\nC1: =COUNTIF(B2:B5,\"Pass\")\nC2: =COUNTIF(B2:B5,\"Fail\")\nC3: =COUNTA(A2:A5)",
+            "output": "C1 → 3\nC2 → 1\nC3 → 4"
+          },
+          "lines": [
+            {
+              "code": "A1: Student",
+              "explain": "Heading for names."
+            },
+            {
+              "code": "B1: Result",
+              "explain": "Heading for the Pass or Fail result."
+            },
+            {
+              "code": "A2: Asha",
+              "explain": "First student."
+            },
+            {
+              "code": "B2: Pass",
+              "explain": "Asha passed."
+            },
+            {
+              "code": "A3: Rohan",
+              "explain": "Second student."
+            },
+            {
+              "code": "B3: Fail",
+              "explain": "Rohan failed."
+            },
+            {
+              "code": "A4: Meera",
+              "explain": "Third student."
+            },
+            {
+              "code": "B4: Pass",
+              "explain": "Meera passed."
+            },
+            {
+              "code": "A5: Kiran",
+              "explain": "Fourth student."
+            },
+            {
+              "code": "B5: Pass",
+              "explain": "Kiran passed."
+            },
+            {
+              "code": "C1: =COUNTIF(B2:B5,\"Pass\")",
+              "explain": "Counts the cells equal to Pass in B2:B5, which is 3."
+            },
+            {
+              "code": "C2: =COUNTIF(B2:B5,\"Fail\")",
+              "explain": "Counts the cells equal to Fail, which is 1."
+            },
+            {
+              "code": "C3: =COUNTA(A2:A5)",
+              "explain": "Counts every non-empty name in the list, giving 4."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "List four results as Pass or Fail"
+            },
+            {
+              "kind": "decision",
+              "text": "does the cell say Pass?",
+              "yes": "count it as a pass",
+              "no": "do not count it as a pass"
+            },
+            {
+              "kind": "output",
+              "text": "C1 shows 3 and C2 shows 1"
+            },
+            {
+              "kind": "output",
+              "text": "C3 counts 4 names"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Plain text criteria match the whole cell without regard to case, so \"pass\" matches Pass. Use quotes for literal text, or use a cell reference to supply a criterion.",
+          "mcq": [
+            {
+              "q": "What does COUNTIF count?",
+              "options": [
+                "all cells in a range",
+                "cells that meet one condition",
+                "only numbers",
+                "only blank cells"
+              ],
+              "answer": 1,
+              "why": "COUNTIF looks at each cell in the range and counts only the ones that satisfy the condition."
+            },
+            {
+              "q": "In the example, what is the result in C1?",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 2,
+              "why": "Three cells in B2:B5 contain Pass, so COUNTIF returns 3."
+            },
+            {
+              "q": "What does =COUNTA(A2:A5) count in the example?",
+              "options": [
+                "only the text cells",
+                "only the numbers",
+                "every non-empty cell",
+                "only empty cells"
+              ],
+              "answer": 2,
+              "why": "COUNTA counts all four non-empty student names."
+            }
+          ]
+        },
+        {
+          "id": "excel-if",
+          "title": "The IF Function",
+          "intro": "IF chooses between two results based on a condition, such as printing Pass when marks are at least 40. It is the first building block of automatic decision-making in spreadsheets.",
+          "points": [
+            "IF(condition, value if true, value if false) takes three arguments.",
+            "Conditions use =, >, <, >=, <= or <>.",
+            "Text results must be inside double quotes.",
+            "Numbers in the result are written without quotes.",
+            ">= 40 includes 40 itself in the Pass group."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Student\nB1: Marks\nC1: Result\nA2: Asha\nB2: 91\nC2: =IF(B2>=40,\"Pass\",\"Fail\")\nA3: Rohan\nB3: 32\nC3: =IF(B3>=40,\"Pass\",\"Fail\")\nA4: Meera\nB4: 40\nC4: =IF(B4>=40,\"Pass\",\"Fail\")\nC5: =COUNTIF(C2:C4,\"Pass\")",
+            "output": "C2 → Pass\nC3 → Fail\nC4 → Pass\nC5 → 2"
+          },
+          "lines": [
+            {
+              "code": "A1: Student",
+              "explain": "Heading for student names."
+            },
+            {
+              "code": "B1: Marks",
+              "explain": "Heading for marks."
+            },
+            {
+              "code": "C1: Result",
+              "explain": "Heading for the Pass or Fail result."
+            },
+            {
+              "code": "A2: Asha",
+              "explain": "First student."
+            },
+            {
+              "code": "B2: 91",
+              "explain": "Asha scored 91."
+            },
+            {
+              "code": "C2: =IF(B2>=40,\"Pass\",\"Fail\")",
+              "explain": "91 is at least 40, so the true value Pass appears in C2."
+            },
+            {
+              "code": "A3: Rohan",
+              "explain": "Second student."
+            },
+            {
+              "code": "B3: 32",
+              "explain": "Rohan scored 32."
+            },
+            {
+              "code": "C3: =IF(B3>=40,\"Pass\",\"Fail\")",
+              "explain": "32 is below 40, so the false value Fail appears in C3."
+            },
+            {
+              "code": "A4: Meera",
+              "explain": "Third student."
+            },
+            {
+              "code": "B4: 40",
+              "explain": "Meera scored exactly 40."
+            },
+            {
+              "code": "C4: =IF(B4>=40,\"Pass\",\"Fail\")",
+              "explain": "40 is at least 40, so Meera passes and C4 shows Pass."
+            },
+            {
+              "code": "C5: =COUNTIF(C2:C4,\"Pass\")",
+              "explain": "Counts how many results show Pass, which is 2."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "marks 91, 32 and 40"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 40?",
+              "yes": "show Pass",
+              "no": "show Fail"
+            },
+            {
+              "kind": "output",
+              "text": "Pass, Fail and Pass appear"
+            },
+            {
+              "kind": "step",
+              "text": "COUNTIF counts the Pass results"
+            },
+            {
+              "kind": "output",
+              "text": "C5 shows 2"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Writing >= 40 instead of > 40 matters: a student with exactly 40 marks passes only with >=. Decide the boundary rule before typing the formula.",
+          "mcq": [
+            {
+              "q": "How many arguments does the IF function take?",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 2,
+              "why": "IF needs a condition, a value for true and a value for false: three arguments in total."
+            },
+            {
+              "q": "With B4 equal to 40, what does the example show in C4?",
+              "options": [
+                "Fail",
+                "Pass",
+                "40",
+                "0"
+              ],
+              "answer": 1,
+              "why": "The test B4>=40 is true for 40, so IF returns Pass."
+            },
+            {
+              "q": "In the example, what does C5 show after COUNTIF counts the Pass results?",
+              "options": [
+                "1",
+                "3",
+                "0",
+                "2"
+              ],
+              "answer": 3,
+              "why": "Two students, Asha and Meera, have Pass in C2:C4, so COUNTIF returns 2."
+            }
+          ]
+        },
+        {
+          "id": "excel-nested-if",
+          "title": "Nested IF for Grades",
+          "intro": "A nested IF places one IF inside another to choose among more than two results. Grade sheets use it to turn marks into A, B, C or F automatically.",
+          "points": [
+            "A nested IF is an IF inside another IF. Here, it is used as the false result.",
+            "Test the highest band first, then work downward.",
+            "In this formula, each inner IF supplies the result when the earlier tests are false.",
+            "Every IF needs its own closing bracket.",
+            "Too many nested IFs are hard to read; the IFS function is an alternative in newer Excel."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Student\nB1: Marks\nC1: Grade\nA2: Asha\nB2: 91\nC2: =IF(B2>=90,\"A\",IF(B2>=75,\"B\",IF(B2>=40,\"C\",\"F\")))\nA3: Rohan\nB3: 78\nC3: =IF(B3>=90,\"A\",IF(B3>=75,\"B\",IF(B3>=40,\"C\",\"F\")))\nA4: Meera\nB4: 62\nC4: =IF(B4>=90,\"A\",IF(B4>=75,\"B\",IF(B4>=40,\"C\",\"F\")))\nA5: Kiran\nB5: 35\nC5: =IF(B5>=90,\"A\",IF(B5>=75,\"B\",IF(B5>=40,\"C\",\"F\")))",
+            "output": "C2 → A\nC3 → B\nC4 → C\nC5 → F"
+          },
+          "lines": [
+            {
+              "code": "A1: Student",
+              "explain": "Heading for student names."
+            },
+            {
+              "code": "B1: Marks",
+              "explain": "Heading for marks."
+            },
+            {
+              "code": "C1: Grade",
+              "explain": "Heading for the letter grade."
+            },
+            {
+              "code": "A2: Asha",
+              "explain": "First student."
+            },
+            {
+              "code": "B2: 91",
+              "explain": "Asha scored 91."
+            },
+            {
+              "code": "C2: =IF(B2>=90,\"A\",IF(B2>=75,\"B\",IF(B2>=40,\"C\",\"F\")))",
+              "explain": "91 is at least 90, so the first test gives A straight away."
+            },
+            {
+              "code": "A3: Rohan",
+              "explain": "Second student."
+            },
+            {
+              "code": "B3: 78",
+              "explain": "Rohan scored 78."
+            },
+            {
+              "code": "C3: =IF(B3>=90,\"A\",IF(B3>=75,\"B\",IF(B3>=40,\"C\",\"F\")))",
+              "explain": "78 fails the 90 test, then passes the 75 test, so B appears."
+            },
+            {
+              "code": "A4: Meera",
+              "explain": "Third student."
+            },
+            {
+              "code": "B4: 62",
+              "explain": "Meera scored 62."
+            },
+            {
+              "code": "C4: =IF(B4>=90,\"A\",IF(B4>=75,\"B\",IF(B4>=40,\"C\",\"F\")))",
+              "explain": "62 fails 90 and 75, then passes 40, so C appears."
+            },
+            {
+              "code": "A5: Kiran",
+              "explain": "Fourth student."
+            },
+            {
+              "code": "B5: 35",
+              "explain": "Kiran scored 35."
+            },
+            {
+              "code": "C5: =IF(B5>=90,\"A\",IF(B5>=75,\"B\",IF(B5>=40,\"C\",\"F\")))",
+              "explain": "35 fails all three tests, so the final false value F appears."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "marks 91, 78, 62 and 35"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 90?",
+              "yes": "grade A",
+              "no": "check 75"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 75?",
+              "yes": "grade B",
+              "no": "check 40"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 40?",
+              "yes": "grade C",
+              "no": "grade F"
+            },
+            {
+              "kind": "output",
+              "text": "grades A, B, C and F appear"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Order matters. If you test marks >= 40 first, every mark above 40 becomes C and the A and B grades never appear, so always start with the highest band.",
+          "mcq": [
+            {
+              "q": "What is a nested IF?",
+              "options": [
+                "an IF placed inside another IF",
+                "two separate IF formulas",
+                "IF combined with AND",
+                "an IF that returns text only"
+              ],
+              "answer": 0,
+              "why": "Nesting means one IF sits inside the arguments of another, usually as the false value."
+            },
+            {
+              "q": "Marks of 78 give which grade in the example?",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "F"
+              ],
+              "answer": 1,
+              "why": "78 is below 90 but at least 75, so the second test returns B."
+            },
+            {
+              "q": "Marks of 40 give which grade in the example?",
+              "options": [
+                "A",
+                "B",
+                "F",
+                "C"
+              ],
+              "answer": 3,
+              "why": "40 fails 90 and 75, then passes the test 40>=40, so the grade is C."
+            }
+          ]
+        },
+        {
+          "id": "excel-and-or",
+          "title": "AND and OR inside IF",
+          "intro": "Sometimes one condition is not enough, like needing enough marks and enough attendance to be eligible. AND and OR combine several tests into a single true or false value.",
+          "points": [
+            "AND returns TRUE only when every condition is true.",
+            "OR returns TRUE when at least one condition is true.",
+            "Both are placed inside IF as the condition.",
+            "AND and OR can take many conditions separated by commas.",
+            "Put the stricter combination in the right place: eligibility usually needs AND."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Student\nB1: Marks\nC1: Attendance\nD1: Eligible\nA2: Asha\nB2: 72\nC2: 85\nD2: =IF(AND(B2>=40,C2>=75),\"Yes\",\"No\")\nA3: Rohan\nB3: 35\nC3: 90\nD3: =IF(AND(B3>=40,C3>=75),\"Yes\",\"No\")\nA4: Meera\nB4: 68\nC4: 60\nD4: =IF(AND(B4>=40,C4>=75),\"Yes\",\"No\")\nD5: =IF(OR(B2>=90,B3>=90),\"Topper\",\"None\")",
+            "output": "D2 → Yes\nD3 → No\nD4 → No\nD5 → None"
+          },
+          "lines": [
+            {
+              "code": "A1: Student",
+              "explain": "Heading for student names."
+            },
+            {
+              "code": "B1: Marks",
+              "explain": "Heading for marks."
+            },
+            {
+              "code": "C1: Attendance",
+              "explain": "Heading for attendance percentage."
+            },
+            {
+              "code": "D1: Eligible",
+              "explain": "Heading for the Yes or No answer."
+            },
+            {
+              "code": "A2: Asha",
+              "explain": "First student."
+            },
+            {
+              "code": "B2: 72",
+              "explain": "Asha scored 72."
+            },
+            {
+              "code": "C2: 85",
+              "explain": "Asha attended 85 percent of classes."
+            },
+            {
+              "code": "D2: =IF(AND(B2>=40,C2>=75),\"Yes\",\"No\")",
+              "explain": "Both 72>=40 and 85>=75 are true, so AND is true and Yes appears."
+            },
+            {
+              "code": "A3: Rohan",
+              "explain": "Second student."
+            },
+            {
+              "code": "B3: 35",
+              "explain": "Rohan scored 35."
+            },
+            {
+              "code": "C3: 90",
+              "explain": "Rohan attended 90 percent of classes."
+            },
+            {
+              "code": "D3: =IF(AND(B3>=40,C3>=75),\"Yes\",\"No\")",
+              "explain": "The marks test fails, so AND is false and No appears even though attendance is high."
+            },
+            {
+              "code": "A4: Meera",
+              "explain": "Third student."
+            },
+            {
+              "code": "B4: 68",
+              "explain": "Meera scored 68."
+            },
+            {
+              "code": "C4: 60",
+              "explain": "Meera attended only 60 percent."
+            },
+            {
+              "code": "D4: =IF(AND(B4>=40,C4>=75),\"Yes\",\"No\")",
+              "explain": "The attendance test fails, so AND is false and No appears."
+            },
+            {
+              "code": "D5: =IF(OR(B2>=90,B3>=90),\"Topper\",\"None\")",
+              "explain": "Both marks are below 90, so OR is false and None appears."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "marks and attendance for each student"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 40 AND attendance >= 75?",
+              "yes": "eligible, show Yes",
+              "no": "not eligible, show No"
+            },
+            {
+              "kind": "output",
+              "text": "Yes, No and No appear"
+            },
+            {
+              "kind": "step",
+              "text": "Both OR tests in D5 are false, so D5 shows None"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Be careful with OR when you mean AND. OR is true when even one side is true, so a student with 90 percent attendance but failing marks would still be marked eligible.",
+          "mcq": [
+            {
+              "q": "What does AND require before it returns TRUE?",
+              "options": [
+                "at least one condition true",
+                "no condition true",
+                "exactly two conditions",
+                "every condition true"
+              ],
+              "answer": 3,
+              "why": "AND is true only when all of its conditions are true; one false makes the whole AND false."
+            },
+            {
+              "q": "In the example, what is the result in D4?",
+              "options": [
+                "Yes",
+                "True",
+                "No",
+                "Error"
+              ],
+              "answer": 2,
+              "why": "Meera fails the attendance test, so AND is false and IF returns No."
+            },
+            {
+              "q": "What is D5 in the example?",
+              "options": [
+                "Topper",
+                "Yes",
+                "No",
+                "None"
+              ],
+              "answer": 3,
+              "why": "Neither 72 nor 35 is at least 90, so OR is false and None is shown."
+            }
+          ]
+        },
+        {
+          "id": "excel-text-functions",
+          "title": "Text Functions: LEN, LEFT, RIGHT and &",
+          "intro": "Excel can measure and cut text as well as numbers. LEN counts characters, LEFT and RIGHT take parts of a text, and & joins pieces together.",
+          "points": [
+            "LEN(text) counts every character, including spaces.",
+            "LEFT(text, n) returns the first n characters.",
+            "RIGHT(text, n) returns the last n characters.",
+            "The & operator joins text and numbers into one string.",
+            "UPPER changes text to capitals, LOWER to small letters."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Name\nA2: Asha Rao\nB2: =LEN(A2)\nC2: =UPPER(A2)\nD2: =LEFT(A2,4)\nD3: =RIGHT(A2,3)\nD4: =A2 & \" scored \" & 91",
+            "output": "B2 → 8\nC2 → ASHA RAO\nD2 → Asha\nD3 → Rao\nD4 → Asha Rao scored 91"
+          },
+          "lines": [
+            {
+              "code": "A1: Name",
+              "explain": "Heading for the full name."
+            },
+            {
+              "code": "A2: Asha Rao",
+              "explain": "Full name with a space, so the length is 8 characters."
+            },
+            {
+              "code": "B2: =LEN(A2)",
+              "explain": "Counts the characters in Asha Rao, giving 8."
+            },
+            {
+              "code": "C2: =UPPER(A2)",
+              "explain": "Changes the name to capitals, giving ASHA RAO."
+            },
+            {
+              "code": "D2: =LEFT(A2,4)",
+              "explain": "Takes the first four characters, giving Asha."
+            },
+            {
+              "code": "D3: =RIGHT(A2,3)",
+              "explain": "Takes the last three characters, giving Rao."
+            },
+            {
+              "code": "D4: =A2 & \" scored \" & 91",
+              "explain": "Joins the name, the words and the number into the sentence Asha Rao scored 91."
+            }
+          ],
+          "tip": "LEN counts spaces too, so \"Asha Rao\" has 8 characters, not 7. Keep spaces in mind when you use LEFT and RIGHT to split names.",
+          "mcq": [
+            {
+              "q": "What does LEN return?",
+              "options": [
+                "the number of characters",
+                "the first letter",
+                "the text in capitals",
+                "the position of a space"
+              ],
+              "answer": 0,
+              "why": "LEN counts every character in the text, spaces included."
+            },
+            {
+              "q": "What is the result in D3 for A2 = \"Asha Rao\"?",
+              "options": [
+                "Ash",
+                "Rao",
+                "Asha",
+                "R"
+              ],
+              "answer": 1,
+              "why": "RIGHT(A2,3) takes the last three characters of the name, which are Rao."
+            },
+            {
+              "q": "What does =A2 & \" scored \" & 91 produce for A2 = \"Asha Rao\"?",
+              "options": [
+                "Asha Rao 91",
+                "Asha Rao scored 91",
+                "91 scored Asha Rao",
+                "an error"
+              ],
+              "answer": 1,
+              "why": "& joins the three pieces in order into Asha Rao scored 91."
+            }
+          ]
+        },
+        {
+          "id": "excel-rounding",
+          "title": "ROUND, ROUNDUP, ROUNDDOWN and INT",
+          "intro": "Rounding functions control how many decimal places a result keeps. They change the stored value, which matters when fees or marks must add up exactly.",
+          "points": [
+            "ROUND(number, digits) rounds to the nearest value at that many decimals.",
+            "ROUNDUP always moves away from zero, ROUNDDOWN always toward zero.",
+            "The digits argument 0 means round to a whole number.",
+            "INT always rounds down to the nearest whole number, even for negatives.",
+            "Rounding in a formula changes the value; number formatting changes only the display."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Value\nA2: 87.456\nB2: =ROUND(A2,2)\nB3: =ROUNDUP(A2,0)\nB4: =ROUNDDOWN(A2,0)\nB5: =INT(A2)\nB6: =MOD(17,5)",
+            "output": "B2 → 87.46\nB3 → 88\nB4 → 87\nB5 → 87\nB6 → 2"
+          },
+          "lines": [
+            {
+              "code": "A1: Value",
+              "explain": "Heading for the value to round."
+            },
+            {
+              "code": "A2: 87.456",
+              "explain": "The starting value with three decimal places."
+            },
+            {
+              "code": "B2: =ROUND(A2,2)",
+              "explain": "Rounds to two decimals. The third digit 6 rounds the 5 up, giving 87.46."
+            },
+            {
+              "code": "B3: =ROUNDUP(A2,0)",
+              "explain": "Rounds up to a whole number, giving 88."
+            },
+            {
+              "code": "B4: =ROUNDDOWN(A2,0)",
+              "explain": "Rounds down to a whole number by simply dropping the decimals, giving 87."
+            },
+            {
+              "code": "B5: =INT(A2)",
+              "explain": "INT also gives the whole number below, which is 87 for a positive value."
+            },
+            {
+              "code": "B6: =MOD(17,5)",
+              "explain": "Returns the remainder of 17 divided by 5, which is 2."
+            }
+          ],
+          "tip": "For negative numbers INT and ROUNDDOWN differ: INT(-2.5) is -3 because it rounds down, while ROUNDDOWN(-2.5,0) is -2 because it moves toward zero.",
+          "mcq": [
+            {
+              "q": "What is the difference between ROUND and ROUNDDOWN?",
+              "options": [
+                "ROUND always rounds up",
+                "they are the same",
+                "ROUNDDOWN rounds to 2 decimal places",
+                "ROUND goes to the nearest digit, ROUNDDOWN always moves toward zero"
+              ],
+              "answer": 3,
+              "why": "ROUND picks the nearest value, while ROUNDDOWN always cuts toward zero regardless of the next digit."
+            },
+            {
+              "q": "What is ROUND(87.456,2)?",
+              "options": [
+                "87.45",
+                "87.4",
+                "87.46",
+                "88"
+              ],
+              "answer": 2,
+              "why": "The third decimal is 6, so the second decimal 5 rounds up and the result is 87.46."
+            },
+            {
+              "q": "What is INT(-2.5)?",
+              "options": [
+                "-2",
+                "2",
+                "3",
+                "-3"
+              ],
+              "answer": 3,
+              "why": "INT rounds down to the next whole number below, and -3 is below -2.5."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is a cell reference and what are the parts of a cell address?",
+          "answer": "A cell reference is the address of one cell, such as B4. The letter is the column and the number is the row. If the data is on another sheet, the sheet name comes first with an exclamation mark, as in Sheet1!B4."
+        },
+        {
+          "q": "What is the formula bar used for?",
+          "answer": "The formula bar shows the real content of the selected cell. If a cell displays 252 but actually contains =SUM(B2:B4), the formula bar shows the formula. You can also edit the formula there."
+        },
+        {
+          "q": "What is the difference between a formula and a function?",
+          "answer": "A formula is any calculation that starts with an equals sign, such as =B2*C2. A function is a ready-made operation with a name, such as SUM or IF, that you use inside a formula. Most useful formulas mix your own references with one or more functions."
+        },
+        {
+          "q": "What does the range B2:B5 mean and what does =SUM(B2:B5) do?",
+          "answer": "The colon means from the first cell to the last, so B2:B5 covers B2, B3, B4 and B5. =SUM(B2:B5) adds all the numbers in those cells. Text and completely empty cells inside the range are ignored by SUM."
+        },
+        {
+          "q": "What is the difference between COUNT and COUNTA?",
+          "answer": "COUNT counts only the cells that contain numbers. COUNTA counts every cell that is not empty, including text, numbers and even a cell holding just a space. A third function, COUNTBLANK, counts empty cells and formulas that return empty text."
+        },
+        {
+          "q": "What is the order of operations in Excel formulas?",
+          "answer": "Excel calculates brackets first, then exponents, then multiplication and division from left to right, and finally addition and subtraction. So =2+3*4 gives 14, because 3*4 is done before the addition. Use brackets whenever you want a different order or simply to make the intention clear."
+        },
+        {
+          "q": "What arguments does the IF function need?",
+          "answer": "IF takes three arguments: a condition that is true or false, the value to show when it is true, and the value to show when it is false. For example =IF(B2>=40,\"Pass\",\"Fail\"). Text results must be inside double quotes, while numbers are written without quotes."
+        },
+        {
+          "q": "What does the #VALUE! error mean?",
+          "answer": "It means a formula was given a value of the wrong type, such as text where a number is needed. A common cause is text that Excel cannot convert to a number, such as a cell containing a stray space. Check the cell contents and correct the entry, then the formula recalculates."
+        },
+        {
+          "q": "What is the difference between a relative and an absolute reference?",
+          "answer": "A relative reference such as B2 changes when the formula is copied to another row or column. An absolute reference such as $B$2 stays fixed because the dollar signs lock the column and the row. Mixed references lock just one of them, like B$2 locking the row."
+        },
+        {
+          "q": "Why does a cell show ###### instead of a number?",
+          "answer": "The column may be too narrow to display the result. Widen it or reduce the font size. A negative date or time can also display as ######."
+        }
+      ]
+    },
+    "medium": {
+      "title": "Medium",
+      "topics": [
+        {
+          "id": "excel-absolute-references",
+          "title": "Absolute References with Dollar Signs",
+          "intro": "When a formula shares one fixed value, such as a tax rate, copying the formula must not move that cell. Dollar signs lock part of a reference so it stays fixed.",
+          "points": [
+            "$B$1 is absolute: neither the column nor the row changes when copied.",
+            "B$1 locks the row only, $B1 locks the column only.",
+            "Lock the fixed cell with $ before copying a formula down.",
+            "F4 is the shortcut that adds or removes the dollar signs in the formula bar.",
+            "A mixed reference is useful for a multiplication table, where one direction stays fixed."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Tax Rate\nB1: 0.05\nA2: Item\nB2: Price\nC2: Tax\nA3: Pen\nB3: 200\nC3: =B3*$B$1\nA4: Bag\nB4: 1500\nC4: =B4*$B$1\nC5: =SUM(C3:C4)",
+            "output": "C3 → 10\nC4 → 75\nC5 → 85"
+          },
+          "lines": [
+            {
+              "code": "A1: Tax Rate",
+              "explain": "Label for the single fixed rate."
+            },
+            {
+              "code": "B1: 0.05",
+              "explain": "The tax rate, 5 percent stored as 0.05."
+            },
+            {
+              "code": "A2: Item",
+              "explain": "Heading for the item names."
+            },
+            {
+              "code": "B2: Price",
+              "explain": "Heading for prices."
+            },
+            {
+              "code": "C2: Tax",
+              "explain": "Heading for the calculated tax."
+            },
+            {
+              "code": "A3: Pen",
+              "explain": "First item."
+            },
+            {
+              "code": "B3: 200",
+              "explain": "Price of the pen."
+            },
+            {
+              "code": "C3: =B3*$B$1",
+              "explain": "Multiplies 200 by the locked rate in B1, giving 10."
+            },
+            {
+              "code": "A4: Bag",
+              "explain": "Second item."
+            },
+            {
+              "code": "B4: 1500",
+              "explain": "Price of the bag."
+            },
+            {
+              "code": "C4: =B4*$B$1",
+              "explain": "Uses $B$1 again, giving 1500 * 0.05 = 75."
+            },
+            {
+              "code": "C5: =SUM(C3:C4)",
+              "explain": "Adds the two tax amounts, 10 + 75, giving 85."
+            }
+          ],
+          "tip": "If you copy =B3*B1 down without dollar signs, the next row uses B2 (the text heading) and gives a #VALUE! error. That is a strong signal that an absolute reference was needed.",
+          "mcq": [
+            {
+              "q": "Which reference stays completely fixed when the formula is copied to another cell?",
+              "options": [
+                "B2",
+                "$B$2",
+                "B$2",
+                "2B"
+              ],
+              "answer": 1,
+              "why": "$B$2 locks both the column and the row, so it points to the same cell wherever it is copied."
+            },
+            {
+              "q": "In the example, what tax amount appears in C4 for the bag?",
+              "options": [
+                "10",
+                "75",
+                "85",
+                "0.05"
+              ],
+              "answer": 1,
+              "why": "1500 multiplied by the locked 0.05 gives 75."
+            },
+            {
+              "q": "In $B$1, what does the second dollar sign lock?",
+              "options": [
+                "the column",
+                "the sheet",
+                "the row",
+                "nothing"
+              ],
+              "answer": 2,
+              "why": "The first $ locks the column B and the second $ locks the row 1."
+            }
+          ]
+        },
+        {
+          "id": "excel-vlookup",
+          "title": "VLOOKUP: Looking Up Values in a Table",
+          "intro": "VLOOKUP finds a value in the first column of a table and returns something from a column to its right. Roll numbers, item codes and fee tables all rely on these lookups.",
+          "points": [
+            "VLOOKUP(lookup_value, table_range, column_index, match_type).",
+            "The lookup value is searched in the first column of the range.",
+            "column_index is the position inside the range, starting at 1.",
+            "Use FALSE or 0 for an exact match.",
+            "The return column can be the first column itself or a column to its right."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Roll\nB1: Name\nC1: Marks\nA2: 101\nB2: Asha\nC2: 91\nA3: 102\nB3: Rohan\nC3: 78\nA4: 103\nB4: Meera\nC4: 85\nE1: Roll to find\nE2: 102\nF2: =VLOOKUP(E2,A2:C4,2,FALSE)\nF3: =VLOOKUP(E2,A2:C4,3,FALSE)\nF4: =VLOOKUP(101,A2:C4,2,FALSE)",
+            "output": "F2 → Rohan\nF3 → 78\nF4 → Asha"
+          },
+          "lines": [
+            {
+              "code": "A1: Roll",
+              "explain": "Heading for roll numbers in the first column of the table."
+            },
+            {
+              "code": "B1: Name",
+              "explain": "Heading for names in the second column."
+            },
+            {
+              "code": "C1: Marks",
+              "explain": "Heading for marks in the third column."
+            },
+            {
+              "code": "A2: 101",
+              "explain": "Roll number of the first student."
+            },
+            {
+              "code": "B2: Asha",
+              "explain": "Name of roll 101."
+            },
+            {
+              "code": "C2: 91",
+              "explain": "Marks of roll 101."
+            },
+            {
+              "code": "A3: 102",
+              "explain": "Roll number of the second student."
+            },
+            {
+              "code": "B3: Rohan",
+              "explain": "Name of roll 102."
+            },
+            {
+              "code": "C3: 78",
+              "explain": "Marks of roll 102."
+            },
+            {
+              "code": "A4: 103",
+              "explain": "Roll number of the third student."
+            },
+            {
+              "code": "B4: Meera",
+              "explain": "Name of roll 103."
+            },
+            {
+              "code": "C4: 85",
+              "explain": "Marks of roll 103."
+            },
+            {
+              "code": "E1: Roll to find",
+              "explain": "Label above the value to look up."
+            },
+            {
+              "code": "E2: 102",
+              "explain": "The roll number we want details for."
+            },
+            {
+              "code": "F2: =VLOOKUP(E2,A2:C4,2,FALSE)",
+              "explain": "Finds 102 in column A and returns column 2 of the range, which is Rohan."
+            },
+            {
+              "code": "F3: =VLOOKUP(E2,A2:C4,3,FALSE)",
+              "explain": "Finds 102 again and returns column 3, which is the mark 78."
+            },
+            {
+              "code": "F4: =VLOOKUP(101,A2:C4,2,FALSE)",
+              "explain": "Looks up 101 directly and returns the name from column 2, which is Asha."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "roll number 102 to find"
+            },
+            {
+              "kind": "step",
+              "text": "search the first column A2:A4"
+            },
+            {
+              "kind": "decision",
+              "text": "exact match found?",
+              "yes": "return the value from the chosen column",
+              "no": "show #N/A"
+            },
+            {
+              "kind": "output",
+              "text": "F2 shows Rohan"
+            },
+            {
+              "kind": "output",
+              "text": "F3 looks up 102 for the mark 78. F4 looks up 101 for Asha."
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "FALSE is safer than TRUE. TRUE assumes the first column is sorted from smallest to largest and can return a nearby match, while FALSE looks for the exact value.",
+          "mcq": [
+            {
+              "q": "Which column does VLOOKUP search first?",
+              "options": [
+                "the last column",
+                "the column you return",
+                "the whole sheet",
+                "the first column of the range"
+              ],
+              "answer": 3,
+              "why": "VLOOKUP always scans the leftmost column of the table range for the lookup value."
+            },
+            {
+              "q": "In the example, what mark appears in F3 for roll 102?",
+              "options": [
+                "Rohan",
+                "85",
+                "78",
+                "Meera"
+              ],
+              "answer": 2,
+              "why": "The value is found in row 3 and column index 3 of the range is Marks, which is 78."
+            },
+            {
+              "q": "What does FALSE mean in the fourth argument of VLOOKUP?",
+              "options": [
+                "approximate match",
+                "case-sensitive search",
+                "exact match",
+                "search from the bottom"
+              ],
+              "answer": 2,
+              "why": "FALSE asks for an exact match, so the lookup value must be found exactly."
+            }
+          ]
+        },
+        {
+          "id": "excel-iferror",
+          "title": "IFERROR: Handling Lookup and Maths Errors",
+          "intro": "When VLOOKUP cannot find a value it shows #N/A, and division by zero shows #DIV/0!. IFERROR replaces an error value such as #N/A or #DIV/0! with a message or default value you choose.",
+          "points": [
+            "IFERROR(formula, value_if_error) runs the formula first.",
+            "If the formula returns an error, your fallback value is shown instead.",
+            "If there is no error, the normal result appears.",
+            "The fallback can be text like \"Not found\" or a number like 0.",
+            "Wrap the risky formula inside IFERROR, not the other way around."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Roll\nB1: Name\nA2: 101\nB2: Asha\nA3: 102\nB3: Rohan\nD1: Roll to find\nD2: 105\nE2: =IFERROR(VLOOKUP(D2,A2:B3,2,FALSE),\"Not found\")\nE3: =IFERROR(VLOOKUP(102,A2:B3,2,FALSE),\"Not found\")\nE4: =IFERROR(10/0,\"Cannot divide\")\nE5: =IFERROR(10/4,\"Cannot divide\")",
+            "output": "E2 → Not found\nE3 → Rohan\nE4 → Cannot divide\nE5 → 2.5"
+          },
+          "lines": [
+            {
+              "code": "A1: Roll",
+              "explain": "Heading for roll numbers."
+            },
+            {
+              "code": "B1: Name",
+              "explain": "Heading for names."
+            },
+            {
+              "code": "A2: 101",
+              "explain": "Roll number of the first student."
+            },
+            {
+              "code": "B2: Asha",
+              "explain": "Name of roll 101."
+            },
+            {
+              "code": "A3: 102",
+              "explain": "Roll number of the second student."
+            },
+            {
+              "code": "B3: Rohan",
+              "explain": "Name of roll 102."
+            },
+            {
+              "code": "D1: Roll to find",
+              "explain": "Label above the lookup value."
+            },
+            {
+              "code": "D2: 105",
+              "explain": "A roll number that is not in the table."
+            },
+            {
+              "code": "E2: =IFERROR(VLOOKUP(D2,A2:B3,2,FALSE),\"Not found\")",
+              "explain": "VLOOKUP fails for 105, so IFERROR shows Not found instead of #N/A."
+            },
+            {
+              "code": "E3: =IFERROR(VLOOKUP(102,A2:B3,2,FALSE),\"Not found\")",
+              "explain": "102 exists, so the normal result Rohan is shown."
+            },
+            {
+              "code": "E4: =IFERROR(10/0,\"Cannot divide\")",
+              "explain": "Dividing by zero gives #DIV/0!, so the fallback Cannot divide appears."
+            },
+            {
+              "code": "E5: =IFERROR(10/4,\"Cannot divide\")",
+              "explain": "There is no error here, so the real result 2.5 appears."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "run the formula inside IFERROR"
+            },
+            {
+              "kind": "decision",
+              "text": "is the result an error?",
+              "yes": "show the fallback value",
+              "no": "show the normal result"
+            },
+            {
+              "kind": "output",
+              "text": "print Not found, Rohan, Cannot divide, 2.5"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "IFERROR hides every kind of error value, even one caused by a misspelled function name. While building a sheet, test the formula without IFERROR first so you can see whether the error is #N/A or a real mistake.",
+          "mcq": [
+            {
+              "q": "What does IFERROR return when the formula inside causes no error?",
+              "options": [
+                "the error text",
+                "the formula's normal result",
+                "0",
+                "an empty cell"
+              ],
+              "answer": 1,
+              "why": "IFERROR only steps in when there is an error; otherwise it simply passes the result through."
+            },
+            {
+              "q": "In the example, what is the result in E4?",
+              "options": [
+                "2.5",
+                "#DIV/0!",
+                "Cannot divide",
+                "0"
+              ],
+              "answer": 2,
+              "why": "10/0 is a division error, so IFERROR returns the fallback text Cannot divide."
+            },
+            {
+              "q": "Which error appears in a cell when VLOOKUP cannot find its value?",
+              "options": [
+                "#DIV/0!",
+                "#N/A",
+                "#VALUE!",
+                "#NAME?"
+              ],
+              "answer": 1,
+              "why": "#N/A means Not Available, which is what VLOOKUP shows when no matching value is found."
+            }
+          ]
+        },
+        {
+          "id": "excel-index-match",
+          "title": "INDEX and MATCH",
+          "intro": "INDEX returns a value from a position, and MATCH finds the position of a value. Used together they can look up in any direction, which makes them more flexible than VLOOKUP.",
+          "points": [
+            "MATCH(value, range, 0) returns the position of an exact match.",
+            "INDEX(range, position) returns the value at that position.",
+            "INDEX with MATCH can look to the left, unlike VLOOKUP.",
+            "The 0 in MATCH asks for an exact match.",
+            "The position in INDEX is counted from the start of the range. Here it is a row position because the range is one column wide."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Roll\nB1: Name\nC1: Marks\nA2: 101\nB2: Asha\nC2: 91\nA3: 102\nB3: Rohan\nC3: 78\nA4: 103\nB4: Meera\nC4: 85\nE1: Roll to find\nE2: 103\nF2: =INDEX(B2:B4,MATCH(E2,A2:A4,0))\nF3: =INDEX(C2:C4,MATCH(101,A2:A4,0))",
+            "output": "F2 → Meera\nF3 → 91"
+          },
+          "lines": [
+            {
+              "code": "A1: Roll",
+              "explain": "Heading for roll numbers."
+            },
+            {
+              "code": "B1: Name",
+              "explain": "Heading for names."
+            },
+            {
+              "code": "C1: Marks",
+              "explain": "Heading for marks."
+            },
+            {
+              "code": "A2: 101",
+              "explain": "Roll number of the first student."
+            },
+            {
+              "code": "B2: Asha",
+              "explain": "Name of roll 101."
+            },
+            {
+              "code": "C2: 91",
+              "explain": "Marks of roll 101."
+            },
+            {
+              "code": "A3: 102",
+              "explain": "Roll number of the second student."
+            },
+            {
+              "code": "B3: Rohan",
+              "explain": "Name of roll 102."
+            },
+            {
+              "code": "C3: 78",
+              "explain": "Marks of roll 102."
+            },
+            {
+              "code": "A4: 103",
+              "explain": "Roll number of the third student."
+            },
+            {
+              "code": "B4: Meera",
+              "explain": "Name of roll 103."
+            },
+            {
+              "code": "C4: 85",
+              "explain": "Marks of roll 103."
+            },
+            {
+              "code": "E1: Roll to find",
+              "explain": "Label above the value to look up."
+            },
+            {
+              "code": "E2: 103",
+              "explain": "The roll number we want details for."
+            },
+            {
+              "code": "F2: =INDEX(B2:B4,MATCH(E2,A2:A4,0))",
+              "explain": "MATCH finds 103 at position 3, so INDEX returns the third name, Meera."
+            },
+            {
+              "code": "F3: =INDEX(C2:C4,MATCH(101,A2:A4,0))",
+              "explain": "MATCH finds 101 at position 1, so INDEX returns the first mark, 91."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "roll number 103 to find"
+            },
+            {
+              "kind": "step",
+              "text": "MATCH finds its position in A2:A4"
+            },
+            {
+              "kind": "step",
+              "text": "INDEX returns the value at that position in B2:B4"
+            },
+            {
+              "kind": "output",
+              "text": "F2 shows Meera"
+            },
+            {
+              "kind": "output",
+              "text": "F3 finds roll 101 at position 1 and returns 91."
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "A common mistake is giving INDEX a worksheet row number instead of a position within the range. In B2:B4, Meera is position 3, because the range starts at row 2.",
+          "mcq": [
+            {
+              "q": "What does MATCH return?",
+              "options": [
+                "the value it found",
+                "the position of the value",
+                "always the row number",
+                "TRUE or FALSE"
+              ],
+              "answer": 1,
+              "why": "MATCH gives the position of the value inside the range, starting from 1 at the top of the range."
+            },
+            {
+              "q": "In the example, what is the result in F2?",
+              "options": [
+                "Rohan",
+                "85",
+                "Meera",
+                "103"
+              ],
+              "answer": 2,
+              "why": "103 is the third value in A2:A4, and the third name in B2:B4 is Meera."
+            },
+            {
+              "q": "Why can INDEX-MATCH look up a value to the left of the lookup column?",
+              "options": [
+                "because MATCH finds the position in any column",
+                "because INDEX sorts the data",
+                "because VLOOKUP is old",
+                "because MATCH is always faster"
+              ],
+              "answer": 0,
+              "why": "MATCH only finds a position, so INDEX can return from any range you name, even one to the left."
+            }
+          ]
+        },
+        {
+          "id": "excel-sumif",
+          "title": "SUMIF: Adding with a Condition",
+          "intro": "SUMIF adds only the values that satisfy a condition, such as the total sales from one city. It saves you from filtering the table by hand before adding.",
+          "points": [
+            "SUMIF(range, condition, sum_range) adds matching values.",
+            "The condition can be text like \"Pune\" or a comparison like \">1000\".",
+            "When the range to check and the range to add are the same, the third argument can be left out.",
+            "Text conditions need double quotes.",
+            "SUMIF adds values; COUNTIF counts them."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: City\nB1: Sales\nA2: Pune\nB2: 1200\nA3: Delhi\nB3: 800\nA4: Pune\nB4: 950\nA5: Delhi\nB5: 1100\nD1: =SUMIF(A2:A5,\"Pune\",B2:B5)\nD2: =SUMIF(B2:B5,\">1000\")\nD3: =SUMIF(A2:A5,\"Delhi\",B2:B5)",
+            "output": "D1 → 2150\nD2 → 2300\nD3 → 1900"
+          },
+          "lines": [
+            {
+              "code": "A1: City",
+              "explain": "Heading for cities."
+            },
+            {
+              "code": "B1: Sales",
+              "explain": "Heading for sales amounts."
+            },
+            {
+              "code": "A2: Pune",
+              "explain": "First row city."
+            },
+            {
+              "code": "B2: 1200",
+              "explain": "Sales from Pune."
+            },
+            {
+              "code": "A3: Delhi",
+              "explain": "Second row city."
+            },
+            {
+              "code": "B3: 800",
+              "explain": "Sales from Delhi."
+            },
+            {
+              "code": "A4: Pune",
+              "explain": "Third row city."
+            },
+            {
+              "code": "B4: 950",
+              "explain": "More sales from Pune."
+            },
+            {
+              "code": "A5: Delhi",
+              "explain": "Fourth row city."
+            },
+            {
+              "code": "B5: 1100",
+              "explain": "More sales from Delhi."
+            },
+            {
+              "code": "D1: =SUMIF(A2:A5,\"Pune\",B2:B5)",
+              "explain": "Adds only the sales where the city is Pune, so 1200 + 950 gives 2150."
+            },
+            {
+              "code": "D2: =SUMIF(B2:B5,\">1000\")",
+              "explain": "No sum range is given, so it adds the sales above 1000, 1200 + 1100 giving 2300."
+            },
+            {
+              "code": "D3: =SUMIF(A2:A5,\"Delhi\",B2:B5)",
+              "explain": "Adds only the Delhi sales, 800 + 1100 giving 1900."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "read each sales row"
+            },
+            {
+              "kind": "decision",
+              "text": "is the city Pune?",
+              "yes": "add its sales to the total",
+              "no": "skip the row"
+            },
+            {
+              "kind": "output",
+              "text": "D1 shows 2150"
+            },
+            {
+              "kind": "output",
+              "text": "D2 totals sales over 1000 and D3 totals Delhi sales."
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Use ranges of the same size and shape. If you give B2:B4 instead of B2:B5 here, Excel still sums from B2 over four rows because A2:A5 has four rows.",
+          "mcq": [
+            {
+              "q": "In =SUMIF(A2:A5,\"Pune\",B2:B5), which values are added?",
+              "options": [
+                "every value in column A",
+                "every value in column B",
+                "the count of Pune rows",
+                "column B values where column A is Pune"
+              ],
+              "answer": 3,
+              "why": "The first range is checked for the condition Pune, and the matching cells of the third argument are summed."
+            },
+            {
+              "q": "In the example, what is the result in D2?",
+              "options": [
+                "2150",
+                "1900",
+                "2300",
+                "1200"
+              ],
+              "answer": 2,
+              "why": "The sales above 1000 are 1200 and 1100, and their total is 2300."
+            },
+            {
+              "q": "In the example, what is the result in D3?",
+              "options": [
+                "800",
+                "1100",
+                "1900",
+                "2150"
+              ],
+              "answer": 2,
+              "why": "The Delhi sales are 800 and 1100, which add up to 1900."
+            }
+          ]
+        },
+        {
+          "id": "excel-sumifs",
+          "title": "SUMIFS and COUNTIFS: Multiple Conditions",
+          "intro": "When one condition is not enough, SUMIFS adds rows that meet several conditions and COUNTIFS counts them. Together they answer questions like how many pens were sold in Pune and for how much.",
+          "points": [
+            "SUMIFS(sum_range, criteria_range1, condition1, criteria_range2, condition2) puts the sum range first.",
+            "COUNTIFS(criteria_range1, condition1, criteria_range2, condition2) counts rows matching every pair.",
+            "Every range must have the same number of rows and columns.",
+            "You can add as many range and condition pairs as you need.",
+            "The order differs from SUMIF, where the sum range comes last."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: City\nB1: Product\nC1: Sales\nA2: Pune\nB2: Pen\nC2: 400\nA3: Pune\nB3: Bag\nC3: 900\nA4: Delhi\nB4: Pen\nC4: 300\nA5: Pune\nB5: Pen\nC5: 250\nE1: =SUMIFS(C2:C5,A2:A5,\"Pune\",B2:B5,\"Pen\")\nE2: =COUNTIFS(A2:A5,\"Pune\")\nE3: =SUMIFS(C2:C5,C2:C5,\">300\")",
+            "output": "E1 → 650\nE2 → 3\nE3 → 1300"
+          },
+          "lines": [
+            {
+              "code": "A1: City",
+              "explain": "Heading for cities."
+            },
+            {
+              "code": "B1: Product",
+              "explain": "Heading for products."
+            },
+            {
+              "code": "C1: Sales",
+              "explain": "Heading for sales amounts."
+            },
+            {
+              "code": "A2: Pune",
+              "explain": "First sale was in Pune."
+            },
+            {
+              "code": "B2: Pen",
+              "explain": "Product sold in the first row."
+            },
+            {
+              "code": "C2: 400",
+              "explain": "Amount of the first sale."
+            },
+            {
+              "code": "A3: Pune",
+              "explain": "Second sale was in Pune."
+            },
+            {
+              "code": "B3: Bag",
+              "explain": "Product sold in the second row."
+            },
+            {
+              "code": "C3: 900",
+              "explain": "Amount of the second sale."
+            },
+            {
+              "code": "A4: Delhi",
+              "explain": "Third sale was in Delhi."
+            },
+            {
+              "code": "B4: Pen",
+              "explain": "Product sold in the third row."
+            },
+            {
+              "code": "C4: 300",
+              "explain": "Amount of the third sale."
+            },
+            {
+              "code": "A5: Pune",
+              "explain": "Fourth sale was in Pune."
+            },
+            {
+              "code": "B5: Pen",
+              "explain": "Product sold in the fourth row."
+            },
+            {
+              "code": "C5: 250",
+              "explain": "Amount of the fourth sale."
+            },
+            {
+              "code": "E1: =SUMIFS(C2:C5,A2:A5,\"Pune\",B2:B5,\"Pen\")",
+              "explain": "Adds sales that are both from Pune and for Pen, so 400 + 250 gives 650."
+            },
+            {
+              "code": "E2: =COUNTIFS(A2:A5,\"Pune\")",
+              "explain": "Counts how many rows have Pune as the city, giving 3."
+            },
+            {
+              "code": "E3: =SUMIFS(C2:C5,C2:C5,\">300\")",
+              "explain": "Adds sales above 300, which are 400 and 900, giving 1300."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "read each sale row"
+            },
+            {
+              "kind": "decision",
+              "text": "city is Pune AND product is Pen?",
+              "yes": "add its sales to the total",
+              "no": "skip the row"
+            },
+            {
+              "kind": "output",
+              "text": "E1 shows 650"
+            },
+            {
+              "kind": "output",
+              "text": "E2 counts 3 Pune sales and E3 totals 1300 for sales over 300."
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Remember that SUMIFS puts the sum range first, while SUMIF puts it last. Mixing them up is a common cause of wrong totals.",
+          "mcq": [
+            {
+              "q": "How many conditions can SUMIFS take?",
+              "options": [
+                "exactly one",
+                "at most two",
+                "any number",
+                "exactly three"
+              ],
+              "answer": 2,
+              "why": "You can add as many range and condition pairs as you need, while SUMIF allows only one condition."
+            },
+            {
+              "q": "In the example, what is the result in E1?",
+              "options": [
+                "650",
+                "900",
+                "1250",
+                "250"
+              ],
+              "answer": 0,
+              "why": "The Pune Pen rows have sales of 400 and 250, and their total is 650."
+            },
+            {
+              "q": "In the example, what total does E3 show for sales above 300?",
+              "options": [
+                "650",
+                "1300",
+                "300",
+                "1200"
+              ],
+              "answer": 1,
+              "why": "The sales above 300 are 400 and 900, which add up to 1300."
+            }
+          ]
+        },
+        {
+          "id": "excel-text-extract",
+          "title": "Extracting Text with LEFT, RIGHT, MID and FIND",
+          "intro": "Codes like IN-PUN-2026 often pack several pieces of information into one cell. LEFT, RIGHT, MID and FIND let you split that code into the parts you need.",
+          "points": [
+            "LEFT(text, n) takes n characters from the start.",
+            "RIGHT(text, n) takes n characters from the end.",
+            "MID(text, start, n) takes n characters starting at position start.",
+            "FIND(find_text, text) gives the position of a character or text.",
+            "Positions start at 1, not 0."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Code\nA2: IN-PUN-2026\nB2: =LEFT(A2,2)\nB3: =MID(A2,4,3)\nB4: =RIGHT(A2,4)\nB5: =FIND(\"-\",A2)\nB6: =MID(A2,FIND(\"-\",A2)+1,3)",
+            "output": "B2 → IN\nB3 → PUN\nB4 → 2026\nB5 → 3\nB6 → PUN"
+          },
+          "lines": [
+            {
+              "code": "A1: Code",
+              "explain": "Heading for the combined code."
+            },
+            {
+              "code": "A2: IN-PUN-2026",
+              "explain": "A code made of three parts joined by hyphens."
+            },
+            {
+              "code": "B2: =LEFT(A2,2)",
+              "explain": "Takes the first two characters, giving IN."
+            },
+            {
+              "code": "B3: =MID(A2,4,3)",
+              "explain": "Starts at position 4 and takes three characters, giving PUN."
+            },
+            {
+              "code": "B4: =RIGHT(A2,4)",
+              "explain": "Takes the last four characters, giving 2026."
+            },
+            {
+              "code": "B5: =FIND(\"-\",A2)",
+              "explain": "Finds the first hyphen, which sits at position 3."
+            },
+            {
+              "code": "B6: =MID(A2,FIND(\"-\",A2)+1,3)",
+              "explain": "Starts one place after the hyphen at position 4 and takes three characters, giving PUN."
+            }
+          ],
+          "tip": "FIND is case sensitive and returns #VALUE! when the text is not found, while SEARCH does the same job but ignores capital letters.",
+          "mcq": [
+            {
+              "q": "What does MID(A2,4,3) return?",
+              "options": [
+                "the first 3 characters",
+                "3 characters starting at position 4",
+                "4 characters starting at position 3",
+                "the last 3 characters"
+              ],
+              "answer": 1,
+              "why": "MID takes the start position first and then the number of characters, so it begins at 4 and keeps 3."
+            },
+            {
+              "q": "For A2 = \"IN-PUN-2026\", what is the result in B5?",
+              "options": [
+                "3",
+                "4",
+                "2",
+                "1"
+              ],
+              "answer": 0,
+              "why": "The characters are I at 1, N at 2 and the hyphen at 3, so FIND returns 3."
+            },
+            {
+              "q": "For A2 = \"IN-PUN-2026\", what is the result in B4?",
+              "options": [
+                "IN",
+                "PUN",
+                "2026",
+                "-2026"
+              ],
+              "answer": 2,
+              "why": "RIGHT(A2,4) takes the last four characters of the code, which are 2026."
+            }
+          ]
+        },
+        {
+          "id": "excel-dates",
+          "title": "Dates and Date Calculations",
+          "intro": "Excel treats dates as serial numbers so you can subtract them to find the number of days between two events. YEAR, MONTH, DAY and TEXT pull out the parts you want to show.",
+          "points": [
+            "A date typed into a cell is stored as a serial number.",
+            "Subtracting two dates gives the number of days between them.",
+            "YEAR, MONTH and DAY return each part of a date.",
+            "TEXT(date, \"dd-mm-yyyy\") converts a date to a formatted text.",
+            "Date formats depend on your computer settings, so type dates the way your Excel expects."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Event\nB1: Date\nA2: Republic Day\nB2: =DATE(2026,1,26)\nA3: Independence Day\nB3: =DATE(2026,8,15)\nC2: =YEAR(B2)\nC3: =MONTH(B3)\nC4: =DAY(B2)\nC5: =B3-B2\nC6: =TEXT(B2,\"dd-mm-yyyy\")",
+            "output": "C2 → 2026\nC3 → 8\nC4 → 26\nC5 → 201\nC6 → 26-01-2026"
+          },
+          "lines": [
+            {
+              "code": "A1: Event",
+              "explain": "Heading for event names."
+            },
+            {
+              "code": "B1: Date",
+              "explain": "Heading for dates."
+            },
+            {
+              "code": "A2: Republic Day",
+              "explain": "First event."
+            },
+            {
+              "code": "B2: =DATE(2026,1,26)",
+              "explain": "Builds the date for Republic Day from the year, month and day."
+            },
+            {
+              "code": "A3: Independence Day",
+              "explain": "Second event."
+            },
+            {
+              "code": "B3: =DATE(2026,8,15)",
+              "explain": "Builds the date for Independence Day from the year, month and day."
+            },
+            {
+              "code": "C2: =YEAR(B2)",
+              "explain": "Returns the year of B2, which is 2026."
+            },
+            {
+              "code": "C3: =MONTH(B3)",
+              "explain": "Returns the month number of B3, and August is month 8."
+            },
+            {
+              "code": "C4: =DAY(B2)",
+              "explain": "Returns the day of the month for B2, which is 26."
+            },
+            {
+              "code": "C5: =B3-B2",
+              "explain": "Subtracts the serial numbers, giving 201 days between the two dates."
+            },
+            {
+              "code": "C6: =TEXT(B2,\"dd-mm-yyyy\")",
+              "explain": "Formats the date as text in day-month-year order, giving 26-01-2026."
+            }
+          ],
+          "tip": "If a date shows as a number like 46000, the cell may be using General or another numeric format. Select the cell and apply a Date format; the value itself was already correct.",
+          "mcq": [
+            {
+              "q": "How does Excel store a date typed into a cell?",
+              "options": [
+                "as the text of the date",
+                "as a serial number",
+                "as a picture of a calendar",
+                "as a formula"
+              ],
+              "answer": 1,
+              "why": "Excel keeps dates as sequential serial numbers, which is why date arithmetic works."
+            },
+            {
+              "q": "In the example, what is the result in C5?",
+              "options": [
+                "201",
+                "202",
+                "200",
+                "181"
+              ],
+              "answer": 0,
+              "why": "From 26 January to 15 August 2026 is 201 days, and subtracting the two dates gives that number."
+            },
+            {
+              "q": "What does TEXT(B2,\"dd-mm-yyyy\") return for B2 = 26/01/2026?",
+              "options": [
+                "a date value",
+                "26-01-2026",
+                "26/01/2026",
+                "2026-01-26"
+              ],
+              "answer": 1,
+              "why": "TEXT builds a text string using the pattern dd-mm-yyyy, which gives 26-01-2026."
+            }
+          ]
+        },
+        {
+          "id": "excel-large-small-rank",
+          "title": "LARGE, SMALL and RANK",
+          "intro": "These functions find positions at the top or bottom of a list instead of just the extremes. They are used for toppers, second highest scores and class rankings.",
+          "points": [
+            "LARGE(range, n) returns the nth largest value.",
+            "SMALL(range, n) returns the nth smallest value.",
+            "LARGE(range, 1) is the same as MAX(range).",
+            "RANK(value, range) gives the position of a value in descending order by default.",
+            "RANK with a third argument 1 ranks in ascending order."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Student\nB1: Marks\nA2: Asha\nB2: 91\nA3: Rohan\nB3: 78\nA4: Meera\nB4: 85\nA5: Kiran\nB5: 64\nC1: =LARGE(B2:B5,1)\nC2: =LARGE(B2:B5,2)\nC3: =SMALL(B2:B5,1)\nC4: =RANK(B3,B2:B5)",
+            "output": "C1 → 91\nC2 → 85\nC3 → 64\nC4 → 3"
+          },
+          "lines": [
+            {
+              "code": "A1: Student",
+              "explain": "Heading for student names."
+            },
+            {
+              "code": "B1: Marks",
+              "explain": "Heading for marks."
+            },
+            {
+              "code": "A2: Asha",
+              "explain": "First student."
+            },
+            {
+              "code": "B2: 91",
+              "explain": "Asha scored 91."
+            },
+            {
+              "code": "A3: Rohan",
+              "explain": "Second student."
+            },
+            {
+              "code": "B3: 78",
+              "explain": "Rohan scored 78."
+            },
+            {
+              "code": "A4: Meera",
+              "explain": "Third student."
+            },
+            {
+              "code": "B4: 85",
+              "explain": "Meera scored 85."
+            },
+            {
+              "code": "A5: Kiran",
+              "explain": "Fourth student."
+            },
+            {
+              "code": "B5: 64",
+              "explain": "Kiran scored 64."
+            },
+            {
+              "code": "C1: =LARGE(B2:B5,1)",
+              "explain": "The first largest mark is the highest score, 91."
+            },
+            {
+              "code": "C2: =LARGE(B2:B5,2)",
+              "explain": "The second largest mark is 85."
+            },
+            {
+              "code": "C3: =SMALL(B2:B5,1)",
+              "explain": "The first smallest mark is the lowest score, 64."
+            },
+            {
+              "code": "C4: =RANK(B3,B2:B5)",
+              "explain": "Ranks 78 among the four marks in descending order, which gives 3."
+            }
+          ],
+          "tip": "RANK gives equal values the same rank and then skips ranks for the other tied entries, so two students tied at 91 both get rank 1 and the next mark is rank 3.",
+          "mcq": [
+            {
+              "q": "What does LARGE(B2:B5,2) return?",
+              "options": [
+                "the highest value",
+                "the second highest value",
+                "the second lowest value",
+                "the average"
+              ],
+              "answer": 1,
+              "why": "The second argument is the position from the top, so 2 asks for the second highest value."
+            },
+            {
+              "q": "In the example, what rank does RANK give Rohan in C4?",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 2,
+              "why": "In descending order the marks are 91, 85, 78 and 64, so 78 is in third place."
+            },
+            {
+              "q": "What does SMALL(B2:B5,1) return?",
+              "options": [
+                "64",
+                "91",
+                "78",
+                "85"
+              ],
+              "answer": 0,
+              "why": "The first smallest value is the minimum, which is 64."
+            }
+          ]
+        },
+        {
+          "id": "excel-report-formulas",
+          "title": "Building a Result Sheet with Combined Formulas",
+          "intro": "Real spreadsheets combine several functions in one formula to produce a report, such as a pass list with grades and an average of only the passed students. This topic brings together IF, AND, COUNTIF and AVERAGEIF.",
+          "points": [
+            "Build a report in stages: first the result, then the grade, then the summary.",
+            "AVERAGEIF(range, condition, average_range) averages only matching rows.",
+            "COUNTIF counts rows that meet one condition.",
+            "Keep each stage in its own column so mistakes are easy to spot.",
+            "Test a formula with one unusual row, like a student with low attendance."
+          ],
+          "example": {
+            "language": "excel",
+            "code": "A1: Student\nB1: Marks\nC1: Attendance\nD1: Result\nE1: Grade\nA2: Asha\nB2: 91\nC2: 92\nD2: =IF(AND(B2>=40,C2>=75),\"Pass\",\"Fail\")\nE2: =IF(B2>=90,\"A\",IF(B2>=75,\"B\",IF(B2>=40,\"C\",\"F\")))\nA3: Rohan\nB3: 35\nC3: 88\nD3: =IF(AND(B3>=40,C3>=75),\"Pass\",\"Fail\")\nE3: =IF(B3>=90,\"A\",IF(B3>=75,\"B\",IF(B3>=40,\"C\",\"F\")))\nF1: Passed\nF2: =COUNTIF(D2:D3,\"Pass\")\nF3: =AVERAGEIF(D2:D3,\"Pass\",B2:B3)",
+            "output": "D2 → Pass\nE2 → A\nD3 → Fail\nE3 → F\nF2 → 1\nF3 → 91"
+          },
+          "lines": [
+            {
+              "code": "A1: Student",
+              "explain": "Heading for student names."
+            },
+            {
+              "code": "B1: Marks",
+              "explain": "Heading for marks."
+            },
+            {
+              "code": "C1: Attendance",
+              "explain": "Heading for attendance percentage."
+            },
+            {
+              "code": "D1: Result",
+              "explain": "Heading for the Pass or Fail result."
+            },
+            {
+              "code": "E1: Grade",
+              "explain": "Heading for the grade."
+            },
+            {
+              "code": "A2: Asha",
+              "explain": "First student."
+            },
+            {
+              "code": "B2: 91",
+              "explain": "Asha scored 91."
+            },
+            {
+              "code": "C2: 92",
+              "explain": "Asha attended 92 percent."
+            },
+            {
+              "code": "D2: =IF(AND(B2>=40,C2>=75),\"Pass\",\"Fail\")",
+              "explain": "Both marks and attendance are enough, so D2 shows Pass."
+            },
+            {
+              "code": "E2: =IF(B2>=90,\"A\",IF(B2>=75,\"B\",IF(B2>=40,\"C\",\"F\")))",
+              "explain": "91 is at least 90, so the first test gives the grade A."
+            },
+            {
+              "code": "A3: Rohan",
+              "explain": "Second student."
+            },
+            {
+              "code": "B3: 35",
+              "explain": "Rohan scored 35."
+            },
+            {
+              "code": "C3: 88",
+              "explain": "Rohan attended 88 percent."
+            },
+            {
+              "code": "D3: =IF(AND(B3>=40,C3>=75),\"Pass\",\"Fail\")",
+              "explain": "Marks are below 40 even though attendance is fine, so D3 shows Fail."
+            },
+            {
+              "code": "E3: =IF(B3>=90,\"A\",IF(B3>=75,\"B\",IF(B3>=40,\"C\",\"F\")))",
+              "explain": "35 fails the 90, 75 and 40 tests, so the grade is F."
+            },
+            {
+              "code": "F1: Passed",
+              "explain": "Label for the count of passed students."
+            },
+            {
+              "code": "F2: =COUNTIF(D2:D3,\"Pass\")",
+              "explain": "Counts the Pass results in D2:D3, which is 1."
+            },
+            {
+              "code": "F3: =AVERAGEIF(D2:D3,\"Pass\",B2:B3)",
+              "explain": "Averages the marks of students who passed, so it uses only Asha's 91, giving 91."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "marks and attendance for each student"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 40 AND attendance >= 75?",
+              "yes": "Result = Pass",
+              "no": "Result = Fail"
+            },
+            {
+              "kind": "step",
+              "text": "Grade from marks with nested IF"
+            },
+            {
+              "kind": "step",
+              "text": "COUNTIF counts the Pass rows"
+            },
+            {
+              "kind": "output",
+              "text": "AVERAGEIF averages the passing marks. The sheet shows the results, grades, count and average."
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "AVERAGEIF returns #DIV/0! when no row meets the condition because it has nothing to average, so wrap it in IFERROR if a report may have zero passed students.",
+          "mcq": [
+            {
+              "q": "What does wrapping AND inside IF let you do?",
+              "options": [
+                "check one condition only",
+                "check several conditions at once",
+                "join text",
+                "add values"
+              ],
+              "answer": 1,
+              "why": "AND combines several tests into one true or false value that IF can then act on."
+            },
+            {
+              "q": "In the example, what grade appears in E3 for Rohan?",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "F"
+              ],
+              "answer": 3,
+              "why": "Rohan scored 35, which fails the 90, 75 and 40 tests, so the nested IF returns F."
+            },
+            {
+              "q": "In the example, what average does F3 show for the passed students?",
+              "options": [
+                "91",
+                "1",
+                "70",
+                "85"
+              ],
+              "answer": 0,
+              "why": "Only Asha passed, so AVERAGEIF averages just her mark, which is 91."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "Explain the four arguments of VLOOKUP.",
+          "answer": "The arguments are lookup_value, table_range, column_index and match_type. The lookup value is searched in the first column of the table range. column_index says which column of that range to return, counting the first column as 1. match_type FALSE or 0 asks for an exact match, while TRUE allows an approximate match on sorted data."
+        },
+        {
+          "q": "Why do people often prefer INDEX with MATCH over VLOOKUP?",
+          "answer": "INDEX with MATCH can return a value from a column to the left of the lookup column, while VLOOKUP cannot. It also keeps working when a column is inserted inside the table, because MATCH finds the position instead of relying on a fixed column number. You can reuse one MATCH result in several INDEX formulas when returning multiple values from the same row."
+        },
+        {
+          "q": "What does IFERROR do and why is it useful?",
+          "answer": "IFERROR runs a formula and, if that formula produces an error value such as #N/A, shows a value you choose instead. For example =IFERROR(VLOOKUP(A2,Data,2,FALSE),\"Not found\") shows Not found when the lookup fails. This makes reports readable instead of showing #N/A or #DIV/0! to the person reading them."
+        },
+        {
+          "q": "What is the difference between SUMIF and SUMIFS?",
+          "answer": "SUMIF adds values that meet one condition, and its sum range comes last. SUMIFS adds values that meet several conditions, and its sum range comes first, followed by range and condition pairs. Use SUMIFS when two or more tests must all be true, such as a city and a product."
+        },
+        {
+          "q": "What does the 0 mean in MATCH(value, range, 0)?",
+          "answer": "The 0 asks for an exact match, so MATCH returns the position of the first cell that equals the value, or #N/A if there is none. Values like 1 or -1 ask for an approximate match, which requires the data to be sorted. For names, roll numbers and codes you almost always want 0."
+        },
+        {
+          "q": "Why should you avoid typing fixed numbers inside formulas?",
+          "answer": "If the number changes, you would have to edit every formula that uses it. Instead, store the value once in its own cell and refer to it with an absolute reference such as $B$1. Then one edit updates all the calculations and the sheet is easier to audit."
+        },
+        {
+          "q": "What is the difference between ROUND and formatting a cell to two decimals?",
+          "answer": "ROUND changes the stored value, so ROUND(87.456,2) becomes 87.46 and later totals use 87.46. Number formatting only changes what you see; the cell still stores the full value. Use ROUND when totals must match exactly, and formatting only for display."
+        },
+        {
+          "q": "How would you extract the first name from a full name like \"Asha Rao\"?",
+          "answer": "Use LEFT together with FIND: =LEFT(A2,FIND(\" \",A2)-1). FIND gives the position of the space, and LEFT keeps everything before it. For the last name you can use MID starting after the space, or RIGHT with LEN and FIND."
+        },
+        {
+          "q": "What is an absolute reference and when do you need one?",
+          "answer": "It is a reference written with dollar signs, like $B$1, that does not move when the formula is copied. You need one when many formulas share a single fixed value, such as a tax rate or a target score. Mixed references like B$1 lock only the row, which is handy in tables copied in one direction."
+        },
+        {
+          "q": "What is the difference between MAX and LARGE?",
+          "answer": "MAX returns the single highest value in a range. LARGE returns the nth highest value, so LARGE(range,2) gives the second highest and LARGE(range,1) equals MAX. SMALL does the same from the bottom, and RANK tells you where one particular value stands in the list."
+        }
+      ]
+    }
+  }
+}

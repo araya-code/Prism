@@ -1,0 +1,3005 @@
+{
+  "id": "html",
+  "title": "HTML",
+  "blurb": "Build the structure of web pages: text, links, images, lists, tables, forms and semantic layout.",
+  "levels": {
+    "basic": {
+      "title": "Basic",
+      "topics": [
+        {
+          "id": "html-intro",
+          "title": "HTML Introduction",
+          "intro": "HTML (HyperText Markup Language) is the language that gives every web page its structure. It tells the browser what each piece of content is: a heading, a paragraph, a picture or a link.",
+          "points": [
+            "HTML stands for HyperText Markup Language.",
+            "HTML describes structure and meaning; CSS handles the looks.",
+            "A page is built from elements written with tags, like <p> and </p>.",
+            "Every page starts with <!DOCTYPE html> and has a <head> and a <body>.",
+            "Save the file with a .html extension and open it in any browser."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My First Page</title>\n</head>\n<body>\n  <h1>Welcome to Prism</h1>\n  <p>This is my first web page.</p>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Uses UTF-8 text encoding so every character, including Hindi letters and the rupee sign, shows correctly."
+            },
+            {
+              "code": "  <title>My First Page</title>",
+              "explain": "Sets the text \"My First Page\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h1>Welcome to Prism</h1>",
+              "explain": "Shows \"Welcome to Prism\" as the main, largest heading."
+            },
+            {
+              "code": "  <p>This is my first web page.</p>",
+              "explain": "Shows a normal paragraph of text below the heading."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows a large heading \"Welcome to Prism\" with a line of text below it, and the tab reads \"My First Page\". Only what is inside <body> appears on the page itself.",
+          "mcq": [
+            {
+              "q": "What does HTML stand for?",
+              "options": [
+                "Hyper Trainer Marking Language",
+                "HyperText Markup Language",
+                "HyperText Markdown Language",
+                "High Transfer Machine Language"
+              ],
+              "answer": 1,
+              "why": "HTML is short for HyperText Markup Language."
+            },
+            {
+              "q": "Where does the text inside <title> appear?",
+              "options": [
+                "In the browser tab",
+                "As a big heading on the page",
+                "At the bottom of the page",
+                "Nowhere, because it is a comment"
+              ],
+              "answer": 0,
+              "why": "The <title> text is shown on the browser tab and in bookmarks, not inside the page."
+            },
+            {
+              "q": "What does this show?\n<body><h1>Hi</h1><p>Bye</p></body>",
+              "options": [
+                "Only \"Hi\"",
+                "\"Bye\" as a large heading with \"Hi\" below it",
+                "\"Hi\" as a large heading with \"Bye\" as normal text below it",
+                "The tags <h1> and <p> as plain text"
+              ],
+              "answer": 2,
+              "why": "The browser shows h1 as a large heading first, then the paragraph below it; the tags themselves are not shown."
+            }
+          ]
+        },
+        {
+          "id": "html-elements",
+          "title": "Elements and Tags",
+          "intro": "An HTML element is a start tag, some content and an end tag, like <p>Hello</p>. Elements can sit inside other elements, and this nesting is what gives a page its structure.",
+          "points": [
+            "A start tag looks like <p>; the end tag has a slash, like </p>.",
+            "Element = start tag + content + end tag.",
+            "Empty elements such as <br>, <hr> and <img> have no end tag.",
+            "Elements can be nested; close the inner one before the outer one.",
+            "Tag names are not case sensitive, but lowercase is the standard."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Elements</title>\n</head>\n<body>\n  <h2>Class Notice</h2>\n  <p>Lab exam on <strong>Monday</strong>.</p>\n  <p>Bring your ID card.<br>Report by 9 AM.</p>\n  <hr>\n  <p>Posted by the CS department.</p>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Elements</title>",
+              "explain": "Sets the text \"Elements\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h2>Class Notice</h2>",
+              "explain": "A heading element: start tag, the text \"Class Notice\", end tag."
+            },
+            {
+              "code": "  <p>Lab exam on <strong>Monday</strong>.</p>",
+              "explain": "A paragraph with a <strong> element nested inside it, so \"Monday\" shows in bold."
+            },
+            {
+              "code": "  <p>Bring your ID card.<br>Report by 9 AM.</p>",
+              "explain": "The empty <br> element breaks the line, so the two sentences show on separate lines."
+            },
+            {
+              "code": "  <hr>",
+              "explain": "Another empty element: draws a horizontal line across the page."
+            },
+            {
+              "code": "  <p>Posted by the CS department.</p>",
+              "explain": "A last paragraph below the line."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows the heading, a line with \"Monday\" in bold, two short lines from the <br>, a horizontal rule and the footer text. Close nested tags in reverse order: <p><strong>Hi</strong></p> is right, <p><strong>Hi</p></strong> is wrong.",
+          "mcq": [
+            {
+              "q": "Which of these is an empty element (it has no end tag)?",
+              "options": [
+                "<p>",
+                "<h1>",
+                "<br>",
+                "<strong>"
+              ],
+              "answer": 2,
+              "why": "<br> only marks a line break, so it has no content and no end tag."
+            },
+            {
+              "q": "Which nesting is correct?",
+              "options": [
+                "<p><em>Hi</p></em>",
+                "<em><p>Hi</em></p>",
+                "<p><em>Hi</p>",
+                "<p><em>Hi</em></p>"
+              ],
+              "answer": 3,
+              "why": "The inner element (<em>) must be closed before the outer element (<p>)."
+            },
+            {
+              "q": "What does this show?\n<p>Line one<br>Line two</p>",
+              "options": [
+                "\"Line one Line two\" on one line",
+                "\"Line one\" and \"Line two\" on two separate lines",
+                "\"Line one<br>Line two\" as plain text",
+                "Only \"Line one\""
+              ],
+              "answer": 1,
+              "why": "<br> forces a line break, so the text continues on the next line."
+            }
+          ]
+        },
+        {
+          "id": "html-headings-paragraphs",
+          "title": "Headings and Paragraphs",
+          "intro": "Headings (<h1> to <h6>) give titles to sections, and paragraphs (<p>) hold blocks of text. Search engines and screen readers use headings to understand the outline of a page.",
+          "points": [
+            "<h1> is the most important heading and <h6> the least.",
+            "Use one <h1> for the main title of the page.",
+            "Each <p> starts on a new line with some space above and below.",
+            "The browser shrinks extra spaces and line breaks in your code to one space.",
+            "Use <pre> when spacing must be kept exactly as typed."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>College Fest</title>\n</head>\n<body>\n  <h1>TechFest 2026</h1>\n  <h2>Events</h2>\n  <h3>Coding Contest</h3>\n  <p>Solve five problems in two hours.</p>\n  <h3>Quiz</h3>\n  <p>Teams    of   two\n     can take part.</p>\n  <pre>Venue:  Hall A\nTime:   10 AM</pre>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>College Fest</title>",
+              "explain": "Sets the text \"College Fest\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h1>TechFest 2026</h1>",
+              "explain": "The main title of the page, in the largest heading size."
+            },
+            {
+              "code": "  <h2>Events</h2>",
+              "explain": "A second-level heading for the events section."
+            },
+            {
+              "code": "  <h3>Coding Contest</h3>",
+              "explain": "A third-level heading for one event under \"Events\"."
+            },
+            {
+              "code": "  <p>Solve five problems in two hours.</p>",
+              "explain": "A paragraph describing the coding contest."
+            },
+            {
+              "code": "  <h3>Quiz</h3>",
+              "explain": "Another third-level heading for the second event."
+            },
+            {
+              "code": "  <p>Teams    of   two",
+              "explain": "Starts a paragraph whose source has extra spaces and a line break."
+            },
+            {
+              "code": "     can take part.</p>",
+              "explain": "Ends the paragraph. The browser shows it all as \"Teams of two can take part.\" on one line."
+            },
+            {
+              "code": "  <pre>Venue:  Hall A",
+              "explain": "Starts preformatted text; spaces and line breaks inside <pre> are kept."
+            },
+            {
+              "code": "Time:   10 AM</pre>",
+              "explain": "Second line of the <pre> block, shown exactly as typed in a fixed-width font."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows \"TechFest 2026\" largest, \"Events\" smaller, then two event headings with their paragraphs, and the venue and time in a typewriter-style font. Do not pick a heading level just for its size; use CSS to change size.",
+          "mcq": [
+            {
+              "q": "Which heading is the largest by default?",
+              "options": [
+                "<h6>",
+                "<head>",
+                "<h1>",
+                "<heading>"
+              ],
+              "answer": 2,
+              "why": "<h1> is the top-level heading and is shown largest."
+            },
+            {
+              "q": "How does this show on the page?\n<p>Asha     scored   91</p>",
+              "options": [
+                "With all the extra spaces kept",
+                "Asha scored 91",
+                "Asha, scored and 91 on three lines",
+                "Nothing, because extra spaces are an error"
+              ],
+              "answer": 1,
+              "why": "The browser collapses runs of spaces into a single space."
+            },
+            {
+              "q": "Which tag keeps spaces and line breaks exactly as typed?",
+              "options": [
+                "<p>",
+                "<span>",
+                "<br>",
+                "<pre>"
+              ],
+              "answer": 3,
+              "why": "<pre> shows preformatted text with its spacing unchanged."
+            }
+          ]
+        },
+        {
+          "id": "html-formatting",
+          "title": "Text Formatting",
+          "intro": "Formatting tags mark parts of text as important, stressed, highlighted, deleted, or raised and lowered. They make notes and formulas easy to read.",
+          "points": [
+            "<strong> marks important text (bold); <em> marks stress (italic).",
+            "<b> and <i> only change the look and add no meaning.",
+            "<sub> lowers text (H2O) and <sup> raises it (a squared).",
+            "<mark> highlights, <del> strikes through and <ins> underlines.",
+            "<small> is for fine print such as credits."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Formatting</title>\n</head>\n<body>\n  <h2>Chemistry Notes</h2>\n  <p><strong>Important:</strong> revise before Friday.</p>\n  <p>Water is H<sub>2</sub>O.</p>\n  <p>Area of a square is a<sup>2</sup>.</p>\n  <p>The word <em>must</em> is stressed here.</p>\n  <p><mark>Practical marks</mark> count for 30%.</p>\n  <p>Fee: <del>Rs 500</del> <ins>Rs 400</ins></p>\n  <p><small>Notes by Priya, Section B</small></p>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Formatting</title>",
+              "explain": "Sets the text \"Formatting\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h2>Chemistry Notes</h2>",
+              "explain": "A heading for the notes."
+            },
+            {
+              "code": "  <p><strong>Important:</strong> revise before Friday.</p>",
+              "explain": "\"Important:\" is marked as important text and shows in bold."
+            },
+            {
+              "code": "  <p>Water is H<sub>2</sub>O.</p>",
+              "explain": "The 2 is subscript, so it sits slightly below the line: H₂O."
+            },
+            {
+              "code": "  <p>Area of a square is a<sup>2</sup>.</p>",
+              "explain": "The 2 is superscript, so it is raised: a²."
+            },
+            {
+              "code": "  <p>The word <em>must</em> is stressed here.</p>",
+              "explain": "\"must\" is emphasised and shows in italics."
+            },
+            {
+              "code": "  <p><mark>Practical marks</mark> count for 30%.</p>",
+              "explain": "\"Practical marks\" gets a yellow highlight."
+            },
+            {
+              "code": "  <p>Fee: <del>Rs 500</del> <ins>Rs 400</ins></p>",
+              "explain": "The old fee is struck through and the new fee is underlined."
+            },
+            {
+              "code": "  <p><small>Notes by Priya, Section B</small></p>",
+              "explain": "Credit line shown in smaller text."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows each line with its formatting: bold, subscript, superscript, italic, highlight, strike-through and small text. Prefer <strong> and <em> over <b> and <i>, because screen readers understand their meaning.",
+          "mcq": [
+            {
+              "q": "Which tag marks text as strongly important (shown in bold)?",
+              "options": [
+                "<b>",
+                "<strong>",
+                "<bold>",
+                "<em>"
+              ],
+              "answer": 1,
+              "why": "<strong> adds the meaning \"important\"; <b> only makes text bold, and <bold> is not an HTML tag."
+            },
+            {
+              "q": "What does CO<sub>2</sub> show?",
+              "options": [
+                "CO2 with the 2 lowered below the line",
+                "CO2 with the 2 raised above the line",
+                "CO2 with the 2 in bold",
+                "CO_2 as plain text"
+              ],
+              "answer": 0,
+              "why": "<sub> makes subscript text, which sits below the normal line."
+            },
+            {
+              "q": "Which tag shows removed text with a line through it?",
+              "options": [
+                "<ins>",
+                "<mark>",
+                "<small>",
+                "<del>"
+              ],
+              "answer": 3,
+              "why": "<del> marks deleted text and browsers draw a line through it."
+            }
+          ]
+        },
+        {
+          "id": "html-attributes",
+          "title": "Attributes",
+          "intro": "Attributes give extra information about an element. They are written in the start tag as name=\"value\", like href in a link or src in an image.",
+          "points": [
+            "Attributes go inside the start tag: <tag name=\"value\">.",
+            "Always put values in quotes; double quotes are standard.",
+            "Common attributes: id, class, title, style and lang.",
+            "An element can have many attributes, separated by spaces.",
+            "Boolean attributes such as disabled work just by being present."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Attributes</title>\n</head>\n<body>\n  <h2 title=\"Updated every Monday\">Attendance Report</h2>\n  <p id=\"note\" class=\"info\">Minimum attendance is 75%.</p>\n  <p style=\"color: red;\">Rohan is below 75%.</p>\n  <a href=\"rules.html\">Read the rules</a>\n  <br>\n  <button disabled>Download (coming soon)</button>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Attributes</title>",
+              "explain": "Sets the text \"Attributes\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h2 title=\"Updated every Monday\">Attendance Report</h2>",
+              "explain": "The title attribute shows \"Updated every Monday\" as a tooltip when you hover over the heading."
+            },
+            {
+              "code": "  <p id=\"note\" class=\"info\">Minimum attendance is 75%.</p>",
+              "explain": "Two attributes: a unique id and a class name, used later by CSS or JavaScript."
+            },
+            {
+              "code": "  <p style=\"color: red;\">Rohan is below 75%.</p>",
+              "explain": "The style attribute applies CSS directly, making this text red."
+            },
+            {
+              "code": "  <a href=\"rules.html\">Read the rules</a>",
+              "explain": "href tells the link which file to open."
+            },
+            {
+              "code": "  <br>",
+              "explain": "A line break so the button goes on the next line."
+            },
+            {
+              "code": "  <button disabled>Download (coming soon)</button>",
+              "explain": "disabled is a boolean attribute: the button is greyed out and cannot be clicked."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows the heading (with a tooltip on hover), a normal line, a red line, a link and a greyed-out button. Forgetting the closing quote of a value, as in class=\"info>, breaks the rest of the tag.",
+          "mcq": [
+            {
+              "q": "Where are attributes written?",
+              "options": [
+                "In the end tag",
+                "In the start tag",
+                "Between the start and end tags, as text",
+                "Only in a separate file"
+              ],
+              "answer": 1,
+              "why": "Attributes always go in the start tag, after the tag name."
+            },
+            {
+              "q": "What does the title attribute do?",
+              "options": [
+                "Sets the browser tab text",
+                "Makes the text a heading",
+                "Changes the font size",
+                "Shows a tooltip when the mouse is over the element"
+              ],
+              "answer": 3,
+              "why": "The title attribute gives extra information that appears as a tooltip on hover."
+            },
+            {
+              "q": "What does this show?\n<button disabled>Pay</button>",
+              "options": [
+                "A button that works normally",
+                "No button at all",
+                "A greyed-out button that cannot be clicked",
+                "A link named Pay"
+              ],
+              "answer": 2,
+              "why": "The disabled attribute keeps the button visible but turns it off."
+            }
+          ]
+        },
+        {
+          "id": "html-links",
+          "title": "Links",
+          "intro": "Links connect pages together; they are the \"hyper\" in HyperText. The <a> (anchor) element turns text into something you can click to go somewhere else.",
+          "points": [
+            "<a> makes a link and href sets where it goes.",
+            "A relative path like \"timetable.html\" points to a file in the same folder.",
+            "target=\"_blank\" opens the link in a new tab.",
+            "href=\"#id\" jumps to the element with that id on the same page.",
+            "href=\"mailto:...\" opens the email app with the address filled in."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Links</title>\n</head>\n<body>\n  <h2>Useful Pages</h2>\n  <p><a href=\"timetable.html\">Class timetable</a></p>\n  <p><a href=\"results.html\" target=\"_blank\">Exam results</a> (opens in a new tab)</p>\n  <p><a href=\"mailto:office@example.com\">Email the office</a></p>\n  <p><a href=\"#contact\">Jump to contact</a></p>\n  <h3 id=\"contact\">Contact</h3>\n  <p>Room 101, Main Block</p>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Links</title>",
+              "explain": "Sets the text \"Links\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h2>Useful Pages</h2>",
+              "explain": "A heading for the list of links."
+            },
+            {
+              "code": "  <p><a href=\"timetable.html\">Class timetable</a></p>",
+              "explain": "A link to timetable.html in the same folder. The text \"Class timetable\" is what you click."
+            },
+            {
+              "code": "  <p><a href=\"results.html\" target=\"_blank\">Exam results</a> (opens in a new tab)</p>",
+              "explain": "target=\"_blank\" makes this link open in a new browser tab."
+            },
+            {
+              "code": "  <p><a href=\"mailto:office@example.com\">Email the office</a></p>",
+              "explain": "A mailto link: clicking it opens the email app addressed to office@example.com."
+            },
+            {
+              "code": "  <p><a href=\"#contact\">Jump to contact</a></p>",
+              "explain": "A link that scrolls to the element whose id is \"contact\" on this page."
+            },
+            {
+              "code": "  <h3 id=\"contact\">Contact</h3>",
+              "explain": "The target of the jump link, marked with id=\"contact\"."
+            },
+            {
+              "code": "  <p>Room 101, Main Block</p>",
+              "explain": "The contact details under that heading."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "Links show as blue underlined text by default and turn purple after being visited. Write link text that says where it goes, like \"Exam results\", instead of \"click here\".",
+          "mcq": [
+            {
+              "q": "Which attribute sets where a link goes?",
+              "options": [
+                "src",
+                "link",
+                "href",
+                "target"
+              ],
+              "answer": 2,
+              "why": "href (hypertext reference) holds the destination of the link."
+            },
+            {
+              "q": "What does target=\"_blank\" do?",
+              "options": [
+                "Opens the link in a new tab or window",
+                "Makes the link text blank",
+                "Disables the link",
+                "Opens the link in the same tab"
+              ],
+              "answer": 0,
+              "why": "_blank tells the browser to open the destination in a new browsing tab."
+            },
+            {
+              "q": "What happens when you click this?\n<a href=\"#fees\">Fees</a>",
+              "options": [
+                "A file named \"fees\" opens",
+                "The page scrolls to the element with id=\"fees\"",
+                "The fees are downloaded",
+                "Nothing, because # is not allowed"
+              ],
+              "answer": 1,
+              "why": "A # followed by an id links to that element on the same page."
+            }
+          ]
+        },
+        {
+          "id": "html-images",
+          "title": "Images",
+          "intro": "The <img> element puts a picture on the page. You tell it which file to show, and give a text description for people who cannot see the image.",
+          "points": [
+            "<img> is an empty element; it has no end tag.",
+            "src gives the path to the image file.",
+            "alt describes the image for screen readers and shows if the image cannot load.",
+            "width and height are in pixels; set only one to keep the shape.",
+            "\"images/logo.png\" means the file logo.png inside the images folder."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Campus</title>\n</head>\n<body>\n  <h2>Our Campus</h2>\n  <img src=\"campus.jpg\" alt=\"Main building of the college\" width=\"300\" height=\"200\">\n  <p>Photo taken during Annual Day.</p>\n  <img src=\"images/logo.png\" alt=\"College logo\" width=\"80\">\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Campus</title>",
+              "explain": "Sets the text \"Campus\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h2>Our Campus</h2>",
+              "explain": "A heading above the photo."
+            },
+            {
+              "code": "  <img src=\"campus.jpg\" alt=\"Main building of the college\" width=\"300\" height=\"200\">",
+              "explain": "Shows campus.jpg at 300 by 200 pixels, with a description in alt."
+            },
+            {
+              "code": "  <p>Photo taken during Annual Day.</p>",
+              "explain": "A short caption paragraph under the photo."
+            },
+            {
+              "code": "  <img src=\"images/logo.png\" alt=\"College logo\" width=\"80\">",
+              "explain": "Shows the logo from the images folder, 80 pixels wide; the height scales to keep the shape."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows the heading, the campus photo, the caption and a small logo. If campus.jpg is not in the same folder as the HTML file, the browser shows a broken-image icon and the alt text instead.",
+          "mcq": [
+            {
+              "q": "Which attribute holds the path to the image file?",
+              "options": [
+                "href",
+                "src",
+                "alt",
+                "path"
+              ],
+              "answer": 1,
+              "why": "src (source) tells the browser which image file to load."
+            },
+            {
+              "q": "What is the alt attribute for?",
+              "options": [
+                "Setting the image size",
+                "Adding a border",
+                "Giving a file name to download",
+                "Describing the image for screen readers and when it cannot load"
+              ],
+              "answer": 3,
+              "why": "alt text is read aloud by screen readers and shown when the image is missing."
+            },
+            {
+              "q": "pic.jpg does not exist. What appears?\n<img src=\"pic.jpg\" alt=\"Asha\" width=\"100\">",
+              "options": [
+                "A blank page",
+                "An error message box from the browser",
+                "A broken-image icon and/or the text \"Asha\"",
+                "The picture anyway"
+              ],
+              "answer": 2,
+              "why": "When the image cannot load, the browser falls back to the alt text, often with a broken-image icon."
+            }
+          ]
+        },
+        {
+          "id": "html-lists",
+          "title": "Lists",
+          "intro": "Lists group related items: bullet lists for things in any order, numbered lists for steps, and description lists for terms and their meanings.",
+          "points": [
+            "<ul> makes an unordered (bullet) list.",
+            "<ol> makes an ordered (numbered) list.",
+            "Every item, in both, is an <li> element.",
+            "<ol> accepts start=\"5\" or type=\"A\" to change the numbering.",
+            "<dl> holds terms (<dt>) and their descriptions (<dd>).",
+            "Lists can be nested by putting a list inside an <li>."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Lists</title>\n</head>\n<body>\n  <h3>Lab Kit</h3>\n  <ul>\n    <li>Lab record</li>\n    <li>Pen drive</li>\n    <li>ID card</li>\n  </ul>\n  <h3>Steps to Compile</h3>\n  <ol>\n    <li>Write the program</li>\n    <li>Save the file</li>\n    <li>Compile and run</li>\n  </ol>\n  <dl>\n    <dt>CPU</dt>\n    <dd>Central Processing Unit</dd>\n  </dl>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Lists</title>",
+              "explain": "Sets the text \"Lists\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h3>Lab Kit</h3>",
+              "explain": "A heading for the first list."
+            },
+            {
+              "code": "  <ul>",
+              "explain": "Starts an unordered list, shown with bullets."
+            },
+            {
+              "code": "    <li>Lab record</li>",
+              "explain": "First bullet item."
+            },
+            {
+              "code": "    <li>Pen drive</li>",
+              "explain": "Second bullet item."
+            },
+            {
+              "code": "    <li>ID card</li>",
+              "explain": "Third bullet item."
+            },
+            {
+              "code": "  </ul>",
+              "explain": "Closes the unordered list."
+            },
+            {
+              "code": "  <h3>Steps to Compile</h3>",
+              "explain": "A heading for the numbered list."
+            },
+            {
+              "code": "  <ol>",
+              "explain": "Starts an ordered list, numbered 1, 2, 3."
+            },
+            {
+              "code": "    <li>Write the program</li>",
+              "explain": "Item 1."
+            },
+            {
+              "code": "    <li>Save the file</li>",
+              "explain": "Item 2."
+            },
+            {
+              "code": "    <li>Compile and run</li>",
+              "explain": "Item 3."
+            },
+            {
+              "code": "  </ol>",
+              "explain": "Closes the ordered list."
+            },
+            {
+              "code": "  <dl>",
+              "explain": "Starts a description list."
+            },
+            {
+              "code": "    <dt>CPU</dt>",
+              "explain": "The term being described."
+            },
+            {
+              "code": "    <dd>Central Processing Unit</dd>",
+              "explain": "The description, shown indented under the term."
+            },
+            {
+              "code": "  </dl>",
+              "explain": "Closes the description list."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows three bullet points, then three numbered steps, then \"CPU\" with its meaning indented below. Only <li> elements may sit directly inside <ul> or <ol>.",
+          "mcq": [
+            {
+              "q": "Which element shows a numbered list?",
+              "options": [
+                "<ul>",
+                "<ol>",
+                "<dl>",
+                "<li>"
+              ],
+              "answer": 1,
+              "why": "<ol> stands for ordered list and numbers its items."
+            },
+            {
+              "q": "What does this show?\n<ol start=\"5\"><li>A</li><li>B</li></ol>",
+              "options": [
+                "5. A and 6. B",
+                "1. A and 2. B",
+                "A 5 and B 6",
+                "Bullets before A and B"
+              ],
+              "answer": 0,
+              "why": "start=\"5\" makes the numbering begin at 5."
+            },
+            {
+              "q": "Which tag is used for each item in <ul> and <ol>?",
+              "options": [
+                "<item>",
+                "<dt>",
+                "<ol>",
+                "<li>"
+              ],
+              "answer": 3,
+              "why": "<li> (list item) is used for every item in both kinds of list."
+            }
+          ]
+        },
+        {
+          "id": "html-tables",
+          "title": "Tables",
+          "intro": "Tables show data in rows and columns, like a marks list or a train timetable. They are made of rows, and each row is made of cells.",
+          "points": [
+            "<table> wraps the whole table.",
+            "<tr> is a table row.",
+            "<th> is a header cell, bold and centred by default.",
+            "<td> is a normal data cell.",
+            "Keep the same number of cells in every row.",
+            "border=\"1\" is an old attribute; CSS is the modern way to add borders."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Marks</title>\n</head>\n<body>\n  <h2>Marks List</h2>\n  <table border=\"1\">\n    <tr>\n      <th>Name</th>\n      <th>Maths</th>\n      <th>Physics</th>\n    </tr>\n    <tr>\n      <td>Asha</td>\n      <td>91</td>\n      <td>85</td>\n    </tr>\n    <tr>\n      <td>Rohan</td>\n      <td>78</td>\n      <td>88</td>\n    </tr>\n  </table>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Marks</title>",
+              "explain": "Sets the text \"Marks\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h2>Marks List</h2>",
+              "explain": "A heading above the table."
+            },
+            {
+              "code": "  <table border=\"1\">",
+              "explain": "Starts the table and gives it simple borders."
+            },
+            {
+              "code": "    <tr>",
+              "explain": "Starts the first row."
+            },
+            {
+              "code": "      <th>Name</th>",
+              "explain": "Header cell for the name column."
+            },
+            {
+              "code": "      <th>Maths</th>",
+              "explain": "Header cell for Maths."
+            },
+            {
+              "code": "      <th>Physics</th>",
+              "explain": "Header cell for Physics."
+            },
+            {
+              "code": "    </tr>",
+              "explain": "Closes the header row."
+            },
+            {
+              "code": "    <tr>",
+              "explain": "Starts the second row."
+            },
+            {
+              "code": "      <td>Asha</td>",
+              "explain": "Data cell: the student name."
+            },
+            {
+              "code": "      <td>91</td>",
+              "explain": "Asha's Maths marks."
+            },
+            {
+              "code": "      <td>85</td>",
+              "explain": "Asha's Physics marks."
+            },
+            {
+              "code": "    </tr>",
+              "explain": "Closes Asha's row."
+            },
+            {
+              "code": "    <tr>",
+              "explain": "Starts the third row."
+            },
+            {
+              "code": "      <td>Rohan</td>",
+              "explain": "Data cell: the student name."
+            },
+            {
+              "code": "      <td>78</td>",
+              "explain": "Rohan's Maths marks."
+            },
+            {
+              "code": "      <td>88</td>",
+              "explain": "Rohan's Physics marks."
+            },
+            {
+              "code": "    </tr>",
+              "explain": "Closes Rohan's row."
+            },
+            {
+              "code": "  </table>",
+              "explain": "Closes the table."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows a bordered table with a bold header row (Name, Maths, Physics) and two rows of marks. Use tables only for data, not for page layout.",
+          "mcq": [
+            {
+              "q": "Which tag makes a table row?",
+              "options": [
+                "<td>",
+                "<tr>",
+                "<th>",
+                "<row>"
+              ],
+              "answer": 1,
+              "why": "<tr> stands for table row."
+            },
+            {
+              "q": "How does a <th> cell look by default?",
+              "options": [
+                "Bold and centred",
+                "Italic and left aligned",
+                "Red text",
+                "Hidden"
+              ],
+              "answer": 0,
+              "why": "Browsers show header cells in bold and centred."
+            },
+            {
+              "q": "A table has 3 <tr> rows and each row has 2 <td> cells. How many cells are there?",
+              "options": [
+                "3",
+                "5",
+                "6",
+                "2"
+              ],
+              "answer": 2,
+              "why": "3 rows times 2 cells each gives 6 cells."
+            }
+          ]
+        },
+        {
+          "id": "html-comments-entities",
+          "title": "Comments and Entities",
+          "intro": "Comments are notes in your code that the browser does not show. Entities let you show characters that HTML would otherwise treat as code, like < and &, or symbols like ₹.",
+          "points": [
+            "A comment is written <!-- like this --> and is not shown.",
+            "Comments can hide a piece of code for a while.",
+            "&lt; shows <, &gt; shows > and &amp; shows &.",
+            "&nbsp; is a space that never breaks across lines.",
+            "&copy; shows ©, and numeric entities like &#8377; show ₹."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Fees</title>\n</head>\n<body>\n  <!-- Fee section starts here -->\n  <h2>Fee Details</h2>\n  <p>Tuition fee: &#8377; 45,000</p>\n  <p>Use &lt;p&gt; for paragraphs.</p>\n  <p>Tom &amp; Jerry Club</p>\n  <p>Rs&nbsp;500 is due.</p>\n  <p>&copy; 2026 Prism College</p>\n  <!-- <p>Late fee: Rs 100</p> -->\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Fees</title>",
+              "explain": "Sets the text \"Fees\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <!-- Fee section starts here -->",
+              "explain": "A comment for the developer; it does not appear on the page."
+            },
+            {
+              "code": "  <h2>Fee Details</h2>",
+              "explain": "A heading for the fee section."
+            },
+            {
+              "code": "  <p>Tuition fee: &#8377; 45,000</p>",
+              "explain": "&#8377; is the code for the rupee sign, so this shows \"Tuition fee: ₹ 45,000\"."
+            },
+            {
+              "code": "  <p>Use &lt;p&gt; for paragraphs.</p>",
+              "explain": "&lt; and &gt; show the angle brackets, so the text \"<p>\" appears instead of a new paragraph."
+            },
+            {
+              "code": "  <p>Tom &amp; Jerry Club</p>",
+              "explain": "&amp; shows a single & sign."
+            },
+            {
+              "code": "  <p>Rs&nbsp;500 is due.</p>",
+              "explain": "The non-breaking space keeps \"Rs\" and \"500\" together on the same line."
+            },
+            {
+              "code": "  <p>&copy; 2026 Prism College</p>",
+              "explain": "&copy; shows the copyright symbol ©."
+            },
+            {
+              "code": "  <!-- <p>Late fee: Rs 100</p> -->",
+              "explain": "This paragraph is inside a comment, so it is hidden from the page."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows the heading, \"Tuition fee: ₹ 45,000\", \"Use <p> for paragraphs.\", \"Tom & Jerry Club\", \"Rs 500 is due.\" and \"© 2026 Prism College\". The late-fee line does not appear.",
+          "mcq": [
+            {
+              "q": "What does this show?\n<p>5 &lt; 8</p>",
+              "options": [
+                "5 &lt; 8",
+                "5 < 8",
+                "5 > 8",
+                "58"
+              ],
+              "answer": 1,
+              "why": "&lt; is the entity for the less-than sign."
+            },
+            {
+              "q": "Which is the correct HTML comment?",
+              "options": [
+                "// comment",
+                "/* comment */",
+                "<!-- comment -->",
+                "# comment"
+              ],
+              "answer": 2,
+              "why": "HTML comments start with <!-- and end with -->."
+            },
+            {
+              "q": "Which entity shows the & sign?",
+              "options": [
+                "&nbsp;",
+                "&copy;",
+                "&lt;",
+                "&amp;"
+              ],
+              "answer": 3,
+              "why": "&amp; stands for ampersand, the & character."
+            }
+          ]
+        },
+        {
+          "id": "html-block-inline",
+          "title": "Block, Inline, div and span",
+          "intro": "Every element is either block (starts on a new line, full width) or inline (stays inside a line). <div> and <span> are plain containers you use to group content for styling.",
+          "points": [
+            "Block elements start on a new line and take the full width: div, p, h1, ul, table.",
+            "Inline elements stay in the line and take only the width they need: span, a, strong, img.",
+            "<div> groups larger blocks of content.",
+            "<span> marks a small part of text.",
+            "Neither has any meaning or look of its own; you add class or style."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>div and span</title>\n</head>\n<body>\n  <div style=\"background-color: lightyellow;\">\n    <h3>Notice Board</h3>\n    <p>Holiday on <span style=\"color: green;\">Friday</span> for Diwali.</p>\n  </div>\n  <div style=\"background-color: lightblue;\">\n    <p>Library closes at <span style=\"font-weight: bold;\">5 PM</span>.</p>\n  </div>\n  <p>This is <a href=\"#\">a link</a> inside a line.</p>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>div and span</title>",
+              "explain": "Sets the text \"div and span\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <div style=\"background-color: lightyellow;\">",
+              "explain": "Starts a block container with a light yellow background."
+            },
+            {
+              "code": "    <h3>Notice Board</h3>",
+              "explain": "A heading inside the yellow box."
+            },
+            {
+              "code": "    <p>Holiday on <span style=\"color: green;\">Friday</span> for Diwali.</p>",
+              "explain": "The span colours only \"Friday\" green and stays inside the sentence."
+            },
+            {
+              "code": "  </div>",
+              "explain": "Closes the yellow box."
+            },
+            {
+              "code": "  <div style=\"background-color: lightblue;\">",
+              "explain": "A second block. It starts on a new line below the first."
+            },
+            {
+              "code": "    <p>Library closes at <span style=\"font-weight: bold;\">5 PM</span>.</p>",
+              "explain": "Makes only \"5 PM\" bold, without breaking the line."
+            },
+            {
+              "code": "  </div>",
+              "explain": "Closes the blue box."
+            },
+            {
+              "code": "  <p>This is <a href=\"#\">a link</a> inside a line.</p>",
+              "explain": "A link is also inline, so it sits in the middle of the sentence."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows a full-width yellow box with the notice, a full-width blue box below it, and a sentence with a link in the middle. Do not put block elements such as <div> inside inline ones such as <span>.",
+          "mcq": [
+            {
+              "q": "Which element is inline?",
+              "options": [
+                "<div>",
+                "<p>",
+                "<span>",
+                "<h2>"
+              ],
+              "answer": 2,
+              "why": "<span> is inline; the others are block elements."
+            },
+            {
+              "q": "What does this show?\n<span>A</span><span>B</span>",
+              "options": [
+                "A and B on separate lines",
+                "AB on the same line",
+                "Nothing",
+                "Only B"
+              ],
+              "answer": 1,
+              "why": "Spans are inline, so they sit next to each other on one line."
+            },
+            {
+              "q": "What does this show?\n<div>A</div><div>B</div>",
+              "options": [
+                "A and B on separate lines",
+                "AB on one line",
+                "B above A",
+                "Only A"
+              ],
+              "answer": 0,
+              "why": "Each div is a block, so each one starts on a new line."
+            }
+          ]
+        },
+        {
+          "id": "html-forms",
+          "title": "Forms Basics",
+          "intro": "Forms collect information from users, like a registration or a login. A form holds input boxes and a button that sends the data.",
+          "points": [
+            "<form> wraps the inputs; action says where to send the data.",
+            "method=\"get\" puts data in the URL; method=\"post\" sends it in the request body.",
+            "<input type=\"text\"> is a one-line text box.",
+            "A <label> with for=\"id\" is linked to the input with that id.",
+            "name is the key under which each value is sent.",
+            "A <button type=\"submit\"> sends the form."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Registration</title>\n</head>\n<body>\n  <h2>Workshop Registration</h2>\n  <form action=\"/register\" method=\"post\">\n    <label for=\"name\">Name:</label>\n    <input type=\"text\" id=\"name\" name=\"name\">\n    <br>\n    <label for=\"roll\">Roll number:</label>\n    <input type=\"text\" id=\"roll\" name=\"roll\">\n    <br>\n    <label for=\"pwd\">Password:</label>\n    <input type=\"password\" id=\"pwd\" name=\"pwd\">\n    <br>\n    <button type=\"submit\">Register</button>\n  </form>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Registration</title>",
+              "explain": "Sets the text \"Registration\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h2>Workshop Registration</h2>",
+              "explain": "A heading for the form."
+            },
+            {
+              "code": "  <form action=\"/register\" method=\"post\">",
+              "explain": "Starts the form; on submit, the data is posted to /register."
+            },
+            {
+              "code": "    <label for=\"name\">Name:</label>",
+              "explain": "A label linked to the input whose id is \"name\"."
+            },
+            {
+              "code": "    <input type=\"text\" id=\"name\" name=\"name\">",
+              "explain": "A text box. id links it to the label; name is the key sent to the server."
+            },
+            {
+              "code": "    <br>",
+              "explain": "Moves the next field to a new line."
+            },
+            {
+              "code": "    <label for=\"roll\">Roll number:</label>",
+              "explain": "Label for the roll number box."
+            },
+            {
+              "code": "    <input type=\"text\" id=\"roll\" name=\"roll\">",
+              "explain": "Text box for the roll number, sent as \"roll\"."
+            },
+            {
+              "code": "    <br>",
+              "explain": "Another line break."
+            },
+            {
+              "code": "    <label for=\"pwd\">Password:</label>",
+              "explain": "Label for the password box."
+            },
+            {
+              "code": "    <input type=\"password\" id=\"pwd\" name=\"pwd\">",
+              "explain": "A password box: typed characters show as dots."
+            },
+            {
+              "code": "    <br>",
+              "explain": "Line break before the button."
+            },
+            {
+              "code": "    <button type=\"submit\">Register</button>",
+              "explain": "Clicking this button submits the form."
+            },
+            {
+              "code": "  </form>",
+              "explain": "Closes the form."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows three labelled boxes and a Register button; clicking a label puts the cursor in its box. Sending the data needs a server to receive it, so here the form only displays.",
+          "mcq": [
+            {
+              "q": "Which attribute links a <label> to its input?",
+              "options": [
+                "name",
+                "for, matching the input's id",
+                "value",
+                "type"
+              ],
+              "answer": 1,
+              "why": "The label's for value must equal the input's id."
+            },
+            {
+              "q": "What does type=\"password\" do?",
+              "options": [
+                "Shows typed characters as dots",
+                "Encrypts the data on the server",
+                "Allows only numbers",
+                "Hides the whole box"
+              ],
+              "answer": 0,
+              "why": "A password field masks what is typed; it does not encrypt anything by itself."
+            },
+            {
+              "q": "Which attribute gives the key under which an input's value is sent?",
+              "options": [
+                "id",
+                "class",
+                "label",
+                "name"
+              ],
+              "answer": 3,
+              "why": "Only inputs with a name are sent, as name=value pairs."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is HTML?",
+          "answer": "HTML (HyperText Markup Language) is the standard language for describing the structure of web pages. It uses elements, written with tags, to mark content as headings, paragraphs, links, images and so on. It is a markup language, not a programming language, because it has no logic such as loops or conditions."
+        },
+        {
+          "q": "What is the difference between a tag and an element?",
+          "answer": "A tag is the marker itself, such as <p> or </p>. An element is the complete unit: the start tag, its content and the end tag, for example <p>Hello</p>. Empty elements like <br> consist of a single tag."
+        },
+        {
+          "q": "What is the purpose of <!DOCTYPE html>?",
+          "answer": "It is the first line of an HTML5 document and tells the browser to render the page in standards mode. Without it, browsers may switch to \"quirks mode\" and display the page inconsistently. It is not an HTML tag; it is an instruction to the browser."
+        },
+        {
+          "q": "What is the difference between <head> and <body>?",
+          "answer": "<head> contains information about the page, such as the title, meta tags and links to CSS, and it is not displayed in the page. <body> contains everything the user actually sees, such as text, images and forms. A document has exactly one of each."
+        },
+        {
+          "q": "What is the difference between block and inline elements?",
+          "answer": "Block elements, like <div>, <p> and <h1>, start on a new line and take up the full available width. Inline elements, like <span>, <a> and <strong>, stay within the line of text and take only the width they need. Inline elements should not contain block elements."
+        },
+        {
+          "q": "What is the difference between <strong> and <b>?",
+          "answer": "Both show bold text by default. <strong> also adds meaning: it marks the text as important, which screen readers and search engines can use. <b> only changes the look, so <strong> is preferred when the text really is important."
+        },
+        {
+          "q": "Why is the alt attribute important on images?",
+          "answer": "Screen readers read the alt text aloud, so blind users know what the image shows. The browser also displays it when the image fails to load. Search engines use it to understand images, and decorative images should use an empty alt=\"\" so they are skipped."
+        },
+        {
+          "q": "What is the difference between <ol> and <ul>?",
+          "answer": "<ol> is an ordered list and numbers its items, which suits steps or rankings. <ul> is an unordered list and shows bullets, which suits items in no particular order. Both use <li> for each item."
+        },
+        {
+          "q": "What is the difference between id and class?",
+          "answer": "An id must be unique and identifies exactly one element on the page. A class can be shared by many elements, and one element can have several classes. In CSS, id is selected with # and class with a dot."
+        },
+        {
+          "q": "What is the difference between GET and POST in a form?",
+          "answer": "GET adds the form data to the URL as a query string, so it is visible, can be bookmarked and is limited in length; it suits searches. POST sends the data in the request body, so it is not shown in the URL; it suits logins and data that changes something on the server. Neither one encrypts data; HTTPS does that."
+        }
+      ]
+    },
+    "medium": {
+      "title": "Medium",
+      "topics": [
+        {
+          "id": "html-semantic",
+          "title": "Semantic Elements",
+          "intro": "Semantic elements describe what a part of the page is, such as a header, navigation or main article. They make pages easier for screen readers, search engines and other developers to understand.",
+          "points": [
+            "<header> holds the top of the page or of a section.",
+            "<nav> holds the main navigation links.",
+            "<main> holds the main content; use it once per page.",
+            "<article> is self-contained content; <section> groups content on one theme.",
+            "<aside> is side content; <footer> is the bottom part.",
+            "They look like plain <div> blocks until you style them."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>College Blog</title>\n</head>\n<body>\n  <header>\n    <h1>CS Department Blog</h1>\n    <nav>\n      <a href=\"index.html\">Home</a> |\n      <a href=\"events.html\">Events</a>\n    </nav>\n  </header>\n  <main>\n    <article>\n      <h2>Hackathon Results</h2>\n      <p>Team Byte from Section A won first prize.</p>\n    </article>\n    <aside>\n      <p>Next event: Robotics Day</p>\n    </aside>\n  </main>\n  <footer>\n    <p>&copy; 2026 CS Department</p>\n  </footer>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>College Blog</title>",
+              "explain": "Sets the text \"College Blog\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <header>",
+              "explain": "Starts the page header."
+            },
+            {
+              "code": "    <h1>CS Department Blog</h1>",
+              "explain": "The main title inside the header."
+            },
+            {
+              "code": "    <nav>",
+              "explain": "Starts the navigation area."
+            },
+            {
+              "code": "      <a href=\"index.html\">Home</a> |",
+              "explain": "A link to the home page, followed by a separator."
+            },
+            {
+              "code": "      <a href=\"events.html\">Events</a>",
+              "explain": "A link to the events page."
+            },
+            {
+              "code": "    </nav>",
+              "explain": "Closes the navigation."
+            },
+            {
+              "code": "  </header>",
+              "explain": "Closes the header."
+            },
+            {
+              "code": "  <main>",
+              "explain": "Starts the main content of the page."
+            },
+            {
+              "code": "    <article>",
+              "explain": "An article: a complete post that makes sense on its own."
+            },
+            {
+              "code": "      <h2>Hackathon Results</h2>",
+              "explain": "The article's heading."
+            },
+            {
+              "code": "      <p>Team Byte from Section A won first prize.</p>",
+              "explain": "The article's text."
+            },
+            {
+              "code": "    </article>",
+              "explain": "Closes the article."
+            },
+            {
+              "code": "    <aside>",
+              "explain": "Side content related to the page."
+            },
+            {
+              "code": "      <p>Next event: Robotics Day</p>",
+              "explain": "A short side note."
+            },
+            {
+              "code": "    </aside>",
+              "explain": "Closes the aside."
+            },
+            {
+              "code": "  </main>",
+              "explain": "Closes the main content."
+            },
+            {
+              "code": "  <footer>",
+              "explain": "Starts the footer."
+            },
+            {
+              "code": "    <p>&copy; 2026 CS Department</p>",
+              "explain": "Copyright line at the bottom."
+            },
+            {
+              "code": "  </footer>",
+              "explain": "Closes the footer."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows the title, two links, the article, the side note and the footer, stacked top to bottom with no special styling. Use semantic elements instead of many <div> tags wherever a semantic one fits.",
+          "mcq": [
+            {
+              "q": "Which element should appear only once per page, for its main content?",
+              "options": [
+                "<section>",
+                "<main>",
+                "<article>",
+                "<aside>"
+              ],
+              "answer": 1,
+              "why": "A page should have one visible <main> element."
+            },
+            {
+              "q": "Which element is best for a block of navigation links?",
+              "options": [
+                "<nav>",
+                "<links>",
+                "<menu-bar>",
+                "<aside>"
+              ],
+              "answer": 0,
+              "why": "<nav> marks a major group of navigation links; the others are wrong or not HTML tags."
+            },
+            {
+              "q": "How does the browser show this by default?\n<header><h1>Hi</h1></header>",
+              "options": [
+                "As a coloured banner",
+                "It is hidden",
+                "Like a plain <div>: a block with no special style",
+                "Fixed at the top while scrolling"
+              ],
+              "answer": 2,
+              "why": "Semantic elements add meaning, not looks; styling comes from CSS."
+            }
+          ]
+        },
+        {
+          "id": "html-input-types",
+          "title": "Input Types",
+          "intro": "The type attribute turns one <input> into many different controls: email boxes, number spinners, date pickers, radio buttons and checkboxes. Choosing the right type gives users the right keyboard and built-in checks.",
+          "points": [
+            "type=\"email\" checks that the text looks like an email address.",
+            "type=\"number\" accepts numbers and supports min and max.",
+            "type=\"date\" shows a date picker.",
+            "Radio buttons with the same name allow only one choice.",
+            "Checkboxes are independent on/off choices.",
+            "value is what gets sent for a radio button or checkbox."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Profile</title>\n</head>\n<body>\n  <h2>Student Profile</h2>\n  <form>\n    <p>Email: <input type=\"email\" name=\"email\"></p>\n    <p>Age: <input type=\"number\" name=\"age\" min=\"16\" max=\"60\"></p>\n    <p>Date of birth: <input type=\"date\" name=\"dob\"></p>\n    <p>Gender:\n      <input type=\"radio\" id=\"m\" name=\"gender\" value=\"male\"><label for=\"m\">Male</label>\n      <input type=\"radio\" id=\"f\" name=\"gender\" value=\"female\"><label for=\"f\">Female</label>\n    </p>\n    <p><input type=\"checkbox\" id=\"hostel\" name=\"hostel\"><label for=\"hostel\">Need hostel</label></p>\n    <p>Rating: <input type=\"range\" name=\"rating\" min=\"1\" max=\"5\"></p>\n    <button type=\"submit\">Save</button>\n  </form>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Profile</title>",
+              "explain": "Sets the text \"Profile\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h2>Student Profile</h2>",
+              "explain": "A heading for the form."
+            },
+            {
+              "code": "  <form>",
+              "explain": "Starts the form."
+            },
+            {
+              "code": "    <p>Email: <input type=\"email\" name=\"email\"></p>",
+              "explain": "An email box; the browser checks the format on submit."
+            },
+            {
+              "code": "    <p>Age: <input type=\"number\" name=\"age\" min=\"16\" max=\"60\"></p>",
+              "explain": "A number box that only accepts ages from 16 to 60."
+            },
+            {
+              "code": "    <p>Date of birth: <input type=\"date\" name=\"dob\"></p>",
+              "explain": "A date box with a calendar picker."
+            },
+            {
+              "code": "    <p>Gender:",
+              "explain": "Starts a paragraph for the gender choice."
+            },
+            {
+              "code": "      <input type=\"radio\" id=\"m\" name=\"gender\" value=\"male\"><label for=\"m\">Male</label>",
+              "explain": "A radio button in the group \"gender\", sending \"male\" when chosen."
+            },
+            {
+              "code": "      <input type=\"radio\" id=\"f\" name=\"gender\" value=\"female\"><label for=\"f\">Female</label>",
+              "explain": "A second radio in the same group, so only one of the two can be selected."
+            },
+            {
+              "code": "    </p>",
+              "explain": "Closes the gender paragraph."
+            },
+            {
+              "code": "    <p><input type=\"checkbox\" id=\"hostel\" name=\"hostel\"><label for=\"hostel\">Need hostel</label></p>",
+              "explain": "A checkbox that can be ticked or left empty on its own."
+            },
+            {
+              "code": "    <p>Rating: <input type=\"range\" name=\"rating\" min=\"1\" max=\"5\"></p>",
+              "explain": "A slider that picks a whole number from 1 to 5."
+            },
+            {
+              "code": "    <button type=\"submit\">Save</button>",
+              "explain": "Submits the form."
+            },
+            {
+              "code": "  </form>",
+              "explain": "Closes the form."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows an email box, a number box with arrows, a date box, two round radio buttons, a square checkbox, a slider and a Save button. Forgetting to give radio buttons the same name lets users select all of them.",
+          "mcq": [
+            {
+              "q": "Radio buttons belong to the same group when they share the same:",
+              "options": [
+                "id",
+                "value",
+                "name",
+                "label"
+              ],
+              "answer": 2,
+              "why": "Radios with the same name form one group, and only one can be selected."
+            },
+            {
+              "q": "How many of these can be ticked at once?\n<input type=\"checkbox\" name=\"a\">\n<input type=\"checkbox\" name=\"b\">",
+              "options": [
+                "Only one",
+                "Any number: none, one or both",
+                "None, because checkboxes need a form",
+                "Exactly one must be ticked"
+              ],
+              "answer": 1,
+              "why": "Checkboxes are independent, so each can be on or off."
+            },
+            {
+              "q": "Which input type shows a calendar picker in modern browsers?",
+              "options": [
+                "text",
+                "number",
+                "calendar",
+                "date"
+              ],
+              "answer": 3,
+              "why": "type=\"date\" gives a date picker; \"calendar\" is not a valid type."
+            }
+          ]
+        },
+        {
+          "id": "html-select-textarea",
+          "title": "Select, Textarea and Fieldset",
+          "intro": "Not every answer fits in a one-line box. Drop-down lists, multi-line text areas and grouped fieldsets make longer forms clear and easy to fill.",
+          "points": [
+            "<select> makes a drop-down list of <option> items.",
+            "The option's value is sent; its text is what users see.",
+            "selected chooses an option in advance.",
+            "<textarea> is a multi-line box; rows and cols set its size.",
+            "<fieldset> draws a box around related fields; <legend> is its caption.",
+            "placeholder shows a light hint inside an empty box."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Feedback</title>\n</head>\n<body>\n  <form>\n    <fieldset>\n      <legend>Feedback Form</legend>\n      <label for=\"course\">Course:</label>\n      <select id=\"course\" name=\"course\">\n        <option value=\"bca\">BCA</option>\n        <option value=\"bsc\" selected>B.Sc CS</option>\n        <option value=\"btech\">B.Tech</option>\n      </select>\n      <br><br>\n      <label for=\"msg\">Comments:</label>\n      <br>\n      <textarea id=\"msg\" name=\"msg\" rows=\"4\" cols=\"30\" placeholder=\"Write here\"></textarea>\n      <br>\n      <button type=\"submit\">Send</button>\n    </fieldset>\n  </form>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Feedback</title>",
+              "explain": "Sets the text \"Feedback\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <form>",
+              "explain": "Starts the form."
+            },
+            {
+              "code": "    <fieldset>",
+              "explain": "Groups the fields below inside a bordered box."
+            },
+            {
+              "code": "      <legend>Feedback Form</legend>",
+              "explain": "The caption shown on the fieldset border."
+            },
+            {
+              "code": "      <label for=\"course\">Course:</label>",
+              "explain": "Label for the drop-down."
+            },
+            {
+              "code": "      <select id=\"course\" name=\"course\">",
+              "explain": "Starts a drop-down list sent as \"course\"."
+            },
+            {
+              "code": "        <option value=\"bca\">BCA</option>",
+              "explain": "An option: users see \"BCA\" and \"bca\" is sent."
+            },
+            {
+              "code": "        <option value=\"bsc\" selected>B.Sc CS</option>",
+              "explain": "selected makes this option chosen when the page loads."
+            },
+            {
+              "code": "        <option value=\"btech\">B.Tech</option>",
+              "explain": "A third option."
+            },
+            {
+              "code": "      </select>",
+              "explain": "Closes the drop-down."
+            },
+            {
+              "code": "      <br><br>",
+              "explain": "Two line breaks for space."
+            },
+            {
+              "code": "      <label for=\"msg\">Comments:</label>",
+              "explain": "Label for the text area."
+            },
+            {
+              "code": "      <br>",
+              "explain": "Puts the text area on its own line."
+            },
+            {
+              "code": "      <textarea id=\"msg\" name=\"msg\" rows=\"4\" cols=\"30\" placeholder=\"Write here\"></textarea>",
+              "explain": "A 4-line, 30-character-wide box with a grey hint."
+            },
+            {
+              "code": "      <br>",
+              "explain": "Line break before the button."
+            },
+            {
+              "code": "      <button type=\"submit\">Send</button>",
+              "explain": "Submits the form."
+            },
+            {
+              "code": "    </fieldset>",
+              "explain": "Closes the fieldset box."
+            },
+            {
+              "code": "  </form>",
+              "explain": "Closes the form."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows a box captioned \"Feedback Form\" with a drop-down already set to \"B.Sc CS\", a large comment box and a Send button. A <textarea> always needs its closing tag, even when empty.",
+          "mcq": [
+            {
+              "q": "In the example, which option is chosen when the page loads?",
+              "options": [
+                "B.Sc CS",
+                "BCA",
+                "B.Tech",
+                "None"
+              ],
+              "answer": 0,
+              "why": "The selected attribute is on the B.Sc CS option."
+            },
+            {
+              "q": "The user picks \"B.Tech\". What value is sent for course?",
+              "options": [
+                "btech",
+                "B.Tech",
+                "course",
+                "3"
+              ],
+              "answer": 0,
+              "why": "The value attribute (btech) is sent, not the visible text."
+            },
+            {
+              "q": "Which element gives a caption to a <fieldset>?",
+              "options": [
+                "<caption>",
+                "<label>",
+                "<title>",
+                "<legend>"
+              ],
+              "answer": 3,
+              "why": "<legend> is the caption of a fieldset; <caption> belongs to tables."
+            }
+          ]
+        },
+        {
+          "id": "html-form-validation",
+          "title": "Form Validation",
+          "intro": "HTML can check form data before it is sent: empty boxes, numbers out of range, or text in the wrong pattern. This catches simple mistakes without any JavaScript.",
+          "points": [
+            "required means the field cannot be left empty.",
+            "minlength and maxlength limit text length.",
+            "min and max limit number and date values.",
+            "pattern takes a regular expression that the whole value must match.",
+            "If a check fails, the browser blocks the submit and shows a message.",
+            "Always check again on the server, because browser checks can be bypassed."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Exam Form</title>\n</head>\n<body>\n  <h2>Exam Form</h2>\n  <form action=\"/apply\" method=\"post\">\n    <label for=\"name\">Name:</label>\n    <input type=\"text\" id=\"name\" name=\"name\" required minlength=\"3\">\n    <br>\n    <label for=\"mob\">Mobile:</label>\n    <input type=\"tel\" id=\"mob\" name=\"mob\" required pattern=\"[0-9]{10}\" title=\"10 digits\">\n    <br>\n    <label for=\"marks\">12th marks (%):</label>\n    <input type=\"number\" id=\"marks\" name=\"marks\" min=\"0\" max=\"100\" required>\n    <br>\n    <button type=\"submit\">Apply</button>\n  </form>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Exam Form</title>",
+              "explain": "Sets the text \"Exam Form\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h2>Exam Form</h2>",
+              "explain": "A heading for the form."
+            },
+            {
+              "code": "  <form action=\"/apply\" method=\"post\">",
+              "explain": "Starts a form that posts to /apply."
+            },
+            {
+              "code": "    <label for=\"name\">Name:</label>",
+              "explain": "Label for the name box."
+            },
+            {
+              "code": "    <input type=\"text\" id=\"name\" name=\"name\" required minlength=\"3\">",
+              "explain": "The name is required and must be at least 3 characters."
+            },
+            {
+              "code": "    <br>",
+              "explain": "Line break."
+            },
+            {
+              "code": "    <label for=\"mob\">Mobile:</label>",
+              "explain": "Label for the mobile number."
+            },
+            {
+              "code": "    <input type=\"tel\" id=\"mob\" name=\"mob\" required pattern=\"[0-9]{10}\" title=\"10 digits\">",
+              "explain": "Required, and must be exactly 10 digits. title is shown as a hint in the error message."
+            },
+            {
+              "code": "    <br>",
+              "explain": "Line break."
+            },
+            {
+              "code": "    <label for=\"marks\">12th marks (%):</label>",
+              "explain": "Label for the marks box."
+            },
+            {
+              "code": "    <input type=\"number\" id=\"marks\" name=\"marks\" min=\"0\" max=\"100\" required>",
+              "explain": "A required number from 0 to 100."
+            },
+            {
+              "code": "    <br>",
+              "explain": "Line break."
+            },
+            {
+              "code": "    <button type=\"submit\">Apply</button>",
+              "explain": "Submitting triggers all the checks above."
+            },
+            {
+              "code": "  </form>",
+              "explain": "Closes the form."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "User clicks Apply"
+            },
+            {
+              "kind": "step",
+              "text": "Browser checks every field in order"
+            },
+            {
+              "kind": "decision",
+              "text": "Are all required fields filled?",
+              "yes": "check the values",
+              "no": "show message, stop"
+            },
+            {
+              "kind": "decision",
+              "text": "Do values meet min, max, pattern?",
+              "yes": "send the form",
+              "no": "show message, stop"
+            },
+            {
+              "kind": "output",
+              "text": "Form data is posted to /apply"
+            },
+            {
+              "kind": "end",
+              "text": "Done"
+            }
+          ],
+          "tip": "The page shows three labelled boxes and an Apply button. Clicking Apply with an empty or wrong field shows a small browser message next to that field. Adding novalidate to <form> turns these checks off.",
+          "mcq": [
+            {
+              "q": "Marks has min=\"0\" max=\"100\". A user types 105 and clicks Apply. What happens?",
+              "options": [
+                "The form is sent with 105",
+                "The browser blocks the submit and shows a message",
+                "105 is changed to 100 automatically",
+                "The page reloads blank"
+              ],
+              "answer": 1,
+              "why": "105 is above max, so the browser stops the submit and explains why."
+            },
+            {
+              "q": "Which value matches pattern=\"[0-9]{10}\"?",
+              "options": [
+                "98765 43210",
+                "987654321",
+                "9876543210",
+                "98765432101"
+              ],
+              "answer": 2,
+              "why": "The pattern needs exactly ten digits and nothing else; the others have a space, 9 digits or 11 digits."
+            },
+            {
+              "q": "Why should the server check the data again?",
+              "options": [
+                "Browser checks are too slow",
+                "HTML requires it",
+                "It does not need to",
+                "Users can bypass browser checks, for example by editing the page"
+              ],
+              "answer": 3,
+              "why": "Browser validation helps users, but anyone can turn it off, so the server must not trust it."
+            }
+          ]
+        },
+        {
+          "id": "html-advanced-tables",
+          "title": "Advanced Tables",
+          "intro": "Real tables need a caption, separate header, body and footer parts, and cells that stretch across columns or rows. These features make tables clearer and easier for screen readers.",
+          "points": [
+            "<caption> gives the table a title; it goes right after <table>.",
+            "<thead>, <tbody> and <tfoot> group the header, body and footer rows.",
+            "colspan=\"2\" makes a cell stretch across two columns.",
+            "rowspan=\"2\" makes a cell stretch down two rows.",
+            "A row with a spanning cell needs fewer cells of its own."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Fee Table</title>\n</head>\n<body>\n  <table border=\"1\">\n    <caption>Semester Fee (Rs)</caption>\n    <thead>\n      <tr><th>Item</th><th>Sem 1</th><th>Sem 2</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Tuition</td><td>20000</td><td>20000</td></tr>\n      <tr><td>Lab</td><td colspan=\"2\">5000 (one time)</td></tr>\n      <tr><td>Exam</td><td>1500</td><td>1500</td></tr>\n    </tbody>\n    <tfoot>\n      <tr><td>Total</td><td colspan=\"2\">48000</td></tr>\n    </tfoot>\n  </table>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Fee Table</title>",
+              "explain": "Sets the text \"Fee Table\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <table border=\"1\">",
+              "explain": "Starts a table with simple borders."
+            },
+            {
+              "code": "    <caption>Semester Fee (Rs)</caption>",
+              "explain": "The table title, shown above the table."
+            },
+            {
+              "code": "    <thead>",
+              "explain": "Starts the header group."
+            },
+            {
+              "code": "      <tr><th>Item</th><th>Sem 1</th><th>Sem 2</th></tr>",
+              "explain": "The header row: three columns."
+            },
+            {
+              "code": "    </thead>",
+              "explain": "Closes the header group."
+            },
+            {
+              "code": "    <tbody>",
+              "explain": "Starts the body group with the data rows."
+            },
+            {
+              "code": "      <tr><td>Tuition</td><td>20000</td><td>20000</td></tr>",
+              "explain": "A normal row with three cells."
+            },
+            {
+              "code": "      <tr><td>Lab</td><td colspan=\"2\">5000 (one time)</td></tr>",
+              "explain": "The second cell spans both semester columns, so the row needs only two cells."
+            },
+            {
+              "code": "      <tr><td>Exam</td><td>1500</td><td>1500</td></tr>",
+              "explain": "Another normal row."
+            },
+            {
+              "code": "    </tbody>",
+              "explain": "Closes the body group."
+            },
+            {
+              "code": "    <tfoot>",
+              "explain": "Starts the footer group."
+            },
+            {
+              "code": "      <tr><td>Total</td><td colspan=\"2\">48000</td></tr>",
+              "explain": "The total (20000 + 20000 + 5000 + 1500 + 1500) spans both semester columns."
+            },
+            {
+              "code": "    </tfoot>",
+              "explain": "Closes the footer group."
+            },
+            {
+              "code": "  </table>",
+              "explain": "Closes the table."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows \"Semester Fee (Rs)\" above a bordered table, with the Lab and Total amounts each stretched across the two semester columns. Count columns carefully: every row must add up to the same width.",
+          "mcq": [
+            {
+              "q": "The table has 3 columns. How many columns does the 5000 cell cover?\n<tr><td>Lab</td><td colspan=\"2\">5000</td></tr>",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "None"
+              ],
+              "answer": 1,
+              "why": "colspan=\"2\" stretches the cell across two columns."
+            },
+            {
+              "q": "A cell has rowspan=\"3\". What does it cover?",
+              "options": [
+                "The same column in this row and the next 2 rows",
+                "3 columns in this row",
+                "The whole table",
+                "Only the caption"
+              ],
+              "answer": 0,
+              "why": "rowspan stretches a cell downwards across rows."
+            },
+            {
+              "q": "Where should <caption> be placed?",
+              "options": [
+                "Inside <tfoot>",
+                "After </table>",
+                "Right after the <table> start tag",
+                "Inside each <tr>"
+              ],
+              "answer": 2,
+              "why": "The caption must be the first child of the table."
+            }
+          ]
+        },
+        {
+          "id": "html-media",
+          "title": "Audio, Video and Figure",
+          "intro": "HTML can play sound and video without any plugin, and <figure> ties a picture to its caption. This is how lecture videos and labelled diagrams are added to a page.",
+          "points": [
+            "<video> and <audio> play media; controls shows play, pause and volume.",
+            "<source> lists files; the browser uses the first one it can play.",
+            "Text inside <video> or <audio> shows only if the browser cannot play media.",
+            "Browsers usually block autoplay with sound; add muted if you need autoplay.",
+            "<figure> wraps an image and <figcaption> gives it a caption."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Lectures</title>\n</head>\n<body>\n  <h2>Lecture Library</h2>\n  <figure>\n    <img src=\"circuit.png\" alt=\"Simple circuit with a battery and a bulb\" width=\"250\">\n    <figcaption>Fig 1: A simple circuit</figcaption>\n  </figure>\n  <video width=\"320\" height=\"180\" controls>\n    <source src=\"lecture1.mp4\" type=\"video/mp4\">\n    Your browser does not support video.\n  </video>\n  <audio controls>\n    <source src=\"poem.mp3\" type=\"audio/mpeg\">\n    Your browser does not support audio.\n  </audio>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Lectures</title>",
+              "explain": "Sets the text \"Lectures\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h2>Lecture Library</h2>",
+              "explain": "A heading for the page."
+            },
+            {
+              "code": "  <figure>",
+              "explain": "Starts a figure: an image with its caption."
+            },
+            {
+              "code": "    <img src=\"circuit.png\" alt=\"Simple circuit with a battery and a bulb\" width=\"250\">",
+              "explain": "The diagram, 250 pixels wide, with alt text."
+            },
+            {
+              "code": "    <figcaption>Fig 1: A simple circuit</figcaption>",
+              "explain": "The caption shown below the image."
+            },
+            {
+              "code": "  </figure>",
+              "explain": "Closes the figure."
+            },
+            {
+              "code": "  <video width=\"320\" height=\"180\" controls>",
+              "explain": "A 320 by 180 video player with play and pause controls."
+            },
+            {
+              "code": "    <source src=\"lecture1.mp4\" type=\"video/mp4\">",
+              "explain": "The video file and its format."
+            },
+            {
+              "code": "    Your browser does not support video.",
+              "explain": "Fallback text, shown only by very old browsers."
+            },
+            {
+              "code": "  </video>",
+              "explain": "Closes the video player."
+            },
+            {
+              "code": "  <audio controls>",
+              "explain": "An audio player with controls."
+            },
+            {
+              "code": "    <source src=\"poem.mp3\" type=\"audio/mpeg\">",
+              "explain": "The MP3 file to play."
+            },
+            {
+              "code": "    Your browser does not support audio.",
+              "explain": "Fallback text for the audio player."
+            },
+            {
+              "code": "  </audio>",
+              "explain": "Closes the audio player."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows the diagram with \"Fig 1: A simple circuit\" below it, a video player and a slim audio player. The files are local, so this works offline; if a file is missing, the player stays empty.",
+          "mcq": [
+            {
+              "q": "Which attribute shows the play and pause buttons?",
+              "options": [
+                "controls",
+                "play",
+                "buttons",
+                "autoplay"
+              ],
+              "answer": 0,
+              "why": "controls tells the browser to show its built-in player controls."
+            },
+            {
+              "q": "A <video> lists an MP4 <source> first and a WebM <source> second, and the browser can play both. Which plays?",
+              "options": [
+                "The WebM file",
+                "Both at the same time",
+                "Neither",
+                "The MP4 file, because it is the first playable one"
+              ],
+              "answer": 3,
+              "why": "The browser takes the first <source> it can play and ignores the rest."
+            },
+            {
+              "q": "Which element gives a caption to an image inside <figure>?",
+              "options": [
+                "<caption>",
+                "<legend>",
+                "<figcaption>",
+                "<label>"
+              ],
+              "answer": 2,
+              "why": "<figcaption> is the caption element for <figure>."
+            }
+          ]
+        },
+        {
+          "id": "html-head-meta",
+          "title": "The Head and Meta Tags",
+          "intro": "The <head> holds information about the page that is not shown in the page itself: the character set, the title, how it fits on phones, and links to CSS files.",
+          "points": [
+            "Nothing in <head> appears in the page body.",
+            "<meta charset=\"UTF-8\"> lets every language and symbol show correctly.",
+            "The viewport meta makes the page fit phone screens.",
+            "The description meta is often shown by search engines.",
+            "<link rel=\"stylesheet\"> connects an external CSS file."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Timetable for BCA first year\">\n  <meta name=\"author\" content=\"Kavya Iyer\">\n  <title>BCA Timetable</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n  <link rel=\"icon\" href=\"favicon.png\">\n</head>\n<body>\n  <h1>BCA Timetable</h1>\n  <p>Monday: Programming in C, 9 AM</p>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets the character encoding to UTF-8."
+            },
+            {
+              "code": "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+              "explain": "Makes the page as wide as the phone screen, at normal zoom."
+            },
+            {
+              "code": "  <meta name=\"description\" content=\"Timetable for BCA first year\">",
+              "explain": "A short summary of the page for search engines."
+            },
+            {
+              "code": "  <meta name=\"author\" content=\"Kavya Iyer\">",
+              "explain": "Records who wrote the page."
+            },
+            {
+              "code": "  <title>BCA Timetable</title>",
+              "explain": "The text on the browser tab and in bookmarks."
+            },
+            {
+              "code": "  <link rel=\"stylesheet\" href=\"style.css\">",
+              "explain": "Loads the external style sheet style.css."
+            },
+            {
+              "code": "  <link rel=\"icon\" href=\"favicon.png\">",
+              "explain": "Sets the small icon shown on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h1>BCA Timetable</h1>",
+              "explain": "The visible main heading."
+            },
+            {
+              "code": "  <p>Monday: Programming in C, 9 AM</p>",
+              "explain": "The visible timetable line."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows only the heading and the Monday line; the tab shows \"BCA Timetable\". If style.css or favicon.png is missing, the page still works, just without those styles or the icon.",
+          "mcq": [
+            {
+              "q": "Which tag makes a page fit the width of a phone screen?",
+              "options": [
+                "<meta charset=\"UTF-8\">",
+                "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+                "<meta name=\"description\">",
+                "<meta name=\"author\">"
+              ],
+              "answer": 1,
+              "why": "The viewport meta tells mobile browsers to use the device width."
+            },
+            {
+              "q": "What does the page show?\n<head><meta name=\"description\" content=\"Fees\"></head>\n<body><p>Hi</p></body>",
+              "options": [
+                "Only \"Hi\"",
+                "\"Fees\" and \"Hi\"",
+                "Only \"Fees\"",
+                "Nothing"
+              ],
+              "answer": 0,
+              "why": "Meta tags in the head are not displayed; only body content is."
+            },
+            {
+              "q": "How do you connect an external CSS file?",
+              "options": [
+                "<style src=\"style.css\">",
+                "<css href=\"style.css\">",
+                "<script src=\"style.css\">",
+                "<link rel=\"stylesheet\" href=\"style.css\">"
+              ],
+              "answer": 3,
+              "why": "External style sheets are loaded with a <link rel=\"stylesheet\"> tag in the head."
+            }
+          ]
+        },
+        {
+          "id": "html-id-class",
+          "title": "id, class and data Attributes",
+          "intro": "id and class give elements names so CSS and JavaScript can find them. data-* attributes store extra information for scripts without changing how the page looks.",
+          "points": [
+            "An id must be unique: one element per id on a page.",
+            "A class can be shared by many elements.",
+            "One element can have several classes separated by spaces.",
+            "CSS selects them with #id and .class.",
+            "data-* attributes, like data-room, hold custom values for JavaScript."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Hostel</title>\n</head>\n<body>\n  <h2 id=\"top\">Hostel Rooms</h2>\n  <p class=\"room full\" data-room=\"101\">Room 101: Full</p>\n  <p class=\"room\" data-room=\"102\">Room 102: 2 beds free</p>\n  <p class=\"room full\" data-room=\"103\">Room 103: Full</p>\n  <p id=\"warden\">Warden: Mr. Sharma</p>\n  <a href=\"#top\">Back to top</a>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Hostel</title>",
+              "explain": "Sets the text \"Hostel\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h2 id=\"top\">Hostel Rooms</h2>",
+              "explain": "A heading with the unique id \"top\"."
+            },
+            {
+              "code": "  <p class=\"room full\" data-room=\"101\">Room 101: Full</p>",
+              "explain": "Has two classes, \"room\" and \"full\", and stores the room number in data-room."
+            },
+            {
+              "code": "  <p class=\"room\" data-room=\"102\">Room 102: 2 beds free</p>",
+              "explain": "Has only the \"room\" class."
+            },
+            {
+              "code": "  <p class=\"room full\" data-room=\"103\">Room 103: Full</p>",
+              "explain": "Again has both classes."
+            },
+            {
+              "code": "  <p id=\"warden\">Warden: Mr. Sharma</p>",
+              "explain": "A paragraph with its own unique id."
+            },
+            {
+              "code": "  <a href=\"#top\">Back to top</a>",
+              "explain": "Jumps back to the element with id=\"top\"."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows a heading, four plain lines and a link; ids, classes and data attributes do not change the look until CSS or JavaScript uses them. Giving two elements the same id is a common bug.",
+          "mcq": [
+            {
+              "q": "In the example, how many elements have the class \"full\"?",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 1,
+              "why": "Rooms 101 and 103 have class=\"room full\"; room 102 does not."
+            },
+            {
+              "q": "Which statement about id is true?",
+              "options": [
+                "Many elements can share one id",
+                "An element can have several ids",
+                "The value must be unique in the page",
+                "id is used only by CSS"
+              ],
+              "answer": 2,
+              "why": "An id identifies exactly one element, and both CSS and JavaScript use it."
+            },
+            {
+              "q": "Which is a valid custom data attribute?",
+              "options": [
+                "roll-data=\"12\"",
+                "custom:roll=\"12\"",
+                "data_roll=\"12\"",
+                "data-roll=\"12\""
+              ],
+              "answer": 3,
+              "why": "Custom data attributes must start with \"data-\"."
+            }
+          ]
+        },
+        {
+          "id": "html-script",
+          "title": "Adding JavaScript",
+          "intro": "The <script> element adds JavaScript, which makes a page respond to the user. Here a button reads the marks you type and shows Pass or Fail.",
+          "points": [
+            "<script> holds JavaScript code, or loads a file with src.",
+            "Put scripts at the end of <body>, or use defer, so the elements exist first.",
+            "document.getElementById finds an element by its id.",
+            "addEventListener runs a function when an event, like a click, happens.",
+            "textContent sets the text inside an element safely."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Result Checker</title>\n</head>\n<body>\n  <h2>Result Checker</h2>\n  <input type=\"number\" id=\"marks\" placeholder=\"Enter marks\">\n  <button id=\"check\">Check</button>\n  <p id=\"result\"></p>\n  <script>\n    const button = document.getElementById(\"check\");\n    button.addEventListener(\"click\", function () {\n      const marks = Number(document.getElementById(\"marks\").value);\n      const result = marks >= 40 ? \"Pass\" : \"Fail\";\n      document.getElementById(\"result\").textContent = result;\n    });\n  </script>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Result Checker</title>",
+              "explain": "Sets the text \"Result Checker\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <h2>Result Checker</h2>",
+              "explain": "A heading for the tool."
+            },
+            {
+              "code": "  <input type=\"number\" id=\"marks\" placeholder=\"Enter marks\">",
+              "explain": "A number box where the user types marks."
+            },
+            {
+              "code": "  <button id=\"check\">Check</button>",
+              "explain": "The button the user clicks."
+            },
+            {
+              "code": "  <p id=\"result\"></p>",
+              "explain": "An empty paragraph where the result will appear."
+            },
+            {
+              "code": "  <script>",
+              "explain": "Starts the JavaScript. It is at the end of body, so the elements above already exist."
+            },
+            {
+              "code": "    const button = document.getElementById(\"check\");",
+              "explain": "Finds the button by its id."
+            },
+            {
+              "code": "    button.addEventListener(\"click\", function () {",
+              "explain": "Runs the function below each time the button is clicked."
+            },
+            {
+              "code": "      const marks = Number(document.getElementById(\"marks\").value);",
+              "explain": "Reads the typed text and turns it into a number."
+            },
+            {
+              "code": "      const result = marks >= 40 ? \"Pass\" : \"Fail\";",
+              "explain": "Chooses \"Pass\" for 40 or more, otherwise \"Fail\"."
+            },
+            {
+              "code": "      document.getElementById(\"result\").textContent = result;",
+              "explain": "Puts the result text into the empty paragraph."
+            },
+            {
+              "code": "    });",
+              "explain": "Closes the click function and the addEventListener call."
+            },
+            {
+              "code": "  </script>",
+              "explain": "Ends the JavaScript."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Page loads"
+            },
+            {
+              "kind": "step",
+              "text": "Script attaches a click handler to the button"
+            },
+            {
+              "kind": "input",
+              "text": "User types marks and clicks Check"
+            },
+            {
+              "kind": "step",
+              "text": "Read the marks as a number"
+            },
+            {
+              "kind": "decision",
+              "text": "Are the marks 40 or more?",
+              "yes": "result is Pass",
+              "no": "result is Fail"
+            },
+            {
+              "kind": "output",
+              "text": "Show the result in the paragraph"
+            },
+            {
+              "kind": "end",
+              "text": "Wait for the next click"
+            }
+          ],
+          "tip": "The page shows a number box and a Check button. Typing 72 and clicking Check shows \"Pass\"; typing 35 shows \"Fail\". An empty box counts as 0, so it shows \"Fail\".",
+          "mcq": [
+            {
+              "q": "Why is the <script> placed at the end of <body> here?",
+              "options": [
+                "HTML requires it",
+                "So the button and boxes already exist when the script runs",
+                "It makes JavaScript run faster",
+                "It hides the code from users"
+              ],
+              "answer": 1,
+              "why": "A script at the top would run before the elements exist, so getElementById would return null."
+            },
+            {
+              "q": "The user types 40 and clicks Check. What does the paragraph show?",
+              "options": [
+                "Pass",
+                "Fail",
+                "40",
+                "Nothing"
+              ],
+              "answer": 0,
+              "why": "40 >= 40 is true, so the result is \"Pass\"."
+            },
+            {
+              "q": "How do you load an external JavaScript file?",
+              "options": [
+                "<script href=\"app.js\">",
+                "<link rel=\"script\" href=\"app.js\">",
+                "<js src=\"app.js\">",
+                "<script src=\"app.js\"></script>"
+              ],
+              "answer": 3,
+              "why": "The src attribute of <script> loads an external file."
+            }
+          ]
+        },
+        {
+          "id": "html-accessibility",
+          "title": "Accessibility Basics",
+          "intro": "Accessibility means everyone can use your page, including people who use screen readers or only a keyboard. Good HTML does most of this work for you.",
+          "points": [
+            "Set lang on <html> so screen readers use the right voice.",
+            "Give every meaningful image useful alt text.",
+            "Use alt=\"\" for purely decorative images so they are skipped.",
+            "Link every input to a <label>.",
+            "Use aria-label to name buttons that show only an icon.",
+            "Use real <button> and heading elements, not styled <div> tags."
+          ],
+          "example": {
+            "language": "html",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Library Search</title>\n</head>\n<body>\n  <main>\n    <h1>Library Search</h1>\n    <form role=\"search\">\n      <label for=\"book\">Book title</label>\n      <input type=\"text\" id=\"book\" name=\"book\">\n      <button type=\"submit\" aria-label=\"Search books\">&#128269;</button>\n    </form>\n    <img src=\"library.jpg\" alt=\"Students reading in the college library\">\n    <img src=\"divider.png\" alt=\"\">\n  </main>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser that this is a modern HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page. lang=\"en\" says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <title>Library Search</title>",
+              "explain": "Sets the text \"Library Search\" that appears on the browser tab."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body. Everything inside it appears on the page."
+            },
+            {
+              "code": "  <main>",
+              "explain": "Marks the main content so screen readers can jump to it."
+            },
+            {
+              "code": "    <h1>Library Search</h1>",
+              "explain": "A clear main heading."
+            },
+            {
+              "code": "    <form role=\"search\">",
+              "explain": "role=\"search\" tells assistive tools this form is a search box."
+            },
+            {
+              "code": "      <label for=\"book\">Book title</label>",
+              "explain": "A visible label linked to the input."
+            },
+            {
+              "code": "      <input type=\"text\" id=\"book\" name=\"book\">",
+              "explain": "The search box, named by its label."
+            },
+            {
+              "code": "      <button type=\"submit\" aria-label=\"Search books\">&#128269;</button>",
+              "explain": "The button shows only a magnifier icon; aria-label gives it the spoken name \"Search books\"."
+            },
+            {
+              "code": "    </form>",
+              "explain": "Closes the form."
+            },
+            {
+              "code": "    <img src=\"library.jpg\" alt=\"Students reading in the college library\">",
+              "explain": "A meaningful image with descriptive alt text."
+            },
+            {
+              "code": "    <img src=\"divider.png\" alt=\"\">",
+              "explain": "A decorative image; empty alt makes screen readers skip it."
+            },
+            {
+              "code": "  </main>",
+              "explain": "Closes the main content."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the html element and ends the document."
+            }
+          ],
+          "tip": "The page shows a heading, a labelled search box with a magnifier button and two images. Try using the page with only the Tab and Enter keys: everything important should be reachable.",
+          "mcq": [
+            {
+              "q": "What alt should a purely decorative divider image have?",
+              "options": [
+                "No alt attribute at all",
+                "alt=\"\" (empty)",
+                "alt=\"image\"",
+                "alt=\"divider.png\""
+              ],
+              "answer": 1,
+              "why": "An empty alt tells screen readers to skip the image; a missing alt makes some read the file name."
+            },
+            {
+              "q": "What does a screen reader announce for this?\n<button aria-label=\"Close\">X</button>",
+              "options": [
+                "\"X\"",
+                "Nothing",
+                "\"Close\", button",
+                "\"aria-label\""
+              ],
+              "answer": 2,
+              "why": "aria-label replaces the visible text as the button's accessible name."
+            },
+            {
+              "q": "Why add lang=\"en\" to the <html> tag?",
+              "options": [
+                "It tells browsers and screen readers the page language, so words are pronounced correctly",
+                "It changes the font",
+                "It translates the page automatically",
+                "CSS needs it to work"
+              ],
+              "answer": 0,
+              "why": "Screen readers choose the voice and pronunciation from the lang attribute."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What are semantic elements and why should we use them?",
+          "answer": "Semantic elements, such as <header>, <nav>, <main>, <article> and <footer>, describe the meaning of the content they hold. They help screen readers move around the page, help search engines understand it, and make code easier to read. A <div>, by contrast, says nothing about its content."
+        },
+        {
+          "q": "What is the difference between <section>, <article> and <div>?",
+          "answer": "<article> is self-contained content that would still make sense on its own, such as a blog post or news item. <section> groups related content under one theme, usually with a heading. <div> has no meaning at all and is used only for grouping or styling when no semantic element fits."
+        },
+        {
+          "q": "What does the viewport meta tag do?",
+          "answer": "The tag <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> tells mobile browsers to make the layout as wide as the device screen at normal zoom. Without it, phones show a zoomed-out desktop-width page. It is required for responsive design to work."
+        },
+        {
+          "q": "How does HTML5 form validation work, and is it enough?",
+          "answer": "Attributes such as required, min, max, minlength and pattern, together with input types like email, make the browser check values before submitting. If a check fails, the browser blocks the submit and shows a message. It is not enough on its own, because users can bypass it, so the server must always validate the data again."
+        },
+        {
+          "q": "What are data-* attributes?",
+          "answer": "They are custom attributes whose names start with \"data-\", such as data-room=\"101\". They store extra information on an element without affecting how it looks. JavaScript reads them through element.dataset, for example element.dataset.room."
+        },
+        {
+          "q": "Where should the <script> tag go, and what do async and defer do?",
+          "answer": "A plain script blocks the page from loading while it downloads and runs, so it is usually placed at the end of <body>. defer downloads the script in parallel and runs it after the HTML is parsed, in order. async also downloads in parallel but runs as soon as it arrives, in any order, so it suits independent scripts such as analytics."
+        },
+        {
+          "q": "What is web accessibility and how does HTML support it?",
+          "answer": "Accessibility means people with disabilities, such as screen-reader or keyboard-only users, can use the page. HTML supports it through alt text, <label> elements, semantic elements, the lang attribute and native controls like <button>. ARIA attributes such as aria-label fill the gaps where HTML alone is not enough."
+        },
+        {
+          "q": "What are colspan and rowspan?",
+          "answer": "colspan makes a table cell stretch across several columns, and rowspan makes it stretch down several rows. They are used for merged headings or totals. When a cell spans, the affected rows must contain fewer cells so the table stays rectangular."
+        },
+        {
+          "q": "How do you add a video in HTML5, and what is fallback content?",
+          "answer": "Use the <video> element with the controls attribute and one or more <source> children giving the file and its type. The browser plays the first source it supports. Any text placed inside <video> is fallback content, shown only by browsers that cannot play video at all."
+        },
+        {
+          "q": "What is the difference between radio buttons and checkboxes?",
+          "answer": "Radio buttons that share the same name form a group where only one option can be chosen, such as gender or course. Checkboxes are independent, so any number can be ticked, such as hobbies. Each sends its value only when it is selected."
+        }
+      ]
+    }
+  }
+}

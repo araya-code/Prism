@@ -12,7 +12,7 @@
   "app": {
     "windows": [{ "title": "Prism", "width": 1280, "height": 860, "minWidth": 760, "minHeight": 580, "dragDropEnabled": false }],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src ipc: http://ipc.localhost 'self'; font-src 'self' data:"
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: prismfile: http://prismfile.localhost; worker-src 'self' blob:; media-src 'self' blob: prismfile: http://prismfile.localhost; connect-src ipc: http://ipc.localhost 'self'; font-src 'self' data:"
     }
   },
   "bundle": {

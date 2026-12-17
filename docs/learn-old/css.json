@@ -1,0 +1,3764 @@
+{
+  "id": "css",
+  "title": "CSS",
+  "blurb": "Style pages with colour, text, spacing, layout, flexbox, grid, animation and responsive design.",
+  "levels": {
+    "basic": {
+      "title": "Basic",
+      "topics": [
+        {
+          "id": "css-intro",
+          "title": "CSS Introduction",
+          "intro": "CSS (Cascading Style Sheets) decides how HTML looks: colours, fonts, spacing and layout. HTML gives a page its structure, and CSS makes it pleasant to read.",
+          "points": [
+            "CSS stands for Cascading Style Sheets.",
+            "It controls colour, font, size, spacing and layout.",
+            "CSS can be added inline, in a <style> block, or in an external .css file.",
+            "A rule has a selector and a declaration block: selector { property: value; }.",
+            "Put a semicolon after each declaration. Only the last one before } may leave it out."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My First CSS</title>\n  <style>\n    body {\n      background-color: #f4f7fb;\n    }\n    h1 {\n      color: #1e3a8a;\n      font-size: 28px;\n    }\n    p {\n      color: #444444;\n    }\n  </style>\n</head>\n<body>\n  <h1>Prism College</h1>\n  <p>Admissions are open for the new batch.</p>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Tells the browser this is an HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Starts the page and says the content is in English."
+            },
+            {
+              "code": "<head>",
+              "explain": "Starts the head, which holds information about the page."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Declares UTF-8 as the document's encoding."
+            },
+            {
+              "code": "  <title>My First CSS</title>",
+              "explain": "Sets the text shown on the browser tab."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Starts the internal style block, where this page keeps its CSS."
+            },
+            {
+              "code": "    body {",
+              "explain": "Selects the whole body element, so the rule applies to the page background."
+            },
+            {
+              "code": "      background-color: #f4f7fb;",
+              "explain": "Fills the page background with a very light blue-grey colour."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the body rule."
+            },
+            {
+              "code": "    h1 {",
+              "explain": "Selects every h1 heading on the page."
+            },
+            {
+              "code": "      color: #1e3a8a;",
+              "explain": "Makes heading text dark blue."
+            },
+            {
+              "code": "      font-size: 28px;",
+              "explain": "Sets the heading size to 28 pixels."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the h1 rule."
+            },
+            {
+              "code": "    p {",
+              "explain": "Selects every paragraph."
+            },
+            {
+              "code": "      color: #444444;",
+              "explain": "Makes paragraph text dark grey, which is softer than pure black."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the p rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the visible body of the page."
+            },
+            {
+              "code": "  <h1>Prism College</h1>",
+              "explain": "Shows the main heading in blue at 28px."
+            },
+            {
+              "code": "  <p>Admissions are open for the new batch.</p>",
+              "explain": "Shows a paragraph in dark grey."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "tip": "A <style> block styles only its own page. An external .css file linked in the head can style every page of a site.",
+          "mcq": [
+            {
+              "q": "In the rule p { color: red; }, which part is the selector?",
+              "options": [
+                "p",
+                "color",
+                "red",
+                "{ }"
+              ],
+              "answer": 0,
+              "why": "The selector comes before the braces and names the element the rule styles."
+            },
+            {
+              "q": "Which of these is NOT a way to add CSS to a page?",
+              "options": [
+                "An inline style attribute",
+                "A <css> element in the head",
+                "An internal <style> block",
+                "An external .css file"
+              ],
+              "answer": 1,
+              "why": "There is no <css> element; CSS is added inline, in a <style> block or through an external file."
+            },
+            {
+              "q": "Reading code: h1 { color: green; } is the only rule that matches the heading. What colour is the heading?",
+              "options": [
+                "Blue",
+                "Black",
+                "Green",
+                "Red"
+              ],
+              "answer": 2,
+              "why": "The matching rule sets the heading colour to green, so green is what appears."
+            }
+          ]
+        },
+        {
+          "id": "css-selectors",
+          "title": "Selectors",
+          "intro": "Selectors choose which HTML elements a rule applies to. Element, class and id selectors cover most of the styling you will write.",
+          "points": [
+            "An element selector targets every tag of that name, like p.",
+            "A class selector starts with a dot, so .note matches elements with class=\"note\".",
+            "An id selector starts with #, and each id should be used only once on a page.",
+            "A group selector shares one rule, like h1, h2 { color: navy; }.",
+            "A descendant selector like .card p targets paragraphs inside a card."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Selectors</title>\n  <style>\n    p {\n      color: #333333;\n    }\n    .notice {\n      background-color: #fff4cc;\n      padding: 8px;\n    }\n    #main-title {\n      color: #b91c1c;\n    }\n  </style>\n</head>\n<body>\n  <h1 id=\"main-title\">Exam Notice</h1>\n  <p>Internal exams start on Monday.</p>\n  <p class=\"notice\">Bring your hall ticket.</p>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element with English as the language."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets the character encoding to UTF-8."
+            },
+            {
+              "code": "  <title>Selectors</title>",
+              "explain": "Sets the browser tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    p {",
+              "explain": "Selects every paragraph by its tag name."
+            },
+            {
+              "code": "      color: #333333;",
+              "explain": "Gives paragraphs a dark grey text colour."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the p rule."
+            },
+            {
+              "code": "    .notice {",
+              "explain": "Selects every element with class=\"notice\"."
+            },
+            {
+              "code": "      background-color: #fff4cc;",
+              "explain": "Gives those elements a pale yellow background."
+            },
+            {
+              "code": "      padding: 8px;",
+              "explain": "Adds 8 pixels of space inside the notice box."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the notice rule."
+            },
+            {
+              "code": "    #main-title {",
+              "explain": "Selects the one element with id=\"main-title\"."
+            },
+            {
+              "code": "      color: #b91c1c;",
+              "explain": "Makes that heading dark red."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the id rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <h1 id=\"main-title\">Exam Notice</h1>",
+              "explain": "Shows the heading. Its id makes the #main-title rule apply."
+            },
+            {
+              "code": "  <p>Internal exams start on Monday.</p>",
+              "explain": "A plain paragraph, styled only by the p rule."
+            },
+            {
+              "code": "  <p class=\"notice\">Bring your hall ticket.</p>",
+              "explain": "This paragraph has class=\"notice\", so it gets the yellow background."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "tip": "Use a class when several elements share a style and an id only when one element needs a unique name. Classes keep your CSS reusable.",
+          "mcq": [
+            {
+              "q": "Which selector matches an element with class=\"card\"?",
+              "options": [
+                "#card",
+                ".card p",
+                "card",
+                ".card"
+              ],
+              "answer": 3,
+              "why": "A class selector begins with a dot, so .card matches elements that use class=\"card\"."
+            },
+            {
+              "q": "Which selector should be used only once on a page?",
+              "options": [
+                "#roll-number",
+                ".roll-number",
+                "p",
+                "li"
+              ],
+              "answer": 0,
+              "why": "An id must be unique, so a selector like #roll-number should match a single element."
+            },
+            {
+              "q": "Reading code: p { color: gray; } and .note { color: maroon; } both match <p class=\"note\">. What colour is the text?",
+              "options": [
+                "Gray",
+                "Maroon",
+                "Black",
+                "Blue"
+              ],
+              "answer": 1,
+              "why": "A class selector is more specific than an element selector, so maroon wins."
+            }
+          ]
+        },
+        {
+          "id": "css-colors",
+          "title": "Colours and Backgrounds",
+          "intro": "CSS colours can be written as names, hex codes or rgb values. Colour makes text readable and background colour separates parts of a page.",
+          "points": [
+            "color sets the text colour; background-color sets the area behind it.",
+            "Hex codes like #1e40af give red, green and blue as two digits each.",
+            "rgb(30, 64, 175) is the same colour written in decimal.",
+            "rgba adds transparency as a value from 0 to 1.",
+            "Keep strong contrast between text and background so the text stays readable."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Colours</title>\n  <style>\n    body {\n      background-color: #f8fafc;\n    }\n    h1 {\n      color: #0f766e;\n    }\n    .fee {\n      color: rgb(185, 28, 28);\n    }\n    .note {\n      background-color: rgba(15, 118, 110, 0.15);\n      padding: 6px;\n    }\n  </style>\n</head>\n<body>\n  <h1>Fee Details</h1>\n  <p class=\"fee\">Late fee: Rs. 500</p>\n  <p class=\"note\">Pay before 10 June to avoid the fine.</p>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Colours</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    body {",
+              "explain": "Selects the body element."
+            },
+            {
+              "code": "      background-color: #f8fafc;",
+              "explain": "Paints the page background almost white."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the body rule."
+            },
+            {
+              "code": "    h1 {",
+              "explain": "Selects the h1 heading."
+            },
+            {
+              "code": "      color: #0f766e;",
+              "explain": "Gives it a dark teal colour written as a hex code."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the h1 rule."
+            },
+            {
+              "code": "    .fee {",
+              "explain": "Selects the paragraph with class=\"fee\"."
+            },
+            {
+              "code": "      color: rgb(185, 28, 28);",
+              "explain": "Gives it a dark red colour written with rgb()."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the fee rule."
+            },
+            {
+              "code": "    .note {",
+              "explain": "Selects the paragraph with class=\"note\"."
+            },
+            {
+              "code": "      background-color: rgba(15, 118, 110, 0.15);",
+              "explain": "Adds a pale teal background; 0.15 makes it mostly transparent."
+            },
+            {
+              "code": "      padding: 6px;",
+              "explain": "Adds 6 pixels of space inside the note."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the note rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <h1>Fee Details</h1>",
+              "explain": "Shows the heading in teal."
+            },
+            {
+              "code": "  <p class=\"fee\">Late fee: Rs. 500</p>",
+              "explain": "Shows the fee line in dark red."
+            },
+            {
+              "code": "  <p class=\"note\">Pay before 10 June to avoid the fine.</p>",
+              "explain": "Shows the note with a soft teal background."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "tip": "Light grey text on white looks fine on your laptop but can be unreadable on a projector. Check contrast before the demo.",
+          "mcq": [
+            {
+              "q": "Which property changes the colour of the text itself?",
+              "options": [
+                "background-color",
+                "border-color",
+                "color",
+                "fill"
+              ],
+              "answer": 2,
+              "why": "The color property sets the text colour, while background-color fills the area behind it."
+            },
+            {
+              "q": "What does the last value in rgba(0, 0, 0, 0.5) control?",
+              "options": [
+                "Red",
+                "Green",
+                "Blue",
+                "Transparency"
+              ],
+              "answer": 3,
+              "why": "The fourth value is the alpha value, where 0 is invisible and 1 is fully solid."
+            },
+            {
+              "q": "Reading code: body { background-color: #000000; color: #ffffff; } What does the page look like?",
+              "options": [
+                "White text on a black background",
+                "Black text on a white background",
+                "White text on a blue background",
+                "Black text on a black background"
+              ],
+              "answer": 0,
+              "why": "#000000 is black and #ffffff is white, so the page is black with white text."
+            }
+          ]
+        },
+        {
+          "id": "css-text-fonts",
+          "title": "Text and Fonts",
+          "intro": "Font properties change how text looks: its family, size, weight and alignment. Good text styling makes a page easy to read on any screen.",
+          "points": [
+            "font-family lists fonts in order of preference.",
+            "font-size sets the text size, in px or rem.",
+            "font-weight: bold or 700 makes text heavier.",
+            "text-align: left, center, right or justify.",
+            "line-height adds space between lines and improves readability."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Text</title>\n  <style>\n    body {\n      font-family: Arial, sans-serif;\n      line-height: 1.5;\n    }\n    h1 {\n      font-size: 26px;\n      text-align: center;\n    }\n    .venue {\n      font-weight: bold;\n      color: #7c2d12;\n    }\n    .small {\n      font-size: 13px;\n      color: #555555;\n    }\n  </style>\n</head>\n<body>\n  <h1>Cricket Match</h1>\n  <p class=\"venue\">Nehru Stadium, 4 PM</p>\n  <p class=\"small\">Gates open one hour early.</p>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Text</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    body {",
+              "explain": "Selects the body."
+            },
+            {
+              "code": "      font-family: Arial, sans-serif;",
+              "explain": "Uses Arial, and any clean sans-serif font if Arial is missing."
+            },
+            {
+              "code": "      line-height: 1.5;",
+              "explain": "Sets line height to 1.5 times the font size for comfortable reading."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the body rule."
+            },
+            {
+              "code": "    h1 {",
+              "explain": "Selects the h1 heading."
+            },
+            {
+              "code": "      font-size: 26px;",
+              "explain": "Sets the heading size to 26 pixels."
+            },
+            {
+              "code": "      text-align: center;",
+              "explain": "Centres the heading text."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the h1 rule."
+            },
+            {
+              "code": "    .venue {",
+              "explain": "Selects the element with class=\"venue\"."
+            },
+            {
+              "code": "      font-weight: bold;",
+              "explain": "Makes the venue line bold."
+            },
+            {
+              "code": "      color: #7c2d12;",
+              "explain": "Gives it a brown colour."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the venue rule."
+            },
+            {
+              "code": "    .small {",
+              "explain": "Selects the element with class=\"small\"."
+            },
+            {
+              "code": "      font-size: 13px;",
+              "explain": "Makes the text smaller at 13 pixels."
+            },
+            {
+              "code": "      color: #555555;",
+              "explain": "Gives it a medium grey colour."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the small rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <h1>Cricket Match</h1>",
+              "explain": "Shows the centred heading."
+            },
+            {
+              "code": "  <p class=\"venue\">Nehru Stadium, 4 PM</p>",
+              "explain": "Shows the bold brown venue line."
+            },
+            {
+              "code": "  <p class=\"small\">Gates open one hour early.</p>",
+              "explain": "Shows the small grey note."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "tip": "List a generic family last, like sans-serif or serif, so the browser still has a fallback font.",
+          "mcq": [
+            {
+              "q": "Which property makes text bold?",
+              "options": [
+                "font-style",
+                "font-weight",
+                "text-align",
+                "text-transform"
+              ],
+              "answer": 1,
+              "why": "font-weight controls how heavy the text is, and bold is the same as 700."
+            },
+            {
+              "q": "What does text-align: center do?",
+              "options": [
+                "Centres the box on the page",
+                "Adds space above the text",
+                "Centres the text inside its box",
+                "Makes the text italic"
+              ],
+              "answer": 2,
+              "why": "text-align moves the text inside the element, not the element itself."
+            },
+            {
+              "q": "Reading code: p { font-size: 20px; line-height: 2; } How much space does each line get?",
+              "options": [
+                "2 pixels",
+                "20 pixels",
+                "10 pixels",
+                "40 pixels"
+              ],
+              "answer": 3,
+              "why": "A unitless line-height multiplies the font size, so 2 times 20px is 40px."
+            }
+          ]
+        },
+        {
+          "id": "css-units",
+          "title": "Units and Sizes",
+          "intro": "CSS sizes are written with units. px is a fixed size, while % and rem depend on another size, such as the parent element or the root font.",
+          "points": [
+            "px is a fixed size, so it does not change with the parent or the root font size.",
+            "% depends on the property. For width, it is a share of the parent element's width.",
+            "em is relative to the current font size; rem is relative to the root font size.",
+            "vw and vh are percentages of the window width and height.",
+            "Use rem for text, so changing the root font size scales all of it."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Units</title>\n  <style>\n    html {\n      font-size: 16px;\n    }\n    .box {\n      width: 70%;\n      padding: 1rem;\n      background-color: #e0f2fe;\n    }\n    h1 {\n      font-size: 1.5rem;\n    }\n    p {\n      font-size: 0.95rem;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"box\">\n    <h1>Hostel Fees</h1>\n    <p>The box content takes 70% of the body width.</p>\n  </div>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Units</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    html {",
+              "explain": "Selects the root html element."
+            },
+            {
+              "code": "      font-size: 16px;",
+              "explain": "Sets the root font size to 16 pixels, which makes 1rem equal 16px."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the html rule."
+            },
+            {
+              "code": "    .box {",
+              "explain": "Selects the box."
+            },
+            {
+              "code": "      width: 70%;",
+              "explain": "Makes the box 70% as wide as its parent, the body."
+            },
+            {
+              "code": "      padding: 1rem;",
+              "explain": "Adds padding of 1rem, which is 16 pixels here."
+            },
+            {
+              "code": "      background-color: #e0f2fe;",
+              "explain": "Gives the box a light blue background."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the box rule."
+            },
+            {
+              "code": "    h1 {",
+              "explain": "Selects the h1 heading."
+            },
+            {
+              "code": "      font-size: 1.5rem;",
+              "explain": "Sets the heading to 1.5rem, which is 24 pixels."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the h1 rule."
+            },
+            {
+              "code": "    p {",
+              "explain": "Selects paragraphs."
+            },
+            {
+              "code": "      font-size: 0.95rem;",
+              "explain": "Sets the paragraph text to 0.95rem, which is 15.2 pixels."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the p rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <div class=\"box\">",
+              "explain": "Starts the styled box."
+            },
+            {
+              "code": "    <h1>Hostel Fees</h1>",
+              "explain": "Shows the heading at 24 pixels."
+            },
+            {
+              "code": "    <p>The box content takes 70% of the body width.</p>",
+              "explain": "Shows the paragraph. The box content is 70% of the body's content width, with padding added."
+            },
+            {
+              "code": "  </div>",
+              "explain": "Closes the box."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "tip": "Mixing px and rem without a plan makes sizes hard to predict. Pick rem for text and % for widths, then stay consistent.",
+          "mcq": [
+            {
+              "q": "Which unit is relative to the root font size?",
+              "options": [
+                "rem",
+                "px",
+                "pt",
+                "cm"
+              ],
+              "answer": 0,
+              "why": "rem means root em, so it is measured against the font size of the html element."
+            },
+            {
+              "q": "An element has width: 50%. Fifty percent of what?",
+              "options": [
+                "The screen height",
+                "The font size",
+                "The parent element width",
+                "The page margin"
+              ],
+              "answer": 2,
+              "why": "A percentage width is calculated from the width of the element container, not the screen."
+            },
+            {
+              "q": "Reading code: html { font-size: 20px; } h1 { font-size: 2rem; } How large is the h1 text?",
+              "options": [
+                "20px",
+                "40px",
+                "2px",
+                "22px"
+              ],
+              "answer": 1,
+              "why": "One rem equals the 20px root size, so 2rem is 40px."
+            }
+          ]
+        },
+        {
+          "id": "css-box-model",
+          "title": "The Box Model",
+          "intro": "Every element is a box made of content, padding, border and margin. Understanding this model is the key to spacing a page correctly.",
+          "points": [
+            "Content is the text or image inside the element.",
+            "padding is space inside the border.",
+            "border is the line drawn around the padding.",
+            "margin is space outside the border, between elements.",
+            "box-sizing: border-box makes width include padding and border."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Box Model</title>\n  <style>\n    .card {\n      width: 220px;\n      padding: 12px;\n      border: 2px solid #1d4ed8;\n      margin: 16px;\n      background-color: #eff6ff;\n    }\n    .tight {\n      margin: 0;\n      padding: 4px;\n      border: 1px dashed #64748b;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    <p class=\"tight\">Library card</p>\n  </div>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Box Model</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    .card {",
+              "explain": "Selects the outer card."
+            },
+            {
+              "code": "      width: 220px;",
+              "explain": "Makes the content area 220 pixels wide."
+            },
+            {
+              "code": "      padding: 12px;",
+              "explain": "Adds 12 pixels of padding inside the border."
+            },
+            {
+              "code": "      border: 2px solid #1d4ed8;",
+              "explain": "Draws a 2 pixel solid blue border."
+            },
+            {
+              "code": "      margin: 16px;",
+              "explain": "Leaves 16 pixels of margin outside the border."
+            },
+            {
+              "code": "      background-color: #eff6ff;",
+              "explain": "Fills the card with a very light blue."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the card rule."
+            },
+            {
+              "code": "    .tight {",
+              "explain": "Selects the inner paragraph."
+            },
+            {
+              "code": "      margin: 0;",
+              "explain": "Removes its margin so it sits flush inside the card."
+            },
+            {
+              "code": "      padding: 4px;",
+              "explain": "Adds 4 pixels of padding."
+            },
+            {
+              "code": "      border: 1px dashed #64748b;",
+              "explain": "Draws a thin dashed grey border."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the tight rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <div class=\"card\">",
+              "explain": "Starts the card box."
+            },
+            {
+              "code": "    <p class=\"tight\">Library card</p>",
+              "explain": "Shows the paragraph inside the card, with its own border and padding."
+            },
+            {
+              "code": "  </div>",
+              "explain": "Closes the card."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "tip": "With the default content-box sizing, width covers only the content. Add box-sizing: border-box so padding and border fit inside the width.",
+          "mcq": [
+            {
+              "q": "Which part of the box model is the space outside the border?",
+              "options": [
+                "Content",
+                "Padding",
+                "Border",
+                "Margin"
+              ],
+              "answer": 3,
+              "why": "Margin sits outside the border and pushes other elements away."
+            },
+            {
+              "q": "Which property adds space inside the border?",
+              "options": [
+                "margin",
+                "padding",
+                "border-spacing",
+                "gap"
+              ],
+              "answer": 1,
+              "why": "Padding is the inner space between the content and the border."
+            },
+            {
+              "q": "Reading code: .box { width: 100px; padding: 10px; border: 2px solid; } With the default box-sizing, how wide is the box in total?",
+              "options": [
+                "124px",
+                "100px",
+                "104px",
+                "120px"
+              ],
+              "answer": 0,
+              "why": "The default adds padding on both sides and border on both sides: 100 + 20 + 4 = 124px."
+            }
+          ]
+        },
+        {
+          "id": "css-borders-backgrounds",
+          "title": "Borders and Backgrounds",
+          "intro": "Borders draw lines around a box and backgrounds fill it. Rounded corners and coloured edges turn a plain box into a badge or a card.",
+          "points": [
+            "The border shorthand can set width, style and colour.",
+            "border-radius rounds the corners.",
+            "background-color fills the box; background-image places a picture behind the content.",
+            "border-left draws a line on one side only.",
+            "padding keeps the text away from the border."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Cards</title>\n  <style>\n    .badge {\n      display: inline-block;\n      padding: 4px 10px;\n      border: 1px solid #15803d;\n      border-radius: 12px;\n      background-color: #dcfce7;\n      color: #14532d;\n    }\n    .banner {\n      padding: 18px;\n      border-left: 6px solid #f59e0b;\n      background-color: #fffbeb;\n    }\n  </style>\n</head>\n<body>\n  <span class=\"badge\">Selected</span>\n  <div class=\"banner\">Results will be announced on Friday.</div>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Cards</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    .badge {",
+              "explain": "Selects the badge."
+            },
+            {
+              "code": "      display: inline-block;",
+              "explain": "Lets the badge sit in the text flow but still take padding and width."
+            },
+            {
+              "code": "      padding: 4px 10px;",
+              "explain": "Adds 4 pixels of vertical and 10 pixels of horizontal padding."
+            },
+            {
+              "code": "      border: 1px solid #15803d;",
+              "explain": "Draws a 1 pixel solid green border."
+            },
+            {
+              "code": "      border-radius: 12px;",
+              "explain": "Rounds the corners by 12 pixels to make a pill shape."
+            },
+            {
+              "code": "      background-color: #dcfce7;",
+              "explain": "Fills the badge with pale green."
+            },
+            {
+              "code": "      color: #14532d;",
+              "explain": "Sets the badge text to dark green."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the badge rule."
+            },
+            {
+              "code": "    .banner {",
+              "explain": "Selects the banner."
+            },
+            {
+              "code": "      padding: 18px;",
+              "explain": "Adds 18 pixels of padding on every side."
+            },
+            {
+              "code": "      border-left: 6px solid #f59e0b;",
+              "explain": "Draws only a thick amber line on the left edge."
+            },
+            {
+              "code": "      background-color: #fffbeb;",
+              "explain": "Fills the banner with a warm pale yellow."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the banner rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <span class=\"badge\">Selected</span>",
+              "explain": "Shows the green rounded badge."
+            },
+            {
+              "code": "  <div class=\"banner\">Results will be announced on Friday.</div>",
+              "explain": "Shows the banner with its amber left edge."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "tip": "With content-box sizing, a border adds to the declared width and height. If a layout suddenly overflows, check borders and padding before blaming the width.",
+          "mcq": [
+            {
+              "q": "Which property rounds the corners of a box?",
+              "options": [
+                "border-style",
+                "border-width",
+                "border-radius",
+                "box-shadow"
+              ],
+              "answer": 2,
+              "why": "border-radius sets the curve of each corner, and a large value makes a pill shape."
+            },
+            {
+              "q": "What is the order of values in the border shorthand?",
+              "options": [
+                "width style colour",
+                "colour width style",
+                "style colour width",
+                "width colour style"
+              ],
+              "answer": 0,
+              "why": "The usual order is border: 1px solid black, which is width, style, then colour."
+            },
+            {
+              "q": "Reading code: .tag { border: 2px dashed #333333; } What kind of border appears?",
+              "options": [
+                "A solid line",
+                "A dotted line",
+                "No border at all",
+                "A dashed line"
+              ],
+              "answer": 3,
+              "why": "The middle value is dashed, so the border is drawn as short dashes."
+            }
+          ]
+        },
+        {
+          "id": "css-links-lists",
+          "title": "Links and Lists",
+          "intro": "Links and lists have their own properties. You can change how a link looks in each state and choose the bullet style for a list.",
+          "points": [
+            "a:link is an unvisited link and a:visited is one already opened.",
+            "a:hover applies while the pointer is over the link.",
+            "text-decoration: none removes the underline.",
+            "list-style-type changes bullets: disc, circle, square or none.",
+            "list-style: none is used for navigation menus."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Links and Lists</title>\n  <style>\n    a {\n      color: #1d4ed8;\n      text-decoration: none;\n    }\n    a:hover {\n      text-decoration: underline;\n    }\n    ul {\n      list-style-type: square;\n    }\n  </style>\n</head>\n<body>\n  <p><a href=\"#\">Download the timetable</a></p>\n  <ul>\n    <li>Physics</li>\n    <li>Chemistry</li>\n  </ul>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Links and Lists</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    a {",
+              "explain": "Selects every link."
+            },
+            {
+              "code": "      color: #1d4ed8;",
+              "explain": "Makes link text blue."
+            },
+            {
+              "code": "      text-decoration: none;",
+              "explain": "Removes the default underline."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the link rule."
+            },
+            {
+              "code": "    a:hover {",
+              "explain": "Adds a rule that applies only while the pointer is over a link."
+            },
+            {
+              "code": "      text-decoration: underline;",
+              "explain": "Brings the underline back on hover, so the link still looks clickable."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the hover rule."
+            },
+            {
+              "code": "    ul {",
+              "explain": "Selects every unordered list."
+            },
+            {
+              "code": "      list-style-type: square;",
+              "explain": "Changes the bullets to squares."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the list rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <p><a href=\"#\">Download the timetable</a></p>",
+              "explain": "Shows a blue link without an underline."
+            },
+            {
+              "code": "  <ul>",
+              "explain": "Starts the list."
+            },
+            {
+              "code": "    <li>Physics</li>",
+              "explain": "First list item with a square bullet."
+            },
+            {
+              "code": "    <li>Chemistry</li>",
+              "explain": "Second list item with a square bullet."
+            },
+            {
+              "code": "  </ul>",
+              "explain": "Closes the list."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Page shows the link"
+            },
+            {
+              "kind": "step",
+              "text": "Link has no underline"
+            },
+            {
+              "kind": "decision",
+              "text": "Is the pointer over the link?",
+              "yes": "show the underline",
+              "no": "keep it plain"
+            },
+            {
+              "kind": "output",
+              "text": "The hover style is applied or removed"
+            },
+            {
+              "kind": "end",
+              "text": "The underline disappears when hover ends"
+            }
+          ],
+          "tip": "Removing the underline makes links harder to spot. Keep a colour change or a hover underline so people still know it is clickable.",
+          "mcq": [
+            {
+              "q": "Which pseudo-class styles a link while the mouse is over it?",
+              "options": [
+                ":visited",
+                ":hover",
+                ":active",
+                ":focus"
+              ],
+              "answer": 1,
+              "why": ":hover matches an element while the pointer is over it."
+            },
+            {
+              "q": "Which value removes the bullets from a list?",
+              "options": [
+                "list-style-type: square",
+                "list-style-type: circle",
+                "list-style-type: disc",
+                "list-style-type: none"
+              ],
+              "answer": 3,
+              "why": "none removes the marker, which is common for navigation menus."
+            },
+            {
+              "q": "Reading code: a { text-decoration: none; } How does the link appear?",
+              "options": [
+                "Underlined",
+                "Bold",
+                "Without an underline",
+                "In capital letters"
+              ],
+              "answer": 2,
+              "why": "text-decoration: none removes the underline that browsers add to links."
+            }
+          ]
+        },
+        {
+          "id": "css-tables",
+          "title": "Styling Tables",
+          "intro": "CSS makes tables neat: shared borders, padding inside cells and striped rows. A styled table is much easier to read than the browser default.",
+          "points": [
+            "border-collapse: collapse joins the cell borders into one line.",
+            "A border on th and td draws the cell lines.",
+            "padding keeps the text away from the cell edges.",
+            "tr:nth-child(even) colours alternate rows.",
+            "text-align changes the default alignment of header cells."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Marks Table</title>\n  <style>\n    table {\n      border-collapse: collapse;\n    }\n    th, td {\n      border: 1px solid #94a3b8;\n      padding: 6px 10px;\n      text-align: left;\n    }\n    tr:nth-child(even) {\n      background-color: #f1f5f9;\n    }\n  </style>\n</head>\n<body>\n  <table>\n    <tr><th>Subject</th><th>Marks</th></tr>\n    <tr><td>Maths</td><td>91</td></tr>\n    <tr><td>Physics</td><td>84</td></tr>\n  </table>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Marks Table</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    table {",
+              "explain": "Selects the table."
+            },
+            {
+              "code": "      border-collapse: collapse;",
+              "explain": "Joins neighbouring cell borders into single lines."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the table rule."
+            },
+            {
+              "code": "    th, td {",
+              "explain": "Selects both header cells and data cells."
+            },
+            {
+              "code": "      border: 1px solid #94a3b8;",
+              "explain": "Draws a thin grey border around every cell."
+            },
+            {
+              "code": "      padding: 6px 10px;",
+              "explain": "Adds 6 pixels of vertical and 10 pixels of horizontal padding."
+            },
+            {
+              "code": "      text-align: left;",
+              "explain": "Aligns the cell text to the left."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the cell rule."
+            },
+            {
+              "code": "    tr:nth-child(even) {",
+              "explain": "Selects every even row: the 2nd, the 4th and so on."
+            },
+            {
+              "code": "      background-color: #f1f5f9;",
+              "explain": "Gives those rows a light grey background so they are easy to follow."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the striping rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <table>",
+              "explain": "Starts the table."
+            },
+            {
+              "code": "    <tr><th>Subject</th><th>Marks</th></tr>",
+              "explain": "The header row with Subject and Marks."
+            },
+            {
+              "code": "    <tr><td>Maths</td><td>91</td></tr>",
+              "explain": "The first data row (the second tr overall), so tr:nth-child(even) gives it the striped background."
+            },
+            {
+              "code": "    <tr><td>Physics</td><td>84</td></tr>",
+              "explain": "The second data row (the third tr overall), so it keeps the plain background."
+            },
+            {
+              "code": "  </table>",
+              "explain": "Closes the table."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "tip": "Without border-collapse, every cell keeps its own border and you see double lines between cells.",
+          "mcq": [
+            {
+              "q": "Which property joins the cell borders into one line?",
+              "options": [
+                "border-collapse: collapse",
+                "border-spacing: 0",
+                "border: none",
+                "table-layout: fixed"
+              ],
+              "answer": 0,
+              "why": "border-collapse: collapse merges the borders of neighbouring cells."
+            },
+            {
+              "q": "Which property adds space inside a table cell?",
+              "options": [
+                "margin",
+                "padding",
+                "cell-spacing",
+                "gap"
+              ],
+              "answer": 1,
+              "why": "Cells are boxes, so padding is the property that adds inner space."
+            },
+            {
+              "q": "Reading code: tr:nth-child(even) { background: #eee; } Which rows are shaded?",
+              "options": [
+                "The first row",
+                "Every row",
+                "Odd rows",
+                "Even rows"
+              ],
+              "answer": 3,
+              "why": "nth-child(even) matches the second, fourth and later even rows."
+            }
+          ]
+        },
+        {
+          "id": "css-display",
+          "title": "The display Property",
+          "intro": "display decides how much space an element takes: as a block, inline, inline-block, or not at all. It is the first thing to check when elements will not sit side by side.",
+          "points": [
+            "Block elements start on a new line and normally take the full width available.",
+            "Inline elements such as span sit in the text flow, and width and height have no effect on them.",
+            "inline-block stays in the flow but accepts width and height.",
+            "display: none hides the element and removes its space.",
+            "visibility: hidden hides the element but keeps its space."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Display</title>\n  <style>\n    .tag {\n      display: inline-block;\n      width: 90px;\n      padding: 6px;\n      background-color: #ede9fe;\n      text-align: center;\n    }\n    .hidden {\n      display: none;\n    }\n  </style>\n</head>\n<body>\n  <p>Seats left:</p>\n  <span class=\"tag\">A1</span>\n  <span class=\"tag\">A2</span>\n  <span class=\"tag hidden\">A3</span>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Display</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    .tag {",
+              "explain": "Selects the seat tags."
+            },
+            {
+              "code": "      display: inline-block;",
+              "explain": "Makes each span sit in the flow like a small block, so width works."
+            },
+            {
+              "code": "      width: 90px;",
+              "explain": "Gives every tag a fixed width of 90 pixels."
+            },
+            {
+              "code": "      padding: 6px;",
+              "explain": "Adds 6 pixels of padding."
+            },
+            {
+              "code": "      background-color: #ede9fe;",
+              "explain": "Gives the tags a pale purple background."
+            },
+            {
+              "code": "      text-align: center;",
+              "explain": "Centres the text inside each tag."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the tag rule."
+            },
+            {
+              "code": "    .hidden {",
+              "explain": "Selects the tag that should be hidden."
+            },
+            {
+              "code": "      display: none;",
+              "explain": "Hides it and removes its box from the layout."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the hidden rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <p>Seats left:</p>",
+              "explain": "Shows a line of text before the seats."
+            },
+            {
+              "code": "  <span class=\"tag\">A1</span>",
+              "explain": "Shows seat A1 as a small box."
+            },
+            {
+              "code": "  <span class=\"tag\">A2</span>",
+              "explain": "Shows seat A2 next to it."
+            },
+            {
+              "code": "  <span class=\"tag hidden\">A3</span>",
+              "explain": "Seat A3 is not shown at all because of display: none."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "tip": "To hide an element but keep the gap it leaves, use visibility: hidden. To hide it and remove its space, use display: none.",
+          "mcq": [
+            {
+              "q": "Which display value lets an element stay in the text flow and still accept a width?",
+              "options": [
+                "block",
+                "inline",
+                "inline-block",
+                "none"
+              ],
+              "answer": 2,
+              "why": "inline-block keeps the element in the line but lets width and height apply."
+            },
+            {
+              "q": "What does display: none do?",
+              "options": [
+                "Hides the element but keeps its space",
+                "Makes the element transparent",
+                "Shows the element only on hover",
+                "Hides the element and removes its space"
+              ],
+              "answer": 3,
+              "why": "display: none takes the element out of the layout completely."
+            },
+            {
+              "q": "Reading code: span { display: block; } How does the span behave now?",
+              "options": [
+                "Like normal inline text",
+                "Like a div on its own line",
+                "It disappears",
+                "It becomes bold"
+              ],
+              "answer": 1,
+              "why": "display: block makes the span start on a new line and take the full width."
+            }
+          ]
+        },
+        {
+          "id": "css-position",
+          "title": "Positioning",
+          "intro": "position places an element exactly where you want: in the normal flow, shifted from it, or fixed on the screen. It is used for badges, headers and sticky bars.",
+          "points": [
+            "static is the default and ignores top, right, bottom and left.",
+            "relative moves the element from its normal place.",
+            "absolute positions the element against the nearest positioned ancestor.",
+            "fixed keeps the element in place while the page scrolls.",
+            "z-index decides which overlapping element is on top."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Position</title>\n  <style>\n    .card {\n      position: relative;\n      height: 90px;\n      background-color: #f1f5f9;\n    }\n    .stamp {\n      position: absolute;\n      top: 8px;\n      right: 8px;\n      padding: 4px 8px;\n      background-color: #dc2626;\n      color: #ffffff;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    <span class=\"stamp\">Paid</span>\n  </div>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Position</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    .card {",
+              "explain": "Selects the card."
+            },
+            {
+              "code": "      position: relative;",
+              "explain": "Makes the card a reference point for absolutely positioned children."
+            },
+            {
+              "code": "      height: 90px;",
+              "explain": "Gives the card a height of 90 pixels."
+            },
+            {
+              "code": "      background-color: #f1f5f9;",
+              "explain": "Fills the card with light grey."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the card rule."
+            },
+            {
+              "code": "    .stamp {",
+              "explain": "Selects the stamp."
+            },
+            {
+              "code": "      position: absolute;",
+              "explain": "Takes the stamp out of the flow and positions it against the card."
+            },
+            {
+              "code": "      top: 8px;",
+              "explain": "Places the stamp 8 pixels from the top of the card."
+            },
+            {
+              "code": "      right: 8px;",
+              "explain": "Places the stamp 8 pixels from the right edge."
+            },
+            {
+              "code": "      padding: 4px 8px;",
+              "explain": "Adds 4 pixels of vertical and 8 pixels of horizontal padding."
+            },
+            {
+              "code": "      background-color: #dc2626;",
+              "explain": "Fills the stamp with red."
+            },
+            {
+              "code": "      color: #ffffff;",
+              "explain": "Makes the stamp text white."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the stamp rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <div class=\"card\">",
+              "explain": "Starts the card, which is the positioned parent."
+            },
+            {
+              "code": "    <span class=\"stamp\">Paid</span>",
+              "explain": "The stamp sits at the top right corner of the card."
+            },
+            {
+              "code": "  </div>",
+              "explain": "Closes the card."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "tip": "absolute looks for the nearest ancestor with a position other than static. If there is none, it positions against the page.",
+          "mcq": [
+            {
+              "q": "Which position value keeps an element fixed on the screen while the page scrolls?",
+              "options": [
+                "static",
+                "fixed",
+                "relative",
+                "absolute"
+              ],
+              "answer": 1,
+              "why": "fixed positions the element against the browser window, so it does not move on scroll."
+            },
+            {
+              "q": "Which position value is the default for every element?",
+              "options": [
+                "static",
+                "relative",
+                "absolute",
+                "sticky"
+              ],
+              "answer": 0,
+              "why": "Every element starts as static until a rule changes its position."
+            },
+            {
+              "q": "Reading code: .card { position: relative; } .stamp { position: absolute; top: 0; right: 0; } Where does the stamp sit?",
+              "options": [
+                "At the top right of the page",
+                "At the bottom right of the page",
+                "At the top right of the card",
+                "In the normal text flow"
+              ],
+              "answer": 2,
+              "why": "The relative card becomes the reference, so the stamp goes to the card top right corner."
+            }
+          ]
+        },
+        {
+          "id": "css-pseudo-classes",
+          "title": "Pseudo-classes",
+          "intro": "A pseudo-class styles an element in a special state, such as when the mouse is over it or when it is the first item in a list. They add interactivity without any JavaScript.",
+          "points": [
+            ":hover applies while the pointer is over the element.",
+            ":focus applies when an element has focus, for example after tabbing to it.",
+            ":first-child and :last-child match a position inside the parent.",
+            ":nth-child(2) matches the second child and :nth-child(even) matches even ones.",
+            "A pseudo-class uses one colon; a pseudo-element uses two."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Pseudo-classes</title>\n  <style>\n    li {\n      padding: 4px;\n    }\n    li:first-child {\n      font-weight: bold;\n    }\n    li:hover {\n      background-color: #fef08a;\n    }\n    input:focus {\n      border: 2px solid #2563eb;\n    }\n  </style>\n</head>\n<body>\n  <ul>\n    <li>Fee receipt</li>\n    <li>Hall ticket</li>\n  </ul>\n  <input type=\"text\" placeholder=\"Roll number\">\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Pseudo-classes</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    li {",
+              "explain": "Selects every list item."
+            },
+            {
+              "code": "      padding: 4px;",
+              "explain": "Adds 4 pixels of padding so each item is easy to point at."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the list item rule."
+            },
+            {
+              "code": "    li:first-child {",
+              "explain": "Selects the first item in its parent list."
+            },
+            {
+              "code": "      font-weight: bold;",
+              "explain": "Makes that first item bold."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the first-child rule."
+            },
+            {
+              "code": "    li:hover {",
+              "explain": "Applies while the pointer is over a list item."
+            },
+            {
+              "code": "      background-color: #fef08a;",
+              "explain": "Gives the item a yellow background on hover."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the hover rule."
+            },
+            {
+              "code": "    input:focus {",
+              "explain": "Applies to the text box while it has focus."
+            },
+            {
+              "code": "      border: 2px solid #2563eb;",
+              "explain": "Draws a blue border around the focused field."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the focus rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <ul>",
+              "explain": "Starts the list."
+            },
+            {
+              "code": "    <li>Fee receipt</li>",
+              "explain": "First item, shown bold because of :first-child."
+            },
+            {
+              "code": "    <li>Hall ticket</li>",
+              "explain": "Second item, which turns yellow on hover."
+            },
+            {
+              "code": "  </ul>",
+              "explain": "Closes the list."
+            },
+            {
+              "code": "  <input type=\"text\" placeholder=\"Roll number\">",
+              "explain": "A text box whose border turns blue when it gets focus."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Page shows the list and the text box"
+            },
+            {
+              "kind": "step",
+              "text": "Browser tracks the pointer and focus"
+            },
+            {
+              "kind": "decision",
+              "text": "Is the pointer over a list item?",
+              "yes": "paint a yellow background",
+              "no": "keep the normal background"
+            },
+            {
+              "kind": "decision",
+              "text": "Is the text box focused?",
+              "yes": "draw a blue border",
+              "no": "keep the browser's normal border"
+            },
+            {
+              "kind": "output",
+              "text": "The state styles are applied"
+            },
+            {
+              "kind": "end",
+              "text": "Styles return to normal when the state ends"
+            }
+          ],
+          "tip": "Write the pseudo-class rule after the normal rule so it can override it, and keep :focus styles visible for keyboard users.",
+          "mcq": [
+            {
+              "q": "Which pseudo-class applies while an input has the keyboard cursor in it?",
+              "options": [
+                ":hover",
+                ":active",
+                ":checked",
+                ":focus"
+              ],
+              "answer": 3,
+              "why": ":focus matches the element that currently has keyboard or click focus."
+            },
+            {
+              "q": "Which selector matches the first item in a list?",
+              "options": [
+                "li:nth-child(2)",
+                "li:last-child",
+                "li:first-child",
+                "li:hover"
+              ],
+              "answer": 2,
+              "why": ":first-child matches an element that is the first child of its parent."
+            },
+            {
+              "q": "Reading code: li:nth-child(2) { color: red; } Which item turns red?",
+              "options": [
+                "The second list item",
+                "The first list item",
+                "Every list item",
+                "The last list item"
+              ],
+              "answer": 0,
+              "why": "nth-child(2) counts from one, so it matches the second child."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is CSS and why is it used?",
+          "answer": "CSS stands for Cascading Style Sheets and it controls how HTML content looks. HTML gives the page its structure, while CSS sets colours, fonts, spacing and layout. Keeping style in CSS means the same HTML can look completely different without being rewritten."
+        },
+        {
+          "q": "What are the three ways to add CSS to a page?",
+          "answer": "You can use an inline style attribute on an element, an internal style block inside the head, or an external .css file linked with a link tag. External files are best for real projects because one file can style many pages and the browser caches it. Inline styles are useful only for a quick test or a single override."
+        },
+        {
+          "q": "What is the difference between a class selector and an id selector?",
+          "answer": "A class selector starts with a dot and can be used on many elements, while an id selector starts with a hash and must be unique on the page. Classes are reusable, so they are used for shared styles like buttons and cards. Ids are better for a single element that needs a unique hook."
+        },
+        {
+          "q": "Explain the CSS box model.",
+          "answer": "Every element is a box with four layers: content, padding, border and margin. Padding is the space inside the border, and margin is the space outside it. By default width applies only to the content, so padding and borders make the box bigger unless box-sizing: border-box is set."
+        },
+        {
+          "q": "What is the difference between margin and padding?",
+          "answer": "Padding is the space between the content and the border, so it sits inside the element and takes the background colour. Margin is the space outside the border, so it pushes other elements away and stays transparent. Clicking on padding counts as clicking the element, while clicking on margin does not."
+        },
+        {
+          "q": "What is the difference between display: none and visibility: hidden?",
+          "answer": "display: none hides the element and removes its box from the layout. visibility: hidden hides the element but keeps its space, so the layout does not move. Use display: none when you want to remove its layout space, and visibility: hidden when you want to keep the gap."
+        },
+        {
+          "q": "Explain static, relative, absolute and fixed positioning.",
+          "answer": "static is the default and ignores the offset properties. relative moves the element from its normal position but keeps its space in the flow. absolute takes the element out of the flow and positions it against the nearest positioned ancestor, while fixed positions it against the browser window so it stays while scrolling."
+        },
+        {
+          "q": "What is the difference between block and inline elements?",
+          "answer": "A block element starts on a new line and normally takes the full available width, like a div or a paragraph. An inline element sits inside the text flow and ignores width and height, like a span or a link. inline-block is a middle choice: it stays in the flow but accepts width and height."
+        },
+        {
+          "q": "What is a pseudo-class? Give two examples.",
+          "answer": "A pseudo-class selects an element in a particular state or position, and it is written with a single colon. :hover applies while the pointer is over the element, and :focus applies when the element has keyboard or click focus. Others like :first-child and :nth-child(even) match by position inside the parent."
+        },
+        {
+          "q": "How does CSS decide which rule wins when two rules set the same property?",
+          "answer": "CSS compares specificity first: inline styles beat ids, ids beat classes and attributes, and those beat element selectors. If the specificity is equal, the rule that appears later in the stylesheet wins. The !important flag can override both, but it is better to fix the selectors instead."
+        }
+      ]
+    },
+    "medium": {
+      "title": "Medium",
+      "topics": [
+        {
+          "id": "css-flexbox",
+          "title": "Flexbox",
+          "intro": "Flexbox lays items in a row or a column and spaces them automatically. It is the easiest way to build toolbars, card rows and centred content.",
+          "points": [
+            "display: flex turns the container into a flex container.",
+            "flex-direction: row is the default; column stacks the items.",
+            "justify-content spaces items along the main axis.",
+            "align-items aligns items on the other axis.",
+            "gap adds space between items without margins.",
+            "flex: 1 makes an item share the free space."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Flexbox</title>\n  <style>\n    .bar {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      gap: 8px;\n      padding: 10px;\n      background-color: #0f172a;\n      color: #f8fafc;\n    }\n    .grow {\n      flex: 1;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"bar\">\n    <strong>Prism</strong>\n    <span class=\"grow\">Dashboard</span>\n    <span>Logout</span>\n  </div>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Flexbox</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    .bar {",
+              "explain": "Selects the top bar."
+            },
+            {
+              "code": "      display: flex;",
+              "explain": "Turns the bar into a flex container, so its children sit in a row."
+            },
+            {
+              "code": "      justify-content: space-between;",
+              "explain": "Pushes the first item to the start and the last item to the end."
+            },
+            {
+              "code": "      align-items: center;",
+              "explain": "Centres the items vertically on the bar."
+            },
+            {
+              "code": "      gap: 8px;",
+              "explain": "Adds 8 pixels of space between neighbouring items."
+            },
+            {
+              "code": "      padding: 10px;",
+              "explain": "Adds 10 pixels of padding inside the bar."
+            },
+            {
+              "code": "      background-color: #0f172a;",
+              "explain": "Gives the bar a very dark navy background."
+            },
+            {
+              "code": "      color: #f8fafc;",
+              "explain": "Makes the bar text almost white."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the bar rule."
+            },
+            {
+              "code": "    .grow {",
+              "explain": "Selects the middle item."
+            },
+            {
+              "code": "      flex: 1;",
+              "explain": "Lets it take all the free space, which keeps the other two items at the edges."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the grow rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <div class=\"bar\">",
+              "explain": "Starts the flex bar."
+            },
+            {
+              "code": "    <strong>Prism</strong>",
+              "explain": "Shows the brand name at the left."
+            },
+            {
+              "code": "    <span class=\"grow\">Dashboard</span>",
+              "explain": "Shows the page name in the middle, filling the free space."
+            },
+            {
+              "code": "    <span>Logout</span>",
+              "explain": "Shows Logout at the right."
+            },
+            {
+              "code": "  </div>",
+              "explain": "Closes the bar."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "tip": "A flex container only arranges its direct children. If a nested box ignores the layout, check whether the flex rule is on its parent.",
+          "mcq": [
+            {
+              "q": "Which property turns an element into a flex container?",
+              "options": [
+                "display: flex",
+                "position: flex",
+                "flex: 1",
+                "display: block"
+              ],
+              "answer": 0,
+              "why": "display: flex makes the element a flex container and its children flex items."
+            },
+            {
+              "q": "Which property decides how leftover space is shared between items along the main axis?",
+              "options": [
+                "align-items",
+                "justify-content",
+                "flex-wrap",
+                "gap"
+              ],
+              "answer": 1,
+              "why": "justify-content works along the main axis, which is horizontal in a row."
+            },
+            {
+              "q": "Reading code: .bar { display: flex; justify-content: space-between; } with three children. Where do they sit?",
+              "options": [
+                "All at the left",
+                "All in the centre",
+                "First at the start, last at the end, space between",
+                "Stacked in a column"
+              ],
+              "answer": 2,
+              "why": "space-between pushes the outer items to the edges and spreads the rest evenly."
+            }
+          ]
+        },
+        {
+          "id": "css-grid",
+          "title": "CSS Grid",
+          "intro": "CSS Grid places items in rows and columns at the same time. It suits page layouts, dashboards and photo galleries where items must line up.",
+          "points": [
+            "display: grid turns the container into a grid.",
+            "grid-template-columns defines the columns, for example repeat(3, 1fr).",
+            "1fr means one share of the free space.",
+            "gap sets the space between rows and columns.",
+            "grid-column: span 2 makes an item two columns wide."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Grid</title>\n  <style>\n    .grid {\n      display: grid;\n      grid-template-columns: repeat(3, 1fr);\n      gap: 8px;\n    }\n    .grid div {\n      padding: 10px;\n      background-color: #e0e7ff;\n    }\n    .wide {\n      grid-column: span 3;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"grid\">\n    <div>Mon</div>\n    <div>Tue</div>\n    <div>Wed</div>\n    <div class=\"wide\">Timetable</div>\n  </div>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Grid</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    .grid {",
+              "explain": "Selects the grid container."
+            },
+            {
+              "code": "      display: grid;",
+              "explain": "Turns the container into a grid."
+            },
+            {
+              "code": "      grid-template-columns: repeat(3, 1fr);",
+              "explain": "Creates three columns that share the width equally."
+            },
+            {
+              "code": "      gap: 8px;",
+              "explain": "Adds 8 pixels of space between cells."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the grid rule."
+            },
+            {
+              "code": "    .grid div {",
+              "explain": "Selects the day boxes inside the grid."
+            },
+            {
+              "code": "      padding: 10px;",
+              "explain": "Adds 10 pixels of padding inside each box."
+            },
+            {
+              "code": "      background-color: #e0e7ff;",
+              "explain": "Gives each box a pale indigo background."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the day box rule."
+            },
+            {
+              "code": "    .wide {",
+              "explain": "Selects the wide timetable box."
+            },
+            {
+              "code": "      grid-column: span 3;",
+              "explain": "Makes it stretch across all three columns."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the wide rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <div class=\"grid\">",
+              "explain": "Starts the grid."
+            },
+            {
+              "code": "    <div>Mon</div>",
+              "explain": "First cell in the first column."
+            },
+            {
+              "code": "    <div>Tue</div>",
+              "explain": "Second cell in the second column."
+            },
+            {
+              "code": "    <div>Wed</div>",
+              "explain": "Third cell in the third column."
+            },
+            {
+              "code": "    <div class=\"wide\">Timetable</div>",
+              "explain": "The wide box moves to the next row and spans the full width."
+            },
+            {
+              "code": "  </div>",
+              "explain": "Closes the grid."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "tip": "repeat(3, 1fr) is short for 1fr 1fr 1fr. Use minmax(180px, 1fr) when you want columns that never get too narrow.",
+          "mcq": [
+            {
+              "q": "What does 1fr mean in grid-template-columns?",
+              "options": [
+                "One fixed pixel",
+                "One row",
+                "One full page",
+                "One share of the free space"
+              ],
+              "answer": 3,
+              "why": "fr means fraction, so the free space is divided between the fr columns."
+            },
+            {
+              "q": "Which property sets the space between grid rows and columns?",
+              "options": [
+                "gap",
+                "margin",
+                "padding",
+                "grid-space"
+              ],
+              "answer": 0,
+              "why": "gap adds space between grid tracks without touching the outer edges."
+            },
+            {
+              "q": "Reading code: grid-template-columns: repeat(3, 1fr); How many columns are created?",
+              "options": [
+                "1",
+                "3",
+                "6",
+                "9"
+              ],
+              "answer": 1,
+              "why": "repeat(3, 1fr) repeats the 1fr column three times."
+            }
+          ]
+        },
+        {
+          "id": "css-media-queries",
+          "title": "Media Queries",
+          "intro": "Media queries apply different CSS for different screen sizes, so one page works on a phone and on a laptop.",
+          "points": [
+            "@media (max-width: 600px) opens a block that applies only on narrow screens.",
+            "max-width means up to this width; min-width means from this width up.",
+            "Put mobile rules after desktop rules so they can override them.",
+            "Use % and rem widths so content can shrink.",
+            "The viewport meta tag makes phones use their real screen width."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Responsive</title>\n  <style>\n    .row {\n      display: flex;\n    }\n    .card {\n      flex: 1;\n      padding: 12px;\n      background-color: #f1f5f9;\n    }\n    @media (max-width: 600px) {\n      .row {\n        flex-direction: column;\n      }\n    }\n  </style>\n</head>\n<body>\n  <div class=\"row\">\n    <div class=\"card\">Attendance</div>\n    <div class=\"card\">Fees</div>\n  </div>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+              "explain": "Tells phones to use their real screen width instead of zooming out."
+            },
+            {
+              "code": "  <title>Responsive</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    .row {",
+              "explain": "Selects the row of cards."
+            },
+            {
+              "code": "      display: flex;",
+              "explain": "Places the cards in a horizontal flex row by default."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the row rule."
+            },
+            {
+              "code": "    .card {",
+              "explain": "Selects each card."
+            },
+            {
+              "code": "      flex: 1;",
+              "explain": "Makes both cards share the available width equally."
+            },
+            {
+              "code": "      padding: 12px;",
+              "explain": "Adds 12 pixels of padding inside each card."
+            },
+            {
+              "code": "      background-color: #f1f5f9;",
+              "explain": "Gives each card a light grey background."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the card rule."
+            },
+            {
+              "code": "    @media (max-width: 600px) {",
+              "explain": "Starts a rule that applies only when the viewport (the visible page area) is 600 pixels wide or less."
+            },
+            {
+              "code": "      .row {",
+              "explain": "Selects the row again, but only inside this media query."
+            },
+            {
+              "code": "        flex-direction: column;",
+              "explain": "Stacks the cards in a column on small screens."
+            },
+            {
+              "code": "      }",
+              "explain": "Closes the row rule inside the media query."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the media query."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <div class=\"row\">",
+              "explain": "Starts the row."
+            },
+            {
+              "code": "    <div class=\"card\">Attendance</div>",
+              "explain": "First card, showing Attendance."
+            },
+            {
+              "code": "    <div class=\"card\">Fees</div>",
+              "explain": "Second card, showing Fees."
+            },
+            {
+              "code": "  </div>",
+              "explain": "Closes the row."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Browser loads the page"
+            },
+            {
+              "kind": "input",
+              "text": "Read the current viewport width"
+            },
+            {
+              "kind": "decision",
+              "text": "Is the width 600px or less?",
+              "yes": "apply the mobile rules",
+              "no": "keep the desktop rules"
+            },
+            {
+              "kind": "step",
+              "text": "Cards become a column on mobile"
+            },
+            {
+              "kind": "output",
+              "text": "Cards stack in a column at 600px or less and stay in a row otherwise"
+            },
+            {
+              "kind": "end",
+              "text": "The browser checks the query again when the viewport changes"
+            }
+          ],
+          "tip": "Write desktop styles first and put the mobile override after them, because rules later in the file win when specificity is equal.",
+          "mcq": [
+            {
+              "q": "Which rule applies CSS only on screens 600px wide or narrower?",
+              "options": [
+                "@media (min-width: 600px)",
+                "@media (width: 600px)",
+                "@media (max-width: 600px)",
+                "@media (max-height: 600px)"
+              ],
+              "answer": 2,
+              "why": "max-width matches widths up to and including the given value."
+            },
+            {
+              "q": "Why is the viewport meta tag needed on mobile?",
+              "options": [
+                "To load CSS faster",
+                "To centre the page",
+                "To stop scrolling",
+                "So phones use the real screen width"
+              ],
+              "answer": 3,
+              "why": "Without it, phones assume a wide desktop page and shrink everything."
+            },
+            {
+              "q": "Reading code: .row { display: flex; } @media (max-width: 600px) { .row { flex-direction: column; } } What happens on a 400px screen?",
+              "options": [
+                "The items stack in a column",
+                "The items stay in a row",
+                "The items disappear",
+                "The items become larger"
+              ],
+              "answer": 0,
+              "why": "400px is below the 600px limit, so the column rule applies."
+            }
+          ]
+        },
+        {
+          "id": "css-transitions",
+          "title": "Transitions",
+          "intro": "A transition animates a change, such as a colour or size, over a short time instead of jumping. Small transitions make a page feel smooth and finished.",
+          "points": [
+            "transition-property names what changes, like background-color or all.",
+            "transition-duration sets how long the change takes.",
+            "transition-timing-function shapes the speed: ease, linear or ease-in-out.",
+            "The short form is transition: background-color 0.3s ease.",
+            "A transition needs a start and an end state, usually from :hover."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Transition</title>\n  <style>\n    .btn {\n      padding: 8px 16px;\n      border: none;\n      background-color: #1d4ed8;\n      color: #ffffff;\n      transition: background-color 0.3s ease;\n    }\n    .btn:hover {\n      background-color: #1e40af;\n    }\n  </style>\n</head>\n<body>\n  <button class=\"btn\">Apply now</button>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Transition</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    .btn {",
+              "explain": "Selects the button."
+            },
+            {
+              "code": "      padding: 8px 16px;",
+              "explain": "Adds 8 pixels of vertical and 16 pixels of horizontal padding."
+            },
+            {
+              "code": "      border: none;",
+              "explain": "Removes the browser default button border."
+            },
+            {
+              "code": "      background-color: #1d4ed8;",
+              "explain": "Gives the button a blue background."
+            },
+            {
+              "code": "      color: #ffffff;",
+              "explain": "Makes the button text white."
+            },
+            {
+              "code": "      transition: background-color 0.3s ease;",
+              "explain": "Smoothly changes the background colour over 0.3 seconds."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the button rule."
+            },
+            {
+              "code": "    .btn:hover {",
+              "explain": "Adds a rule for the hover state."
+            },
+            {
+              "code": "      background-color: #1e40af;",
+              "explain": "Darkens the background to a deeper blue."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the hover rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <button class=\"btn\">Apply now</button>",
+              "explain": "Shows the button. Hovering it fades to the darker blue."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Button is shown in its normal colour"
+            },
+            {
+              "kind": "decision",
+              "text": "Is the pointer over the button?",
+              "yes": "start the colour change",
+              "no": "keep the normal colour"
+            },
+            {
+              "kind": "step",
+              "text": "Background moves to the darker blue"
+            },
+            {
+              "kind": "step",
+              "text": "A background change takes 0.3 seconds"
+            },
+            {
+              "kind": "output",
+              "text": "The button shows the darker blue while hovered"
+            },
+            {
+              "kind": "end",
+              "text": "Colour returns when the pointer leaves"
+            }
+          ],
+          "tip": "Do not transition everything with transition: all, because layout properties like height and width can make the page jitter.",
+          "mcq": [
+            {
+              "q": "Which property sets how long a transition takes?",
+              "options": [
+                "transition-property",
+                "transition-duration",
+                "transition-delay",
+                "animation-time"
+              ],
+              "answer": 1,
+              "why": "transition-duration holds the time value, such as 0.3s."
+            },
+            {
+              "q": "What does transition: background-color 0.3s ease do?",
+              "options": [
+                "Changes the colour instantly",
+                "Repeats the colour change forever",
+                "Smoothly changes the background colour over 0.3 seconds",
+                "Delays the colour change by 0.3 seconds"
+              ],
+              "answer": 2,
+              "why": "The shorthand names the property, the duration and the timing function."
+            },
+            {
+              "q": "Reading code: .btn { width: 100px; transition: width 1s; } .btn:hover { width: 200px; } What happens on hover?",
+              "options": [
+                "The width jumps to 200px at once",
+                "Nothing changes",
+                "The button hides",
+                "The width grows to 200px over 1 second"
+              ],
+              "answer": 3,
+              "why": "The transition applies to width, so the growth is spread over one second."
+            }
+          ]
+        },
+        {
+          "id": "css-transforms",
+          "title": "Transforms",
+          "intro": "transform moves, rotates, scales or tilts an element without changing the layout around it. It is used for hover effects, photo cards and icons.",
+          "points": [
+            "translate(x, y) moves an element.",
+            "rotate(45deg) turns it around its origin.",
+            "scale(1.2) makes it 20 percent larger.",
+            "Several transforms can be combined in one property.",
+            "transform-origin sets the point the transform works around."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Transform</title>\n  <style>\n    .photo {\n      width: 120px;\n      padding: 8px;\n      background-color: #fef3c7;\n      transform: rotate(-4deg);\n    }\n    .zoom:hover {\n      transform: rotate(-4deg) scale(1.1);\n    }\n  </style>\n</head>\n<body>\n  <div class=\"photo zoom\">Library ID photo</div>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Transform</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    .photo {",
+              "explain": "Selects the photo card."
+            },
+            {
+              "code": "      width: 120px;",
+              "explain": "Sets the card width to 120 pixels."
+            },
+            {
+              "code": "      padding: 8px;",
+              "explain": "Adds 8 pixels of padding so the photo has a cream border."
+            },
+            {
+              "code": "      background-color: #fef3c7;",
+              "explain": "Gives the card a warm cream background."
+            },
+            {
+              "code": "      transform: rotate(-4deg);",
+              "explain": "Tilts the card 4 degrees anticlockwise, like a pinned photo."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the photo rule."
+            },
+            {
+              "code": "    .zoom:hover {",
+              "explain": "Adds a rule for the hover state."
+            },
+            {
+              "code": "      transform: rotate(-4deg) scale(1.1);",
+              "explain": "Keeps the tilt and enlarges the card by 10 percent on hover."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the hover rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <div class=\"photo zoom\">Library ID photo</div>",
+              "explain": "Shows the tilted photo card, which grows slightly on hover."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "tip": "A transform does not move the space the element occupies. Other elements stay where they were, which can cause overlap.",
+          "mcq": [
+            {
+              "q": "Which function makes an element larger?",
+              "options": [
+                "scale()",
+                "rotate()",
+                "translate()",
+                "skew()"
+              ],
+              "answer": 0,
+              "why": "scale() multiplies the size, so scale(1.2) is 20 percent larger."
+            },
+            {
+              "q": "What does translateX(30px) do?",
+              "options": [
+                "Turns the element 30 degrees",
+                "Makes the element 30 percent wider",
+                "Moves the element 30px to the right",
+                "Adds 30px of padding"
+              ],
+              "answer": 2,
+              "why": "translateX moves the element along the horizontal axis by the given distance."
+            },
+            {
+              "q": "Reading code: transform: rotate(90deg); What happens to the element?",
+              "options": [
+                "It moves down 90px",
+                "It turns a quarter circle",
+                "It becomes 90 percent wide",
+                "It fades out"
+              ],
+              "answer": 1,
+              "why": "A full circle is 360 degrees, so 90 degrees is one quarter turn."
+            }
+          ]
+        },
+        {
+          "id": "css-animations",
+          "title": "Animations",
+          "intro": "Animations move an element through several steps called keyframes, and they can repeat on their own. They suit loaders, attention markers and small decorative effects.",
+          "points": [
+            "@keyframes defines the steps, using from and to or 0% and 100%.",
+            "animation-name links a rule to its keyframes.",
+            "animation-duration sets the length of one run.",
+            "animation-iteration-count: infinite repeats forever.",
+            "animation-delay waits before the animation starts."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Animation</title>\n  <style>\n    @keyframes slide {\n      from { transform: translateX(0); }\n      to { transform: translateX(60px); }\n    }\n    .dot {\n      width: 20px;\n      height: 20px;\n      background-color: #dc2626;\n      border-radius: 50%;\n      animation: slide 2s infinite alternate;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"dot\"></div>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Animation</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    @keyframes slide {",
+              "explain": "Defines a keyframe animation called slide."
+            },
+            {
+              "code": "      from { transform: translateX(0); }",
+              "explain": "The animation starts with the element at its normal place."
+            },
+            {
+              "code": "      to { transform: translateX(60px); }",
+              "explain": "The animation ends 60 pixels to the right."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the keyframes block."
+            },
+            {
+              "code": "    .dot {",
+              "explain": "Selects the dot."
+            },
+            {
+              "code": "      width: 20px;",
+              "explain": "Sets the dot width to 20 pixels."
+            },
+            {
+              "code": "      height: 20px;",
+              "explain": "Sets the dot height to 20 pixels."
+            },
+            {
+              "code": "      background-color: #dc2626;",
+              "explain": "Fills the dot with red."
+            },
+            {
+              "code": "      border-radius: 50%;",
+              "explain": "Rounds the corners by half the width to make a circle."
+            },
+            {
+              "code": "      animation: slide 2s infinite alternate;",
+              "explain": "Runs slide for 2 seconds, forever, and reverses each time."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the dot rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <div class=\"dot\"></div>",
+              "explain": "Shows the dot, which glides right and back without stopping."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Dot appears at its start position"
+            },
+            {
+              "kind": "step",
+              "text": "Read the slide keyframes"
+            },
+            {
+              "kind": "step",
+              "text": "Move to 60px over 2 seconds"
+            },
+            {
+              "kind": "decision",
+              "text": "Is alternate set?",
+              "yes": "play the run backwards",
+              "no": "jump back to the start"
+            },
+            {
+              "kind": "step",
+              "text": "Repeat the run"
+            },
+            {
+              "kind": "end",
+              "text": "Animation continues until it is removed"
+            }
+          ],
+          "tip": "Respect people who prefer less motion: wrap big animations in @media (prefers-reduced-motion: no-preference) so the page can stay calm.",
+          "mcq": [
+            {
+              "q": "Which at-rule defines the steps of an animation?",
+              "options": [
+                "@media",
+                "@font-face",
+                "@supports",
+                "@keyframes"
+              ],
+              "answer": 3,
+              "why": "@keyframes holds the from and to steps that an animation runs through."
+            },
+            {
+              "q": "Which value repeats an animation forever?",
+              "options": [
+                "animation-delay: infinite",
+                "animation-iteration-count: infinite",
+                "animation-duration: infinite",
+                "animation-fill-mode: infinite"
+              ],
+              "answer": 1,
+              "why": "animation-iteration-count counts the runs, and infinite means no limit."
+            },
+            {
+              "q": "Reading code: @keyframes move { from { left: 0; } to { left: 50px; } } What does the animation do?",
+              "options": [
+                "Moves from 0 to 50px",
+                "Moves from 50px to 0",
+                "Fades out",
+                "Rotates 50 degrees"
+              ],
+              "answer": 0,
+              "why": "from is the start state and to is the end state, so the element moves right by 50px."
+            }
+          ]
+        },
+        {
+          "id": "css-pseudo-elements",
+          "title": "Pseudo-elements",
+          "intro": "Pseudo-elements style a part of an element or add decoration, such as an icon before a heading. They let you add small pieces of content without extra HTML.",
+          "points": [
+            "::before and ::after generate content before or after the element's existing content.",
+            "::before and ::after need the content property, even as content: \"\".",
+            "::first-line styles only the first line of a paragraph.",
+            "::selection styles the text the user highlights.",
+            "Use two colons for pseudo-elements and one for pseudo-classes."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Pseudo-elements</title>\n  <style>\n    .note::before {\n      content: \"Note: \";\n      font-weight: bold;\n      color: #b45309;\n    }\n    p::first-line {\n      font-weight: bold;\n    }\n  </style>\n</head>\n<body>\n  <p class=\"note\">Fees must be paid before 10 June.</p>\n  <p>Late payment attracts a fine of Rs. 200.</p>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Pseudo-elements</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    .note::before {",
+              "explain": "Targets the start of the note paragraph."
+            },
+            {
+              "code": "      content: \"Note: \";",
+              "explain": "Inserts the text Note: before the paragraph text."
+            },
+            {
+              "code": "      font-weight: bold;",
+              "explain": "Makes the inserted text bold."
+            },
+            {
+              "code": "      color: #b45309;",
+              "explain": "Colours the inserted text amber brown."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the before rule."
+            },
+            {
+              "code": "    p::first-line {",
+              "explain": "Targets the first line of every paragraph."
+            },
+            {
+              "code": "      font-weight: bold;",
+              "explain": "Makes that first line bold."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the first-line rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <p class=\"note\">Fees must be paid before 10 June.</p>",
+              "explain": "Shows the note with the bold Note: label in front of it."
+            },
+            {
+              "code": "  <p>Late payment attracts a fine of Rs. 200.</p>",
+              "explain": "Shows the second paragraph with a bold first line."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "tip": "Text added with content is decoration. Screen readers may skip it, so never put important information only in ::before.",
+          "mcq": [
+            {
+              "q": "Which property is required for ::before to show anything?",
+              "options": [
+                "display",
+                "position",
+                "content",
+                "color"
+              ],
+              "answer": 2,
+              "why": "Without the content property the pseudo-element has nothing to insert, so it stays invisible."
+            },
+            {
+              "q": "Which pseudo-element styles only the first line of a paragraph?",
+              "options": [
+                "::first-line",
+                "::first-child",
+                "::first-letter",
+                "::before"
+              ],
+              "answer": 0,
+              "why": "::first-line is a pseudo-element, so it uses two colons and targets the first line."
+            },
+            {
+              "q": "Reading code: .note::after { content: \" *\"; } What appears after the note text?",
+              "options": [
+                "Nothing",
+                "A new line",
+                "An underline",
+                "A space and a star"
+              ],
+              "answer": 3,
+              "why": "The content string starts with a space and then a star, and it is placed after the text."
+            }
+          ]
+        },
+        {
+          "id": "css-variables",
+          "title": "CSS Variables",
+          "intro": "CSS variables store a value once and reuse it everywhere. Changing one line updates every place that uses it, which makes themes easy.",
+          "points": [
+            "Declare variables in :root so every element can use them.",
+            "A variable name starts with two dashes, like --brand.",
+            "Read the value with var(--brand).",
+            "var(--brand, blue) supplies a fallback value.",
+            "Variables make themes simple: change the value in :root and every use updates."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Variables</title>\n  <style>\n    :root {\n      --brand: #0f766e;\n      --space: 12px;\n    }\n    .card {\n      padding: var(--space);\n      border-top: 4px solid var(--brand);\n      background-color: #f0fdfa;\n    }\n    h2 {\n      color: var(--brand);\n    }\n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    <h2>Sports Day</h2>\n  </div>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Variables</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    :root {",
+              "explain": "Selects the root element, so every element on the page can use these variables."
+            },
+            {
+              "code": "      --brand: #0f766e;",
+              "explain": "Stores the brand colour in a variable called --brand."
+            },
+            {
+              "code": "      --space: 12px;",
+              "explain": "Stores a spacing value in a variable called --space."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the root rule."
+            },
+            {
+              "code": "    .card {",
+              "explain": "Selects the card."
+            },
+            {
+              "code": "      padding: var(--space);",
+              "explain": "Uses the stored spacing as padding."
+            },
+            {
+              "code": "      border-top: 4px solid var(--brand);",
+              "explain": "Draws a 4 pixel top border in the stored brand colour."
+            },
+            {
+              "code": "      background-color: #f0fdfa;",
+              "explain": "Fills the card with a very pale teal."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the card rule."
+            },
+            {
+              "code": "    h2 {",
+              "explain": "Selects the card heading."
+            },
+            {
+              "code": "      color: var(--brand);",
+              "explain": "Colours the heading with the stored brand colour."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the heading rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <div class=\"card\">",
+              "explain": "Starts the card."
+            },
+            {
+              "code": "    <h2>Sports Day</h2>",
+              "explain": "Shows the heading in the brand colour."
+            },
+            {
+              "code": "  </div>",
+              "explain": "Closes the card."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "tip": "Name variables by role, like --brand or --space, not by value, like --green. Then a theme change does not make the name wrong.",
+          "mcq": [
+            {
+              "q": "Where should you declare variables so every element can use them?",
+              "options": [
+                ".header",
+                ":root",
+                "body",
+                "#app"
+              ],
+              "answer": 1,
+              "why": ":root is the top element, so its variables are inherited by the whole page."
+            },
+            {
+              "q": "How do you read the value of --brand?",
+              "options": [
+                "$brand",
+                "@brand",
+                "get(--brand)",
+                "var(--brand)"
+              ],
+              "answer": 3,
+              "why": "var() is the function that reads a custom property value."
+            },
+            {
+              "q": "Reading code: :root { --gap: 10px; } .card { padding: var(--gap); } What padding does the card get?",
+              "options": [
+                "0",
+                "10 percent",
+                "10px",
+                "No padding"
+              ],
+              "answer": 2,
+              "why": "The variable holds 10px, so var(--gap) inserts 10px as the padding."
+            }
+          ]
+        },
+        {
+          "id": "css-forms",
+          "title": "Styling Forms",
+          "intro": "Styled forms feel friendly and are easier to fill. CSS can style inputs, buttons and labels, and show clearly which field is active.",
+          "points": [
+            "Style input, textarea and button with normal CSS rules.",
+            "padding makes a field comfortable to click and type in.",
+            "border and border-radius shape the field.",
+            ":focus shows which field is active.",
+            "cursor: pointer shows a hand on a button."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Form</title>\n  <style>\n    label {\n      display: block;\n      margin-bottom: 4px;\n    }\n    input {\n      width: 100%;\n      padding: 8px;\n      border: 1px solid #cbd5e1;\n      border-radius: 4px;\n    }\n    input:focus {\n      border-color: #2563eb;\n      outline: none;\n    }\n  </style>\n</head>\n<body>\n  <label for=\"name\">Student name</label>\n  <input id=\"name\" type=\"text\">\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Form</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    label {",
+              "explain": "Selects the label."
+            },
+            {
+              "code": "      display: block;",
+              "explain": "Makes the label take its own line above the field."
+            },
+            {
+              "code": "      margin-bottom: 4px;",
+              "explain": "Leaves 4 pixels of space below the label."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the label rule."
+            },
+            {
+              "code": "    input {",
+              "explain": "Selects the text field."
+            },
+            {
+              "code": "      width: 100%;",
+              "explain": "Makes the content area as wide as its container. Padding and borders add to that width."
+            },
+            {
+              "code": "      padding: 8px;",
+              "explain": "Adds 8 pixels of padding so the text is not cramped."
+            },
+            {
+              "code": "      border: 1px solid #cbd5e1;",
+              "explain": "Draws a thin grey border."
+            },
+            {
+              "code": "      border-radius: 4px;",
+              "explain": "Rounds the field corners slightly."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the input rule."
+            },
+            {
+              "code": "    input:focus {",
+              "explain": "Adds a rule for the focused field."
+            },
+            {
+              "code": "      border-color: #2563eb;",
+              "explain": "Turns the border blue while the field is active."
+            },
+            {
+              "code": "      outline: none;",
+              "explain": "Removes the browser's default focus outline."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the focus rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <label for=\"name\">Student name</label>",
+              "explain": "Shows the label. Its for attribute matches the input id."
+            },
+            {
+              "code": "  <input id=\"name\" type=\"text\">",
+              "explain": "Shows a text field whose border turns blue when it gets focus."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Form is shown with a grey field"
+            },
+            {
+              "kind": "decision",
+              "text": "Does the field have focus?",
+              "yes": "use the focus style",
+              "no": "keep the normal border"
+            },
+            {
+              "kind": "step",
+              "text": "Border turns blue and the outline is removed"
+            },
+            {
+              "kind": "output",
+              "text": "When focused, the field has a blue border and no outline"
+            },
+            {
+              "kind": "end",
+              "text": "Border returns to grey when focus moves away"
+            }
+          ],
+          "tip": "If you remove the default outline, always add your own focus style, or keyboard users will not see where they are.",
+          "mcq": [
+            {
+              "q": "Which pseudo-class highlights the field being typed in?",
+              "options": [
+                ":focus",
+                ":hover",
+                ":active",
+                ":valid"
+              ],
+              "answer": 0,
+              "why": ":focus matches the element that currently receives input."
+            },
+            {
+              "q": "Which property shows a hand cursor on a button?",
+              "options": [
+                "cursor: hand",
+                "cursor: pointer",
+                "mouse: pointer",
+                "pointer: true"
+              ],
+              "answer": 1,
+              "why": "The correct value is pointer, which shows the familiar hand cursor."
+            },
+            {
+              "q": "Reading code: input { width: 100%; padding: 8px; border: 1px solid #ccc; } What does the field look like?",
+              "options": [
+                "A plain text line",
+                "A bold box",
+                "A round button",
+                "A full-width box with a thin grey border"
+              ],
+              "answer": 3,
+              "why": "The width fills the container and the border is a thin solid grey line."
+            }
+          ]
+        },
+        {
+          "id": "css-specificity",
+          "title": "Specificity and the Cascade",
+          "intro": "When two rules set the same property, the more specific rule wins. Specificity explains why one rule beats another, and it saves hours of confusion.",
+          "points": [
+            "Inline styles beat id selectors, which beat classes, which beat element selectors.",
+            "When specificity is equal, the rule written later wins.",
+            "!important overrides normal rules but makes CSS hard to maintain.",
+            "Inheritance passes text properties from a parent to its children.",
+            "Keep selectors short so it is easy to see which rule wins."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Specificity</title>\n  <style>\n    p {\n      color: #334155;\n    }\n    .notice {\n      color: #b91c1c;\n    }\n    #exam {\n      color: #1d4ed8;\n    }\n  </style>\n</head>\n<body>\n  <p id=\"exam\" class=\"notice\">Exam dates are out.</p>\n</body>\n</html>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<!DOCTYPE html>",
+              "explain": "Starts the HTML5 document."
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "explain": "Opens the html element."
+            },
+            {
+              "code": "<head>",
+              "explain": "Opens the head."
+            },
+            {
+              "code": "  <meta charset=\"UTF-8\">",
+              "explain": "Sets UTF-8 encoding."
+            },
+            {
+              "code": "  <title>Specificity</title>",
+              "explain": "Sets the tab title."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Opens the style block."
+            },
+            {
+              "code": "    p {",
+              "explain": "Selects every paragraph with an element selector."
+            },
+            {
+              "code": "      color: #334155;",
+              "explain": "Sets a dark slate colour."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the paragraph rule."
+            },
+            {
+              "code": "    .notice {",
+              "explain": "Selects elements with class=\"notice\"."
+            },
+            {
+              "code": "      color: #b91c1c;",
+              "explain": "Sets a dark red colour."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the class rule."
+            },
+            {
+              "code": "    #exam {",
+              "explain": "Selects the element with id=\"exam\"."
+            },
+            {
+              "code": "      color: #1d4ed8;",
+              "explain": "Sets a blue colour. The ID selector is the most specific of the three."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the id rule."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the body."
+            },
+            {
+              "code": "  <p id=\"exam\" class=\"notice\">Exam dates are out.</p>",
+              "explain": "The paragraph has an id and a class, so the id rule wins and the text is blue."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body."
+            },
+            {
+              "code": "</html>",
+              "explain": "Closes the page."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Two rules set the same property"
+            },
+            {
+              "kind": "decision",
+              "text": "Is one rule an inline style?",
+              "yes": "the inline style wins",
+              "no": "compare the selectors"
+            },
+            {
+              "kind": "decision",
+              "text": "Does one selector use an id?",
+              "yes": "the id rule wins",
+              "no": "compare classes and elements"
+            },
+            {
+              "kind": "step",
+              "text": "If equal, the later rule wins"
+            },
+            {
+              "kind": "output",
+              "text": "One winning value is applied"
+            },
+            {
+              "kind": "end",
+              "text": "The element shows the winning style"
+            }
+          ],
+          "tip": "If a rule will not apply, open the browser inspector and look at the crossed-out declarations. Check for !important first, then compare specificity, then the order of the rules.",
+          "mcq": [
+            {
+              "q": "Which selector wins when all four set the same property?",
+              "options": [
+                "p",
+                ".note",
+                "#intro",
+                "div p"
+              ],
+              "answer": 2,
+              "why": "An id selector has higher specificity than classes or element selectors."
+            },
+            {
+              "q": "What does !important do?",
+              "options": [
+                "Makes the rule load first",
+                "Makes the rule apply only once",
+                "Adds a comment",
+                "Overrides normal rules for that property"
+              ],
+              "answer": 3,
+              "why": "!important raises a declaration above normal ones, which is why it is easy to abuse."
+            },
+            {
+              "q": "Reading code: p { color: red; } p { color: blue; } The second rule comes later. What colour is the text?",
+              "options": [
+                "Red",
+                "Blue",
+                "Purple",
+                "Black"
+              ],
+              "answer": 1,
+              "why": "Both selectors have equal specificity, so the later rule wins and blue is applied."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "When would you use Flexbox and when Grid?",
+          "answer": "Flexbox is designed for one direction at a time, so it suits toolbars, navigation bars and rows of cards. Grid is designed for two directions, so it suits full page layouts where rows and columns must line up. In practice many layouts use Grid for the page and Flexbox inside the individual components."
+        },
+        {
+          "q": "What do justify-content and align-items do in Flexbox?",
+          "answer": "justify-content spaces the items along the main axis, which is horizontal in a row and vertical in a column. align-items aligns the items on the cross axis, so in a row it controls vertical alignment. Changing flex-direction swaps which axis each property controls, which is a common source of confusion."
+        },
+        {
+          "q": "How do media queries help build a responsive page?",
+          "answer": "A media query applies a block of CSS only when a condition such as max-width: 600px is true. You start with the layout for small screens and add rules for larger screens with min-width, which is called mobile first. This keeps one HTML file working well on phones, tablets and laptops."
+        },
+        {
+          "q": "What are CSS custom properties and what are their advantages?",
+          "answer": "Custom properties, or CSS variables, store a value under a name like --brand and are read with var(). They are declared in :root so the whole page can inherit them. Changing the value in one place updates every use, which makes themes and consistent spacing much easier to maintain."
+        },
+        {
+          "q": "What is the difference between a transition and an animation?",
+          "answer": "A transition smoothly moves a property from one value to another when the state changes, such as on hover, and it needs a trigger. An animation uses @keyframes to define several steps and can run on its own, repeat and change direction. For a simple hover effect a transition is enough, while a loader or a looping effect needs an animation."
+        },
+        {
+          "q": "Explain CSS specificity and how it is calculated.",
+          "answer": "Specificity is a score that decides which conflicting declaration wins. Inline styles score highest, then ids, then classes, attributes and pseudo-classes, then element selectors, with the universal selector scoring zero. If two rules score the same, the later one wins, and !important is checked before all of this."
+        },
+        {
+          "q": "What does !important do and why should it be used rarely?",
+          "answer": "!important makes a declaration override normal declarations, even ones with higher specificity. It is useful for a small emergency fix or for overriding third-party CSS. Used widely it hides the real problem, because the next developer has to add more !important rules to beat yours."
+        },
+        {
+          "q": "What is the difference between a pseudo-class and a pseudo-element?",
+          "answer": "A pseudo-class selects an element in a state or position, like :hover or :first-child, and uses one colon. A pseudo-element styles a part of an element or adds generated content, like ::first-line or ::before, and uses two colons. In short, a pseudo-class picks an element and a pseudo-element picks a piece of it."
+        },
+        {
+          "q": "How do you make an image responsive?",
+          "answer": "Give the image max-width: 100% and height: auto so it shrinks with its container without stretching. Wrap it in a container with a percentage width or use object-fit: cover when a fixed frame is needed. Adding width and height attributes in the HTML also prevents the layout from jumping while the image loads."
+        },
+        {
+          "q": "What is z-index and why does it sometimes not work?",
+          "answer": "z-index decides which of two overlapping elements appears on top. It only applies to elements whose position is not static, or to flex and grid items. If it seems to do nothing, the element is usually static or inside a different stacking context created by a parent, so the values cannot be compared directly."
+        }
+      ]
+    }
+  }
+}

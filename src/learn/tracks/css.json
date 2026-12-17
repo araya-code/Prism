@@ -1,0 +1,4689 @@
+{
+  "id": "css",
+  "title": "CSS",
+  "blurb": "Style pages with colour, text, spacing, layout, flexbox, grid, animation and responsive design.",
+  "format": 2,
+  "levels": {
+    "basic": {
+      "title": "Basic",
+      "topics": [
+        {
+          "id": "css-intro",
+          "group": "Getting Started",
+          "title": "What is CSS?",
+          "intro": "CSS (Cascading Style Sheets) controls how HTML elements look on screen, including colours, fonts, and spacing.",
+          "points": [
+            "HTML builds the page structure, while CSS styles how it looks.",
+            "A CSS rule has a selector and a declaration block inside { }.",
+            "Each declaration is a property and a value separated by a colon.",
+            "End every declaration with a semicolon ; so the next rule works."
+          ],
+          "example": {
+            "language": "css",
+            "code": "h1 {\n  color: #1e3a8a;\n  font-size: 28px;\n}\n\np {\n  color: #444444;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "h1 {",
+              "explain": "Selects every h1 heading on the page."
+            },
+            {
+              "code": "  color: #1e3a8a;",
+              "explain": "Sets the heading text colour to dark blue."
+            },
+            {
+              "code": "  font-size: 28px;",
+              "explain": "Sets the heading size to 28 pixels."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the h1 rule."
+            },
+            {
+              "code": "p {",
+              "explain": "Selects every paragraph on the page."
+            },
+            {
+              "code": "  color: #444444;",
+              "explain": "Makes paragraph text dark grey."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the p rule."
+            }
+          ],
+          "tip": "Always end each property line with a semicolon so adding more styles later never breaks the rule.",
+          "mcq": [
+            {
+              "q": "In p { color: red; }, which part is the selector?",
+              "options": [
+                "p",
+                "color",
+                "red",
+                "{ }"
+              ],
+              "answer": 0,
+              "why": "The selector comes before the curly braces and names the element to style."
+            },
+            {
+              "q": "Which character separates a CSS property from its value?",
+              "options": [
+                "Semicolon ;",
+                "Colon :",
+                "Equals =",
+                "Comma ,"
+              ],
+              "answer": 1,
+              "why": "A colon sits between property and value, while a semicolon ends the declaration."
+            },
+            {
+              "q": "In h1 { color: green; }, what colour will the h1 heading be?",
+              "options": [
+                "Blue",
+                "Black",
+                "Green",
+                "Red"
+              ],
+              "answer": 2,
+              "why": "The rule sets the color property of h1 to green."
+            }
+          ]
+        },
+        {
+          "id": "css-how-to-add",
+          "group": "Getting Started",
+          "title": "Ways to add CSS",
+          "intro": "You can add CSS inline on a tag, inside a <style> block, or in an external .css file.",
+          "points": [
+            "External CSS uses a <link> tag in <head> to load a .css file.",
+            "One external .css file can style every page of a website.",
+            "Internal CSS sits inside a <style> tag in the page's <head>.",
+            "Inline CSS uses the style attribute directly on one HTML tag."
+          ],
+          "example": {
+            "language": "css",
+            "code": "<head>\n  <link rel=\"stylesheet\" href=\"style.css\">\n  <style>\n    p { color: navy; }\n  </style>\n</head>\n<body>\n  <h1 style=\"color: teal;\">Welcome</h1>\n  <p>Styled by internal CSS.</p>\n</body>",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "<head>",
+              "explain": "Starts the head section where styles are linked or written."
+            },
+            {
+              "code": "  <link rel=\"stylesheet\" href=\"style.css\">",
+              "explain": "Loads an external stylesheet named style.css."
+            },
+            {
+              "code": "  <style>",
+              "explain": "Starts an internal CSS block for this page only."
+            },
+            {
+              "code": "    p { color: navy; }",
+              "explain": "Styles all paragraphs on this page in navy."
+            },
+            {
+              "code": "  </style>",
+              "explain": "Closes the internal style block."
+            },
+            {
+              "code": "</head>",
+              "explain": "Closes the head section."
+            },
+            {
+              "code": "<body>",
+              "explain": "Starts the visible page content."
+            },
+            {
+              "code": "  <h1 style=\"color: teal;\">Welcome</h1>",
+              "explain": "Uses inline CSS to colour only this heading teal."
+            },
+            {
+              "code": "  <p>Styled by internal CSS.</p>",
+              "explain": "Shows a paragraph styled by the <style> block."
+            },
+            {
+              "code": "</body>",
+              "explain": "Closes the body section."
+            }
+          ],
+          "tip": "Prefer external .css files for real projects so you can update styles in one place.",
+          "mcq": [
+            {
+              "q": "Which HTML tag links an external .css file to a page?",
+              "options": [
+                "<css>",
+                "<script>",
+                "<style>",
+                "<link>"
+              ],
+              "answer": 3,
+              "why": "The <link rel=\"stylesheet\" href=\"...\"> tag connects an external CSS file."
+            },
+            {
+              "q": "Where do you place an internal <style> block?",
+              "options": [
+                "Inside <head>",
+                "Inside <p>",
+                "After </html>",
+                "Inside <img>"
+              ],
+              "answer": 0,
+              "why": "Internal <style> blocks belong inside the <head> section of the HTML document."
+            },
+            {
+              "q": "Which way of adding CSS affects only one single HTML element?",
+              "options": [
+                "External .css file",
+                "Inline style attribute",
+                "Internal <style> block",
+                "Universal selector"
+              ],
+              "answer": 1,
+              "why": "An inline style=\"...\" attribute applies only to the element it is written on."
+            }
+          ]
+        },
+        {
+          "id": "css-comments",
+          "group": "Getting Started",
+          "title": "CSS comments",
+          "intro": "CSS comments let you leave notes in your stylesheet that the browser completely ignores.",
+          "points": [
+            "A CSS comment starts with /* and ends with */.",
+            "Comments can sit on one line or span multiple lines.",
+            "Browsers ignore everything inside /* ... */ when styling the page.",
+            "Use comments to label sections or temporarily turn off a rule."
+          ],
+          "example": {
+            "language": "css",
+            "code": "/* Main heading style */\nh1 {\n  color: #1e3a8a;\n  /* font-size: 32px; */\n}\n/*\n  Paragraphs use dark grey\n  for comfortable reading\n*/\np {\n  color: #333333;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "/* Main heading style */",
+              "explain": "A single-line comment explaining the rule below."
+            },
+            {
+              "code": "h1 {",
+              "explain": "Selects every h1 heading."
+            },
+            {
+              "code": "  color: #1e3a8a;",
+              "explain": "Sets the heading colour to dark blue."
+            },
+            {
+              "code": "  /* font-size: 32px; */",
+              "explain": "A commented-out declaration that the browser skips."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the h1 rule."
+            },
+            {
+              "code": "/*",
+              "explain": "Starts a multi-line comment."
+            },
+            {
+              "code": "  Paragraphs use dark grey",
+              "explain": "First line of the note, ignored by the browser."
+            },
+            {
+              "code": "  for comfortable reading",
+              "explain": "Second line of the note, still ignored."
+            },
+            {
+              "code": "*/",
+              "explain": "Ends the multi-line comment."
+            },
+            {
+              "code": "p {",
+              "explain": "Selects every paragraph."
+            },
+            {
+              "code": "  color: #333333;",
+              "explain": "Sets paragraph text to dark grey."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the p rule."
+            }
+          ],
+          "tip": "Do not use // for comments in CSS; only /* ... */ works in standard CSS.",
+          "mcq": [
+            {
+              "q": "How do you write a valid comment in CSS?",
+              "options": [
+                "// comment",
+                "<!-- comment -->",
+                "/* comment */",
+                "# comment"
+              ],
+              "answer": 2,
+              "why": "CSS comments always start with /* and end with */."
+            },
+            {
+              "q": "What happens if you wrap a CSS declaration in /* ... */?",
+              "options": [
+                "The browser ignores it",
+                "It throws an error",
+                "It applies twice",
+                "It turns text red"
+              ],
+              "answer": 0,
+              "why": "Browsers skip everything inside comments, which is handy for testing."
+            },
+            {
+              "q": "Can a /* ... */ comment in CSS cover more than one line?",
+              "options": [
+                "No, only one line",
+                "Only inside <style>",
+                "Only at the top of file",
+                "Yes, any number of lines"
+              ],
+              "answer": 3,
+              "why": "Everything between /* and */ is a comment, even across multiple lines."
+            }
+          ]
+        },
+        {
+          "id": "css-selectors-basic",
+          "group": "Getting Started",
+          "title": "Element, class and id",
+          "intro": "Element, class, and id selectors let you choose exactly which HTML tags a CSS rule styles.",
+          "points": [
+            "An element selector like p targets every tag with that name.",
+            "A class selector starts with a dot, like .notice for class=\"notice\".",
+            "You can reuse the same class on many different elements.",
+            "An id selector starts with # and should match only one unique element."
+          ],
+          "example": {
+            "language": "css",
+            "code": "p {\n  color: #333333;\n}\n.notice {\n  background-color: #fff4cc;\n  padding: 8px;\n}\n#main-title {\n  color: #b91c1c;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "p {",
+              "explain": "Element selector: targets every <p> tag."
+            },
+            {
+              "code": "  color: #333333;",
+              "explain": "Makes all paragraphs dark grey."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the p rule."
+            },
+            {
+              "code": ".notice {",
+              "explain": "Class selector: targets any tag with class=\"notice\"."
+            },
+            {
+              "code": "  background-color: #fff4cc;",
+              "explain": "Gives notice elements a pale yellow background."
+            },
+            {
+              "code": "  padding: 8px;",
+              "explain": "Adds 8 pixels of inner space around the text."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .notice rule."
+            },
+            {
+              "code": "#main-title {",
+              "explain": "Id selector: targets the element with id=\"main-title\"."
+            },
+            {
+              "code": "  color: #b91c1c;",
+              "explain": "Makes that unique title dark red."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the #main-title rule."
+            }
+          ],
+          "tip": "Use classes for reusable styles and save ids for unique elements.",
+          "mcq": [
+            {
+              "q": "Which selector matches <div class=\"card\">?",
+              "options": [
+                "#card",
+                ".card",
+                "card",
+                "*card"
+              ],
+              "answer": 1,
+              "why": "A class selector starts with a dot, so .card matches class=\"card\"."
+            },
+            {
+              "q": "Which selector should match only one unique element on a page?",
+              "options": [
+                "#header-logo",
+                ".header-logo",
+                "div",
+                "p"
+              ],
+              "answer": 0,
+              "why": "An id selector (#) is meant for a single unique element per page."
+            },
+            {
+              "q": "What does the selector p target?",
+              "options": [
+                "Only the first <p>",
+                "Tags with class=\"p\"",
+                "Every <p> element",
+                "Tags with id=\"p\""
+              ],
+              "answer": 2,
+              "why": "An element selector without . or # targets every tag of that name."
+            }
+          ]
+        },
+        {
+          "id": "css-group-descendant",
+          "group": "Selectors & Colours",
+          "title": "Group and descendant selectors",
+          "intro": "Group and descendant selectors let you share rules across tags or target elements nested inside others.",
+          "points": [
+            "A comma groups selectors to share one rule, like h1, h2.",
+            "A space creates a descendant selector, like .card p.",
+            "Descendant selectors match elements anywhere inside the parent.",
+            "A > symbol selects only direct children, like ul > li."
+          ],
+          "example": {
+            "language": "css",
+            "code": "h1, h2 {\n  color: #1e3a8a;\n}\n.card p {\n  color: #475569;\n  font-size: 15px;\n}\n.menu > li {\n  color: #0f766e;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "h1, h2 {",
+              "explain": "Group selector: applies the same rule to both h1 and h2."
+            },
+            {
+              "code": "  color: #1e3a8a;",
+              "explain": "Makes both headings dark blue."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the group rule."
+            },
+            {
+              "code": ".card p {",
+              "explain": "Descendant selector: targets <p> tags inside .card."
+            },
+            {
+              "code": "  color: #475569;",
+              "explain": "Sets card paragraph text to slate grey."
+            },
+            {
+              "code": "  font-size: 15px;",
+              "explain": "Sets card paragraph font size to 15 pixels."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the descendant rule."
+            },
+            {
+              "code": ".menu > li {",
+              "explain": "Child selector: targets only direct <li> children of .menu."
+            },
+            {
+              "code": "  color: #0f766e;",
+              "explain": "Colours those direct list items dark teal."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the child rule."
+            }
+          ],
+          "tip": "Grouping selectors with commas avoids repeating the same declarations.",
+          "mcq": [
+            {
+              "q": "What does h1, h2 { color: navy; } do?",
+              "options": [
+                "Styles h2 inside h1",
+                "Styles only h1",
+                "Styles both h1 and h2",
+                "Styles h1 after h2"
+              ],
+              "answer": 2,
+              "why": "A comma separates grouped selectors so both get the same declarations."
+            },
+            {
+              "q": "Which selector targets <p> elements inside <div class=\"box\">?",
+              "options": [
+                ".box, p",
+                ".box + p",
+                ".box.p",
+                ".box p"
+              ],
+              "answer": 3,
+              "why": "A space between .box and p creates a descendant selector."
+            },
+            {
+              "q": "What does the > symbol mean in .nav > a?",
+              "options": [
+                "Direct child only",
+                "Any descendant",
+                "Sibling element",
+                "Greater than size"
+              ],
+              "answer": 0,
+              "why": "The child combinator > matches only elements directly inside the parent."
+            }
+          ]
+        },
+        {
+          "id": "css-colors-names-hex",
+          "group": "Selectors & Colours",
+          "title": "Text and background colour",
+          "intro": "CSS lets you set text and background colours using colour names or six-digit hex codes.",
+          "points": [
+            "color sets the text colour of an element.",
+            "background-color fills the area behind the element's content.",
+            "Named colours like red, navy, and white are easy for quick tests.",
+            "Hex codes like #0f766e mix red, green, and blue in two hex digits each."
+          ],
+          "example": {
+            "language": "css",
+            "code": "body {\n  background-color: #f8fafc;\n}\nh1 {\n  color: navy;\n}\n.badge {\n  background-color: #0f766e;\n  color: #ffffff;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "body {",
+              "explain": "Selects the entire page body."
+            },
+            {
+              "code": "  background-color: #f8fafc;",
+              "explain": "Paints the page background very light grey-blue."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the body rule."
+            },
+            {
+              "code": "h1 {",
+              "explain": "Selects all h1 headings."
+            },
+            {
+              "code": "  color: navy;",
+              "explain": "Uses the colour name navy for heading text."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the h1 rule."
+            },
+            {
+              "code": ".badge {",
+              "explain": "Selects elements with class=\"badge\"."
+            },
+            {
+              "code": "  background-color: #0f766e;",
+              "explain": "Fills the badge background with dark teal."
+            },
+            {
+              "code": "  color: #ffffff;",
+              "explain": "Sets the badge text to pure white (#ffffff)."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .badge rule."
+            }
+          ],
+          "tip": "Keep high contrast between text and background colour so everyone can read it easily.",
+          "mcq": [
+            {
+              "q": "Which CSS property changes the colour of text?",
+              "options": [
+                "text-color",
+                "color",
+                "font-color",
+                "background-color"
+              ],
+              "answer": 1,
+              "why": "In CSS, color sets the foreground text colour."
+            },
+            {
+              "q": "What colour does the hex code #ffffff represent?",
+              "options": [
+                "Pure black",
+                "Bright red",
+                "Pure white",
+                "Medium grey"
+              ],
+              "answer": 2,
+              "why": "Maximum red (ff), green (ff), and blue (ff) combine to make pure white."
+            },
+            {
+              "q": "In #1e3a8a, what do the first two digits (1e) control?",
+              "options": [
+                "Red amount",
+                "Green amount",
+                "Blue amount",
+                "Opacity"
+              ],
+              "answer": 0,
+              "why": "A six-digit hex colour is ordered #RRGGBB: red, green, then blue."
+            }
+          ]
+        },
+        {
+          "id": "css-colors-rgb",
+          "group": "Selectors & Colours",
+          "title": "RGB and transparent colours",
+          "intro": "RGB and RGBA functions let you mix colours with numbers from 0 to 255 and control transparency.",
+          "points": [
+            "rgb(r, g, b) takes red, green, and blue values from 0 to 255.",
+            "rgb(0, 0, 0) is black and rgb(255, 255, 255) is white.",
+            "rgba(r, g, b, a) adds an alpha value from 0 (clear) to 1 (solid).",
+            "Semi-transparent backgrounds work well for overlays and highlights."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".alert {\n  color: rgb(185, 28, 28);\n  background-color: rgba(185, 28, 28, 0.12);\n}\n.overlay {\n  background-color: rgba(0, 0, 0, 0.5);\n  color: rgb(255, 255, 255);\n}",
+            "output": "",
+            "previewHtml": "<div class=\"alert\" style=\"padding:10px;margin-bottom:10px\">Warning: Check your input.</div><div class=\"overlay\" style=\"padding:12px\">Overlay banner</div>"
+          },
+          "lines": [
+            {
+              "code": ".alert {",
+              "explain": "Selects elements with class=\"alert\"."
+            },
+            {
+              "code": "  color: rgb(185, 28, 28);",
+              "explain": "Sets text to dark red using RGB numbers."
+            },
+            {
+              "code": "  background-color: rgba(185, 28, 28, 0.12);",
+              "explain": "Adds a soft, mostly transparent red tint behind the text."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .alert rule."
+            },
+            {
+              "code": ".overlay {",
+              "explain": "Selects elements with class=\"overlay\"."
+            },
+            {
+              "code": "  background-color: rgba(0, 0, 0, 0.5);",
+              "explain": "Creates a 50% see-through black background."
+            },
+            {
+              "code": "  color: rgb(255, 255, 255);",
+              "explain": "Sets the overlay text to solid white."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .overlay rule."
+            }
+          ],
+          "tip": "An alpha of 0 is invisible and 1 is completely solid.",
+          "mcq": [
+            {
+              "q": "What is the valid range for red, green, and blue in rgb()?",
+              "options": [
+                "0 to 100",
+                "1 to 10",
+                "0 to 360",
+                "0 to 255"
+              ],
+              "answer": 3,
+              "why": "Each colour channel in rgb() accepts an integer from 0 to 255."
+            },
+            {
+              "q": "In rgba(0, 0, 0, 0.5), what does 0.5 control?",
+              "options": [
+                "Transparency",
+                "Brightness",
+                "Border width",
+                "Font weight"
+              ],
+              "answer": 0,
+              "why": "The fourth value is alpha, where 0.5 means 50% opaque."
+            },
+            {
+              "q": "Which value produces pure black?",
+              "options": [
+                "rgb(255, 255, 255)",
+                "rgb(0, 0, 0)",
+                "rgb(255, 0, 0)",
+                "rgb(128, 128, 128)"
+              ],
+              "answer": 1,
+              "why": "Zero red, zero green, and zero blue produces black."
+            }
+          ]
+        },
+        {
+          "id": "css-background-image",
+          "group": "Selectors & Colours",
+          "title": "Background images",
+          "intro": "CSS can place an image behind an element's content and control how it tiles, scales, and aligns.",
+          "points": [
+            "background-image: url(\"photo.jpg\") loads an image behind an element.",
+            "By default, background images repeat like tiles to fill the box.",
+            "background-repeat: no-repeat stops the image from repeating.",
+            "background-size: cover scales the image to fill the whole box."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".hero {\n  background-image: url(\"campus.jpg\");\n  background-repeat: no-repeat;\n  background-size: cover;\n  background-position: center;\n  color: #ffffff;\n}",
+            "output": "",
+            "previewHtml": "<div class=\"hero\" style=\"padding:36px 20px;border-radius:8px\"><h2>Campus Hero</h2><p>Background image applied offline.</p></div>"
+          },
+          "lines": [
+            {
+              "code": ".hero {",
+              "explain": "Selects the hero banner container."
+            },
+            {
+              "code": "  background-image: url(\"campus.jpg\");",
+              "explain": "Sets campus.jpg as the background picture."
+            },
+            {
+              "code": "  background-repeat: no-repeat;",
+              "explain": "Prevents the image from tiling across the banner."
+            },
+            {
+              "code": "  background-size: cover;",
+              "explain": "Scales the image so it completely covers the box."
+            },
+            {
+              "code": "  background-position: center;",
+              "explain": "Keeps the middle of the image centred."
+            },
+            {
+              "code": "  color: #ffffff;",
+              "explain": "Makes text white so it stands out over the image."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .hero rule."
+            }
+          ],
+          "tip": "Always set a fallback background-color in case the image takes time to load.",
+          "mcq": [
+            {
+              "q": "Which property stops a background image from repeating like tiles?",
+              "options": [
+                "background-tile: off",
+                "background-repeat: no-repeat",
+                "background-fill: once",
+                "background-wrap: none"
+              ],
+              "answer": 1,
+              "why": "Setting background-repeat to no-repeat draws the image only once."
+            },
+            {
+              "q": "What does background-size: cover do?",
+              "options": [
+                "Hides the image",
+                "Shrinks image to 10px",
+                "Fills the box completely",
+                "Repeats the image"
+              ],
+              "answer": 2,
+              "why": "cover scales the image proportionally until the entire container is covered."
+            },
+            {
+              "q": "How do you give a file path to background-image?",
+              "options": [
+                "url(\"campus.jpg\")",
+                "src(\"campus.jpg\")",
+                "href(\"campus.jpg\")",
+                "img(\"campus.jpg\")"
+              ],
+              "answer": 0,
+              "why": "CSS uses the url(...) function to point to an image file."
+            }
+          ]
+        },
+        {
+          "id": "css-units",
+          "group": "Selectors & Colours",
+          "title": "CSS units: px, %, em, rem",
+          "intro": "CSS uses fixed units like px and flexible units like %, em, and rem to size text and boxes.",
+          "points": [
+            "px (pixels) is a fixed size that does not scale with parent elements.",
+            "% (percent) sizes a box relative to its parent element's size.",
+            "rem scales relative to the root <html> font size (usually 16px).",
+            "em scales relative to the element's own or parent's font size."
+          ],
+          "example": {
+            "language": "css",
+            "code": "html {\n  font-size: 16px;\n}\nh1 {\n  font-size: 2rem;\n}\n.card {\n  width: 80%;\n  padding: 16px;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "html {",
+              "explain": "Selects the root html element."
+            },
+            {
+              "code": "  font-size: 16px;",
+              "explain": "Sets the base root font size to 16 pixels."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the html rule."
+            },
+            {
+              "code": "h1 {",
+              "explain": "Selects every h1 heading."
+            },
+            {
+              "code": "  font-size: 2rem;",
+              "explain": "Makes h1 twice the root size (2 x 16px = 32px)."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the h1 rule."
+            },
+            {
+              "code": ".card {",
+              "explain": "Selects elements with class=\"card\"."
+            },
+            {
+              "code": "  width: 80%;",
+              "explain": "Makes the card 80% as wide as its parent container."
+            },
+            {
+              "code": "  padding: 16px;",
+              "explain": "Adds a fixed 16 pixels of padding inside the card."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .card rule."
+            }
+          ],
+          "tip": "Use rem for font sizes so your text scales cleanly when users change browser zoom.",
+          "mcq": [
+            {
+              "q": "If html has font-size: 16px, how big is 2rem?",
+              "options": [
+                "16px",
+                "18px",
+                "20px",
+                "32px"
+              ],
+              "answer": 3,
+              "why": "rem multiplies by the root html font size, so 2 x 16px equals 32px."
+            },
+            {
+              "q": "Which unit is relative to the parent element's width?",
+              "options": [
+                "%",
+                "px",
+                "rem",
+                "pt"
+              ],
+              "answer": 0,
+              "why": "A percentage width like 80% is calculated from the parent container's width."
+            },
+            {
+              "q": "What is the main difference between em and rem?",
+              "options": [
+                "em is only for borders",
+                "rem uses root html size",
+                "rem is fixed pixels",
+                "em cannot be used on text"
+              ],
+              "answer": 1,
+              "why": "rem always refers to the root html font size, whereas em depends on local font size."
+            }
+          ]
+        },
+        {
+          "id": "css-font-family",
+          "group": "Text & Fonts",
+          "title": "Font family and fallbacks",
+          "intro": "The font-family property chooses the typeface for your text and lists backup fonts in case one is missing.",
+          "points": [
+            "List your preferred font first, followed by backup fonts separated by commas.",
+            "Put quotes around font names that contain spaces, like \"Segoe UI\".",
+            "Always end the list with a generic family like sans-serif or serif.",
+            "Use monospace for code snippets so every character has the same width."
+          ],
+          "example": {
+            "language": "css",
+            "code": "body {\n  font-family: \"Segoe UI\", Arial, sans-serif;\n}\ncode {\n  font-family: Consolas, \"Courier New\", monospace;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "body {",
+              "explain": "Selects the page body so all text inherits this font."
+            },
+            {
+              "code": "  font-family: \"Segoe UI\", Arial, sans-serif;",
+              "explain": "Tries Segoe UI first, then Arial, then any sans-serif font."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the body rule."
+            },
+            {
+              "code": "code {",
+              "explain": "Selects inline <code> elements."
+            },
+            {
+              "code": "  font-family: Consolas, \"Courier New\", monospace;",
+              "explain": "Uses a fixed-width font for code, ending with monospace."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the code rule."
+            }
+          ],
+          "tip": "Setting font-family on body applies it to almost every element on the page automatically.",
+          "mcq": [
+            {
+              "q": "Why do we list multiple fonts in font-family?",
+              "options": [
+                "To mix all of them",
+                "As fallbacks if one is missing",
+                "To make text bold",
+                "To double the font size"
+              ],
+              "answer": 1,
+              "why": "The browser picks the first font in the list that is available on the device."
+            },
+            {
+              "q": "When should a font name be wrapped in quotes?",
+              "options": [
+                "When it is sans-serif",
+                "When it is lowercase",
+                "When it has a space",
+                "Never in CSS"
+              ],
+              "answer": 2,
+              "why": "Multi-word font names like \"Segoe UI\" or \"Times New Roman\" need quotes."
+            },
+            {
+              "q": "Which generic font family is best for displaying code?",
+              "options": [
+                "serif",
+                "cursive",
+                "fantasy",
+                "monospace"
+              ],
+              "answer": 3,
+              "why": "Monospace fonts give every character equal width, which aligns code neatly."
+            }
+          ]
+        },
+        {
+          "id": "css-font-size-weight",
+          "group": "Text & Fonts",
+          "title": "Font size, weight and style",
+          "intro": "You can control how big, bold, or slanted text looks using font-size, font-weight, and font-style.",
+          "points": [
+            "font-size sets the height of the letters using px, rem, or em.",
+            "font-weight controls thickness: normal (400), bold (700), or numbers 100 to 900.",
+            "font-style: italic slants the text.",
+            "Combining size and weight creates clear visual hierarchy for headings."
+          ],
+          "example": {
+            "language": "css",
+            "code": "h1 {\n  font-size: 28px;\n  font-weight: 700;\n}\n.subtitle {\n  font-size: 16px;\n  font-style: italic;\n  font-weight: normal;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "h1 {",
+              "explain": "Selects every h1 heading."
+            },
+            {
+              "code": "  font-size: 28px;",
+              "explain": "Sets the heading height to 28 pixels."
+            },
+            {
+              "code": "  font-weight: 700;",
+              "explain": "Makes the heading bold (700 equals bold)."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the h1 rule."
+            },
+            {
+              "code": ".subtitle {",
+              "explain": "Selects elements with class=\"subtitle\"."
+            },
+            {
+              "code": "  font-size: 16px;",
+              "explain": "Sets subtitle size to 16 pixels."
+            },
+            {
+              "code": "  font-style: italic;",
+              "explain": "Slants the subtitle text in italics."
+            },
+            {
+              "code": "  font-weight: normal;",
+              "explain": "Keeps the weight normal (400) instead of bold."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .subtitle rule."
+            }
+          ],
+          "tip": "Body text around 16px is comfortable to read on most screens.",
+          "mcq": [
+            {
+              "q": "Which font-weight number is equal to bold?",
+              "options": [
+                "700",
+                "400",
+                "100",
+                "300"
+              ],
+              "answer": 0,
+              "why": "400 is normal weight and 700 is standard bold."
+            },
+            {
+              "q": "Which property makes text slanted?",
+              "options": [
+                "font-weight",
+                "font-style",
+                "text-slant",
+                "font-size"
+              ],
+              "answer": 1,
+              "why": "font-style: italic slants the text."
+            },
+            {
+              "q": "What does font-weight: 400 mean?",
+              "options": [
+                "Extra bold",
+                "Invisible",
+                "Normal weight",
+                "Italic"
+              ],
+              "answer": 2,
+              "why": "400 is the numeric value for normal text weight."
+            }
+          ]
+        },
+        {
+          "id": "css-text-align-decoration",
+          "group": "Text & Fonts",
+          "title": "Text align and decoration",
+          "intro": "Text alignment and decoration properties let you centre headings, remove link underlines, and change letter case.",
+          "points": [
+            "text-align lines up text to the left, right, center, or justify.",
+            "text-decoration: underline adds a line; none removes link underlines.",
+            "text-transform: uppercase turns text into ALL CAPS without editing HTML.",
+            "Keep long paragraphs left-aligned so they stay easy to read."
+          ],
+          "example": {
+            "language": "css",
+            "code": "h1 {\n  text-align: center;\n  text-transform: uppercase;\n}\na {\n  text-decoration: none;\n}\n.price {\n  text-decoration: line-through;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "h1 {",
+              "explain": "Selects every h1 heading."
+            },
+            {
+              "code": "  text-align: center;",
+              "explain": "Centres the heading horizontally."
+            },
+            {
+              "code": "  text-transform: uppercase;",
+              "explain": "Displays the heading letters in all capitals."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the h1 rule."
+            },
+            {
+              "code": "a {",
+              "explain": "Selects all anchor links."
+            },
+            {
+              "code": "  text-decoration: none;",
+              "explain": "Removes the default underline from links."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the a rule."
+            },
+            {
+              "code": ".price {",
+              "explain": "Selects elements with class=\"price\"."
+            },
+            {
+              "code": "  text-decoration: line-through;",
+              "explain": "Draws a line through the text, useful for old prices."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .price rule."
+            }
+          ],
+          "tip": "If you remove underlines from links, make sure their colour clearly shows they are clickable.",
+          "mcq": [
+            {
+              "q": "How do you remove the default underline from an <a> link?",
+              "options": [
+                "text-align: none;",
+                "font-style: none;",
+                "underline: false;",
+                "text-decoration: none;"
+              ],
+              "answer": 3,
+              "why": "Setting text-decoration: none removes the underline from links."
+            },
+            {
+              "q": "Which property centres text inside a heading?",
+              "options": [
+                "text-align: center;",
+                "align-text: middle;",
+                "text-position: center;",
+                "center: true;"
+              ],
+              "answer": 0,
+              "why": "text-align: center centres inline text inside its container."
+            },
+            {
+              "q": "What does text-transform: uppercase do?",
+              "options": [
+                "Makes text bold",
+                "Shows all letters as capitals",
+                "Moves text to the top",
+                "Adds an underline"
+              ],
+              "answer": 1,
+              "why": "text-transform: uppercase converts every letter to uppercase on screen."
+            }
+          ]
+        },
+        {
+          "id": "css-line-height",
+          "group": "Text & Fonts",
+          "title": "Line height and spacing",
+          "intro": "Line height and letter spacing add breathing room between lines and characters so paragraphs feel effortless to read.",
+          "points": [
+            "line-height sets the vertical space for each line of text.",
+            "A unitless number like 1.6 multiplies the element's font size.",
+            "Values between 1.4 and 1.7 work best for body paragraphs.",
+            "letter-spacing adjusts the gap between individual characters."
+          ],
+          "example": {
+            "language": "css",
+            "code": "p {\n  font-size: 16px;\n  line-height: 1.6;\n}\n.label {\n  font-size: 12px;\n  letter-spacing: 2px;\n  text-transform: uppercase;\n}",
+            "output": "",
+            "previewHtml": "<span class=\"label\">Section label</span><p>Body text with comfortable line height so multiple lines are easy to read across the page.</p>"
+          },
+          "lines": [
+            {
+              "code": "p {",
+              "explain": "Selects all paragraphs."
+            },
+            {
+              "code": "  font-size: 16px;",
+              "explain": "Sets paragraph text to 16 pixels."
+            },
+            {
+              "code": "  line-height: 1.6;",
+              "explain": "Sets line height to 1.6 times 16px (25.6px)."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the p rule."
+            },
+            {
+              "code": ".label {",
+              "explain": "Selects elements with class=\"label\"."
+            },
+            {
+              "code": "  font-size: 12px;",
+              "explain": "Makes the label text small at 12 pixels."
+            },
+            {
+              "code": "  letter-spacing: 2px;",
+              "explain": "Adds 2 pixels of space between each letter."
+            },
+            {
+              "code": "  text-transform: uppercase;",
+              "explain": "Displays the label in capital letters."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .label rule."
+            }
+          ],
+          "tip": "Prefer unitless line-height like 1.5 instead of px so it scales naturally if font-size changes.",
+          "mcq": [
+            {
+              "q": "If font-size is 20px and line-height is 1.5, what is the line height?",
+              "options": [
+                "20px",
+                "21.5px",
+                "30px",
+                "40px"
+              ],
+              "answer": 2,
+              "why": "Unitless line-height multiplies the font size: 20px x 1.5 = 30px."
+            },
+            {
+              "q": "Which property adds extra space between characters in a word?",
+              "options": [
+                "line-height",
+                "word-gap",
+                "text-indent",
+                "letter-spacing"
+              ],
+              "answer": 3,
+              "why": "letter-spacing controls the horizontal space between letters."
+            },
+            {
+              "q": "What line-height range is usually best for body paragraphs?",
+              "options": [
+                "1.4 to 1.7",
+                "0.5 to 0.8",
+                "4.0 to 5.0",
+                "0.1 to 0.2"
+              ],
+              "answer": 0,
+              "why": "A line-height around 1.4 to 1.7 gives comfortable space between lines."
+            }
+          ]
+        },
+        {
+          "id": "css-box-model",
+          "group": "The Box Model",
+          "title": "The CSS box model",
+          "intro": "Every HTML element is a rectangular box made of four layers: content, padding, border, and margin.",
+          "points": [
+            "Content is the inner area holding your text or image.",
+            "Padding is transparent space between the content and the border.",
+            "Border wraps around the padding and content.",
+            "Margin is transparent space outside the border, separating boxes."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".card {\n  width: 240px;\n  padding: 16px;\n  border: 2px solid #cbd5e1;\n  margin: 20px;\n  background-color: #ffffff;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": ".card {",
+              "explain": "Selects elements with class=\"card\"."
+            },
+            {
+              "code": "  width: 240px;",
+              "explain": "Sets the inner content width to 240 pixels."
+            },
+            {
+              "code": "  padding: 16px;",
+              "explain": "Adds 16px of space inside the border around the content."
+            },
+            {
+              "code": "  border: 2px solid #cbd5e1;",
+              "explain": "Draws a 2px grey border around the padding."
+            },
+            {
+              "code": "  margin: 20px;",
+              "explain": "Pushes other elements 20px away outside the border."
+            },
+            {
+              "code": "  background-color: #ffffff;",
+              "explain": "Fills content and padding with white."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .card rule."
+            }
+          ],
+          "tip": "Background colour fills both the content and padding, but stops at the margin.",
+          "mcq": [
+            {
+              "q": "From inside to outside, what is the correct box model order?",
+              "options": [
+                "Margin, border, padding, content",
+                "Content, padding, border, margin",
+                "Content, margin, border, padding",
+                "Padding, content, margin, border"
+              ],
+              "answer": 1,
+              "why": "Content sits in the centre, surrounded by padding, then border, then margin."
+            },
+            {
+              "q": "Which layer sits between the content and the border?",
+              "options": [
+                "Margin",
+                "Outline",
+                "Padding",
+                "Display"
+              ],
+              "answer": 2,
+              "why": "Padding creates breathing room between the content and the border."
+            },
+            {
+              "q": "Which layer creates space outside the border between two cards?",
+              "options": [
+                "Padding",
+                "Content",
+                "Width",
+                "Margin"
+              ],
+              "answer": 3,
+              "why": "Margin is the outermost layer that separates an element from its neighbours."
+            }
+          ]
+        },
+        {
+          "id": "css-width-height",
+          "group": "The Box Model",
+          "title": "Width, height and box-sizing",
+          "intro": "Width and height set a box's dimensions, and box-sizing: border-box keeps padding and borders inside that size.",
+          "points": [
+            "By default (content-box), padding and border add onto width and height.",
+            "box-sizing: border-box includes padding and border inside width.",
+            "max-width prevents a box from growing too wide on large screens.",
+            "Using border-box makes layout math much simpler."
+          ],
+          "example": {
+            "language": "css",
+            "code": "* {\n  box-sizing: border-box;\n}\n.panel {\n  width: 300px;\n  max-width: 100%;\n  padding: 20px;\n  border: 2px solid #94a3b8;\n}",
+            "output": "",
+            "previewHtml": "<div class=\"panel\">Panel with width, max-width, padding, and border-box sizing.</div>"
+          },
+          "lines": [
+            {
+              "code": "* {",
+              "explain": "Universal selector: applies to every element on the page."
+            },
+            {
+              "code": "  box-sizing: border-box;",
+              "explain": "Includes padding and border inside the element's width."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the universal rule."
+            },
+            {
+              "code": ".panel {",
+              "explain": "Selects elements with class=\"panel\"."
+            },
+            {
+              "code": "  width: 300px;",
+              "explain": "Sets total width (with padding and border) to 300px."
+            },
+            {
+              "code": "  max-width: 100%;",
+              "explain": "Shrinks the panel on narrow screens so it never overflows."
+            },
+            {
+              "code": "  padding: 20px;",
+              "explain": "Adds 20px inner padding without exceeding 300px."
+            },
+            {
+              "code": "  border: 2px solid #94a3b8;",
+              "explain": "Adds a 2px border, also counted inside the 300px."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .panel rule."
+            }
+          ],
+          "tip": "Add * { box-sizing: border-box; } at the top of your stylesheet in almost every project.",
+          "mcq": [
+            {
+              "q": "With box-sizing: border-box, width: 200px, and padding: 20px, what is the total box width?",
+              "options": [
+                "200px",
+                "240px",
+                "220px",
+                "160px"
+              ],
+              "answer": 0,
+              "why": "border-box keeps padding and border inside the declared 200px width."
+            },
+            {
+              "q": "What does max-width: 100% prevent?",
+              "options": [
+                "Text from wrapping",
+                "A box overflowing its parent",
+                "Borders from showing",
+                "Background colour"
+              ],
+              "answer": 1,
+              "why": "max-width: 100% ensures the element never becomes wider than its container."
+            },
+            {
+              "q": "What is the default value of box-sizing in CSS?",
+              "options": [
+                "border-box",
+                "padding-box",
+                "content-box",
+                "margin-box"
+              ],
+              "answer": 2,
+              "why": "By default, CSS uses content-box, where padding and border add onto width."
+            }
+          ]
+        },
+        {
+          "id": "css-padding",
+          "group": "The Box Model",
+          "title": "Padding: inner space",
+          "intro": "Padding adds breathing room inside an element between its content and its border.",
+          "points": [
+            "padding: 16px applies 16px to all four sides.",
+            "padding: 10px 20px sets 10px top/bottom and 20px left/right.",
+            "Four values go clockwise: top, right, bottom, left.",
+            "You can also set one side, such as padding-left: 12px."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".btn {\n  padding: 10px 20px;\n  background-color: #2563eb;\n  color: #ffffff;\n}\n.note {\n  padding-top: 8px;\n  padding-left: 16px;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": ".btn {",
+              "explain": "Selects elements with class=\"btn\"."
+            },
+            {
+              "code": "  padding: 10px 20px;",
+              "explain": "Adds 10px top/bottom and 20px left/right padding."
+            },
+            {
+              "code": "  background-color: #2563eb;",
+              "explain": "Gives the button a blue background."
+            },
+            {
+              "code": "  color: #ffffff;",
+              "explain": "Makes the button text white."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .btn rule."
+            },
+            {
+              "code": ".note {",
+              "explain": "Selects elements with class=\"note\"."
+            },
+            {
+              "code": "  padding-top: 8px;",
+              "explain": "Adds 8px of padding only at the top."
+            },
+            {
+              "code": "  padding-left: 16px;",
+              "explain": "Adds 16px of padding only on the left."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .note rule."
+            }
+          ],
+          "tip": "Buttons look much cleaner when left/right padding is about twice the top/bottom padding.",
+          "mcq": [
+            {
+              "q": "In padding: 10px 20px;, what does 20px apply to?",
+              "options": [
+                "Top and bottom",
+                "Top and left",
+                "Bottom only",
+                "Left and right"
+              ],
+              "answer": 3,
+              "why": "With two values, the first is top/bottom and the second is left/right."
+            },
+            {
+              "q": "In padding: 4px 8px 12px 16px;, which side gets 12px?",
+              "options": [
+                "Bottom",
+                "Top",
+                "Right",
+                "Left"
+              ],
+              "answer": 0,
+              "why": "Four values follow clockwise order: top (4px), right (8px), bottom (12px), left (16px)."
+            },
+            {
+              "q": "Can padding values be negative in CSS?",
+              "options": [
+                "Yes, always",
+                "No, padding cannot be negative",
+                "Only padding-top",
+                "Only in percentages"
+              ],
+              "answer": 1,
+              "why": "Padding must be 0 or positive; negative values are invalid."
+            }
+          ]
+        },
+        {
+          "id": "css-margin",
+          "group": "The Box Model",
+          "title": "Margin: outer space",
+          "intro": "Margin creates empty space outside an element's border to push nearby elements away.",
+          "points": [
+            "margin uses the same 1, 2, and 4-value shorthand as padding.",
+            "margin: 0 auto centres a block element that has a set width.",
+            "Vertical margins between two stacked blocks can collapse into the larger one.",
+            "Unlike padding, margin stays transparent and can be negative."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".container {\n  width: 600px;\n  margin: 0 auto;\n}\n.box {\n  margin-top: 16px;\n  margin-bottom: 24px;\n}",
+            "output": "",
+            "previewHtml": "<div class=\"container\" style=\"background:#f1f5f9;padding:12px\"><div class=\"box\" style=\"background:#dbeafe;padding:12px\">Box with top and bottom margin</div><div class=\"box\" style=\"background:#dbeafe;padding:12px\">Second box</div></div>"
+          },
+          "lines": [
+            {
+              "code": ".container {",
+              "explain": "Selects the main wrapper with class=\"container\"."
+            },
+            {
+              "code": "  width: 600px;",
+              "explain": "Gives the container a fixed width so auto margins can centre it."
+            },
+            {
+              "code": "  margin: 0 auto;",
+              "explain": "Sets top/bottom margin to 0 and splits left/right space equally."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .container rule."
+            },
+            {
+              "code": ".box {",
+              "explain": "Selects elements with class=\"box\"."
+            },
+            {
+              "code": "  margin-top: 16px;",
+              "explain": "Adds 16px of space above the box."
+            },
+            {
+              "code": "  margin-bottom: 24px;",
+              "explain": "Adds 24px of space below the box."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .box rule."
+            }
+          ],
+          "tip": "margin: 0 auto only centres a block element if it has a width smaller than its parent.",
+          "mcq": [
+            {
+              "q": "What does margin: 0 auto; do to a block with width: 500px;?",
+              "options": [
+                "Hides it",
+                "Aligns it to the left",
+                "Centres it horizontally",
+                "Adds 500px padding"
+              ],
+              "answer": 2,
+              "why": "Setting left and right margins to auto shares remaining space equally, centring the box."
+            },
+            {
+              "q": "If one paragraph has margin-bottom: 20px and the next has margin-top: 30px, what is the gap?",
+              "options": [
+                "50px",
+                "20px",
+                "10px",
+                "30px"
+              ],
+              "answer": 3,
+              "why": "Adjacent vertical margins collapse to the larger of the two values, which is 30px."
+            },
+            {
+              "q": "Does an element's background-color fill its margin?",
+              "options": [
+                "No, margin is transparent",
+                "Yes, always",
+                "Only margin-top",
+                "Only with border-box"
+              ],
+              "answer": 0,
+              "why": "Background colour covers content and padding, never the outer margin."
+            }
+          ]
+        },
+        {
+          "id": "css-borders",
+          "group": "The Box Model",
+          "title": "Borders and rounded corners",
+          "intro": "Borders frame an element with a line, and border-radius rounds the corners.",
+          "points": [
+            "The border shorthand takes width, style, and colour, like 2px solid #333.",
+            "Common border styles are solid, dashed, dotted, and none.",
+            "border-radius rounds corners; larger values make rounder curves.",
+            "border-radius: 50% turns a square box into a circle."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".card {\n  border: 2px solid #cbd5e1;\n  border-radius: 12px;\n  padding: 16px;\n}\n.avatar {\n  width: 64px;\n  height: 64px;\n  border-radius: 50%;\n}",
+            "output": "",
+            "previewHtml": "<div class=\"card\" style=\"margin-bottom:12px\">Card with rounded border</div><img class=\"avatar\" src=\"campus.jpg\" alt=\"Avatar\">"
+          },
+          "lines": [
+            {
+              "code": ".card {",
+              "explain": "Selects elements with class=\"card\"."
+            },
+            {
+              "code": "  border: 2px solid #cbd5e1;",
+              "explain": "Draws a 2px solid light-grey border around the card."
+            },
+            {
+              "code": "  border-radius: 12px;",
+              "explain": "Rounds all four corners of the card by 12 pixels."
+            },
+            {
+              "code": "  padding: 16px;",
+              "explain": "Adds 16px space inside the border."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .card rule."
+            },
+            {
+              "code": ".avatar {",
+              "explain": "Selects elements with class=\"avatar\"."
+            },
+            {
+              "code": "  width: 64px;",
+              "explain": "Sets width to 64px."
+            },
+            {
+              "code": "  height: 64px;",
+              "explain": "Sets height to 64px, making a square."
+            },
+            {
+              "code": "  border-radius: 50%;",
+              "explain": "Rounds the square into a perfect circle."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .avatar rule."
+            }
+          ],
+          "tip": "A border will not appear at all unless you include a border style like solid or dashed.",
+          "mcq": [
+            {
+              "q": "Which border declaration is valid and draws a visible line?",
+              "options": [
+                "border: 2px #000;",
+                "border: 2px solid #000;",
+                "border: solid;",
+                "border: 2px round #000;"
+              ],
+              "answer": 1,
+              "why": "You must specify at least a border style (like solid) for the border to show."
+            },
+            {
+              "q": "What does border-radius: 50% do to a 100px by 100px box?",
+              "options": [
+                "Adds a dashed line",
+                "Removes the border",
+                "Turns it into a circle",
+                "Doubles its width"
+              ],
+              "answer": 2,
+              "why": "A 50% radius on an equal-sided square creates a circle."
+            },
+            {
+              "q": "What are the three parts of border: 1px dashed red; in order?",
+              "options": [
+                "Colour, width, style",
+                "Style, width, colour",
+                "Width, colour, style",
+                "Width, style, colour"
+              ],
+              "answer": 3,
+              "why": "The border shorthand is written as width, then style, then colour."
+            }
+          ]
+        },
+        {
+          "id": "css-links",
+          "group": "Links, Lists & Tables",
+          "title": "Styling links",
+          "intro": "Links have four states—unvisited, visited, hover, and active—that you can style in a specific order.",
+          "points": [
+            "a:link styles unvisited links and a:visited styles links already clicked.",
+            "a:hover styles the link when the mouse pointer rests over it.",
+            "a:active styles the link at the moment it is clicked.",
+            "Write them in LVHA order: :link, :visited, :hover, :active."
+          ],
+          "example": {
+            "language": "css",
+            "code": "a:link { color: #1d4ed8; }\na:visited { color: #6d28d9; }\na:hover {\n  color: #dc2626;\n  text-decoration: underline;\n}\na:active { color: #991b1b; }",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "a:link { color: #1d4ed8; }",
+              "explain": "Colours unvisited links blue."
+            },
+            {
+              "code": "a:visited { color: #6d28d9; }",
+              "explain": "Colours already-visited links purple."
+            },
+            {
+              "code": "a:hover {",
+              "explain": "Applies when the user hovers the mouse over a link."
+            },
+            {
+              "code": "  color: #dc2626;",
+              "explain": "Changes the hovered link to bright red."
+            },
+            {
+              "code": "  text-decoration: underline;",
+              "explain": "Shows an underline on hover."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the :hover rule."
+            },
+            {
+              "code": "a:active { color: #991b1b; }",
+              "explain": "Turns the link dark red while being clicked."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "User sees a link"
+            },
+            {
+              "kind": "decision",
+              "text": "Being clicked?",
+              "yes": "Apply :active",
+              "no": "Check hover"
+            },
+            {
+              "kind": "decision",
+              "text": "Mouse hovering?",
+              "yes": "Apply :hover",
+              "no": "Check visited"
+            },
+            {
+              "kind": "decision",
+              "text": "Already visited?",
+              "yes": "Apply :visited",
+              "no": "Apply :link"
+            },
+            {
+              "kind": "end",
+              "text": "Link rendered"
+            }
+          ],
+          "tip": "Remember the LVHA order (Love-Hate): :link, :visited, :hover, :active.",
+          "mcq": [
+            {
+              "q": "In what order should link pseudo-classes appear in CSS?",
+              "options": [
+                ":link, :visited, :hover, :active",
+                ":hover, :active, :link, :visited",
+                ":active, :hover, :visited, :link",
+                ":visited, :link, :active, :hover"
+              ],
+              "answer": 0,
+              "why": "LVHA order ensures :hover and :active override :link and :visited."
+            },
+            {
+              "q": "Which pseudo-class matches a link while the mouse button is pressed on it?",
+              "options": [
+                ":hover",
+                ":active",
+                ":visited",
+                ":link"
+              ],
+              "answer": 1,
+              "why": ":active applies during the moment the element is being activated/clicked."
+            },
+            {
+              "q": "Why might a:hover fail to show on a visited link if written before a:visited?",
+              "options": [
+                "Browsers ban :hover on links",
+                ":hover has lower priority",
+                "Both have equal specificity, so later wins",
+                "Visited links cannot change colour"
+              ],
+              "answer": 2,
+              "why": "Both pseudo-classes have equal specificity, so whichever comes later in the file wins."
+            }
+          ]
+        },
+        {
+          "id": "css-lists",
+          "group": "Links, Lists & Tables",
+          "title": "Styling lists",
+          "intro": "CSS lets you change bullet shapes or remove bullets completely when turning a list into a navigation menu.",
+          "points": [
+            "list-style-type changes markers to disc, circle, square, or decimal.",
+            "list-style-type: none removes bullets or numbers from a list.",
+            "Browsers add default left padding to ul and ol, which you can reset.",
+            "Adding margin-bottom to li separates list items cleanly."
+          ],
+          "example": {
+            "language": "css",
+            "code": "ul.steps {\n  list-style-type: square;\n  padding-left: 20px;\n}\nul.nav {\n  list-style-type: none;\n  padding-left: 0;\n  margin: 0;\n}",
+            "output": "",
+            "previewHtml": "<ul class=\"steps\"><li>Plan</li><li>Build</li><li>Test</li></ul><ul class=\"nav\"><li>Home</li><li>Docs</li></ul>"
+          },
+          "lines": [
+            {
+              "code": "ul.steps {",
+              "explain": "Selects <ul> elements with class=\"steps\"."
+            },
+            {
+              "code": "  list-style-type: square;",
+              "explain": "Replaces round bullets with square bullets."
+            },
+            {
+              "code": "  padding-left: 20px;",
+              "explain": "Indents the list items by 20 pixels."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the ul.steps rule."
+            },
+            {
+              "code": "ul.nav {",
+              "explain": "Selects <ul> elements with class=\"nav\"."
+            },
+            {
+              "code": "  list-style-type: none;",
+              "explain": "Hides all bullets so the list can act as a menu."
+            },
+            {
+              "code": "  padding-left: 0;",
+              "explain": "Removes the browser's default left indentation."
+            },
+            {
+              "code": "  margin: 0;",
+              "explain": "Removes default top and bottom list margin."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the ul.nav rule."
+            }
+          ],
+          "tip": "When removing bullets with list-style-type: none, also set padding-left: 0 so items align flush left.",
+          "mcq": [
+            {
+              "q": "How do you remove bullets from a <ul> list?",
+              "options": [
+                "bullets: hidden;",
+                "display: no-bullet;",
+                "list-style: 0;",
+                "list-style-type: none;"
+              ],
+              "answer": 3,
+              "why": "list-style-type: none removes bullets or numbers from a list."
+            },
+            {
+              "q": "Which property removes the default left indent on a <ul>?",
+              "options": [
+                "padding-left: 0;",
+                "text-indent: none;",
+                "list-gap: 0;",
+                "bullet-space: 0;"
+              ],
+              "answer": 0,
+              "why": "Browsers indent lists using default padding-left on the <ul> element."
+            },
+            {
+              "q": "Which list-style-type value shows numbered items (1, 2, 3)?",
+              "options": [
+                "disc",
+                "decimal",
+                "square",
+                "circle"
+              ],
+              "answer": 1,
+              "why": "decimal displays standard numbers (1, 2, 3) next to each list item."
+            }
+          ]
+        },
+        {
+          "id": "css-tables",
+          "group": "Links, Lists & Tables",
+          "title": "Styling tables",
+          "intro": "A few CSS properties turn plain HTML tables into clean, readable grids with single borders and roomy cells.",
+          "points": [
+            "border-collapse: collapse merges double cell borders into one crisp line.",
+            "Apply border and padding to both th and td for neat cells.",
+            "Give th a background colour and left-aligned text for clear headers.",
+            "width: 100% makes the table stretch neatly across its container."
+          ],
+          "example": {
+            "language": "css",
+            "code": "table {\n  width: 100%;\n  border-collapse: collapse;\n}\nth, td {\n  border: 1px solid #cbd5e1;\n  padding: 10px;\n}\nth {\n  background-color: #1e3a8a;\n  color: #ffffff;\n}",
+            "output": "",
+            "previewHtml": "<table><thead><tr><th>Name</th><th>Score</th></tr></thead><tbody><tr><td>Asha</td><td>92</td></tr><tr><td>Ravi</td><td>88</td></tr></tbody></table>"
+          },
+          "lines": [
+            {
+              "code": "table {",
+              "explain": "Selects the table element."
+            },
+            {
+              "code": "  width: 100%;",
+              "explain": "Makes the table fill its container's width."
+            },
+            {
+              "code": "  border-collapse: collapse;",
+              "explain": "Merges adjacent cell borders into single lines."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the table rule."
+            },
+            {
+              "code": "th, td {",
+              "explain": "Selects both header cells and data cells."
+            },
+            {
+              "code": "  border: 1px solid #cbd5e1;",
+              "explain": "Draws a thin light-grey border around each cell."
+            },
+            {
+              "code": "  padding: 10px;",
+              "explain": "Adds 10px of space inside every cell."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the th, td rule."
+            },
+            {
+              "code": "th {",
+              "explain": "Selects only header cells."
+            },
+            {
+              "code": "  background-color: #1e3a8a;",
+              "explain": "Gives the header row a dark blue background."
+            },
+            {
+              "code": "  color: #ffffff;",
+              "explain": "Makes header text white."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the th rule."
+            }
+          ],
+          "tip": "Put border-collapse: collapse on the <table> element, not on td.",
+          "mcq": [
+            {
+              "q": "Which property merges double borders between table cells into one line?",
+              "options": [
+                "border-merge: single;",
+                "table-border: collapse;",
+                "border-collapse: collapse;",
+                "cell-spacing: 0;"
+              ],
+              "answer": 2,
+              "why": "border-collapse: collapse on <table> merges adjacent borders into one."
+            },
+            {
+              "q": "Which selector targets both table headers and table data cells together?",
+              "options": [
+                "th td",
+                "table > td",
+                "tr.cell",
+                "th, td"
+              ],
+              "answer": 3,
+              "why": "A group selector (th, td) applies the same padding and border to both."
+            },
+            {
+              "q": "Why do we add padding to th and td?",
+              "options": [
+                "So text does not touch cell borders",
+                "To collapse borders",
+                "To sort rows",
+                "To hide empty cells"
+              ],
+              "answer": 0,
+              "why": "Cell padding gives text breathing room away from the borders."
+            }
+          ]
+        },
+        {
+          "id": "css-table-stripes",
+          "group": "Links, Lists & Tables",
+          "title": "Zebra-striped tables",
+          "intro": "Using :nth-child(even) and :hover on table rows makes wide tables much easier to scan across.",
+          "points": [
+            "tr:nth-child(even) selects every second row (rows 2, 4, 6...).",
+            "tr:nth-child(odd) selects rows 1, 3, 5, and so on.",
+            "Give alternating rows a very light background tint.",
+            "tbody tr:hover highlights the row currently under the mouse."
+          ],
+          "example": {
+            "language": "css",
+            "code": "tbody tr:nth-child(even) {\n  background-color: #f1f5f9;\n}\ntbody tr:hover {\n  background-color: #e0f2fe;\n}",
+            "output": "",
+            "previewHtml": "<table style=\"width:100%;border-collapse:collapse\"><thead><tr><th style=\"text-align:left;padding:8px;border-bottom:1px solid #cbd5e1\">Item</th><th style=\"text-align:left;padding:8px;border-bottom:1px solid #cbd5e1\">Status</th></tr></thead><tbody><tr><td style=\"padding:8px\">HTML</td><td style=\"padding:8px\">Done</td></tr><tr><td style=\"padding:8px\">CSS</td><td style=\"padding:8px\">Active</td></tr><tr><td style=\"padding:8px\">JS</td><td style=\"padding:8px\">Next</td></tr><tr><td style=\"padding:8px\">React</td><td style=\"padding:8px\">Next</td></tr></tbody></table>"
+          },
+          "lines": [
+            {
+              "code": "tbody tr:nth-child(even) {",
+              "explain": "Selects even-numbered rows inside <tbody>."
+            },
+            {
+              "code": "  background-color: #f1f5f9;",
+              "explain": "Tints every second row pale grey-blue."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the even-row rule."
+            },
+            {
+              "code": "tbody tr:hover {",
+              "explain": "Applies when the mouse hovers over any body row."
+            },
+            {
+              "code": "  background-color: #e0f2fe;",
+              "explain": "Highlights the hovered row in light sky blue."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the hover rule."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Check table row"
+            },
+            {
+              "kind": "decision",
+              "text": "Mouse hovering?",
+              "yes": "Highlight #e0f2fe",
+              "no": "Check row number"
+            },
+            {
+              "kind": "decision",
+              "text": "Is row even?",
+              "yes": "Tint #f1f5f9",
+              "no": "Keep default background"
+            },
+            {
+              "kind": "end",
+              "text": "Row styled"
+            }
+          ],
+          "tip": "Target tbody tr instead of tr so hovering does not recolour the table header.",
+          "mcq": [
+            {
+              "q": "Which selector targets rows 2, 4, 6 of a table?",
+              "options": [
+                "tr:even",
+                "tr:nth-child(even)",
+                "tr:second",
+                "tr:nth(2)"
+              ],
+              "answer": 1,
+              "why": ":nth-child(even) matches every even-numbered child element."
+            },
+            {
+              "q": "In tbody tr:nth-child(even) and tbody tr:hover, what colour is an even row when hovered?",
+              "options": [
+                "Pale grey-blue",
+                "White",
+                "Light sky blue",
+                "Black"
+              ],
+              "answer": 2,
+              "why": "Both rules have equal specificity, so the later :hover rule wins when hovered."
+            },
+            {
+              "q": "Why use tbody tr:hover instead of tr:hover?",
+              "options": [
+                "tr:hover is invalid",
+                "tbody is faster",
+                "It adds borders",
+                "To avoid highlighting the header row"
+              ],
+              "answer": 3,
+              "why": "Scoping to tbody keeps the <thead> header row from changing colour on hover."
+            }
+          ]
+        },
+        {
+          "id": "css-display",
+          "group": "Display, Position & States",
+          "title": "Block, inline and inline-block",
+          "intro": "The display property decides whether an element starts on a new line, sits inline, or disappears from layout.",
+          "points": [
+            "block elements (like div, p) start on a new line and take full width.",
+            "inline elements (like span, a) sit side by side and ignore width/height.",
+            "inline-block sits side by side like inline, but obeys width and height.",
+            "display: none hides the element completely and frees up its space."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".nav-link {\n  display: inline-block;\n  padding: 8px 14px;\n  background-color: #e2e8f0;\n}\n.hidden-msg {\n  display: none;\n}",
+            "output": "",
+            "previewHtml": "<nav><a href=\"#home\" class=\"nav-link\">Home</a> <a href=\"#about\" class=\"nav-link\">About</a></nav><p class=\"hidden-msg\">You should not see this.</p>"
+          },
+          "lines": [
+            {
+              "code": ".nav-link {",
+              "explain": "Selects navigation links with class=\"nav-link\"."
+            },
+            {
+              "code": "  display: inline-block;",
+              "explain": "Lets links sit on one line while respecting padding and height."
+            },
+            {
+              "code": "  padding: 8px 14px;",
+              "explain": "Adds vertical and horizontal padding around each link."
+            },
+            {
+              "code": "  background-color: #e2e8f0;",
+              "explain": "Gives each link a light grey pill background."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .nav-link rule."
+            },
+            {
+              "code": ".hidden-msg {",
+              "explain": "Selects elements with class=\"hidden-msg\"."
+            },
+            {
+              "code": "  display: none;",
+              "explain": "Removes the element from the page layout completely."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .hidden-msg rule."
+            }
+          ],
+          "tip": "Use inline-block when you want buttons or badges side by side with proper top/bottom padding.",
+          "mcq": [
+            {
+              "q": "Which display value lets elements sit side by side AND accept width and height?",
+              "options": [
+                "inline-block",
+                "inline",
+                "block",
+                "none"
+              ],
+              "answer": 0,
+              "why": "inline-block combines inline flow with block sizing (width, height, vertical padding)."
+            },
+            {
+              "q": "What happens to an element with display: none;?",
+              "options": [
+                "It becomes invisible but keeps its space",
+                "It is hidden and takes no space",
+                "It moves to the bottom",
+                "It turns into a block"
+              ],
+              "answer": 1,
+              "why": "display: none removes the element from both view and layout space."
+            },
+            {
+              "q": "Do pure inline elements like <span> obey a width property?",
+              "options": [
+                "Yes, always",
+                "Only with border",
+                "No, inline ignores width",
+                "Only in pixels"
+              ],
+              "answer": 2,
+              "why": "Pure inline elements shrink to their content and ignore width and height."
+            }
+          ]
+        },
+        {
+          "id": "css-position-relative",
+          "group": "Display, Position & States",
+          "title": "Static and relative positioning",
+          "intro": "By default elements sit in normal flow (static), while position: relative lets you nudge an element from its spot.",
+          "points": [
+            "position: static is the default; top, left, right, bottom have no effect.",
+            "position: relative shifts the element from its normal position.",
+            "Other elements still behave as if the relative box never moved.",
+            "relative is also used on a parent to anchor an absolute child."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".badge {\n  position: relative;\n  top: -4px;\n  left: 6px;\n  background-color: #facc15;\n  padding: 2px 6px;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": ".badge {",
+              "explain": "Selects elements with class=\"badge\"."
+            },
+            {
+              "code": "  position: relative;",
+              "explain": "Allows nudging the badge relative to its normal spot."
+            },
+            {
+              "code": "  top: -4px;",
+              "explain": "Moves the badge 4 pixels upward."
+            },
+            {
+              "code": "  left: 6px;",
+              "explain": "Moves the badge 6 pixels to the right."
+            },
+            {
+              "code": "  background-color: #facc15;",
+              "explain": "Gives the badge a bright yellow background."
+            },
+            {
+              "code": "  padding: 2px 6px;",
+              "explain": "Adds a little space inside the badge."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .badge rule."
+            }
+          ],
+          "tip": "When an element moves with position: relative, its original space stays reserved.",
+          "mcq": [
+            {
+              "q": "What is the default position value for every HTML element?",
+              "options": [
+                "relative",
+                "absolute",
+                "fixed",
+                "static"
+              ],
+              "answer": 3,
+              "why": "Every element starts with position: static in normal document flow."
+            },
+            {
+              "q": "What does top: 10px; do on an element with position: relative;?",
+              "options": [
+                "Shifts it 10px down from its normal spot",
+                "Moves it 10px from the top of the page",
+                "Does nothing",
+                "Adds 10px top margin"
+              ],
+              "answer": 0,
+              "why": "top: 10px pushes a relatively positioned element 10px downward from where it started."
+            },
+            {
+              "q": "Does moving a relative element shift its neighbouring elements?",
+              "options": [
+                "Yes, they reflow",
+                "No, its original space stays reserved",
+                "Only on mobile",
+                "Only if width is set"
+              ],
+              "answer": 1,
+              "why": "Neighbours stay put because the element's original slot in normal flow is preserved."
+            }
+          ]
+        },
+        {
+          "id": "css-position-absolute",
+          "group": "Display, Position & States",
+          "title": "Absolute and fixed positioning",
+          "intro": "Absolute and fixed positioning take an element out of normal flow so you can pin it to a box or the screen.",
+          "points": [
+            "position: absolute pins an element to its nearest positioned ancestor.",
+            "If no ancestor is positioned, absolute uses the whole page.",
+            "position: fixed pins an element to the browser window even when scrolling.",
+            "z-index controls which overlapping box sits on top (higher wins)."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".card {\n  position: relative;\n}\n.tag {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}\n.top-btn {\n  position: fixed;\n  bottom: 16px;\n}",
+            "output": "",
+            "previewHtml": "<div class=\"card\" style=\"border:1px solid #cbd5e1;padding:20px;min-height:80px\"><p>Card content</p><span class=\"tag\" style=\"background:#fef08a;padding:2px 8px\">New</span></div><button type=\"button\" class=\"top-btn\" style=\"right:16px\">Top</button>"
+          },
+          "lines": [
+            {
+              "code": ".card {",
+              "explain": "Selects the parent card."
+            },
+            {
+              "code": "  position: relative;",
+              "explain": "Makes .card the anchor box for the absolute tag inside it."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .card rule."
+            },
+            {
+              "code": ".tag {",
+              "explain": "Selects the tag inside the card."
+            },
+            {
+              "code": "  position: absolute;",
+              "explain": "Takes the tag out of normal flow."
+            },
+            {
+              "code": "  top: 8px;",
+              "explain": "Pins the tag 8px from the top edge of .card."
+            },
+            {
+              "code": "  right: 8px;",
+              "explain": "Pins the tag 8px from the right edge of .card."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .tag rule."
+            },
+            {
+              "code": ".top-btn {",
+              "explain": "Selects a \"Back to top\" button."
+            },
+            {
+              "code": "  position: fixed;",
+              "explain": "Keeps the button pinned to the screen while scrolling."
+            },
+            {
+              "code": "  bottom: 16px;",
+              "explain": "Places it 16px above the bottom of the window."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .top-btn rule."
+            }
+          ],
+          "tip": "Always put position: relative on the parent card before using position: absolute on a badge inside it.",
+          "mcq": [
+            {
+              "q": "Which position keeps a navbar or button stuck on screen while you scroll?",
+              "options": [
+                "static",
+                "relative",
+                "fixed",
+                "inline"
+              ],
+              "answer": 2,
+              "why": "position: fixed anchors an element to the browser viewport during scrolling."
+            },
+            {
+              "q": "What does position: absolute align to if its parent has position: relative?",
+              "options": [
+                "The browser window",
+                "The <body> tag only",
+                "The next sibling",
+                "That parent element"
+              ],
+              "answer": 3,
+              "why": "An absolute element positions itself relative to its nearest non-static ancestor."
+            },
+            {
+              "q": "Which property decides which positioned box appears in front when two overlap?",
+              "options": [
+                "z-index",
+                "top-layer",
+                "order",
+                "stack-level"
+              ],
+              "answer": 0,
+              "why": "Higher z-index values stack in front of lower ones."
+            }
+          ]
+        },
+        {
+          "id": "css-overflow",
+          "group": "Display, Position & States",
+          "title": "Overflow and scrolling",
+          "intro": "The overflow property controls what happens when content is bigger than its fixed-size container.",
+          "points": [
+            "overflow: visible (default) lets extra content spill outside the box.",
+            "overflow: hidden clips off anything that does not fit.",
+            "overflow: scroll always shows scrollbars even if content fits.",
+            "overflow: auto adds scrollbars only when the content actually overflows."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".log-box {\n  width: 300px;\n  height: 120px;\n  overflow: auto;\n  border: 1px solid #cbd5e1;\n  padding: 8px;\n}",
+            "output": "",
+            "previewHtml": "<div class=\"log-box\"><p>Line 1: Server started</p><p>Line 2: Connected to database</p><p>Line 3: Loaded 48 lessons</p><p>Line 4: Cache warmed up</p><p>Line 5: Ready for requests</p></div>"
+          },
+          "lines": [
+            {
+              "code": ".log-box {",
+              "explain": "Selects a fixed-height log box."
+            },
+            {
+              "code": "  width: 300px;",
+              "explain": "Sets box width to 300px."
+            },
+            {
+              "code": "  height: 120px;",
+              "explain": "Limits box height to 120px."
+            },
+            {
+              "code": "  overflow: auto;",
+              "explain": "Adds a scrollbar only if the text exceeds 120px."
+            },
+            {
+              "code": "  border: 1px solid #cbd5e1;",
+              "explain": "Draws a thin border around the box."
+            },
+            {
+              "code": "  padding: 8px;",
+              "explain": "Adds 8px inner space."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .log-box rule."
+            }
+          ],
+          "tip": "Prefer overflow: auto over overflow: scroll so users do not see empty, useless scrollbars.",
+          "mcq": [
+            {
+              "q": "Which overflow value shows a scrollbar only when content is too large?",
+              "options": [
+                "visible",
+                "auto",
+                "hidden",
+                "none"
+              ],
+              "answer": 1,
+              "why": "overflow: auto adds scrollbars only when content overflows the box."
+            },
+            {
+              "q": "What does overflow: hidden do to content that sticks out?",
+              "options": [
+                "Adds a scrollbar",
+                "Shrinks the font",
+                "Clips it out of sight",
+                "Wraps it onto a new page"
+              ],
+              "answer": 2,
+              "why": "overflow: hidden cuts off any content beyond the box's edges."
+            },
+            {
+              "q": "What is the default overflow value in CSS?",
+              "options": [
+                "auto",
+                "hidden",
+                "scroll",
+                "visible"
+              ],
+              "answer": 3,
+              "why": "By default, overflow is visible, allowing content to spill outside."
+            }
+          ]
+        },
+        {
+          "id": "css-pseudo-hover",
+          "group": "Display, Position & States",
+          "title": "Hover and active states",
+          "intro": "Pseudo-classes like :hover, :active, and :focus style elements when the user interacts with them.",
+          "points": [
+            "A pseudo-class starts with a single colon, such as :hover.",
+            ":hover applies while the mouse pointer is over the element.",
+            ":active applies during the moment a button or link is pressed.",
+            ":focus applies when an input or button is selected via click or Tab key."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".btn {\n  background-color: #2563eb;\n  color: #ffffff;\n}\n.btn:hover {\n  background-color: #1d4ed8;\n}\n.btn:active {\n  background-color: #1e40af;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": ".btn {",
+              "explain": "Sets the normal resting style of the button."
+            },
+            {
+              "code": "  background-color: #2563eb;",
+              "explain": "Gives the button a bright blue background."
+            },
+            {
+              "code": "  color: #ffffff;",
+              "explain": "Makes the button text white."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .btn rule."
+            },
+            {
+              "code": ".btn:hover {",
+              "explain": "Applies when the pointer hovers over the button."
+            },
+            {
+              "code": "  background-color: #1d4ed8;",
+              "explain": "Darkens the blue slightly on hover."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the :hover rule."
+            },
+            {
+              "code": ".btn:active {",
+              "explain": "Applies while the button is being pressed."
+            },
+            {
+              "code": "  background-color: #1e40af;",
+              "explain": "Makes the button darkest blue during the click."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the :active rule."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Button on page"
+            },
+            {
+              "kind": "decision",
+              "text": "Button pressed?",
+              "yes": "Use #1e40af (:active)",
+              "no": "Check mouse hover"
+            },
+            {
+              "kind": "decision",
+              "text": "Mouse over button?",
+              "yes": "Use #1d4ed8 (:hover)",
+              "no": "Use #2563eb (default)"
+            },
+            {
+              "kind": "end",
+              "text": "Button coloured"
+            }
+          ],
+          "tip": "Never remove :focus outlines without replacing them, because keyboard users rely on them.",
+          "mcq": [
+            {
+              "q": "Which pseudo-class styles an <input> box while the user is typing in it?",
+              "options": [
+                ":focus",
+                ":hover",
+                ":visited",
+                ":checked"
+              ],
+              "answer": 0,
+              "why": ":focus matches an element that currently has keyboard or click focus."
+            },
+            {
+              "q": "How many colons start a pseudo-class like hover?",
+              "options": [
+                "Zero",
+                "One (:hover)",
+                "Two (::hover)",
+                "Three"
+              ],
+              "answer": 1,
+              "why": "Pseudo-classes use one colon (:hover), whereas pseudo-elements use two (::before)."
+            },
+            {
+              "q": "In the example, what colour is .btn when neither hovered nor clicked?",
+              "options": [
+                "#1d4ed8",
+                "#1e40af",
+                "#2563eb",
+                "#ffffff"
+              ],
+              "answer": 2,
+              "why": "In the resting state, .btn uses background-color: #2563eb."
+            }
+          ]
+        },
+        {
+          "id": "css-pseudo-nth",
+          "group": "Display, Position & States",
+          "title": "First, last and nth-child",
+          "intro": "Structural pseudo-classes let you style the first, last, or specific numbered items inside a parent without extra classes.",
+          "points": [
+            ":first-child matches the very first child inside a parent element.",
+            ":last-child matches the very last child inside a parent.",
+            ":nth-child(3) matches only the third child element.",
+            ":nth-child(odd) and :nth-child(even) alternate between items."
+          ],
+          "example": {
+            "language": "css",
+            "code": "li:first-child {\n  font-weight: bold;\n}\nli:last-child {\n  border-bottom: none;\n}\nli:nth-child(odd) {\n  background-color: #f8fafc;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "li:first-child {",
+              "explain": "Selects the first <li> inside its parent list."
+            },
+            {
+              "code": "  font-weight: bold;",
+              "explain": "Makes the first list item bold."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the :first-child rule."
+            },
+            {
+              "code": "li:last-child {",
+              "explain": "Selects the last <li> inside its parent list."
+            },
+            {
+              "code": "  border-bottom: none;",
+              "explain": "Removes the bottom divider line from the final item."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the :last-child rule."
+            },
+            {
+              "code": "li:nth-child(odd) {",
+              "explain": "Selects items 1, 3, 5, and so on."
+            },
+            {
+              "code": "  background-color: #f8fafc;",
+              "explain": "Gives odd items a very light background."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the :nth-child rule."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Style list item"
+            },
+            {
+              "kind": "decision",
+              "text": "Is it first child?",
+              "yes": "Make bold",
+              "no": "Check last child"
+            },
+            {
+              "kind": "decision",
+              "text": "Is it last child?",
+              "yes": "Remove bottom border",
+              "no": "Check odd/even"
+            },
+            {
+              "kind": "decision",
+              "text": "Is position odd?",
+              "yes": "Tint #f8fafc",
+              "no": "Keep default background"
+            },
+            {
+              "kind": "end",
+              "text": "Item styled"
+            }
+          ],
+          "tip": "Remember that :nth-child counts starting from 1, not 0.",
+          "mcq": [
+            {
+              "q": "Which selector matches the very last <li> in a list?",
+              "options": [
+                "li:end-child",
+                "li:final",
+                "li:nth-child(0)",
+                "li:last-child"
+              ],
+              "answer": 3,
+              "why": ":last-child matches the final child element inside its parent."
+            },
+            {
+              "q": "Which item does li:nth-child(1) select?",
+              "options": [
+                "The first item",
+                "The second item",
+                "All odd items",
+                "No items"
+              ],
+              "answer": 0,
+              "why": "CSS :nth-child indexing is 1-based, so 1 is the first child."
+            },
+            {
+              "q": "Why do developers often put border-bottom: none on li:last-child?",
+              "options": [
+                "To hide the last item",
+                "To avoid an extra line at the bottom",
+                "To make it bold",
+                "To centre the list"
+              ],
+              "answer": 1,
+              "why": "It keeps dividers between items without leaving a trailing line after the last one."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is CSS and why is it used?",
+          "answer": "CSS stands for Cascading Style Sheets and it controls how HTML content looks. HTML gives the page its structure, while CSS sets colours, fonts, spacing and layout. Keeping style in CSS means the same HTML can look completely different without being rewritten."
+        },
+        {
+          "q": "What are the three ways to add CSS to a page?",
+          "answer": "You can use an inline style attribute on an element, an internal style block inside the head, or an external .css file linked with a link tag. External files are best for real projects because one file can style many pages and the browser caches it. Inline styles are useful only for a quick test or a single override."
+        },
+        {
+          "q": "What is the difference between a class selector and an id selector?",
+          "answer": "A class selector starts with a dot and can be used on many elements, while an id selector starts with a hash and must be unique on the page. Classes are reusable, so they are used for shared styles like buttons and cards. Ids are better for a single element that needs a unique hook."
+        },
+        {
+          "q": "Explain the CSS box model.",
+          "answer": "Every element is a box with four layers: content, padding, border and margin. Padding is the space inside the border, and margin is the space outside it. By default width applies only to the content, so padding and borders make the box bigger unless box-sizing: border-box is set."
+        },
+        {
+          "q": "What is the difference between margin and padding?",
+          "answer": "Padding is the space between the content and the border, so it sits inside the element and takes the background colour. Margin is the space outside the border, so it pushes other elements away and stays transparent. Clicking on padding counts as clicking the element, while clicking on margin does not."
+        },
+        {
+          "q": "What is the difference between display: none and visibility: hidden?",
+          "answer": "display: none hides the element and removes its box from the layout. visibility: hidden hides the element but keeps its space, so the layout does not move. Use display: none when you want to remove its layout space, and visibility: hidden when you want to keep the gap."
+        },
+        {
+          "q": "Explain static, relative, absolute and fixed positioning.",
+          "answer": "static is the default and ignores the offset properties. relative moves the element from its normal position but keeps its space in the flow. absolute takes the element out of the flow and positions it against the nearest positioned ancestor, while fixed positions it against the browser window so it stays while scrolling."
+        },
+        {
+          "q": "What is the difference between block and inline elements?",
+          "answer": "A block element starts on a new line and normally takes the full available width, like a div or a paragraph. An inline element sits inside the text flow and ignores width and height, like a span or a link. inline-block is a middle choice: it stays in the flow but accepts width and height."
+        },
+        {
+          "q": "What is a pseudo-class? Give two examples.",
+          "answer": "A pseudo-class selects an element in a particular state or position, and it is written with a single colon. :hover applies while the pointer is over the element, and :focus applies when the element has keyboard or click focus. Others like :first-child and :nth-child(even) match by position inside the parent."
+        },
+        {
+          "q": "How does CSS decide which rule wins when two rules set the same property?",
+          "answer": "CSS compares specificity first: inline styles beat ids, ids beat classes and attributes, and those beat element selectors. If the specificity is equal, the rule that appears later in the stylesheet wins. The !important flag can override both, but it is better to fix the selectors instead."
+        }
+      ]
+    },
+    "medium": {
+      "title": "Medium",
+      "topics": [
+        {
+          "id": "css-flex-intro",
+          "group": "Flexbox",
+          "title": "Flexbox: row and column",
+          "intro": "Flexbox arranges child items in a single row or column and lets you space them cleanly with gap.",
+          "points": [
+            "Put display: flex on the parent container to turn its children into flex items.",
+            "flex-direction: row (default) places items side by side horizontally.",
+            "flex-direction: column stacks items vertically from top to bottom.",
+            "gap adds even spacing between items without outer margins."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".toolbar {\n  display: flex;\n  flex-direction: row;\n  gap: 12px;\n}\n.sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}",
+            "output": "",
+            "previewHtml": "<div class=\"toolbar\" style=\"margin-bottom:14px\"><span style=\"background:#dbeafe;padding:8px 12px\">Bold</span><span style=\"background:#dbeafe;padding:8px 12px\">Italic</span><span style=\"background:#dbeafe;padding:8px 12px\">Link</span></div><div class=\"sidebar\"><span style=\"background:#e2e8f0;padding:8px\">Home</span><span style=\"background:#e2e8f0;padding:8px\">Settings</span></div>"
+          },
+          "lines": [
+            {
+              "code": ".toolbar {",
+              "explain": "Selects the toolbar container."
+            },
+            {
+              "code": "  display: flex;",
+              "explain": "Activates Flexbox layout for direct children of .toolbar."
+            },
+            {
+              "code": "  flex-direction: row;",
+              "explain": "Places the toolbar items side by side in a row."
+            },
+            {
+              "code": "  gap: 12px;",
+              "explain": "Puts 12px of space between each toolbar item."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .toolbar rule."
+            },
+            {
+              "code": ".sidebar {",
+              "explain": "Selects the sidebar container."
+            },
+            {
+              "code": "  display: flex;",
+              "explain": "Activates Flexbox layout for .sidebar children."
+            },
+            {
+              "code": "  flex-direction: column;",
+              "explain": "Stacks the sidebar items vertically."
+            },
+            {
+              "code": "  gap: 8px;",
+              "explain": "Puts 8px of vertical space between sidebar items."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .sidebar rule."
+            }
+          ],
+          "tip": "Apply display: flex to the parent container, not to the individual child items.",
+          "mcq": [
+            {
+              "q": "Where do you set display: flex;?",
+              "options": [
+                "On the parent container",
+                "On the body tag only",
+                "On every child item",
+                "On the html tag"
+              ],
+              "answer": 0,
+              "why": "display: flex on a parent turns its direct children into flex items."
+            },
+            {
+              "q": "What is the default direction of flex-direction?",
+              "options": [
+                "column",
+                "row",
+                "grid",
+                "vertical"
+              ],
+              "answer": 1,
+              "why": "By default, flex items flow horizontally in a row."
+            },
+            {
+              "q": "Which property adds space only between flex items?",
+              "options": [
+                "padding",
+                "margin-auto",
+                "gap",
+                "spacing"
+              ],
+              "answer": 2,
+              "why": "gap creates clean spacing between items without adding space on the outer edges."
+            }
+          ]
+        },
+        {
+          "id": "css-flex-align",
+          "group": "Flexbox",
+          "title": "Justify and align items",
+          "intro": "justify-content aligns flex items along the main axis, while align-items aligns them on the cross axis.",
+          "points": [
+            "In a row, justify-content moves items left-to-right (main axis).",
+            "space-between pushes the first and last items to the edges with even gaps.",
+            "align-items aligns items across the row (top, center, bottom, stretch).",
+            "stretch is the default for align-items, making items match height."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".navbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 12px 20px;\n  background-color: #1e293b;\n  color: #ffffff;\n}",
+            "output": "",
+            "previewHtml": "<div class=\"navbar\"><strong>Prism</strong><span>Home · Courses · Profile</span></div>"
+          },
+          "lines": [
+            {
+              "code": ".navbar {",
+              "explain": "Selects the navigation bar container."
+            },
+            {
+              "code": "  display: flex;",
+              "explain": "Turns navbar children into a flex row."
+            },
+            {
+              "code": "  justify-content: space-between;",
+              "explain": "Pushes logo to the left and links to the right."
+            },
+            {
+              "code": "  align-items: center;",
+              "explain": "Vertically centres items along the navbar height."
+            },
+            {
+              "code": "  padding: 12px 20px;",
+              "explain": "Adds inner space around the navbar content."
+            },
+            {
+              "code": "  background-color: #1e293b;",
+              "explain": "Gives the navbar a dark slate background."
+            },
+            {
+              "code": "  color: #ffffff;",
+              "explain": "Sets navbar text colour to white."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .navbar rule."
+            }
+          ],
+          "tip": "Remember: justify-content follows flex-direction, and align-items goes the opposite way.",
+          "mcq": [
+            {
+              "q": "In a flex row, which property pushes one item left and one item right?",
+              "options": [
+                "align-items: center",
+                "flex-direction: column",
+                "align-items: stretch",
+                "justify-content: space-between"
+              ],
+              "answer": 3,
+              "why": "justify-content: space-between puts the first item at the start and the last at the end."
+            },
+            {
+              "q": "In a flex row, which property vertically centres items?",
+              "options": [
+                "align-items: center",
+                "justify-content: center",
+                "text-align: center",
+                "vertical-align: top"
+              ],
+              "answer": 0,
+              "why": "In a row, the cross axis is vertical, so align-items: center centres items vertically."
+            },
+            {
+              "q": "What is the default value of align-items?",
+              "options": [
+                "center",
+                "stretch",
+                "flex-start",
+                "space-around"
+              ],
+              "answer": 1,
+              "why": "By default, align-items: stretch stretches items to fill the container's cross size."
+            }
+          ]
+        },
+        {
+          "id": "css-flex-wrap",
+          "group": "Flexbox",
+          "title": "Flex wrap and centering",
+          "intro": "flex-wrap lets items flow onto new lines when space runs out, and flex centering puts any box dead centre.",
+          "points": [
+            "By default, flex-wrap is nowrap, which squeezes all items onto one line.",
+            "flex-wrap: wrap lets items drop neatly onto the next line.",
+            "Combining justify-content: center and align-items: center centres content both ways.",
+            "Give the container a height (like 100vh) when centring vertically on screen."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.center-screen {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-height: 100vh;\n}",
+            "output": "",
+            "previewHtml": "<div class=\"tags\" style=\"margin-bottom:16px\"><span style=\"background:#e2e8f0;padding:4px 10px\">HTML</span><span style=\"background:#e2e8f0;padding:4px 10px\">CSS</span><span style=\"background:#e2e8f0;padding:4px 10px\">Flexbox</span><span style=\"background:#e2e8f0;padding:4px 10px\">Grid</span><span style=\"background:#e2e8f0;padding:4px 10px\">Responsive</span><span style=\"background:#e2e8f0;padding:4px 10px\">Layout</span></div><div class=\"center-screen\" style=\"background:#f1f5f9\"><div style=\"background:#fff;padding:16px;border:1px solid #cbd5e1\">Centered Box</div></div>"
+          },
+          "lines": [
+            {
+              "code": ".tags {",
+              "explain": "Selects a container holding tag pills."
+            },
+            {
+              "code": "  display: flex;",
+              "explain": "Lays out the tags in a flex row."
+            },
+            {
+              "code": "  flex-wrap: wrap;",
+              "explain": "Allows tags to wrap onto new lines when the row is full."
+            },
+            {
+              "code": "  gap: 8px;",
+              "explain": "Adds 8px space between tags both horizontally and vertically."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .tags rule."
+            },
+            {
+              "code": ".center-screen {",
+              "explain": "Selects a full-screen wrapper."
+            },
+            {
+              "code": "  display: flex;",
+              "explain": "Enables Flexbox layout."
+            },
+            {
+              "code": "  justify-content: center;",
+              "explain": "Centres the child horizontally."
+            },
+            {
+              "code": "  align-items: center;",
+              "explain": "Centres the child vertically."
+            },
+            {
+              "code": "  min-height: 100vh;",
+              "explain": "Makes the wrapper at least as tall as the browser window."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .center-screen rule."
+            }
+          ],
+          "tip": "100vh means 100% of the viewport (browser window) height.",
+          "mcq": [
+            {
+              "q": "What happens if a flex container has many items and flex-wrap is NOT set?",
+              "options": [
+                "Items wrap automatically",
+                "Items squeeze onto one line",
+                "Extra items are deleted",
+                "It turns into a grid"
+              ],
+              "answer": 1,
+              "why": "The default flex-wrap: nowrap keeps all items on a single line."
+            },
+            {
+              "q": "Which pair of properties centres a child both horizontally and vertically in Flexbox?",
+              "options": [
+                "text-align and margin",
+                "flex-wrap and gap",
+                "justify-content: center and align-items: center",
+                "float and clear"
+              ],
+              "answer": 2,
+              "why": "Centering on both the main axis and cross axis places the child in the exact middle."
+            },
+            {
+              "q": "What does min-height: 100vh; mean?",
+              "options": [
+                "100 pixels tall",
+                "100% of the parent width",
+                "100% of the font size",
+                "At least full window height"
+              ],
+              "answer": 3,
+              "why": "vh stands for viewport height, so 100vh equals the full height of the screen."
+            }
+          ]
+        },
+        {
+          "id": "css-flex-grow",
+          "group": "Flexbox",
+          "title": "Flex grow, shrink and basis",
+          "intro": "The flex shorthand controls how child items grow to fill leftover space or shrink when space is tight.",
+          "points": [
+            "flex-grow: 1 lets an item expand to share leftover space.",
+            "flex-shrink: 0 stops an item from shrinking smaller than its size.",
+            "flex-basis sets the starting size of an item before extra space is shared.",
+            "flex: 1 is shorthand so all items with flex: 1 share space equally."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".layout {\n  display: flex;\n  gap: 16px;\n}\n.side {\n  flex: 0 0 220px;\n}\n.main {\n  flex: 1;\n}",
+            "output": "",
+            "previewHtml": "<div class=\"layout\"><aside class=\"side\" style=\"background:#e2e8f0;padding:12px\">Sidebar (220px)</aside><main class=\"main\" style=\"background:#dbeafe;padding:12px\">Main content (flex: 1)</main></div>"
+          },
+          "lines": [
+            {
+              "code": ".layout {",
+              "explain": "Selects the two-column page wrapper."
+            },
+            {
+              "code": "  display: flex;",
+              "explain": "Places the sidebar and main area side by side."
+            },
+            {
+              "code": "  gap: 16px;",
+              "explain": "Adds a 16px gap between the two columns."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .layout rule."
+            },
+            {
+              "code": ".side {",
+              "explain": "Selects the sidebar column."
+            },
+            {
+              "code": "  flex: 0 0 220px;",
+              "explain": "Sets grow 0, shrink 0, and fixed basis 220px."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .side rule."
+            },
+            {
+              "code": ".main {",
+              "explain": "Selects the main content column."
+            },
+            {
+              "code": "  flex: 1;",
+              "explain": "Grows to fill all remaining width next to the sidebar."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .main rule."
+            }
+          ],
+          "tip": "flex: 0 0 220px is a great pattern for a fixed-width sidebar next to a fluid main area.",
+          "mcq": [
+            {
+              "q": "If two flex items both have flex: 1;, how do they share the row?",
+              "options": [
+                "They share space equally",
+                "The first takes 100%",
+                "They stack vertically",
+                "Neither can grow"
+              ],
+              "answer": 0,
+              "why": "Equal flex-grow values divide available space equally between the items."
+            },
+            {
+              "q": "In flex: 0 0 220px;, what does the second 0 (flex-shrink) mean?",
+              "options": [
+                "Grow to 220px",
+                "Do not shrink below 220px",
+                "Hide after 220px",
+                "Add 220px margin"
+              ],
+              "answer": 1,
+              "why": "flex-shrink: 0 prevents the item from shrinking when the container gets narrow."
+            },
+            {
+              "q": "What are the three values in the flex shorthand in order?",
+              "options": [
+                "basis, grow, shrink",
+                "shrink, basis, grow",
+                "grow, shrink, basis",
+                "width, height, gap"
+              ],
+              "answer": 2,
+              "why": "The flex shorthand order is flex-grow, flex-shrink, then flex-basis."
+            }
+          ]
+        },
+        {
+          "id": "css-grid-intro",
+          "group": "CSS Grid",
+          "title": "Grid: rows and columns",
+          "intro": "CSS Grid is a two-dimensional layout system that arranges items into both rows and columns at the same time.",
+          "points": [
+            "display: grid on a parent turns its children into grid items.",
+            "grid-template-columns defines the number and width of columns.",
+            "grid-template-rows sets explicit row heights when needed.",
+            "gap sets the gutter space between rows and columns."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".board {\n  display: grid;\n  grid-template-columns: 200px 200px;\n  grid-template-rows: 100px 100px;\n  gap: 12px;\n}",
+            "output": "",
+            "previewHtml": "<div class=\"board\"><div style=\"background:#dbeafe;padding:12px\">1</div><div style=\"background:#dcfce7;padding:12px\">2</div><div style=\"background:#fef9c3;padding:12px\">3</div><div style=\"background:#fce7f3;padding:12px\">4</div></div>"
+          },
+          "lines": [
+            {
+              "code": ".board {",
+              "explain": "Selects the grid container."
+            },
+            {
+              "code": "  display: grid;",
+              "explain": "Turns .board into a CSS Grid layout."
+            },
+            {
+              "code": "  grid-template-columns: 200px 200px;",
+              "explain": "Creates two columns, each 200 pixels wide."
+            },
+            {
+              "code": "  grid-template-rows: 100px 100px;",
+              "explain": "Creates two rows, each 100 pixels tall."
+            },
+            {
+              "code": "  gap: 12px;",
+              "explain": "Adds a 12px gap between all rows and columns."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .board rule."
+            }
+          ],
+          "tip": "Use Flexbox for one-direction rows or columns, and Grid when you want aligned two-dimensional tracks.",
+          "mcq": [
+            {
+              "q": "How many columns does grid-template-columns: 150px 150px 150px; create?",
+              "options": [
+                "One",
+                "Two",
+                "Four",
+                "Three"
+              ],
+              "answer": 3,
+              "why": "Each width in grid-template-columns defines one column, so three values create three columns."
+            },
+            {
+              "q": "Which property turns a container into a CSS Grid?",
+              "options": [
+                "display: grid;",
+                "layout: grid;",
+                "grid: true;",
+                "display: table-grid;"
+              ],
+              "answer": 0,
+              "why": "display: grid enables Grid layout for the container's direct children."
+            },
+            {
+              "q": "What does gap: 12px; add in a CSS Grid?",
+              "options": [
+                "Outer border",
+                "Space between rows and columns",
+                "Inner cell padding",
+                "Extra columns"
+              ],
+              "answer": 1,
+              "why": "gap creates space between grid tracks without adding outer margins."
+            }
+          ]
+        },
+        {
+          "id": "css-grid-fr",
+          "group": "CSS Grid",
+          "title": "The fr unit and repeat()",
+          "intro": "The fr unit shares leftover grid space proportionally, and repeat() avoids typing the same column size many times.",
+          "points": [
+            "1fr means one equal share of the available free space.",
+            "1fr 2fr gives the second column twice as much space as the first.",
+            "repeat(3, 1fr) is a clean shorthand for 1fr 1fr 1fr.",
+            "fr units automatically leave room for gap without overflowing."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".cards {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}\n.split {\n  display: grid;\n  grid-template-columns: 1fr 2fr;\n  gap: 16px;\n}",
+            "output": "",
+            "previewHtml": "<div class=\"cards\" style=\"margin-bottom:16px\"><div style=\"background:#dbeafe;padding:12px\">1fr</div><div style=\"background:#dbeafe;padding:12px\">1fr</div><div style=\"background:#dbeafe;padding:12px\">1fr</div></div><div class=\"split\"><div style=\"background:#e2e8f0;padding:12px\">1fr</div><div style=\"background:#dcfce7;padding:12px\">2fr</div></div>"
+          },
+          "lines": [
+            {
+              "code": ".cards {",
+              "explain": "Selects a card grid container."
+            },
+            {
+              "code": "  display: grid;",
+              "explain": "Activates Grid layout."
+            },
+            {
+              "code": "  grid-template-columns: repeat(3, 1fr);",
+              "explain": "Creates 3 equal-width columns."
+            },
+            {
+              "code": "  gap: 16px;",
+              "explain": "Adds a 16px gap between cards."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .cards rule."
+            },
+            {
+              "code": ".split {",
+              "explain": "Selects a two-column split layout."
+            },
+            {
+              "code": "  display: grid;",
+              "explain": "Activates Grid layout."
+            },
+            {
+              "code": "  grid-template-columns: 1fr 2fr;",
+              "explain": "Gives column 1 one-third of space and column 2 two-thirds."
+            },
+            {
+              "code": "  gap: 16px;",
+              "explain": "Adds a 16px gap between the two columns."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .split rule."
+            }
+          ],
+          "tip": "Prefer 1fr over 33.33% in Grid because fr subtracts the gap automatically.",
+          "mcq": [
+            {
+              "q": "What does repeat(4, 1fr) create?",
+              "options": [
+                "Four rows of 1px",
+                "One column of 4fr",
+                "Four equal columns",
+                "Four 100px columns"
+              ],
+              "answer": 2,
+              "why": "repeat(4, 1fr) expands to 1fr 1fr 1fr 1fr, creating four equal columns."
+            },
+            {
+              "q": "In grid-template-columns: 1fr 2fr;, how much space does the second column get?",
+              "options": [
+                "Half as much",
+                "Equal space",
+                "Three times as much",
+                "Twice as much as the first"
+              ],
+              "answer": 3,
+              "why": "1fr + 2fr = 3 shares total, so the second column gets 2 shares (twice the first)."
+            },
+            {
+              "q": "Why is 1fr better than 50% when you also use gap: 16px;?",
+              "options": [
+                "fr accounts for the gap automatically",
+                "Percentages do not work in Grid",
+                "fr adds rounded corners",
+                "50% is invalid CSS"
+              ],
+              "answer": 0,
+              "why": "50% + 50% + 16px overflows 100%, while 1fr divides only the space left after gaps."
+            }
+          ]
+        },
+        {
+          "id": "css-grid-span",
+          "group": "CSS Grid",
+          "title": "Spanning rows and columns",
+          "intro": "Individual grid items can stretch across multiple columns or rows using grid-column and grid-row.",
+          "points": [
+            "Grid lines are numbered starting at 1 from the left or top edge.",
+            "grid-column: 1 / 3 stretches an item from line 1 to line 3 (2 columns).",
+            "grid-column: span 2 stretches across 2 columns from its current spot.",
+            "grid-row: span 2 stretches an item vertically across 2 rows."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 12px;\n}\n.featured {\n  grid-column: span 2;\n  grid-row: span 2;\n}",
+            "output": "",
+            "previewHtml": "<div class=\"gallery\"><div class=\"featured\" style=\"background:#bfdbfe;padding:16px\">Featured (2x2)</div><div style=\"background:#e2e8f0;padding:16px\">2</div><div style=\"background:#e2e8f0;padding:16px\">3</div><div style=\"background:#e2e8f0;padding:16px\">4</div></div>"
+          },
+          "lines": [
+            {
+              "code": ".gallery {",
+              "explain": "Selects the gallery grid."
+            },
+            {
+              "code": "  display: grid;",
+              "explain": "Activates Grid layout."
+            },
+            {
+              "code": "  grid-template-columns: repeat(3, 1fr);",
+              "explain": "Creates 3 equal columns."
+            },
+            {
+              "code": "  gap: 12px;",
+              "explain": "Adds 12px space between items."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .gallery rule."
+            },
+            {
+              "code": ".featured {",
+              "explain": "Selects a featured card inside the gallery."
+            },
+            {
+              "code": "  grid-column: span 2;",
+              "explain": "Makes the featured card 2 columns wide."
+            },
+            {
+              "code": "  grid-row: span 2;",
+              "explain": "Makes the featured card 2 rows tall."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .featured rule."
+            }
+          ],
+          "tip": "Using span 2 is often easier than counting exact start and end line numbers.",
+          "mcq": [
+            {
+              "q": "What does grid-column: span 2; do to a grid item?",
+              "options": [
+                "Hides it from 2 columns",
+                "Makes it span across 2 columns",
+                "Creates 2 new columns",
+                "Adds 2px margin"
+              ],
+              "answer": 1,
+              "why": "span 2 tells the item to occupy two column tracks."
+            },
+            {
+              "q": "How many columns does grid-column: 1 / 4; cover?",
+              "options": [
+                "4 columns",
+                "1 column",
+                "3 columns",
+                "2 columns"
+              ],
+              "answer": 2,
+              "why": "From grid line 1 to grid line 4 spans columns 1, 2, and 3 (4 - 1 = 3)."
+            },
+            {
+              "q": "Which property makes a grid item taller by spanning two rows?",
+              "options": [
+                "row-span: 2;",
+                "height: 2fr;",
+                "grid-height: 2;",
+                "grid-row: span 2;"
+              ],
+              "answer": 3,
+              "why": "grid-row: span 2 stretches the item vertically across two row tracks."
+            }
+          ]
+        },
+        {
+          "id": "css-grid-auto-fit",
+          "group": "CSS Grid",
+          "title": "Auto-fit responsive grids",
+          "intro": "Combining repeat(auto-fit, minmax()) builds a responsive card grid that adjusts column count automatically.",
+          "points": [
+            "minmax(220px, 1fr) sets a minimum width of 220px and a max of 1fr.",
+            "auto-fit fits as many columns as possible into the row.",
+            "When the screen shrinks, extra cards wrap onto new rows automatically.",
+            "This pattern adapts to any screen width without writing media queries."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".product-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 16px;\n}",
+            "output": "",
+            "previewHtml": "<div class=\"product-grid\"><div style=\"background:#f1f5f9;padding:12px;border:1px solid #cbd5e1\">Item 1</div><div style=\"background:#f1f5f9;padding:12px;border:1px solid #cbd5e1\">Item 2</div><div style=\"background:#f1f5f9;padding:12px;border:1px solid #cbd5e1\">Item 3</div><div style=\"background:#f1f5f9;padding:12px;border:1px solid #cbd5e1\">Item 4</div></div>"
+          },
+          "lines": [
+            {
+              "code": ".product-grid {",
+              "explain": "Selects the product grid container."
+            },
+            {
+              "code": "  display: grid;",
+              "explain": "Activates CSS Grid."
+            },
+            {
+              "code": "  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));",
+              "explain": "Fits as many 220px+ columns as will fit, stretching them evenly."
+            },
+            {
+              "code": "  gap: 16px;",
+              "explain": "Adds a 16px gap between cards."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .product-grid rule."
+            }
+          ],
+          "tip": "This one line of CSS Grid is one of the fastest ways to build a responsive card layout.",
+          "mcq": [
+            {
+              "q": "In minmax(220px, 1fr), what is the smallest width a column can shrink to?",
+              "options": [
+                "220px",
+                "1fr",
+                "0px",
+                "100%"
+              ],
+              "answer": 0,
+              "why": "The first argument of minmax() is the minimum track size (220px)."
+            },
+            {
+              "q": "What does auto-fit do as the browser window gets wider?",
+              "options": [
+                "Keeps 1 column forever",
+                "Fits more columns into the row",
+                "Shrinks the font size",
+                "Hides extra cards"
+              ],
+              "answer": 1,
+              "why": "auto-fit places as many columns of at least 220px as can fit in the row."
+            },
+            {
+              "q": "What is the second value (1fr) in minmax(220px, 1fr) for?",
+              "options": [
+                "Minimum height",
+                "Fixed gap",
+                "Letting columns grow to fill leftover space",
+                "Maximum rows"
+              ],
+              "answer": 2,
+              "why": "1fr allows each column to expand evenly when there is extra space in the row."
+            }
+          ]
+        },
+        {
+          "id": "css-media-queries",
+          "group": "Responsive Design",
+          "title": "Media queries",
+          "intro": "Media queries apply different CSS rules depending on the screen width so pages look good on phones and laptops.",
+          "points": [
+            "A media query starts with @media followed by a condition in parentheses.",
+            "(max-width: 600px) applies rules when the screen is 600px wide or less.",
+            "(min-width: 768px) applies rules when the screen is 768px wide or more.",
+            "You can stack columns or shrink headings inside a media query."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".grid {\n  display: flex;\n  gap: 16px;\n}\n@media (max-width: 600px) {\n  .grid {\n    flex-direction: column;\n  }\n}",
+            "output": "",
+            "previewHtml": "<div class=\"grid\"><div style=\"background:#dbeafe;padding:12px;flex:1\">Column A</div><div style=\"background:#dcfce7;padding:12px;flex:1\">Column B</div></div>"
+          },
+          "lines": [
+            {
+              "code": ".grid {",
+              "explain": "Selects the .grid container."
+            },
+            {
+              "code": "  display: flex;",
+              "explain": "Places items side by side in a row on normal screens."
+            },
+            {
+              "code": "  gap: 16px;",
+              "explain": "Adds a 16px gap between items."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .grid rule."
+            },
+            {
+              "code": "@media (max-width: 600px) {",
+              "explain": "Starts a rule that only runs on screens 600px wide or narrower."
+            },
+            {
+              "code": "  .grid {",
+              "explain": "Selects .grid inside the small-screen media query."
+            },
+            {
+              "code": "    flex-direction: column;",
+              "explain": "Stacks the items vertically on small screens."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes the inner .grid rule."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the @media block."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Check screen width"
+            },
+            {
+              "kind": "decision",
+              "text": "Width <= 600px?",
+              "yes": "Stack as column",
+              "no": "Keep flex row"
+            },
+            {
+              "kind": "end",
+              "text": "Layout applied"
+            }
+          ],
+          "tip": "Test your media queries by resizing your browser window or using DevTools mobile view.",
+          "mcq": [
+            {
+              "q": "When does @media (max-width: 600px) apply?",
+              "options": [
+                "Only at exactly 600px",
+                "Screens wider than 600px",
+                "When printing",
+                "Screens 600px wide or less"
+              ],
+              "answer": 3,
+              "why": "max-width: 600px matches any viewport whose width is 600px or smaller."
+            },
+            {
+              "q": "In the example, how do .grid items appear on a 400px phone screen?",
+              "options": [
+                "Stacked in a column",
+                "Side by side in a row",
+                "Hidden",
+                "Overlapping"
+              ],
+              "answer": 0,
+              "why": "400px is <= 600px, so the media query switches flex-direction to column."
+            },
+            {
+              "q": "Which keyword starts a responsive rule in CSS?",
+              "options": [
+                "@screen",
+                "@media",
+                "@responsive",
+                "@query"
+              ],
+              "answer": 1,
+              "why": "Media queries always begin with @media."
+            }
+          ]
+        },
+        {
+          "id": "css-mobile-first",
+          "group": "Responsive Design",
+          "title": "Mobile-first breakpoints",
+          "intro": "Mobile-first CSS writes simple single-column styles first, then adds multi-column layouts at larger min-width breakpoints.",
+          "points": [
+            "Base styles outside @media target small phone screens by default.",
+            "Use @media (min-width: 768px) for tablets and larger screens.",
+            "Use @media (min-width: 1024px) for laptops and desktop monitors.",
+            "Mobile-first CSS keeps stylesheets shorter and avoids undoing desktop rules."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".cards {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 16px;\n}\n@media (min-width: 768px) {\n  .cards {\n    grid-template-columns: repeat(3, 1fr);\n  }\n}",
+            "output": "",
+            "previewHtml": "<div class=\"cards\"><div style=\"background:#dbeafe;padding:12px\">Card 1</div><div style=\"background:#dcfce7;padding:12px\">Card 2</div><div style=\"background:#fef9c3;padding:12px\">Card 3</div></div>"
+          },
+          "lines": [
+            {
+              "code": ".cards {",
+              "explain": "Base rule for mobile screens first."
+            },
+            {
+              "code": "  display: grid;",
+              "explain": "Activates CSS Grid."
+            },
+            {
+              "code": "  grid-template-columns: 1fr;",
+              "explain": "Shows 1 column stacked vertically on phones."
+            },
+            {
+              "code": "  gap: 16px;",
+              "explain": "Adds 16px space between cards."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the base .cards rule."
+            },
+            {
+              "code": "@media (min-width: 768px) {",
+              "explain": "Applies on screens 768px wide or larger."
+            },
+            {
+              "code": "  .cards {",
+              "explain": "Updates .cards for tablet and desktop."
+            },
+            {
+              "code": "    grid-template-columns: repeat(3, 1fr);",
+              "explain": "Expands the layout to 3 equal columns."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes the inner .cards rule."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the @media block."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Load base 1-column grid"
+            },
+            {
+              "kind": "decision",
+              "text": "Width >= 768px?",
+              "yes": "Switch to 3 columns",
+              "no": "Keep 1 column"
+            },
+            {
+              "kind": "end",
+              "text": "Render cards"
+            }
+          ],
+          "tip": "Choose breakpoints where your layout starts to look cramped, not for one specific phone model.",
+          "mcq": [
+            {
+              "q": "What does mobile-first CSS mean?",
+              "options": [
+                "Block desktop users",
+                "Write base styles for small screens first",
+                "Only use fixed px widths",
+                "Put @media at the top"
+              ],
+              "answer": 1,
+              "why": "Mobile-first starts with simple small-screen styles and layers larger layouts with min-width."
+            },
+            {
+              "q": "Which media condition is used for mobile-first scaling up?",
+              "options": [
+                "max-width",
+                "min-height",
+                "min-width",
+                "device-ratio"
+              ],
+              "answer": 2,
+              "why": "min-width activates rules once the screen reaches or exceeds that width."
+            },
+            {
+              "q": "In the example, how many columns appear at 900px screen width?",
+              "options": [
+                "1",
+                "2",
+                "4",
+                "3"
+              ],
+              "answer": 3,
+              "why": "900px is >= 768px, so the media query switches the grid to 3 columns."
+            }
+          ]
+        },
+        {
+          "id": "css-responsive-images",
+          "group": "Responsive Design",
+          "title": "Responsive images and viewport",
+          "intro": "Responsive image rules prevent wide photos from overflowing small screens or looking stretched out.",
+          "points": [
+            "max-width: 100% lets an image shrink inside narrow containers.",
+            "height: auto keeps the image's original aspect ratio so it never squishes.",
+            "display: block removes the tiny extra gap under inline images.",
+            "object-fit: cover crops a fixed-size image cleanly without distortion."
+          ],
+          "example": {
+            "language": "css",
+            "code": "img {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}\n.thumb {\n  width: 200px;\n  height: 140px;\n  object-fit: cover;\n}",
+            "output": "",
+            "previewHtml": "<img src=\"campus.jpg\" alt=\"Campus\" style=\"margin-bottom:12px\"><img class=\"thumb\" src=\"library.jpg\" alt=\"Library thumbnail\">"
+          },
+          "lines": [
+            {
+              "code": "img {",
+              "explain": "Selects all images on the page."
+            },
+            {
+              "code": "  max-width: 100%;",
+              "explain": "Stops any image from being wider than its container."
+            },
+            {
+              "code": "  height: auto;",
+              "explain": "Scales height proportionally so the photo is not stretched."
+            },
+            {
+              "code": "  display: block;",
+              "explain": "Removes the tiny whitespace gap below inline images."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the img rule."
+            },
+            {
+              "code": ".thumb {",
+              "explain": "Selects thumbnail images with class=\"thumb\"."
+            },
+            {
+              "code": "  width: 200px;",
+              "explain": "Forces a fixed width of 200px."
+            },
+            {
+              "code": "  height: 140px;",
+              "explain": "Forces a fixed height of 140px."
+            },
+            {
+              "code": "  object-fit: cover;",
+              "explain": "Fills the 200x140 box by cropping edges instead of squishing."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .thumb rule."
+            }
+          ],
+          "tip": "Always pair max-width: 100% with height: auto on responsive images.",
+          "mcq": [
+            {
+              "q": "Why do we add height: auto; with max-width: 100%; on <img>?",
+              "options": [
+                "To keep the aspect ratio",
+                "To make the image taller",
+                "To add a border",
+                "To hide large images"
+              ],
+              "answer": 0,
+              "why": "height: auto scales the height in proportion to the width so the image is not distorted."
+            },
+            {
+              "q": "What does object-fit: cover; do on a fixed-size image?",
+              "options": [
+                "Stretches it to fit",
+                "Fills the box and crops excess",
+                "Makes it black and white",
+                "Centres the page"
+              ],
+              "answer": 1,
+              "why": "object-fit: cover fills the box completely while preserving aspect ratio by cropping."
+            },
+            {
+              "q": "Why add display: block; to images?",
+              "options": [
+                "To make them wider than 100%",
+                "To rotate them",
+                "To remove the tiny gap underneath",
+                "To load them faster"
+              ],
+              "answer": 2,
+              "why": "Images are inline by default, which leaves a small baseline gap underneath."
+            }
+          ]
+        },
+        {
+          "id": "css-transitions",
+          "group": "Transitions, Transforms & Animations",
+          "title": "Smooth transitions",
+          "intro": "CSS transitions smoothly animate a property change (like colour or size) over a set duration instead of snapping.",
+          "points": [
+            "Put transition on the base rule, not on :hover, so it animates both ways.",
+            "transition takes property name, duration (like 0.25s), and timing function.",
+            "ease starts slow, speeds up, and ends slow (the default).",
+            "Separate multiple transitions with commas, or use all carefully."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".btn {\n  background-color: #2563eb;\n  color: #ffffff;\n  transition: background-color 0.25s ease;\n}\n.btn:hover {\n  background-color: #1e40af;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": ".btn {",
+              "explain": "Base rule for the button."
+            },
+            {
+              "code": "  background-color: #2563eb;",
+              "explain": "Sets the starting blue background."
+            },
+            {
+              "code": "  color: #ffffff;",
+              "explain": "Sets text colour to white."
+            },
+            {
+              "code": "  transition: background-color 0.25s ease;",
+              "explain": "Animates background-color changes smoothly over 0.25 seconds."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .btn rule."
+            },
+            {
+              "code": ".btn:hover {",
+              "explain": "Rule triggered when the mouse hovers."
+            },
+            {
+              "code": "  background-color: #1e40af;",
+              "explain": "Target darker blue that the button fades into."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the :hover rule."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Button state changes"
+            },
+            {
+              "kind": "decision",
+              "text": "Mouse enters button?",
+              "yes": "Fade to #1e40af in 0.25s",
+              "no": "Fade back to #2563eb in 0.25s"
+            },
+            {
+              "kind": "end",
+              "text": "Transition complete"
+            }
+          ],
+          "tip": "Keep UI hover transitions quick—between 0.15s and 0.3s feels snappy.",
+          "mcq": [
+            {
+              "q": "Where should you put the transition property so hover animates both in and out?",
+              "options": [
+                "Only inside :hover",
+                "Only inside :active",
+                "Only in @media",
+                "On the base selector"
+              ],
+              "answer": 3,
+              "why": "Putting transition on the base rule makes both hover-in and hover-out smooth."
+            },
+            {
+              "q": "In transition: background-color 0.25s ease;, what is 0.25s?",
+              "options": [
+                "Duration of the animation",
+                "Delay before starting",
+                "Number of repeats",
+                "Opacity value"
+              ],
+              "answer": 0,
+              "why": "0.25s (quarter of a second) is the duration of the transition."
+            },
+            {
+              "q": "What happens if a button has no transition property and changes colour on :hover?",
+              "options": [
+                "It fades slowly",
+                "It snaps instantly to the new colour",
+                "It does not change colour",
+                "It throws an error"
+              ],
+              "answer": 1,
+              "why": "Without transition, property changes happen immediately in one frame."
+            }
+          ]
+        },
+        {
+          "id": "css-transforms",
+          "group": "Transitions, Transforms & Animations",
+          "title": "2D transforms",
+          "intro": "The transform property lets you move, resize, or rotate an element visually without pushing nearby elements around.",
+          "points": [
+            "translate(x, y) or translateY(-4px) shifts an element from its spot.",
+            "scale(1.05) grows an element by 5% without shifting neighbours.",
+            "rotate(45deg) spins an element clockwise by 45 degrees.",
+            "Transforms pair smoothly with transition for hover lift effects."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".card {\n  transition: transform 0.2s ease;\n}\n.card:hover {\n  transform: translateY(-6px) scale(1.02);\n}\n.icon-spin {\n  transform: rotate(15deg);\n}",
+            "output": "",
+            "previewHtml": "<div class=\"card\" style=\"background:#f1f5f9;padding:16px;border:1px solid #cbd5e1;margin-bottom:16px\">Hover this card</div><span class=\"icon-spin\" style=\"display:inline-block;background:#dbeafe;padding:6px 10px\">Rotated</span>"
+          },
+          "lines": [
+            {
+              "code": ".card {",
+              "explain": "Base rule for the card."
+            },
+            {
+              "code": "  transition: transform 0.2s ease;",
+              "explain": "Makes transform changes animate smoothly over 0.2s."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .card rule."
+            },
+            {
+              "code": ".card:hover {",
+              "explain": "Applies when the user hovers over the card."
+            },
+            {
+              "code": "  transform: translateY(-6px) scale(1.02);",
+              "explain": "Lifts the card 6px up and enlarges it by 2%."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the :hover rule."
+            },
+            {
+              "code": ".icon-spin {",
+              "explain": "Selects elements with class=\"icon-spin\"."
+            },
+            {
+              "code": "  transform: rotate(15deg);",
+              "explain": "Tilts the icon 15 degrees clockwise."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .icon-spin rule."
+            }
+          ],
+          "tip": "Animating transform is smoother and faster for browsers than animating top, left, or width.",
+          "mcq": [
+            {
+              "q": "Which transform function moves an element 6px upward?",
+              "options": [
+                "scaleY(-6px)",
+                "rotate(-6px)",
+                "translateY(-6px)",
+                "shiftY(-6px)"
+              ],
+              "answer": 2,
+              "why": "translateY() moves an element vertically; negative values move it up."
+            },
+            {
+              "q": "What does transform: scale(1.5); do?",
+              "options": [
+                "Rotates by 1.5deg",
+                "Moves 1.5px right",
+                "Shrinks to half size",
+                "Makes the element 1.5x larger"
+              ],
+              "answer": 3,
+              "why": "scale(1.5) multiplies the element's rendered width and height by 1.5."
+            },
+            {
+              "q": "Does transform: translateY(-10px); push other elements on the page?",
+              "options": [
+                "No, neighbours stay in place",
+                "Yes, everything shifts",
+                "Only in Flexbox",
+                "Only in Grid"
+              ],
+              "answer": 0,
+              "why": "Transforms are visual-only and do not alter document layout flow."
+            }
+          ]
+        },
+        {
+          "id": "css-keyframes",
+          "group": "Transitions, Transforms & Animations",
+          "title": "Keyframe animations",
+          "intro": "Keyframe animations let an element animate automatically through multiple steps without needing a hover trigger.",
+          "points": [
+            "@keyframes defines the named animation steps using from/to or 0% to 100%.",
+            "animation-name connects an element to a @keyframes block.",
+            "animation-duration sets how long one full cycle takes.",
+            "Unlike transitions, animations can start automatically on page load."
+          ],
+          "example": {
+            "language": "css",
+            "code": "@keyframes fadeIn {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n.banner {\n  animation-name: fadeIn;\n  animation-duration: 0.6s;\n}",
+            "output": "",
+            "previewHtml": "<div class=\"banner\" style=\"background:#dbeafe;padding:16px;border-radius:8px\">Animated banner (fadeIn)</div>"
+          },
+          "lines": [
+            {
+              "code": "@keyframes fadeIn {",
+              "explain": "Defines an animation named fadeIn."
+            },
+            {
+              "code": "  from { opacity: 0; }",
+              "explain": "Starts completely transparent at 0%."
+            },
+            {
+              "code": "  to { opacity: 1; }",
+              "explain": "Ends fully visible at 100%."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the @keyframes block."
+            },
+            {
+              "code": ".banner {",
+              "explain": "Selects elements with class=\"banner\"."
+            },
+            {
+              "code": "  animation-name: fadeIn;",
+              "explain": "Attaches the fadeIn animation to the banner."
+            },
+            {
+              "code": "  animation-duration: 0.6s;",
+              "explain": "Runs the fade-in over 0.6 seconds."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .banner rule."
+            }
+          ],
+          "tip": "You can also write percentage stops like 0%, 50%, 100% inside @keyframes for multi-step motion.",
+          "mcq": [
+            {
+              "q": "Which at-rule defines the steps of a CSS animation?",
+              "options": [
+                "@animate",
+                "@keyframes",
+                "@frames",
+                "@motion"
+              ],
+              "answer": 1,
+              "why": "@keyframes names the animation and lists styles at from/to or percentage stops."
+            },
+            {
+              "q": "Which two properties are required for a basic @keyframes animation to run?",
+              "options": [
+                "name and color",
+                "delay and loop",
+                "animation-name and animation-duration",
+                "transition and hover"
+              ],
+              "answer": 2,
+              "why": "Without animation-duration (default 0s), an animation finishes instantly and is unseen."
+            },
+            {
+              "q": "In @keyframes, what are from and to equivalent to?",
+              "options": [
+                "1% and 99%",
+                "start and stop",
+                "0px and 100px",
+                "0% and 100%"
+              ],
+              "answer": 3,
+              "why": "from is shorthand for 0% and to is shorthand for 100%."
+            }
+          ]
+        },
+        {
+          "id": "css-animation-options",
+          "group": "Transitions, Transforms & Animations",
+          "title": "Animation timing and loops",
+          "intro": "Extra animation properties let you loop animations forever, reverse direction, or keep the final state.",
+          "points": [
+            "animation-iteration-count: infinite repeats an animation forever.",
+            "animation-direction: alternate plays forward then backward smoothly.",
+            "animation-timing-function controls speed curve (ease, linear, ease-in-out).",
+            "The animation shorthand combines name, duration, timing, and count."
+          ],
+          "example": {
+            "language": "css",
+            "code": "@keyframes pulse {\n  from { transform: scale(1); }\n  to { transform: scale(1.08); }\n}\n.live-dot {\n  animation: pulse 1.2s ease-in-out infinite alternate;\n}",
+            "output": "",
+            "previewHtml": "<p><span class=\"live-dot\" style=\"display:inline-block;width:14px;height:14px;border-radius:50%;background:#dc2626;margin-right:8px\"></span>Live status indicator</p>"
+          },
+          "lines": [
+            {
+              "code": "@keyframes pulse {",
+              "explain": "Defines a pulsing animation."
+            },
+            {
+              "code": "  from { transform: scale(1); }",
+              "explain": "Starts at normal size."
+            },
+            {
+              "code": "  to { transform: scale(1.08); }",
+              "explain": "Grows slightly to 108%."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the @keyframes block."
+            },
+            {
+              "code": ".live-dot {",
+              "explain": "Selects a live status dot."
+            },
+            {
+              "code": "  animation: pulse 1.2s ease-in-out infinite alternate;",
+              "explain": "Runs pulse for 1.2s, repeating forever back and forth."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .live-dot rule."
+            }
+          ],
+          "tip": "Use linear timing for spinning loaders so the rotation speed stays steady.",
+          "mcq": [
+            {
+              "q": "How do you make a CSS animation repeat forever?",
+              "options": [
+                "animation-iteration-count: infinite;",
+                "animation-loop: true;",
+                "animation-repeat: always;",
+                "animation-count: 0;"
+              ],
+              "answer": 0,
+              "why": "Setting animation-iteration-count to infinite repeats the animation endlessly."
+            },
+            {
+              "q": "What does animation-direction: alternate; do?",
+              "options": [
+                "Skips every other frame",
+                "Reverses back smoothly on even cycles",
+                "Stops after one play",
+                "Runs twice as fast"
+              ],
+              "answer": 1,
+              "why": "alternate plays forward on odd cycles and backward on even cycles."
+            },
+            {
+              "q": "Which timing function keeps a spinning loader moving at a constant speed?",
+              "options": [
+                "ease",
+                "ease-in",
+                "linear",
+                "ease-out"
+              ],
+              "answer": 2,
+              "why": "linear maintains the exact same speed from start to finish."
+            }
+          ]
+        },
+        {
+          "id": "css-variables",
+          "group": "Modern CSS & Cascade",
+          "title": "CSS custom properties",
+          "intro": "CSS variables (custom properties) store reusable values like brand colours in one place so themes are easy to update.",
+          "points": [
+            "Define a variable with two dashes, like --brand: #1e40af;.",
+            "Put global variables inside :root so every element can use them.",
+            "Read a variable with var(--brand).",
+            "var(--brand, blue) provides a fallback if the variable is missing."
+          ],
+          "example": {
+            "language": "css",
+            "code": ":root {\n  --brand: #1e40af;\n  --bg: #f8fafc;\n}\nbody {\n  background-color: var(--bg);\n}\n.btn {\n  background-color: var(--brand);\n  color: #ffffff;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": ":root {",
+              "explain": "Selects the root <html> element for global variables."
+            },
+            {
+              "code": "  --brand: #1e40af;",
+              "explain": "Stores the main brand blue colour in --brand."
+            },
+            {
+              "code": "  --bg: #f8fafc;",
+              "explain": "Stores the light background colour in --bg."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the :root rule."
+            },
+            {
+              "code": "body {",
+              "explain": "Selects the page body."
+            },
+            {
+              "code": "  background-color: var(--bg);",
+              "explain": "Uses the --bg variable for the page background."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the body rule."
+            },
+            {
+              "code": ".btn {",
+              "explain": "Selects elements with class=\"btn\"."
+            },
+            {
+              "code": "  background-color: var(--brand);",
+              "explain": "Uses the --brand variable for button colour."
+            },
+            {
+              "code": "  color: #ffffff;",
+              "explain": "Sets button text to white."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .btn rule."
+            }
+          ],
+          "tip": "Change --brand in :root once and every button, link, and border using it updates together.",
+          "mcq": [
+            {
+              "q": "How must a CSS variable name always begin?",
+              "options": [
+                "With $",
+                "With @",
+                "With var-",
+                "With --"
+              ],
+              "answer": 3,
+              "why": "CSS custom properties always start with two hyphens, like --brand."
+            },
+            {
+              "q": "Which function reads the value of a CSS variable?",
+              "options": [
+                "var(--brand)",
+                "get(--brand)",
+                "val(--brand)",
+                "css(--brand)"
+              ],
+              "answer": 0,
+              "why": "var() retrieves the value stored in a custom property."
+            },
+            {
+              "q": "Where do developers usually put site-wide CSS variables?",
+              "options": [
+                "Inside *",
+                "Inside :root",
+                "Inside body:hover",
+                "Inside @keyframes"
+              ],
+              "answer": 1,
+              "why": ":root matches the top-level <html> element, making variables available everywhere."
+            }
+          ]
+        },
+        {
+          "id": "css-pseudo-elements",
+          "group": "Modern CSS & Cascade",
+          "title": "Before and after pseudo-elements",
+          "intro": "Pseudo-elements like ::before and ::after style specific parts of an element or insert decorative content via CSS.",
+          "points": [
+            "Pseudo-elements use two colons (::before, ::after, ::first-line).",
+            "::before and ::after require a content property (even content: \"\").",
+            "They are great for small icons, badges, or decorative quotes.",
+            "Do not put important text inside content because screen readers may skip it."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".required::after {\n  content: \" *\";\n  color: #dc2626;\n}\n.lead::first-line {\n  font-weight: bold;\n}",
+            "output": "",
+            "previewHtml": "<label class=\"required\">Email</label><p class=\"lead\">This lead paragraph is long enough to wrap onto at least two lines so the first-line style is clearly visible in the preview box.</p>"
+          },
+          "lines": [
+            {
+              "code": ".required::after {",
+              "explain": "Creates a virtual element right after .required text."
+            },
+            {
+              "code": "  content: \" *\";",
+              "explain": "Inserts a space and an asterisk after the label."
+            },
+            {
+              "code": "  color: #dc2626;",
+              "explain": "Colours the asterisk red."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the ::after rule."
+            },
+            {
+              "code": ".lead::first-line {",
+              "explain": "Selects only the first rendered line of .lead."
+            },
+            {
+              "code": "  font-weight: bold;",
+              "explain": "Makes that first line bold."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the ::first-line rule."
+            }
+          ],
+          "tip": "If ::before or ::after is not showing up, check that you included content: \"\".",
+          "mcq": [
+            {
+              "q": "Which property is mandatory for ::before or ::after to appear?",
+              "options": [
+                "display",
+                "position",
+                "content",
+                "text"
+              ],
+              "answer": 2,
+              "why": "Without a content property, ::before and ::after are not generated."
+            },
+            {
+              "q": "How many colons do modern CSS pseudo-elements use?",
+              "options": [
+                "One",
+                "Three",
+                "Zero",
+                "Two"
+              ],
+              "answer": 3,
+              "why": "Pseudo-elements use two colons (::before), distinguishing them from pseudo-classes (:hover)."
+            },
+            {
+              "q": "What does p::first-line style?",
+              "options": [
+                "Only the first line of the paragraph",
+                "The whole paragraph",
+                "Only the first word",
+                "The first letter only"
+              ],
+              "answer": 0,
+              "why": "::first-line targets only the first line of text as wrapped on screen."
+            }
+          ]
+        },
+        {
+          "id": "css-forms",
+          "group": "Modern CSS & Cascade",
+          "title": "Styling form inputs",
+          "intro": "Styling inputs, focus rings, and buttons makes forms clean, consistent, and clear to fill out.",
+          "points": [
+            "Form controls do not always inherit font-family, so set font: inherit;.",
+            "Give inputs padding, a subtle border, and border-radius.",
+            "Style :focus so users clearly see which box they are typing into.",
+            "Add cursor: pointer on buttons so they feel clickable."
+          ],
+          "example": {
+            "language": "css",
+            "code": "input {\n  font: inherit;\n  padding: 8px 12px;\n  border: 1px solid #cbd5e1;\n}\ninput:focus {\n  outline: none;\n  border-color: #2563eb;\n}\nbutton {\n  cursor: pointer;\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "input {",
+              "explain": "Selects form input fields."
+            },
+            {
+              "code": "  font: inherit;",
+              "explain": "Makes inputs use the same font as the rest of the page."
+            },
+            {
+              "code": "  padding: 8px 12px;",
+              "explain": "Adds comfortable inner space for typed text."
+            },
+            {
+              "code": "  border: 1px solid #cbd5e1;",
+              "explain": "Draws a clean light-grey border."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the input rule."
+            },
+            {
+              "code": "input:focus {",
+              "explain": "Applies when the user clicks or tabs into the input."
+            },
+            {
+              "code": "  outline: none;",
+              "explain": "Removes the browser's default focus outline."
+            },
+            {
+              "code": "  border-color: #2563eb;",
+              "explain": "Replaces it with a clear blue border."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the :focus rule."
+            },
+            {
+              "code": "button {",
+              "explain": "Selects button elements."
+            },
+            {
+              "code": "  cursor: pointer;",
+              "explain": "Shows a hand pointer when hovering over buttons."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the button rule."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "User interacts with input"
+            },
+            {
+              "kind": "decision",
+              "text": "Input has focus?",
+              "yes": "Show blue border (#2563eb)",
+              "no": "Show grey border (#cbd5e1)"
+            },
+            {
+              "kind": "end",
+              "text": "Input rendered"
+            }
+          ],
+          "tip": "Whenever you set outline: none on :focus, always provide another clear focus style like border-color or box-shadow.",
+          "mcq": [
+            {
+              "q": "Why do we write font: inherit; on input and button elements?",
+              "options": [
+                "Inputs often ignore body font otherwise",
+                "To make text bold",
+                "To remove borders",
+                "To centre the form"
+              ],
+              "answer": 0,
+              "why": "Browsers give form controls their own system font unless you tell them to inherit."
+            },
+            {
+              "q": "What does cursor: pointer; do on a button?",
+              "options": [
+                "Clicks the button",
+                "Shows a hand cursor on hover",
+                "Focuses the button",
+                "Changes button colour"
+              ],
+              "answer": 1,
+              "why": "cursor: pointer changes the mouse arrow into a hand icon over the button."
+            },
+            {
+              "q": "If you set outline: none; on input:focus, what should you always do?",
+              "options": [
+                "Hide the input",
+                "Disable keyboard Tab",
+                "Add a clear replacement focus style",
+                "Remove padding"
+              ],
+              "answer": 2,
+              "why": "Keyboard users need a visible focus indicator to know which field is active."
+            }
+          ]
+        },
+        {
+          "id": "css-specificity",
+          "group": "Modern CSS & Cascade",
+          "title": "Specificity: who wins?",
+          "intro": "When multiple rules target the same element and property, CSS picks the winner using specificity.",
+          "points": [
+            "Specificity ranks selectors: inline style > id (#) > class (.) > element (p).",
+            "An id selector (#title) beats any number of class selectors.",
+            "A class selector (.note) beats any number of element selectors.",
+            "Combining selectors like div.note adds their specificity together."
+          ],
+          "example": {
+            "language": "css",
+            "code": "p {\n  color: gray;\n}\n.note {\n  color: blue;\n}\n#urgent {\n  color: red;\n}",
+            "output": "",
+            "previewHtml": "<p>Plain paragraph (element selector)</p><p class=\"note\">Class .note paragraph</p><p id=\"urgent\" class=\"note\">ID #urgent + class .note paragraph</p>"
+          },
+          "lines": [
+            {
+              "code": "p {",
+              "explain": "Element selector (lowest specificity)."
+            },
+            {
+              "code": "  color: gray;",
+              "explain": "Sets plain paragraphs to grey."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the p rule."
+            },
+            {
+              "code": ".note {",
+              "explain": "Class selector (beats element selectors)."
+            },
+            {
+              "code": "  color: blue;",
+              "explain": "Turns <p class=\"note\"> blue, overriding gray."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .note rule."
+            },
+            {
+              "code": "#urgent {",
+              "explain": "Id selector (beats class and element selectors)."
+            },
+            {
+              "code": "  color: red;",
+              "explain": "Turns <p id=\"urgent\" class=\"note\"> red, overriding blue."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the #urgent rule."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Multiple rules match"
+            },
+            {
+              "kind": "decision",
+              "text": "Has inline style?",
+              "yes": "Inline wins",
+              "no": "Check id (#)"
+            },
+            {
+              "kind": "decision",
+              "text": "Has id selector?",
+              "yes": "Id wins",
+              "no": "Check class (.)"
+            },
+            {
+              "kind": "decision",
+              "text": "Has class selector?",
+              "yes": "Class wins",
+              "no": "Element wins"
+            },
+            {
+              "kind": "end",
+              "text": "Winner applied"
+            }
+          ],
+          "tip": "Keep selectors simple (mostly single classes) so you never have to fight specificity wars.",
+          "mcq": [
+            {
+              "q": "If p, .note, and #urgent all set color on <p id=\"urgent\" class=\"note\">, which wins?",
+              "options": [
+                "p",
+                ".note",
+                "Whichever is last",
+                "#urgent"
+              ],
+              "answer": 3,
+              "why": "An id selector (#urgent) has higher specificity than both class and element selectors."
+            },
+            {
+              "q": "Which selector has the HIGHEST specificity among these?",
+              "options": [
+                "Inline style=\"...\"",
+                "#id",
+                ".class",
+                "div p"
+              ],
+              "answer": 0,
+              "why": "Inline styles on the HTML tag beat id, class, and element selectors."
+            },
+            {
+              "q": "Between p and .card, which has higher specificity?",
+              "options": [
+                "p",
+                ".card",
+                "They are equal",
+                "Neither applies"
+              ],
+              "answer": 1,
+              "why": "A class selector (.card) is more specific than an element selector (p)."
+            }
+          ]
+        },
+        {
+          "id": "css-cascade-important",
+          "group": "Modern CSS & Cascade",
+          "title": "Cascade order and !important",
+          "intro": "When two selectors have the exact same specificity, the one written later in the CSS wins—unless !important overrides it.",
+          "points": [
+            "The cascade breaks ties by source order: the later rule wins.",
+            "Some properties like color and font-family are inherited by child elements.",
+            "Properties like border, padding, and margin are not inherited.",
+            "!important forces a declaration to win, so use it only as a last resort."
+          ],
+          "example": {
+            "language": "css",
+            "code": ".msg {\n  color: navy;\n}\n.msg {\n  color: teal;\n}\n.force {\n  color: crimson !important;\n}",
+            "output": "",
+            "previewHtml": "<p class=\"msg\">Normal .msg paragraph (last rule wins)</p><p class=\"msg force\">Paragraph with .force (!important wins)</p>"
+          },
+          "lines": [
+            {
+              "code": ".msg {",
+              "explain": "First rule for .msg."
+            },
+            {
+              "code": "  color: navy;",
+              "explain": "Sets colour to navy."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the first .msg rule."
+            },
+            {
+              "code": ".msg {",
+              "explain": "Second rule for .msg with the same specificity."
+            },
+            {
+              "code": "  color: teal;",
+              "explain": "Overrides navy because it appears later in the file."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the second .msg rule."
+            },
+            {
+              "code": ".force {",
+              "explain": "Selects elements with class=\"force\"."
+            },
+            {
+              "code": "  color: crimson !important;",
+              "explain": "Forces crimson even against higher-specificity rules."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the .force rule."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Two rules set same property"
+            },
+            {
+              "kind": "decision",
+              "text": "One uses !important?",
+              "yes": "!important wins",
+              "no": "Compare specificity"
+            },
+            {
+              "kind": "decision",
+              "text": "Specificity tied?",
+              "yes": "Later rule in file wins",
+              "no": "Higher specificity wins"
+            },
+            {
+              "kind": "end",
+              "text": "Final style applied"
+            }
+          ],
+          "tip": "Avoid !important in regular stylesheets—fix selector order or specificity instead.",
+          "mcq": [
+            {
+              "q": "Two rules have equal specificity: .btn { color: red; } then .btn { color: blue; }. Which wins?",
+              "options": [
+                "Red",
+                "Both mix",
+                "Blue",
+                "Neither"
+              ],
+              "answer": 2,
+              "why": "When specificity is equal, the rule that appears later in the CSS wins."
+            },
+            {
+              "q": "Which of these properties is inherited by child elements by default?",
+              "options": [
+                "border",
+                "padding",
+                "margin",
+                "color"
+              ],
+              "answer": 3,
+              "why": "Text properties like color and font-family inherit; box properties like border do not."
+            },
+            {
+              "q": "Why should !important be avoided in normal CSS?",
+              "options": [
+                "It makes overrides hard to debug later",
+                "Browsers ignore it",
+                "It deletes other rules",
+                "It slows down images"
+              ],
+              "answer": 0,
+              "why": "Overusing !important breaks the natural cascade and makes styles difficult to maintain."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "When would you use Flexbox and when Grid?",
+          "answer": "Flexbox is designed for one direction at a time, so it suits toolbars, navigation bars and rows of cards. Grid is designed for two directions, so it suits full page layouts where rows and columns must line up. In practice many layouts use Grid for the page and Flexbox inside the individual components."
+        },
+        {
+          "q": "What do justify-content and align-items do in Flexbox?",
+          "answer": "justify-content spaces the items along the main axis, which is horizontal in a row and vertical in a column. align-items aligns the items on the cross axis, so in a row it controls vertical alignment. Changing flex-direction swaps which axis each property controls, which is a common source of confusion."
+        },
+        {
+          "q": "How do media queries help build a responsive page?",
+          "answer": "A media query applies a block of CSS only when a condition such as max-width: 600px is true. You start with the layout for small screens and add rules for larger screens with min-width, which is called mobile first. This keeps one HTML file working well on phones, tablets and laptops."
+        },
+        {
+          "q": "What are CSS custom properties and what are their advantages?",
+          "answer": "Custom properties, or CSS variables, store a value under a name like --brand and are read with var(). They are declared in :root so the whole page can inherit them. Changing the value in one place updates every use, which makes themes and consistent spacing much easier to maintain."
+        },
+        {
+          "q": "What is the difference between a transition and an animation?",
+          "answer": "A transition smoothly moves a property from one value to another when the state changes, such as on hover, and it needs a trigger. An animation uses @keyframes to define several steps and can run on its own, repeat and change direction. For a simple hover effect a transition is enough, while a loader or a looping effect needs an animation."
+        },
+        {
+          "q": "Explain CSS specificity and how it is calculated.",
+          "answer": "Specificity is a score that decides which conflicting declaration wins. Inline styles score highest, then ids, then classes, attributes and pseudo-classes, then element selectors, with the universal selector scoring zero. If two rules score the same, the later one wins, and !important is checked before all of this."
+        },
+        {
+          "q": "What does !important do and why should it be used rarely?",
+          "answer": "!important makes a declaration override normal declarations, even ones with higher specificity. It is useful for a small emergency fix or for overriding third-party CSS. Used widely it hides the real problem, because the next developer has to add more !important rules to beat yours."
+        },
+        {
+          "q": "What is the difference between a pseudo-class and a pseudo-element?",
+          "answer": "A pseudo-class selects an element in a state or position, like :hover or :first-child, and uses one colon. A pseudo-element styles a part of an element or adds generated content, like ::first-line or ::before, and uses two colons. In short, a pseudo-class picks an element and a pseudo-element picks a piece of it."
+        },
+        {
+          "q": "How do you make an image responsive?",
+          "answer": "Give the image max-width: 100% and height: auto so it shrinks with its container without stretching. Wrap it in a container with a percentage width or use object-fit: cover when a fixed frame is needed. Adding width and height attributes in the HTML also prevents the layout from jumping while the image loads."
+        },
+        {
+          "q": "What is z-index and why does it sometimes not work?",
+          "answer": "z-index decides which of two overlapping elements appears on top. It only applies to elements whose position is not static, or to flex and grid items. If it seems to do nothing, the element is usually static or inside a different stacking context created by a parent, so the values cannot be compared directly."
+        }
+      ]
+    }
+  }
+}

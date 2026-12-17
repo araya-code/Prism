@@ -1,0 +1,2935 @@
+{
+  "id": "python",
+  "title": "Python",
+  "blurb": "Learn Python from print() to classes and modules, with short examples, line-by-line explanations, quizzes and interview questions.",
+  "levels": {
+    "basic": {
+      "title": "Basic",
+      "topics": [
+        {
+          "id": "python-intro",
+          "title": "Python Introduction and print()",
+          "intro": "Python is a simple, readable programming language used for web apps, data science, automation and AI. The print() function shows text and values on the screen, so it is the first thing every Python learner uses.",
+          "points": [
+            "Python code runs line by line from top to bottom.",
+            "print() shows its values on one line and then moves to a new line.",
+            "Values separated by commas are printed with one space between them.",
+            "sep= changes the separator and end= changes what is printed at the end.",
+            "A line that starts with # is a comment and Python ignores it."
+          ],
+          "example": {
+            "language": "python",
+            "code": "# My first Python program\nprint(\"Namaste, Python!\")\nprint(\"Marks:\", 95)\nprint(\"Total =\", 40 + 50)\nprint(\"Asha\", \"Rohan\", sep=\" & \")\nprint(\"Line one\", end=\" \")\nprint(\"Line two\")",
+            "output": "Namaste, Python!\nMarks: 95\nTotal = 90\nAsha & Rohan\nLine one Line two"
+          },
+          "lines": [
+            {
+              "code": "# My first Python program",
+              "explain": "A comment. Python skips it; it is a note for people reading the code."
+            },
+            {
+              "code": "print(\"Namaste, Python!\")",
+              "explain": "Prints the text inside the quotes."
+            },
+            {
+              "code": "print(\"Marks:\", 95)",
+              "explain": "Prints a text and a number. The comma adds one space between them."
+            },
+            {
+              "code": "print(\"Total =\", 40 + 50)",
+              "explain": "Python first calculates 40 + 50 = 90, then prints it after the text."
+            },
+            {
+              "code": "print(\"Asha\", \"Rohan\", sep=\" & \")",
+              "explain": "sep=\" & \" puts \" & \" between the values instead of a space."
+            },
+            {
+              "code": "print(\"Line one\", end=\" \")",
+              "explain": "end=\" \" ends this print with a space instead of a new line, so the next print continues on the same line."
+            },
+            {
+              "code": "print(\"Line two\")",
+              "explain": "Prints on the same line as \"Line one\" and then moves to a new line."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "output",
+              "text": "Print a greeting"
+            },
+            {
+              "kind": "step",
+              "text": "Calculate 40 + 50"
+            },
+            {
+              "kind": "output",
+              "text": "Print the total"
+            },
+            {
+              "kind": "output",
+              "text": "Print names with sep and end"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Python is case-sensitive: Print(\"Hi\") gives a NameError. Always write print in small letters.",
+          "mcq": [
+            {
+              "q": "What is the output of print(\"A\", \"B\")?",
+              "options": [
+                "A B",
+                "AB",
+                "A,B",
+                "\"A\" \"B\""
+              ],
+              "answer": 0,
+              "why": "Values separated by commas are printed with a single space between them."
+            },
+            {
+              "q": "Which symbol starts a single-line comment in Python?",
+              "options": [
+                "//",
+                "#",
+                "/*",
+                "--"
+              ],
+              "answer": 1,
+              "why": "Python treats everything after # on a line as a comment."
+            },
+            {
+              "q": "What is the output of print(4, 5, sep=\"-\")?",
+              "options": [
+                "4 5",
+                "45",
+                "4-5",
+                "4 - 5"
+              ],
+              "answer": 2,
+              "why": "sep=\"-\" replaces the default space with a hyphen and adds no extra spaces."
+            }
+          ]
+        },
+        {
+          "id": "python-variables",
+          "title": "Variables and Data Types",
+          "intro": "A variable is a name that stores a value so you can use it later. Python decides the data type automatically from the value you assign.",
+          "points": [
+            "Create a variable with =, for example age = 19. No type keyword is needed.",
+            "Common types: int (whole numbers), float (decimals), str (text) and bool (True or False).",
+            "type(x) tells you the data type of a value.",
+            "A variable can be given a new value at any time.",
+            "Names may use letters, digits and _, but cannot start with a digit."
+          ],
+          "example": {
+            "language": "python",
+            "code": "name = \"Priya\"\nage = 19\ncgpa = 8.75\nis_hosteller = True\nprint(name, age, cgpa, is_hosteller)\nprint(type(name))\nprint(type(age))\nprint(type(cgpa))\nprint(type(is_hosteller))\nage = age + 1\nprint(\"Next year:\", age)",
+            "output": "Priya 19 8.75 True\n<class 'str'>\n<class 'int'>\n<class 'float'>\n<class 'bool'>\nNext year: 20"
+          },
+          "lines": [
+            {
+              "code": "name = \"Priya\"",
+              "explain": "Stores the text \"Priya\" in the variable name. Its type is str."
+            },
+            {
+              "code": "age = 19",
+              "explain": "Stores the whole number 19. Its type is int."
+            },
+            {
+              "code": "cgpa = 8.75",
+              "explain": "Stores a decimal number. Its type is float."
+            },
+            {
+              "code": "is_hosteller = True",
+              "explain": "Stores a boolean value. True and False start with a capital letter."
+            },
+            {
+              "code": "print(name, age, cgpa, is_hosteller)",
+              "explain": "Prints all four values on one line, separated by spaces."
+            },
+            {
+              "code": "print(type(name))",
+              "explain": "Prints the type of name, which is <class 'str'>."
+            },
+            {
+              "code": "print(type(age))",
+              "explain": "Prints <class 'int'>."
+            },
+            {
+              "code": "print(type(cgpa))",
+              "explain": "Prints <class 'float'>."
+            },
+            {
+              "code": "print(type(is_hosteller))",
+              "explain": "Prints <class 'bool'>."
+            },
+            {
+              "code": "age = age + 1",
+              "explain": "Reads the old value 19, adds 1 and stores 20 back in age."
+            },
+            {
+              "code": "print(\"Next year:\", age)",
+              "explain": "Prints the updated value 20."
+            }
+          ],
+          "tip": "Use clear names like total_marks instead of tm. Python style uses small letters with underscores (snake_case).",
+          "mcq": [
+            {
+              "q": "What is the output of print(type(3.0))?",
+              "options": [
+                "<class 'int'>",
+                "<class 'double'>",
+                "<class 'str'>",
+                "<class 'float'>"
+              ],
+              "answer": 3,
+              "why": "Any number written with a decimal point is a float, even 3.0."
+            },
+            {
+              "q": "Which of these is a valid variable name in Python?",
+              "options": [
+                "roll_no",
+                "2nd_name",
+                "roll-no",
+                "class"
+              ],
+              "answer": 0,
+              "why": "roll_no uses only letters and _; 2nd_name starts with a digit, roll-no has a hyphen and class is a keyword."
+            },
+            {
+              "q": "x = 5, then x = x * 2, then print(x). What is printed?",
+              "options": [
+                "5",
+                "10",
+                "52",
+                "x * 2"
+              ],
+              "answer": 1,
+              "why": "x * 2 uses the old value 5, so 10 is stored back in x."
+            }
+          ]
+        },
+        {
+          "id": "python-type-conversion",
+          "title": "Type Conversion and input()",
+          "intro": "Type conversion (casting) changes a value from one type to another, such as text to a number. It matters because input() always gives you text, even when the user types a number.",
+          "points": [
+            "input(\"Enter marks: \") waits for the user and returns what they type as a str.",
+            "int() converts to a whole number and float() converts to a decimal.",
+            "str() converts any value to text so you can join it with other text.",
+            "int() on a float cuts off the decimal part; it does not round.",
+            "bool() gives False for 0 and empty values, and True for everything else."
+          ],
+          "example": {
+            "language": "python",
+            "code": "# input() always gives a string; here we use a fixed value\nmarks_text = \"78\"\nprint(marks_text + \"2\")\nmarks = int(marks_text)\nprint(marks + 2)\nprice = float(\"49.5\")\nprint(price * 2)\nprint(str(100) + \" runs\")\nprint(int(9.99))\nprint(bool(0), bool(5))",
+            "output": "782\n80\n99.0\n100 runs\n9\nFalse True"
+          },
+          "lines": [
+            {
+              "code": "# input() always gives a string; here we use a fixed value",
+              "explain": "A comment. In a real program this value would come from marks_text = input()."
+            },
+            {
+              "code": "marks_text = \"78\"",
+              "explain": "A string that looks like a number, just like input() would return."
+            },
+            {
+              "code": "print(marks_text + \"2\")",
+              "explain": "+ on two strings joins them, so the result is the text 782, not 80."
+            },
+            {
+              "code": "marks = int(marks_text)",
+              "explain": "Converts the text \"78\" to the integer 78."
+            },
+            {
+              "code": "print(marks + 2)",
+              "explain": "Now + adds numbers, so it prints 80."
+            },
+            {
+              "code": "price = float(\"49.5\")",
+              "explain": "Converts the text \"49.5\" to the decimal number 49.5."
+            },
+            {
+              "code": "print(price * 2)",
+              "explain": "49.5 * 2 is 99.0. A float result always shows a decimal point."
+            },
+            {
+              "code": "print(str(100) + \" runs\")",
+              "explain": "str(100) turns the number into text so it can be joined with \" runs\"."
+            },
+            {
+              "code": "print(int(9.99))",
+              "explain": "int() drops everything after the decimal point, giving 9."
+            },
+            {
+              "code": "print(bool(0), bool(5))",
+              "explain": "0 converts to False and any non-zero number converts to True."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "Get marks as text \"78\""
+            },
+            {
+              "kind": "step",
+              "text": "Join text: \"78\" + \"2\""
+            },
+            {
+              "kind": "step",
+              "text": "Convert with int()"
+            },
+            {
+              "kind": "output",
+              "text": "Print marks + 2 = 80"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "To read a number from the keyboard, wrap input() in int(): age = int(input(\"Age: \")). Without int() you get text.",
+          "mcq": [
+            {
+              "q": "What does input() return when the user types 25?",
+              "options": [
+                "The integer 25",
+                "The float 25.0",
+                "The string \"25\"",
+                "Nothing until int() is called"
+              ],
+              "answer": 2,
+              "why": "input() always returns a str, whatever the user types."
+            },
+            {
+              "q": "What is the output of print(int(7.8))?",
+              "options": [
+                "8",
+                "7.8",
+                "Error",
+                "7"
+              ],
+              "answer": 3,
+              "why": "int() removes the decimal part without rounding."
+            },
+            {
+              "q": "What is the output of print(\"5\" + \"5\")?",
+              "options": [
+                "55",
+                "10",
+                "5 5",
+                "TypeError"
+              ],
+              "answer": 0,
+              "why": "Both values are strings, so + joins them."
+            }
+          ]
+        },
+        {
+          "id": "python-operators",
+          "title": "Arithmetic and Assignment Operators",
+          "intro": "Operators are symbols that do calculations, like + for adding. Python has a few special ones, such as // for whole-number division and % for the remainder, that you will use all the time.",
+          "points": [
+            "+ - * work as in maths; / always gives a float.",
+            "// is floor division: it gives the whole-number part of the result.",
+            "% gives the remainder, so n % 2 == 0 tests for an even number.",
+            "** is power: 2 ** 3 is 8.",
+            "x += 5 is a short way to write x = x + 5. -=, *= and /= work the same way."
+          ],
+          "example": {
+            "language": "python",
+            "code": "a = 17\nb = 5\nprint(a + b)\nprint(a - b)\nprint(a * b)\nprint(a / b)\nprint(a // b)\nprint(a % b)\nprint(2 ** 5)\ntotal = 100\ntotal += 25\ntotal -= 5\nprint(total)",
+            "output": "22\n12\n85\n3.4\n3\n2\n32\n120"
+          },
+          "lines": [
+            {
+              "code": "a = 17",
+              "explain": "Stores 17 in a."
+            },
+            {
+              "code": "b = 5",
+              "explain": "Stores 5 in b."
+            },
+            {
+              "code": "print(a + b)",
+              "explain": "Addition: 17 + 5 = 22."
+            },
+            {
+              "code": "print(a - b)",
+              "explain": "Subtraction: 17 - 5 = 12."
+            },
+            {
+              "code": "print(a * b)",
+              "explain": "Multiplication: 17 * 5 = 85."
+            },
+            {
+              "code": "print(a / b)",
+              "explain": "Normal division always gives a float: 3.4."
+            },
+            {
+              "code": "print(a // b)",
+              "explain": "Floor division keeps only the whole part: 3."
+            },
+            {
+              "code": "print(a % b)",
+              "explain": "Remainder of 17 divided by 5 is 2."
+            },
+            {
+              "code": "print(2 ** 5)",
+              "explain": "2 to the power 5 is 32."
+            },
+            {
+              "code": "total = 100",
+              "explain": "Starts total at 100."
+            },
+            {
+              "code": "total += 25",
+              "explain": "Same as total = total + 25, so total becomes 125."
+            },
+            {
+              "code": "total -= 5",
+              "explain": "Same as total = total - 5, so total becomes 120."
+            },
+            {
+              "code": "print(total)",
+              "explain": "Prints 120."
+            }
+          ],
+          "tip": "Python follows maths order (BODMAS): ** first, then * / // %, then + -. Use brackets when in doubt.",
+          "mcq": [
+            {
+              "q": "What is the output of print(10 / 2)?",
+              "options": [
+                "5",
+                "5.0",
+                "2",
+                "0"
+              ],
+              "answer": 1,
+              "why": "The / operator always returns a float in Python 3."
+            },
+            {
+              "q": "What is the output of print(23 % 4)?",
+              "options": [
+                "5",
+                "5.75",
+                "3",
+                "4"
+              ],
+              "answer": 2,
+              "why": "23 = 4 × 5 + 3, so the remainder is 3."
+            },
+            {
+              "q": "What is the output of print(2 + 3 * 2 ** 2)?",
+              "options": [
+                "100",
+                "20",
+                "25",
+                "14"
+              ],
+              "answer": 3,
+              "why": "** runs first (4), then * (12), then + (14)."
+            }
+          ]
+        },
+        {
+          "id": "python-strings",
+          "title": "Strings",
+          "intro": "A string is text inside quotes, like a name or a city. Python lets you index, slice and format strings easily, which you need for almost every program that shows messages.",
+          "points": [
+            "Use single or double quotes: 'Pune' and \"Pune\" are the same.",
+            "Indexing starts at 0; index -1 is the last character.",
+            "s[start:end] slices from start up to, but not including, end.",
+            "len(s) gives the number of characters.",
+            "f-strings like f\"{name} scored {marks}\" put values inside text.",
+            "Strings cannot be changed in place; methods like upper() return a new string."
+          ],
+          "example": {
+            "language": "python",
+            "code": "city = \"Bengaluru\"\nprint(len(city))\nprint(city[0])\nprint(city[-1])\nprint(city[0:5])\nprint(city.upper())\nprint(city.lower())\nname = \"Kiran\"\nmarks = 88\nprint(f\"{name} scored {marks} marks\")\nprint(\"Ha\" * 3)\nprint(\"ur\" in city)",
+            "output": "9\nB\nu\nBenga\nBENGALURU\nbengaluru\nKiran scored 88 marks\nHaHaHa\nTrue"
+          },
+          "lines": [
+            {
+              "code": "city = \"Bengaluru\"",
+              "explain": "Stores a 9-letter string."
+            },
+            {
+              "code": "print(len(city))",
+              "explain": "Counts the characters: 9."
+            },
+            {
+              "code": "print(city[0])",
+              "explain": "The first character, at index 0, is B."
+            },
+            {
+              "code": "print(city[-1])",
+              "explain": "Index -1 means the last character, u."
+            },
+            {
+              "code": "print(city[0:5])",
+              "explain": "Characters at index 0, 1, 2, 3 and 4: Benga. Index 5 is not included."
+            },
+            {
+              "code": "print(city.upper())",
+              "explain": "Returns a new string in capital letters."
+            },
+            {
+              "code": "print(city.lower())",
+              "explain": "Returns a new string in small letters."
+            },
+            {
+              "code": "name = \"Kiran\"",
+              "explain": "Stores a name for the next line."
+            },
+            {
+              "code": "marks = 88",
+              "explain": "Stores a number for the next line."
+            },
+            {
+              "code": "print(f\"{name} scored {marks} marks\")",
+              "explain": "An f-string replaces {name} and {marks} with their values."
+            },
+            {
+              "code": "print(\"Ha\" * 3)",
+              "explain": "* repeats a string: HaHaHa."
+            },
+            {
+              "code": "print(\"ur\" in city)",
+              "explain": "in checks whether \"ur\" appears inside \"Bengaluru\". It does, so True."
+            }
+          ],
+          "tip": "city[9] gives an IndexError because the last index of a 9-letter string is 8. Slices never give this error.",
+          "mcq": [
+            {
+              "q": "s = \"Python\". What is s[1:4]?",
+              "options": [
+                "yth",
+                "Pyt",
+                "ytho",
+                "ython"
+              ],
+              "answer": 0,
+              "why": "The slice takes index 1, 2 and 3, which are y, t and h."
+            },
+            {
+              "q": "s = \"Delhi\". What is s[-2]?",
+              "options": [
+                "i",
+                "h",
+                "l",
+                "D"
+              ],
+              "answer": 1,
+              "why": "-1 is the last character i, so -2 is h."
+            },
+            {
+              "q": "What does len(\"Hi Ram\") return?",
+              "options": [
+                "5",
+                "4",
+                "6",
+                "2"
+              ],
+              "answer": 2,
+              "why": "The space counts as a character: H, i, space, R, a, m."
+            }
+          ]
+        },
+        {
+          "id": "python-comparison-logical",
+          "title": "Comparison and Logical Operators",
+          "intro": "Comparison operators compare two values and give True or False. Logical operators (and, or, not) combine these answers so a program can make decisions such as \"pass only if marks and attendance are both enough\".",
+          "points": [
+            "== checks equality and != checks \"not equal\". A single = only assigns.",
+            "> < >= <= compare sizes.",
+            "and is True only when both sides are True.",
+            "or is True when at least one side is True.",
+            "not flips True to False and False to True."
+          ],
+          "example": {
+            "language": "python",
+            "code": "marks = 72\nattendance = 68\nprint(marks >= 40)\nprint(marks == 72)\nprint(marks != 72)\nprint(attendance > 75)\neligible = marks >= 40 and attendance >= 75\nprint(eligible)\nprint(marks >= 40 or attendance >= 75)\nprint(not eligible)",
+            "output": "True\nTrue\nFalse\nFalse\nFalse\nTrue\nTrue"
+          },
+          "lines": [
+            {
+              "code": "marks = 72",
+              "explain": "Stores the marks."
+            },
+            {
+              "code": "attendance = 68",
+              "explain": "Stores the attendance percentage."
+            },
+            {
+              "code": "print(marks >= 40)",
+              "explain": "72 is at least 40, so True."
+            },
+            {
+              "code": "print(marks == 72)",
+              "explain": "== tests equality; they are equal, so True."
+            },
+            {
+              "code": "print(marks != 72)",
+              "explain": "!= tests \"not equal\"; they are equal, so False."
+            },
+            {
+              "code": "print(attendance > 75)",
+              "explain": "68 is not more than 75, so False."
+            },
+            {
+              "code": "eligible = marks >= 40 and attendance >= 75",
+              "explain": "and needs both conditions. The second is False, so eligible is False."
+            },
+            {
+              "code": "print(eligible)",
+              "explain": "Prints False."
+            },
+            {
+              "code": "print(marks >= 40 or attendance >= 75)",
+              "explain": "or needs only one condition. The first is True, so the result is True."
+            },
+            {
+              "code": "print(not eligible)",
+              "explain": "not flips False to True."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "marks = 72, attendance = 68"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 40?",
+              "yes": "check attendance",
+              "no": "eligible = False"
+            },
+            {
+              "kind": "decision",
+              "text": "attendance >= 75?",
+              "yes": "eligible = True",
+              "no": "eligible = False"
+            },
+            {
+              "kind": "output",
+              "text": "Print eligible (False)"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Writing if marks = 40: is a SyntaxError. Use == to compare.",
+          "mcq": [
+            {
+              "q": "What is the output of print(5 > 3 and 2 > 4)?",
+              "options": [
+                "True",
+                "None",
+                "Error",
+                "False"
+              ],
+              "answer": 3,
+              "why": "and needs both sides True, but 2 > 4 is False."
+            },
+            {
+              "q": "What is the output of print(not 10 == 10)?",
+              "options": [
+                "False",
+                "True",
+                "10",
+                "Error"
+              ],
+              "answer": 0,
+              "why": "10 == 10 is True, and not turns it into False."
+            },
+            {
+              "q": "Which expression is True when x = 0?",
+              "options": [
+                "x > 0 and x < 5",
+                "x == 0 or x > 5",
+                "x != 0",
+                "not x == 0"
+              ],
+              "answer": 1,
+              "why": "x == 0 is True, so the or expression is True."
+            }
+          ]
+        },
+        {
+          "id": "python-if-else",
+          "title": "if, elif and else",
+          "intro": "if statements let a program choose what to do based on a condition. elif adds more checks and else handles every other case, like giving grades from marks.",
+          "points": [
+            "The code under if runs only when the condition is True.",
+            "elif means \"else if\"; you can use as many as you need.",
+            "else runs when no condition above it was True.",
+            "Python checks from top to bottom and stops at the first True condition.",
+            "The body must be indented, usually by 4 spaces, and the line before it ends with a colon."
+          ],
+          "example": {
+            "language": "python",
+            "code": "marks = 82\nif marks >= 90:\n    grade = \"A+\"\nelif marks >= 75:\n    grade = \"A\"\nelif marks >= 60:\n    grade = \"B\"\nelse:\n    grade = \"C\"\nprint(\"Grade:\", grade)\nfee_paid = False\nif not fee_paid:\n    print(\"Please pay the fee\")",
+            "output": "Grade: A\nPlease pay the fee"
+          },
+          "lines": [
+            {
+              "code": "marks = 82",
+              "explain": "The marks we want to grade."
+            },
+            {
+              "code": "if marks >= 90:",
+              "explain": "First check. 82 >= 90 is False, so this block is skipped."
+            },
+            {
+              "code": "    grade = \"A+\"",
+              "explain": "Would run only for 90 or more."
+            },
+            {
+              "code": "elif marks >= 75:",
+              "explain": "Second check. 82 >= 75 is True, so Python enters this block."
+            },
+            {
+              "code": "    grade = \"A\"",
+              "explain": "Sets grade to \"A\". The remaining elif and else are now skipped."
+            },
+            {
+              "code": "elif marks >= 60:",
+              "explain": "Not checked, because an earlier condition was already True."
+            },
+            {
+              "code": "    grade = \"B\"",
+              "explain": "Would run for marks from 60 to 74."
+            },
+            {
+              "code": "else:",
+              "explain": "Catches every case not matched above."
+            },
+            {
+              "code": "    grade = \"C\"",
+              "explain": "Would run for marks below 60."
+            },
+            {
+              "code": "print(\"Grade:\", grade)",
+              "explain": "This line is not indented, so it always runs. Prints Grade: A."
+            },
+            {
+              "code": "fee_paid = False",
+              "explain": "Stores whether the fee is paid."
+            },
+            {
+              "code": "if not fee_paid:",
+              "explain": "not False is True, so the block runs."
+            },
+            {
+              "code": "    print(\"Please pay the fee\")",
+              "explain": "Prints the reminder."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "marks = 82"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 90?",
+              "yes": "grade = A+",
+              "no": "next check"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 75?",
+              "yes": "grade = A",
+              "no": "next check"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 60?",
+              "yes": "grade = B",
+              "no": "grade = C"
+            },
+            {
+              "kind": "output",
+              "text": "Print the grade"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Order matters: put the strictest condition first. If marks >= 60 came first, a student with 95 would get B.",
+          "mcq": [
+            {
+              "q": "x = 15. Which line is printed?\nif x > 10: print(\"big\")\nelif x > 5: print(\"medium\")\nelse: print(\"small\")",
+              "options": [
+                "medium",
+                "big and medium",
+                "big",
+                "small"
+              ],
+              "answer": 2,
+              "why": "Python stops at the first True condition, which is x > 10."
+            },
+            {
+              "q": "What must come at the end of an if line?",
+              "options": [
+                "A semicolon ;",
+                "A curly brace {",
+                "Nothing",
+                "A colon :"
+              ],
+              "answer": 3,
+              "why": "Every if, elif and else line ends with a colon."
+            },
+            {
+              "q": "n = 7. What does this print?\nif n % 2 == 0: print(\"Even\")\nelse: print(\"Odd\")",
+              "options": [
+                "Odd",
+                "Even",
+                "Even then Odd",
+                "Nothing"
+              ],
+              "answer": 0,
+              "why": "7 % 2 is 1, so the condition is False and else runs."
+            }
+          ]
+        },
+        {
+          "id": "python-while-loop",
+          "title": "while Loop",
+          "intro": "A while loop repeats a block of code as long as its condition stays True. Use it when you do not know in advance how many times to repeat, such as saving money until you reach a target.",
+          "points": [
+            "The condition is checked before every round of the loop.",
+            "Something inside the loop must change, or the loop never ends.",
+            "count += 1 is the usual way to move a counter forward.",
+            "When the condition becomes False, Python continues after the loop."
+          ],
+          "example": {
+            "language": "python",
+            "code": "count = 1\nwhile count <= 5:\n    print(\"Lap\", count)\n    count += 1\nprint(\"Race finished\")\nbalance = 1000\nmonths = 0\nwhile balance < 1500:\n    balance += 200\n    months += 1\nprint(months, balance)",
+            "output": "Lap 1\nLap 2\nLap 3\nLap 4\nLap 5\nRace finished\n3 1600"
+          },
+          "lines": [
+            {
+              "code": "count = 1",
+              "explain": "The counter starts at 1."
+            },
+            {
+              "code": "while count <= 5:",
+              "explain": "Repeats while count is 5 or less."
+            },
+            {
+              "code": "    print(\"Lap\", count)",
+              "explain": "Prints the current lap number."
+            },
+            {
+              "code": "    count += 1",
+              "explain": "Adds 1 to count. When it reaches 6 the loop stops."
+            },
+            {
+              "code": "print(\"Race finished\")",
+              "explain": "Runs once, after the loop ends."
+            },
+            {
+              "code": "balance = 1000",
+              "explain": "Starting savings in rupees."
+            },
+            {
+              "code": "months = 0",
+              "explain": "Counts how many months we save."
+            },
+            {
+              "code": "while balance < 1500:",
+              "explain": "Keeps saving while the balance is below 1500."
+            },
+            {
+              "code": "    balance += 200",
+              "explain": "Adds 200 each month: 1200, 1400, 1600."
+            },
+            {
+              "code": "    months += 1",
+              "explain": "Counts the month."
+            },
+            {
+              "code": "print(months, balance)",
+              "explain": "After 3 months the balance is 1600, so it prints 3 1600."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "count = 1"
+            },
+            {
+              "kind": "decision",
+              "text": "count <= 5?",
+              "yes": "print lap, count += 1",
+              "no": "leave the loop"
+            },
+            {
+              "kind": "output",
+              "text": "Print Race finished"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "If you forget count += 1, count stays 1 forever and the program never stops (an infinite loop). Press Ctrl+C to stop it.",
+          "mcq": [
+            {
+              "q": "How many times does this print Hi?\ni = 0\nwhile i < 3:\n    print(\"Hi\")\n    i += 1",
+              "options": [
+                "2",
+                "3",
+                "4",
+                "Forever"
+              ],
+              "answer": 1,
+              "why": "i takes the values 0, 1 and 2; at 3 the condition is False."
+            },
+            {
+              "q": "What happens if the condition of a while loop never becomes False?",
+              "options": [
+                "Python stops it after 100 rounds",
+                "It runs once",
+                "The loop runs forever",
+                "It gives a SyntaxError"
+              ],
+              "answer": 2,
+              "why": "Python keeps repeating until the condition is False, so it becomes an infinite loop."
+            },
+            {
+              "q": "What is printed?\nn = 10\nwhile n > 0:\n    n -= 4\nprint(n)",
+              "options": [
+                "0",
+                "2",
+                "-4",
+                "-2"
+              ],
+              "answer": 3,
+              "why": "n goes 10, 6, 2, -2; the loop stops when n is -2."
+            }
+          ]
+        },
+        {
+          "id": "python-for-loop",
+          "title": "for Loop and range()",
+          "intro": "A for loop repeats code once for each item in a sequence, such as numbers from range() or the letters of a string. It is the most common loop in Python.",
+          "points": [
+            "range(5) gives 0, 1, 2, 3, 4. It stops before 5.",
+            "range(1, 6) starts at 1; range(2, 11, 2) jumps by 2.",
+            "A negative step counts down: range(3, 0, -1) gives 3, 2, 1.",
+            "for ch in \"Ravi\" visits each character of the string.",
+            "Use a variable like total to collect a result across the loop."
+          ],
+          "example": {
+            "language": "python",
+            "code": "print(list(range(5)))\nfor i in range(1, 4):\n    print(\"Roll no\", i)\ntotal = 0\nfor n in range(2, 11, 2):\n    total += n\nprint(\"Sum of even numbers:\", total)\nfor ch in \"Ravi\":\n    print(ch)\nfor i in range(3, 0, -1):\n    print(\"Countdown\", i)",
+            "output": "[0, 1, 2, 3, 4]\nRoll no 1\nRoll no 2\nRoll no 3\nSum of even numbers: 30\nR\na\nv\ni\nCountdown 3\nCountdown 2\nCountdown 1"
+          },
+          "lines": [
+            {
+              "code": "print(list(range(5)))",
+              "explain": "list() shows all numbers range(5) produces: 0 to 4."
+            },
+            {
+              "code": "for i in range(1, 4):",
+              "explain": "i takes the values 1, 2 and 3."
+            },
+            {
+              "code": "    print(\"Roll no\", i)",
+              "explain": "Runs once for each value of i."
+            },
+            {
+              "code": "total = 0",
+              "explain": "Starts the sum at 0."
+            },
+            {
+              "code": "for n in range(2, 11, 2):",
+              "explain": "n takes the even numbers 2, 4, 6, 8 and 10."
+            },
+            {
+              "code": "    total += n",
+              "explain": "Adds each even number to total."
+            },
+            {
+              "code": "print(\"Sum of even numbers:\", total)",
+              "explain": "2 + 4 + 6 + 8 + 10 = 30."
+            },
+            {
+              "code": "for ch in \"Ravi\":",
+              "explain": "ch takes each letter of the string in turn."
+            },
+            {
+              "code": "    print(ch)",
+              "explain": "Prints one letter per line."
+            },
+            {
+              "code": "for i in range(3, 0, -1):",
+              "explain": "Counts down 3, 2, 1. It stops before 0."
+            },
+            {
+              "code": "    print(\"Countdown\", i)",
+              "explain": "Prints each countdown number."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "total = 0"
+            },
+            {
+              "kind": "decision",
+              "text": "More numbers in range(2, 11, 2)?",
+              "yes": "add n to total",
+              "no": "leave the loop"
+            },
+            {
+              "kind": "output",
+              "text": "Print total (30)"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "range() never includes its stop value. To include 10, write range(1, 11).",
+          "mcq": [
+            {
+              "q": "What does list(range(2, 8, 3)) give?",
+              "options": [
+                "[2, 5]",
+                "[2, 5, 8]",
+                "[2, 3, 4, 5, 6, 7]",
+                "[3, 6]"
+              ],
+              "answer": 0,
+              "why": "Start at 2 and add 3 each time; 8 is the stop value and is not included."
+            },
+            {
+              "q": "What is printed?\ns = 0\nfor i in range(4):\n    s += i\nprint(s)",
+              "options": [
+                "10",
+                "6",
+                "4",
+                "3"
+              ],
+              "answer": 1,
+              "why": "range(4) gives 0, 1, 2, 3 and their sum is 6."
+            },
+            {
+              "q": "How many times does for x in range(10, 0, -2) run?",
+              "options": [
+                "10",
+                "4",
+                "5",
+                "6"
+              ],
+              "answer": 2,
+              "why": "x takes 10, 8, 6, 4, 2, which is 5 values."
+            }
+          ]
+        },
+        {
+          "id": "python-break-continue",
+          "title": "break, continue and pass",
+          "intro": "break, continue and pass change how a loop runs. break leaves the loop early, continue skips to the next round, and pass does nothing but keeps the code valid.",
+          "points": [
+            "break stops the loop at once, even if more items are left.",
+            "continue skips the rest of the current round and starts the next one.",
+            "pass is an empty statement, used where Python needs a line but you have nothing to do yet.",
+            "These work in both for and while loops."
+          ],
+          "example": {
+            "language": "python",
+            "code": "for n in range(1, 10):\n    if n == 6:\n        break\n    if n % 2 == 0:\n        continue\n    print(\"Odd:\", n)\nprint(\"Stopped at\", n)\nfor name in [\"Asha\", \"Dev\", \"Meena\"]:\n    if name == \"Dev\":\n        pass\n    print(name)",
+            "output": "Odd: 1\nOdd: 3\nOdd: 5\nStopped at 6\nAsha\nDev\nMeena"
+          },
+          "lines": [
+            {
+              "code": "for n in range(1, 10):",
+              "explain": "n will take values from 1 up to 9, unless the loop is stopped early."
+            },
+            {
+              "code": "    if n == 6:",
+              "explain": "Checks whether we reached 6."
+            },
+            {
+              "code": "        break",
+              "explain": "Leaves the loop completely when n is 6."
+            },
+            {
+              "code": "    if n % 2 == 0:",
+              "explain": "Checks whether n is even."
+            },
+            {
+              "code": "        continue",
+              "explain": "Skips the print below for even numbers and moves to the next n."
+            },
+            {
+              "code": "    print(\"Odd:\", n)",
+              "explain": "Runs only for odd numbers 1, 3 and 5."
+            },
+            {
+              "code": "print(\"Stopped at\", n)",
+              "explain": "After break, n still holds 6."
+            },
+            {
+              "code": "for name in [\"Asha\", \"Dev\", \"Meena\"]:",
+              "explain": "Visits each name in the list."
+            },
+            {
+              "code": "    if name == \"Dev\":",
+              "explain": "Checks for Dev."
+            },
+            {
+              "code": "        pass",
+              "explain": "Does nothing. The loop carries on normally, so Dev is still printed."
+            },
+            {
+              "code": "    print(name)",
+              "explain": "Prints every name."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Take next n from 1 to 9"
+            },
+            {
+              "kind": "decision",
+              "text": "n == 6?",
+              "yes": "break out of the loop",
+              "no": "check even"
+            },
+            {
+              "kind": "decision",
+              "text": "n % 2 == 0?",
+              "yes": "continue to next n",
+              "no": "print Odd: n"
+            },
+            {
+              "kind": "output",
+              "text": "Print Stopped at n"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Do not confuse continue with pass: continue skips the rest of the round, pass skips nothing.",
+          "mcq": [
+            {
+              "q": "What is printed?\nfor i in range(5):\n    if i == 3:\n        break\n    print(i)",
+              "options": [
+                "0 1 2 3",
+                "3",
+                "0 1 2 4",
+                "0 1 2 (each on its own line)"
+              ],
+              "answer": 3,
+              "why": "break leaves the loop as soon as i is 3, before it is printed."
+            },
+            {
+              "q": "What is printed?\nfor i in range(4):\n    if i == 1:\n        continue\n    print(i)",
+              "options": [
+                "0 2 3 (each on its own line)",
+                "0 1 2 3",
+                "1",
+                "0"
+              ],
+              "answer": 0,
+              "why": "continue skips only the round where i is 1."
+            },
+            {
+              "q": "What does pass do inside a loop?",
+              "options": [
+                "Skips to the next round",
+                "Nothing; it is a placeholder",
+                "Exits the loop",
+                "Ends the program"
+              ],
+              "answer": 1,
+              "why": "pass is an empty statement that keeps the code valid."
+            }
+          ]
+        },
+        {
+          "id": "python-lists-tuples",
+          "title": "Lists and Tuples",
+          "intro": "A list stores many values in one variable, in order, like the marks of a class. A tuple is similar but cannot be changed after it is made.",
+          "points": [
+            "Lists use square brackets: marks = [78, 92, 65].",
+            "Indexing works like strings: marks[0] is the first item.",
+            "Lists can change: append() adds an item and marks[0] = 80 replaces one.",
+            "len(), sum(), max() and min() work on lists of numbers.",
+            "Tuples use round brackets, (12, 45), and cannot be changed.",
+            "x, y = point unpacks a tuple into separate variables."
+          ],
+          "example": {
+            "language": "python",
+            "code": "marks = [78, 92, 65, 88]\nprint(marks)\nprint(marks[1])\nprint(marks[-1])\nmarks.append(70)\nmarks[0] = 80\nprint(marks)\nprint(len(marks), sum(marks), max(marks))\nfor m in marks:\n    if m >= 85:\n        print(\"Distinction:\", m)\npoint = (12, 45)\nx, y = point\nprint(x, y)\nprint(type(point))",
+            "output": "[78, 92, 65, 88]\n92\n88\n[80, 92, 65, 88, 70]\n5 395 92\nDistinction: 92\nDistinction: 88\n12 45\n<class 'tuple'>"
+          },
+          "lines": [
+            {
+              "code": "marks = [78, 92, 65, 88]",
+              "explain": "A list of four marks."
+            },
+            {
+              "code": "print(marks)",
+              "explain": "Prints the whole list with square brackets."
+            },
+            {
+              "code": "print(marks[1])",
+              "explain": "The second item, at index 1, is 92."
+            },
+            {
+              "code": "print(marks[-1])",
+              "explain": "The last item is 88."
+            },
+            {
+              "code": "marks.append(70)",
+              "explain": "Adds 70 at the end of the list."
+            },
+            {
+              "code": "marks[0] = 80",
+              "explain": "Replaces the first item, 78, with 80."
+            },
+            {
+              "code": "print(marks)",
+              "explain": "Shows the changed list: [80, 92, 65, 88, 70]."
+            },
+            {
+              "code": "print(len(marks), sum(marks), max(marks))",
+              "explain": "5 items, total 395 and largest 92."
+            },
+            {
+              "code": "for m in marks:",
+              "explain": "Visits each mark in order."
+            },
+            {
+              "code": "    if m >= 85:",
+              "explain": "Checks for a distinction."
+            },
+            {
+              "code": "        print(\"Distinction:\", m)",
+              "explain": "Prints 92 and 88."
+            },
+            {
+              "code": "point = (12, 45)",
+              "explain": "A tuple with two values."
+            },
+            {
+              "code": "x, y = point",
+              "explain": "Unpacking: x gets 12 and y gets 45."
+            },
+            {
+              "code": "print(x, y)",
+              "explain": "Prints 12 45."
+            },
+            {
+              "code": "print(type(point))",
+              "explain": "Prints <class 'tuple'>."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Create the marks list"
+            },
+            {
+              "kind": "step",
+              "text": "append(70), change marks[0]"
+            },
+            {
+              "kind": "decision",
+              "text": "Next mark m >= 85?",
+              "yes": "print Distinction",
+              "no": "check the next mark"
+            },
+            {
+              "kind": "output",
+              "text": "Print the tuple values"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "point[0] = 5 gives a TypeError because tuples are immutable. Use a list when values must change.",
+          "mcq": [
+            {
+              "q": "nums = [4, 8, 15]. What is nums[-1] + nums[0]?",
+              "options": [
+                "12",
+                "23",
+                "19",
+                "4"
+              ],
+              "answer": 2,
+              "why": "nums[-1] is 15 and nums[0] is 4, so the sum is 19."
+            },
+            {
+              "q": "a = [1, 2]; a.append(3); print(len(a)). What is printed?",
+              "options": [
+                "2",
+                "4",
+                "[1, 2, 3]",
+                "3"
+              ],
+              "answer": 3,
+              "why": "append adds one item, so the list has 3 items."
+            },
+            {
+              "q": "Which statement about tuples is true?",
+              "options": [
+                "Their items cannot be changed after creation",
+                "They use square brackets",
+                "They can hold only numbers",
+                "They are always faster to change than lists"
+              ],
+              "answer": 0,
+              "why": "Tuples are immutable, written with round brackets, and can hold any type."
+            }
+          ]
+        },
+        {
+          "id": "python-functions",
+          "title": "Functions",
+          "intro": "A function is a named block of code that does one job and can be used again and again. Functions keep programs short, readable and easy to test.",
+          "points": [
+            "Define a function with def name(parameters): and an indented body.",
+            "A function runs only when you call it, like greet(\"Sneha\").",
+            "Parameters receive the values (arguments) you pass in.",
+            "return sends a value back to the caller and ends the function.",
+            "A function without return gives back None."
+          ],
+          "example": {
+            "language": "python",
+            "code": "def greet(name):\n    print(\"Hello,\", name)\n\ndef area(length, width):\n    return length * width\n\ndef is_pass(marks):\n    if marks >= 40:\n        return True\n    return False\n\ngreet(\"Sneha\")\nresult = area(12, 5)\nprint(\"Area:\", result)\nprint(is_pass(55), is_pass(32))",
+            "output": "Hello, Sneha\nArea: 60\nTrue False"
+          },
+          "lines": [
+            {
+              "code": "def greet(name):",
+              "explain": "Defines a function called greet with one parameter, name."
+            },
+            {
+              "code": "    print(\"Hello,\", name)",
+              "explain": "The body: prints a greeting using the given name."
+            },
+            {
+              "code": "def area(length, width):",
+              "explain": "Defines a function with two parameters."
+            },
+            {
+              "code": "    return length * width",
+              "explain": "Calculates the area and sends it back to the caller."
+            },
+            {
+              "code": "def is_pass(marks):",
+              "explain": "Defines a function that checks a pass mark."
+            },
+            {
+              "code": "    if marks >= 40:",
+              "explain": "Checks the marks."
+            },
+            {
+              "code": "        return True",
+              "explain": "Returns True and ends the function at once."
+            },
+            {
+              "code": "    return False",
+              "explain": "Reached only when marks are below 40."
+            },
+            {
+              "code": "greet(\"Sneha\")",
+              "explain": "Calls greet, so name becomes \"Sneha\" and the greeting is printed."
+            },
+            {
+              "code": "result = area(12, 5)",
+              "explain": "Calls area with 12 and 5; the returned 60 is stored in result."
+            },
+            {
+              "code": "print(\"Area:\", result)",
+              "explain": "Prints Area: 60."
+            },
+            {
+              "code": "print(is_pass(55), is_pass(32))",
+              "explain": "Calls is_pass twice and prints the two returned values."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Call area(12, 5)"
+            },
+            {
+              "kind": "step",
+              "text": "Inside: length * width = 60"
+            },
+            {
+              "kind": "output",
+              "text": "Return 60 and print it"
+            },
+            {
+              "kind": "decision",
+              "text": "is_pass: marks >= 40?",
+              "yes": "return True",
+              "no": "return False"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "print() only shows a value; return hands it back so other code can use it. Prefer return in functions that calculate something.",
+          "mcq": [
+            {
+              "q": "What is printed?\ndef add(a, b):\n    return a + b\nprint(add(3, 4))",
+              "options": [
+                "34",
+                "7",
+                "None",
+                "a + b"
+              ],
+              "answer": 1,
+              "why": "add returns 3 + 4, and print shows 7."
+            },
+            {
+              "q": "What does a function return if it has no return statement?",
+              "options": [
+                "0",
+                "An empty string",
+                "None",
+                "An error"
+              ],
+              "answer": 2,
+              "why": "Python returns None automatically."
+            },
+            {
+              "q": "Which keyword is used to create a function?",
+              "options": [
+                "function",
+                "func",
+                "define",
+                "def"
+              ],
+              "answer": 3,
+              "why": "Python functions start with def."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is Python and what are its main features?",
+          "answer": "Python is a high-level, general-purpose programming language known for its clean, readable syntax. It is interpreted, dynamically typed and supports procedural, object-oriented and functional styles. It has a huge standard library and is widely used in web development, data science, automation and AI."
+        },
+        {
+          "q": "Is Python compiled or interpreted?",
+          "answer": "Python is usually called interpreted. In CPython, the source code is first compiled to bytecode (.pyc), and then the Python Virtual Machine runs that bytecode line by line. You do not need a separate compile step as in C or Java."
+        },
+        {
+          "q": "What is dynamic typing in Python?",
+          "answer": "In Python you do not declare the type of a variable; the type is decided at run time from the value. The same variable can hold an int now and a str later. This makes code quicker to write, but type mistakes show up only when the program runs."
+        },
+        {
+          "q": "What is the difference between / and // in Python?",
+          "answer": "/ is true division and always returns a float, so 7 / 2 is 3.5. // is floor division and returns the largest whole number not greater than the result, so 7 // 2 is 3. With negative numbers, -7 // 2 is -4 because it rounds down."
+        },
+        {
+          "q": "What is the difference between a list and a tuple?",
+          "answer": "A list is mutable, so you can add, remove or change items, and it uses square brackets. A tuple is immutable and uses round brackets. Tuples are slightly faster and can be used as dictionary keys, so they suit fixed data like coordinates."
+        },
+        {
+          "q": "Why is indentation important in Python?",
+          "answer": "Python uses indentation to mark blocks of code, instead of curly braces. The body of an if, loop or function must be indented consistently, usually by 4 spaces. Wrong indentation causes an IndentationError or changes which lines belong to the block."
+        },
+        {
+          "q": "What are mutable and immutable data types?",
+          "answer": "Mutable objects can be changed after creation, for example list, dict and set. Immutable objects cannot be changed, for example int, float, str, bool and tuple. When you \"change\" a string, Python actually creates a new string object."
+        },
+        {
+          "q": "What is the difference between break, continue and pass?",
+          "answer": "break ends the loop immediately. continue skips the rest of the current round and moves to the next one. pass does nothing; it is a placeholder where Python needs a statement, such as an empty function body."
+        },
+        {
+          "q": "How does range() work?",
+          "answer": "range(start, stop, step) produces numbers from start up to, but not including, stop, moving by step. start defaults to 0 and step defaults to 1, so range(5) gives 0 to 4. It is lazy, meaning it creates numbers one at a time instead of storing a full list."
+        },
+        {
+          "q": "What is the difference between print and return in a function?",
+          "answer": "print only displays a value on the screen. return sends a value back to the code that called the function, so it can be stored or used in further calculations. A function that only prints returns None."
+        }
+      ]
+    },
+    "medium": {
+      "title": "Medium",
+      "topics": [
+        {
+          "id": "python-function-arguments",
+          "title": "Function Arguments in Depth",
+          "intro": "Python functions can take arguments in several flexible ways: default values, keyword arguments and a variable number of arguments. Knowing these lets you write one function that handles many situations.",
+          "points": [
+            "Default values make a parameter optional: coach=\"Sleeper\".",
+            "Keyword arguments name the parameter, like seats=3, so order does not matter.",
+            "*args collects any number of positional arguments into a tuple.",
+            "**kwargs collects any number of keyword arguments into a dictionary.",
+            "A function can return several values at once as a tuple."
+          ],
+          "example": {
+            "language": "python",
+            "code": "def ticket(name, coach=\"Sleeper\", seats=1):\n    return f\"{name}: {seats} seat(s) in {coach}\"\n\nprint(ticket(\"Arjun\"))\nprint(ticket(\"Neha\", \"AC 3-tier\"))\nprint(ticket(\"Vikram\", seats=3))\n\ndef total(*marks):\n    return sum(marks)\n\nprint(total(70, 80, 90))\n\ndef profile(**info):\n    for key, value in info.items():\n        print(key, \"=\", value)\n\nprofile(name=\"Isha\", city=\"Pune\")\n\ndef min_max(nums):\n    return min(nums), max(nums)\n\nlow, high = min_max([45, 12, 89, 33])\nprint(low, high)",
+            "output": "Arjun: 1 seat(s) in Sleeper\nNeha: 1 seat(s) in AC 3-tier\nVikram: 3 seat(s) in Sleeper\n240\nname = Isha\ncity = Pune\n12 89"
+          },
+          "lines": [
+            {
+              "code": "def ticket(name, coach=\"Sleeper\", seats=1):",
+              "explain": "name is required; coach and seats have default values."
+            },
+            {
+              "code": "    return f\"{name}: {seats} seat(s) in {coach}\"",
+              "explain": "Builds and returns a booking summary."
+            },
+            {
+              "code": "print(ticket(\"Arjun\"))",
+              "explain": "Only name is given, so both defaults are used."
+            },
+            {
+              "code": "print(ticket(\"Neha\", \"AC 3-tier\"))",
+              "explain": "The second positional value replaces the coach default."
+            },
+            {
+              "code": "print(ticket(\"Vikram\", seats=3))",
+              "explain": "A keyword argument sets seats directly and keeps the coach default."
+            },
+            {
+              "code": "def total(*marks):",
+              "explain": "*marks packs all positional arguments into a tuple."
+            },
+            {
+              "code": "    return sum(marks)",
+              "explain": "Adds every value in the tuple."
+            },
+            {
+              "code": "print(total(70, 80, 90))",
+              "explain": "marks is (70, 80, 90), so it prints 240."
+            },
+            {
+              "code": "def profile(**info):",
+              "explain": "**info packs keyword arguments into a dictionary."
+            },
+            {
+              "code": "    for key, value in info.items():",
+              "explain": "Loops over each name and value in the dictionary."
+            },
+            {
+              "code": "        print(key, \"=\", value)",
+              "explain": "Prints one setting per line."
+            },
+            {
+              "code": "profile(name=\"Isha\", city=\"Pune\")",
+              "explain": "info becomes {\"name\": \"Isha\", \"city\": \"Pune\"}."
+            },
+            {
+              "code": "def min_max(nums):",
+              "explain": "A function that returns two values."
+            },
+            {
+              "code": "    return min(nums), max(nums)",
+              "explain": "Returns a tuple: (smallest, largest)."
+            },
+            {
+              "code": "low, high = min_max([45, 12, 89, 33])",
+              "explain": "Unpacks the returned tuple into two variables."
+            },
+            {
+              "code": "print(low, high)",
+              "explain": "Prints 12 89."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "Call ticket(\"Vikram\", seats=3)"
+            },
+            {
+              "kind": "decision",
+              "text": "Was coach given?",
+              "yes": "use the given coach",
+              "no": "use default Sleeper"
+            },
+            {
+              "kind": "step",
+              "text": "seats = 3 from keyword"
+            },
+            {
+              "kind": "output",
+              "text": "Return the summary text"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Never use a mutable default such as def add(item, box=[]). The same list is shared by every call; use box=None and create the list inside.",
+          "mcq": [
+            {
+              "q": "def f(a, b=2): return a * b. What is f(5)?",
+              "options": [
+                "10",
+                "7",
+                "5",
+                "TypeError"
+              ],
+              "answer": 0,
+              "why": "b uses its default 2, so 5 * 2 = 10."
+            },
+            {
+              "q": "Inside def f(*args), what is the type of args?",
+              "options": [
+                "list",
+                "tuple",
+                "dict",
+                "set"
+              ],
+              "answer": 1,
+              "why": "*args always collects positional arguments into a tuple."
+            },
+            {
+              "q": "Which definition is valid Python?",
+              "options": [
+                "def f(a=1, b):",
+                "def f(b=1, *):",
+                "def f(a, b=1):",
+                "def f(**k, a):"
+              ],
+              "answer": 2,
+              "why": "A parameter without a default cannot come after one with a default, so only def f(a, b=1): is valid."
+            }
+          ]
+        },
+        {
+          "id": "python-list-methods",
+          "title": "List Methods and Slicing",
+          "intro": "Lists come with built-in methods to add, remove, find and sort items. Combined with slicing, they let you handle most everyday data tasks in a few lines.",
+          "points": [
+            "insert(i, x) adds x at index i; append(x) adds at the end.",
+            "remove(x) deletes the first x; pop(i) deletes and returns the item at i.",
+            "sort() sorts in place; sort(reverse=True) sorts largest first.",
+            "index(x) finds a position and count(x) counts how often x appears.",
+            "list[::-1] gives a reversed copy; copy() makes a separate list."
+          ],
+          "example": {
+            "language": "python",
+            "code": "scores = [45, 78, 12, 90, 33]\nscores.insert(1, 60)\nprint(scores)\nscores.remove(12)\nfirst = scores.pop(0)\nprint(first, scores)\nscores.sort()\nprint(scores)\nscores.sort(reverse=True)\nprint(scores)\nprint(scores[1:3])\nprint(scores[::-1])\nprint(scores.index(78), scores.count(90))\ncopy = scores.copy()\ncopy.append(100)\nprint(len(scores), len(copy))",
+            "output": "[45, 60, 78, 12, 90, 33]\n45 [60, 78, 90, 33]\n[33, 60, 78, 90]\n[90, 78, 60, 33]\n[78, 60]\n[33, 60, 78, 90]\n1 1\n4 5"
+          },
+          "lines": [
+            {
+              "code": "scores = [45, 78, 12, 90, 33]",
+              "explain": "A list of five scores."
+            },
+            {
+              "code": "scores.insert(1, 60)",
+              "explain": "Puts 60 at index 1 and shifts the rest right."
+            },
+            {
+              "code": "print(scores)",
+              "explain": "[45, 60, 78, 12, 90, 33]"
+            },
+            {
+              "code": "scores.remove(12)",
+              "explain": "Deletes the value 12 (not the index 12)."
+            },
+            {
+              "code": "first = scores.pop(0)",
+              "explain": "Removes the item at index 0 (45) and returns it."
+            },
+            {
+              "code": "print(first, scores)",
+              "explain": "Prints 45 and the remaining list [60, 78, 90, 33]."
+            },
+            {
+              "code": "scores.sort()",
+              "explain": "Sorts the list itself in ascending order."
+            },
+            {
+              "code": "print(scores)",
+              "explain": "[33, 60, 78, 90]"
+            },
+            {
+              "code": "scores.sort(reverse=True)",
+              "explain": "Sorts in descending order."
+            },
+            {
+              "code": "print(scores)",
+              "explain": "[90, 78, 60, 33]"
+            },
+            {
+              "code": "print(scores[1:3])",
+              "explain": "Items at index 1 and 2: [78, 60]."
+            },
+            {
+              "code": "print(scores[::-1])",
+              "explain": "A step of -1 gives a reversed copy: [33, 60, 78, 90]."
+            },
+            {
+              "code": "print(scores.index(78), scores.count(90))",
+              "explain": "78 is at index 1, and 90 appears once."
+            },
+            {
+              "code": "copy = scores.copy()",
+              "explain": "Makes a new, separate list with the same items."
+            },
+            {
+              "code": "copy.append(100)",
+              "explain": "Changes only the copy."
+            },
+            {
+              "code": "print(len(scores), len(copy))",
+              "explain": "The original still has 4 items; the copy has 5."
+            }
+          ],
+          "tip": "sort() changes the list and returns None, so x = scores.sort() makes x None. Use sorted(scores) when you want a new sorted list.",
+          "mcq": [
+            {
+              "q": "a = [3, 1, 2]; a.sort(); print(a). What is printed?",
+              "options": [
+                "[3, 2, 1]",
+                "None",
+                "[3, 1, 2]",
+                "[1, 2, 3]"
+              ],
+              "answer": 3,
+              "why": "sort() arranges the list itself in ascending order."
+            },
+            {
+              "q": "a = [10, 20, 30]; x = a.pop(); print(x, a). What is printed?",
+              "options": [
+                "30 [10, 20]",
+                "10 [20, 30]",
+                "30 [10, 20, 30]",
+                "[10, 20]"
+              ],
+              "answer": 0,
+              "why": "pop() with no index removes and returns the last item."
+            },
+            {
+              "q": "a = [1, 2]; b = a; b.append(3); print(a). What is printed?",
+              "options": [
+                "[1, 2]",
+                "[1, 2, 3]",
+                "[3]",
+                "Error"
+              ],
+              "answer": 1,
+              "why": "b = a does not copy; both names point to the same list."
+            }
+          ]
+        },
+        {
+          "id": "python-dictionaries",
+          "title": "Dictionaries",
+          "intro": "A dictionary stores data as key-value pairs, like a student's name, roll number and branch. You look up a value by its key, which is fast and easy to read.",
+          "points": [
+            "Create one with curly braces: {\"name\": \"Rahul\", \"roll\": 21}.",
+            "d[key] reads a value; d[key] = value adds or updates it.",
+            "d.get(key, default) avoids an error when the key is missing.",
+            "items(), keys() and values() let you loop over the data.",
+            "Keys must be unique and immutable; dictionaries keep insertion order."
+          ],
+          "example": {
+            "language": "python",
+            "code": "student = {\"name\": \"Rahul\", \"roll\": 21, \"branch\": \"CSE\"}\nprint(student[\"name\"])\nstudent[\"cgpa\"] = 8.2\nstudent[\"branch\"] = \"IT\"\nprint(student)\nprint(student.get(\"phone\", \"not given\"))\nprint(\"roll\" in student)\nfor key, value in student.items():\n    print(key, \"->\", value)\ndel student[\"roll\"]\nprint(list(student.keys()))\nprint(len(student))",
+            "output": "Rahul\n{'name': 'Rahul', 'roll': 21, 'branch': 'IT', 'cgpa': 8.2}\nnot given\nTrue\nname -> Rahul\nroll -> 21\nbranch -> IT\ncgpa -> 8.2\n['name', 'branch', 'cgpa']\n3"
+          },
+          "lines": [
+            {
+              "code": "student = {\"name\": \"Rahul\", \"roll\": 21, \"branch\": \"CSE\"}",
+              "explain": "A dictionary with three key-value pairs."
+            },
+            {
+              "code": "print(student[\"name\"])",
+              "explain": "Looks up the value for the key \"name\"."
+            },
+            {
+              "code": "student[\"cgpa\"] = 8.2",
+              "explain": "A new key, so this pair is added at the end."
+            },
+            {
+              "code": "student[\"branch\"] = \"IT\"",
+              "explain": "An existing key, so its value is updated."
+            },
+            {
+              "code": "print(student)",
+              "explain": "Shows the whole dictionary in insertion order."
+            },
+            {
+              "code": "print(student.get(\"phone\", \"not given\"))",
+              "explain": "\"phone\" is missing, so get() returns the default text."
+            },
+            {
+              "code": "print(\"roll\" in student)",
+              "explain": "in checks the keys. \"roll\" is a key, so True."
+            },
+            {
+              "code": "for key, value in student.items():",
+              "explain": "items() gives each key and value together."
+            },
+            {
+              "code": "    print(key, \"->\", value)",
+              "explain": "Prints one pair per line."
+            },
+            {
+              "code": "del student[\"roll\"]",
+              "explain": "Deletes the \"roll\" pair."
+            },
+            {
+              "code": "print(list(student.keys()))",
+              "explain": "Shows the remaining keys as a list."
+            },
+            {
+              "code": "print(len(student))",
+              "explain": "Three pairs are left."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Create the student dictionary"
+            },
+            {
+              "kind": "decision",
+              "text": "Key already exists?",
+              "yes": "update its value",
+              "no": "add a new pair"
+            },
+            {
+              "kind": "decision",
+              "text": "get(): key found?",
+              "yes": "return its value",
+              "no": "return the default"
+            },
+            {
+              "kind": "output",
+              "text": "Print each key and value"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "student[\"phone\"] raises a KeyError when the key is missing. Use get() when a key may not exist.",
+          "mcq": [
+            {
+              "q": "d = {\"a\": 1}; d[\"a\"] = 5; print(d). What is printed?",
+              "options": [
+                "{'a': 1, 'a': 5}",
+                "{'a': 1}",
+                "{'a': 5}",
+                "KeyError"
+              ],
+              "answer": 2,
+              "why": "Keys are unique, so assigning to an existing key replaces its value."
+            },
+            {
+              "q": "d = {\"x\": 10}. What is d.get(\"y\", 0)?",
+              "options": [
+                "None",
+                "10",
+                "KeyError",
+                "0"
+              ],
+              "answer": 3,
+              "why": "The key \"y\" is missing, so get() returns the default 0."
+            },
+            {
+              "q": "Which of these cannot be a dictionary key?",
+              "options": [
+                "A list",
+                "A string",
+                "An integer",
+                "A tuple of numbers"
+              ],
+              "answer": 0,
+              "why": "Keys must be immutable (hashable); a list can change, so it is not allowed."
+            }
+          ]
+        },
+        {
+          "id": "python-sets",
+          "title": "Sets",
+          "intro": "A set is an unordered collection of unique items. Sets remove duplicates automatically and make it easy to find common or different items between two groups.",
+          "points": [
+            "Create a set with {1, 2, 3} or set(list). An empty set is set(), not {}.",
+            "Duplicates are removed automatically.",
+            "& gives common items (intersection) and | gives all items (union).",
+            "a - b gives items in a that are not in b (difference).",
+            "add() inserts an item and discard() removes it without an error if missing.",
+            "Sets have no fixed order, so use sorted() when you print them."
+          ],
+          "example": {
+            "language": "python",
+            "code": "python_club = {\"Asha\", \"Ravi\", \"Meena\", \"Ravi\"}\nprint(len(python_club))\njava_club = {\"Ravi\", \"Kabir\"}\nboth = python_club & java_club\nprint(both)\nprint(sorted(python_club | java_club))\nprint(sorted(python_club - java_club))\npython_club.add(\"Zoya\")\npython_club.discard(\"Asha\")\nprint(sorted(python_club))\nprint(\"Meena\" in python_club)\nnums = [3, 1, 3, 2, 1]\nprint(sorted(set(nums)))",
+            "output": "3\n{'Ravi'}\n['Asha', 'Kabir', 'Meena', 'Ravi']\n['Asha', 'Meena']\n['Meena', 'Ravi', 'Zoya']\nTrue\n[1, 2, 3]"
+          },
+          "lines": [
+            {
+              "code": "python_club = {\"Asha\", \"Ravi\", \"Meena\", \"Ravi\"}",
+              "explain": "\"Ravi\" is written twice, but a set keeps only one copy."
+            },
+            {
+              "code": "print(len(python_club))",
+              "explain": "Only 3 unique names are stored."
+            },
+            {
+              "code": "java_club = {\"Ravi\", \"Kabir\"}",
+              "explain": "A second set."
+            },
+            {
+              "code": "both = python_club & java_club",
+              "explain": "Intersection: names in both clubs."
+            },
+            {
+              "code": "print(both)",
+              "explain": "Only Ravi is in both: {'Ravi'}."
+            },
+            {
+              "code": "print(sorted(python_club | java_club))",
+              "explain": "Union of both clubs, sorted into a list."
+            },
+            {
+              "code": "print(sorted(python_club - java_club))",
+              "explain": "Names only in the Python club."
+            },
+            {
+              "code": "python_club.add(\"Zoya\")",
+              "explain": "Adds a new member."
+            },
+            {
+              "code": "python_club.discard(\"Asha\")",
+              "explain": "Removes Asha."
+            },
+            {
+              "code": "print(sorted(python_club))",
+              "explain": "Shows the updated club in alphabetical order."
+            },
+            {
+              "code": "print(\"Meena\" in python_club)",
+              "explain": "Membership tests on sets are very fast."
+            },
+            {
+              "code": "nums = [3, 1, 3, 2, 1]",
+              "explain": "A list with repeated numbers."
+            },
+            {
+              "code": "print(sorted(set(nums)))",
+              "explain": "set() removes duplicates; sorted() returns them in order."
+            }
+          ],
+          "tip": "x = {} creates an empty dictionary, not a set. Write x = set() for an empty set.",
+          "mcq": [
+            {
+              "q": "What is len({1, 2, 2, 3, 3, 3})?",
+              "options": [
+                "6",
+                "3",
+                "5",
+                "1"
+              ],
+              "answer": 1,
+              "why": "A set keeps only unique values: 1, 2 and 3."
+            },
+            {
+              "q": "a = {1, 2, 3}; b = {2, 3, 4}. What is sorted(a - b)?",
+              "options": [
+                "[4]",
+                "[2, 3]",
+                "[1]",
+                "[1, 4]"
+              ],
+              "answer": 2,
+              "why": "a - b keeps items of a that are not in b."
+            },
+            {
+              "q": "Which line creates an empty set?",
+              "options": [
+                "s = {}",
+                "s = []",
+                "s = ()",
+                "s = set()"
+              ],
+              "answer": 3,
+              "why": "{} is an empty dictionary; set() is the only way to make an empty set."
+            }
+          ]
+        },
+        {
+          "id": "python-comprehensions",
+          "title": "List and Dictionary Comprehensions",
+          "intro": "A comprehension builds a new list, dictionary or set in one short line from another sequence. It replaces a for loop with append() and is considered good Python style.",
+          "points": [
+            "[expression for item in sequence] builds a list.",
+            "Add if at the end to keep only some items: [m for m in marks if m >= 40].",
+            "Put if-else before for to choose a value for every item.",
+            "{key: value for item in sequence} builds a dictionary.",
+            "{expression for item in sequence} builds a set."
+          ],
+          "example": {
+            "language": "python",
+            "code": "marks = [35, 82, 47, 91, 28]\npassed = [m for m in marks if m >= 40]\nprint(passed)\nsquares = [n * n for n in range(1, 6)]\nprint(squares)\ngrades = [\"Pass\" if m >= 40 else \"Fail\" for m in marks]\nprint(grades)\nnames = [\"asha\", \"vikram\", \"om\"]\nlengths = {name: len(name) for name in names}\nprint(lengths)\nremainders = {n % 4 for n in range(10)}\nprint(sorted(remainders))",
+            "output": "[82, 47, 91]\n[1, 4, 9, 16, 25]\n['Fail', 'Pass', 'Pass', 'Pass', 'Fail']\n{'asha': 4, 'vikram': 6, 'om': 2}\n[0, 1, 2, 3]"
+          },
+          "lines": [
+            {
+              "code": "marks = [35, 82, 47, 91, 28]",
+              "explain": "The original list."
+            },
+            {
+              "code": "passed = [m for m in marks if m >= 40]",
+              "explain": "Keeps only marks of 40 or more."
+            },
+            {
+              "code": "print(passed)",
+              "explain": "[82, 47, 91]"
+            },
+            {
+              "code": "squares = [n * n for n in range(1, 6)]",
+              "explain": "Squares each number from 1 to 5."
+            },
+            {
+              "code": "print(squares)",
+              "explain": "[1, 4, 9, 16, 25]"
+            },
+            {
+              "code": "grades = [\"Pass\" if m >= 40 else \"Fail\" for m in marks]",
+              "explain": "if-else before for picks a value for every mark."
+            },
+            {
+              "code": "print(grades)",
+              "explain": "One result for each of the 5 marks."
+            },
+            {
+              "code": "names = [\"asha\", \"vikram\", \"om\"]",
+              "explain": "A list of names."
+            },
+            {
+              "code": "lengths = {name: len(name) for name in names}",
+              "explain": "A dictionary comprehension: each name maps to its length."
+            },
+            {
+              "code": "print(lengths)",
+              "explain": "{'asha': 4, 'vikram': 6, 'om': 2}"
+            },
+            {
+              "code": "remainders = {n % 4 for n in range(10)}",
+              "explain": "A set comprehension; repeated remainders are kept once."
+            },
+            {
+              "code": "print(sorted(remainders))",
+              "explain": "The remainders 0 to 3, sorted."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Take the next mark m"
+            },
+            {
+              "kind": "decision",
+              "text": "m >= 40?",
+              "yes": "add m to passed",
+              "no": "skip m"
+            },
+            {
+              "kind": "decision",
+              "text": "More marks left?",
+              "yes": "take the next mark",
+              "no": "finish the list"
+            },
+            {
+              "kind": "output",
+              "text": "Print passed"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Keep comprehensions short. If you need several conditions or nested loops, a normal for loop is easier to read.",
+          "mcq": [
+            {
+              "q": "What is [x * 2 for x in range(3)]?",
+              "options": [
+                "[0, 2, 4]",
+                "[2, 4, 6]",
+                "[0, 1, 2]",
+                "[0, 2, 4, 6]"
+              ],
+              "answer": 0,
+              "why": "range(3) gives 0, 1, 2 and each is doubled."
+            },
+            {
+              "q": "What is [n for n in [5, 12, 7, 20] if n > 8]?",
+              "options": [
+                "[5, 7]",
+                "[12, 20]",
+                "[12, 7, 20]",
+                "[True, False]"
+              ],
+              "answer": 1,
+              "why": "Only 12 and 20 are greater than 8."
+            },
+            {
+              "q": "What does {c: 0 for c in \"ab\"} create?",
+              "options": [
+                "{'ab': 0}",
+                "[('a', 0), ('b', 0)]",
+                "{'a': 0, 'b': 0}",
+                "{0: 'a', 0: 'b'}"
+              ],
+              "answer": 2,
+              "why": "Each character becomes a key with the value 0."
+            }
+          ]
+        },
+        {
+          "id": "python-file-handling",
+          "title": "File Handling",
+          "intro": "File handling lets a program save data to a file and read it back later, so the data is not lost when the program ends. Python makes this simple with open() and the with statement.",
+          "points": [
+            "open(name, \"w\") writes a new file, \"a\" appends to it and \"r\" reads it.",
+            "\"w\" erases the old content of the file; \"a\" keeps it.",
+            "with open(...) as f: closes the file automatically, even after an error.",
+            "Looping over f gives one line at a time, including its \\n.",
+            "strip() removes the newline and split(\",\") breaks a line into parts."
+          ],
+          "example": {
+            "language": "python",
+            "code": "with open(\"attendance.txt\", \"w\") as f:\n    f.write(\"Asha,22\\n\")\n    f.write(\"Rohan,18\\n\")\n\nwith open(\"attendance.txt\", \"a\") as f:\n    f.write(\"Divya,25\\n\")\n\nwith open(\"attendance.txt\", \"r\") as f:\n    for line in f:\n        name, days = line.strip().split(\",\")\n        if int(days) >= 20:\n            print(name, \"is regular\")\n        else:\n            print(name, \"has low attendance\")\n\nwith open(\"attendance.txt\") as f:\n    print(len(f.readlines()), \"records\")",
+            "output": "Asha is regular\nRohan has low attendance\nDivya is regular\n3 records"
+          },
+          "lines": [
+            {
+              "code": "with open(\"attendance.txt\", \"w\") as f:",
+              "explain": "Opens (creates) the file for writing; with closes it at the end of the block."
+            },
+            {
+              "code": "    f.write(\"Asha,22\\n\")",
+              "explain": "Writes one line. \\n ends the line."
+            },
+            {
+              "code": "    f.write(\"Rohan,18\\n\")",
+              "explain": "Writes a second line."
+            },
+            {
+              "code": "with open(\"attendance.txt\", \"a\") as f:",
+              "explain": "Opens the same file in append mode, keeping the old lines."
+            },
+            {
+              "code": "    f.write(\"Divya,25\\n\")",
+              "explain": "Adds a third line at the end."
+            },
+            {
+              "code": "with open(\"attendance.txt\", \"r\") as f:",
+              "explain": "Opens the file for reading."
+            },
+            {
+              "code": "    for line in f:",
+              "explain": "Reads the file one line at a time."
+            },
+            {
+              "code": "        name, days = line.strip().split(\",\")",
+              "explain": "Removes the newline, splits at the comma and unpacks the two parts."
+            },
+            {
+              "code": "        if int(days) >= 20:",
+              "explain": "days is text, so int() converts it before comparing."
+            },
+            {
+              "code": "            print(name, \"is regular\")",
+              "explain": "Printed for Asha and Divya."
+            },
+            {
+              "code": "        else:",
+              "explain": "Runs when days is below 20."
+            },
+            {
+              "code": "            print(name, \"has low attendance\")",
+              "explain": "Printed for Rohan."
+            },
+            {
+              "code": "with open(\"attendance.txt\") as f:",
+              "explain": "Reading is the default mode, so \"r\" can be left out."
+            },
+            {
+              "code": "    print(len(f.readlines()), \"records\")",
+              "explain": "readlines() returns a list of all lines; it has 3 items."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Write 2 lines with mode \"w\""
+            },
+            {
+              "kind": "step",
+              "text": "Append 1 line with mode \"a\""
+            },
+            {
+              "kind": "step",
+              "text": "Read the next line and split it"
+            },
+            {
+              "kind": "decision",
+              "text": "days >= 20?",
+              "yes": "print is regular",
+              "no": "print has low attendance"
+            },
+            {
+              "kind": "output",
+              "text": "Print the record count"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Opening a missing file in \"r\" mode raises FileNotFoundError. Catch it with try-except and show a friendly message.",
+          "mcq": [
+            {
+              "q": "Which mode adds text to the end of a file without deleting its content?",
+              "options": [
+                "\"w\"",
+                "\"r\"",
+                "\"x\"",
+                "\"a\""
+              ],
+              "answer": 3,
+              "why": "\"a\" means append; \"w\" empties the file first."
+            },
+            {
+              "q": "What is the main benefit of with open(...) as f:?",
+              "options": [
+                "The file is closed automatically",
+                "The file is read faster",
+                "The file is encrypted",
+                "The file can never be missing"
+              ],
+              "answer": 0,
+              "why": "with closes the file when the block ends, even if an error happens."
+            },
+            {
+              "q": "A file contains two lines: \"10\" and \"20\". What does len(f.readlines()) return?",
+              "options": [
+                "1",
+                "2",
+                "4",
+                "30"
+              ],
+              "answer": 1,
+              "why": "readlines() returns a list with one item per line."
+            }
+          ]
+        },
+        {
+          "id": "python-exceptions",
+          "title": "Exception Handling",
+          "intro": "An exception is an error that happens while the program runs, such as dividing by zero. try-except catches it so the program can show a clear message instead of crashing.",
+          "points": [
+            "Put risky code in try and the recovery code in except.",
+            "Catch specific errors such as ZeroDivisionError or ValueError.",
+            "else runs only when try had no error; finally always runs.",
+            "except ValueError as e gives you the error message in e.",
+            "raise lets you create your own error when data is invalid."
+          ],
+          "example": {
+            "language": "python",
+            "code": "def divide(a, b):\n    try:\n        result = a / b\n    except ZeroDivisionError:\n        print(\"Cannot divide by zero\")\n        return None\n    else:\n        return result\n    finally:\n        print(\"Division attempted\")\nprint(divide(10, 4))\nprint(divide(5, 0))\ndef set_marks(m):\n    if m < 0 or m > 100:\n        raise ValueError(\"marks must be 0-100\")\n    return m\ntry:\n    set_marks(120)\nexcept ValueError as e:\n    print(\"Error:\", e)",
+            "output": "Division attempted\n2.5\nCannot divide by zero\nDivision attempted\nNone\nError: marks must be 0-100"
+          },
+          "lines": [
+            {
+              "code": "def divide(a, b):",
+              "explain": "A function that divides safely."
+            },
+            {
+              "code": "    try:",
+              "explain": "Start of the code that might fail."
+            },
+            {
+              "code": "        result = a / b",
+              "explain": "Raises ZeroDivisionError when b is 0."
+            },
+            {
+              "code": "    except ZeroDivisionError:",
+              "explain": "Runs only if that error happened."
+            },
+            {
+              "code": "        print(\"Cannot divide by zero\")",
+              "explain": "A clear message instead of a crash."
+            },
+            {
+              "code": "        return None",
+              "explain": "Gives back None for a failed division."
+            },
+            {
+              "code": "    else:",
+              "explain": "Runs only when try finished without an error."
+            },
+            {
+              "code": "        return result",
+              "explain": "Returns the answer."
+            },
+            {
+              "code": "    finally:",
+              "explain": "Always runs, even after a return, before the function really ends."
+            },
+            {
+              "code": "        print(\"Division attempted\")",
+              "explain": "Printed on every call."
+            },
+            {
+              "code": "print(divide(10, 4))",
+              "explain": "finally prints its line first, then print shows the returned 2.5."
+            },
+            {
+              "code": "print(divide(5, 0))",
+              "explain": "The except message, then the finally message, then None."
+            },
+            {
+              "code": "def set_marks(m):",
+              "explain": "A function that checks its input."
+            },
+            {
+              "code": "    if m < 0 or m > 100:",
+              "explain": "Marks must be between 0 and 100."
+            },
+            {
+              "code": "        raise ValueError(\"marks must be 0-100\")",
+              "explain": "Creates our own ValueError with a message."
+            },
+            {
+              "code": "    return m",
+              "explain": "Valid marks are returned unchanged."
+            },
+            {
+              "code": "try:",
+              "explain": "Try a call that will fail."
+            },
+            {
+              "code": "    set_marks(120)",
+              "explain": "120 is out of range, so ValueError is raised."
+            },
+            {
+              "code": "except ValueError as e:",
+              "explain": "Catches it and stores the error in e."
+            },
+            {
+              "code": "    print(\"Error:\", e)",
+              "explain": "Prints the message we passed to ValueError."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "try: result = a / b"
+            },
+            {
+              "kind": "decision",
+              "text": "Error raised?",
+              "yes": "run except block",
+              "no": "run else block"
+            },
+            {
+              "kind": "step",
+              "text": "finally: print Division attempted"
+            },
+            {
+              "kind": "output",
+              "text": "Return value is printed"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Avoid a bare except: that catches every error. Catch the specific error you expect so real bugs are not hidden.",
+          "mcq": [
+            {
+              "q": "Which exception does int(\"abc\") raise?",
+              "options": [
+                "TypeError",
+                "NameError",
+                "ValueError",
+                "ZeroDivisionError"
+              ],
+              "answer": 2,
+              "why": "The type is right (a string) but its value cannot become a number."
+            },
+            {
+              "q": "When does the finally block run?",
+              "options": [
+                "Only when an error happened",
+                "Only when no error happened",
+                "Only if there is no except block",
+                "Always, whether or not an error happened"
+              ],
+              "answer": 3,
+              "why": "finally is for clean-up that must always happen."
+            },
+            {
+              "q": "What is printed?\ntry:\n    print(1)\n    x = 1 / 0\n    print(2)\nexcept ZeroDivisionError:\n    print(3)",
+              "options": [
+                "1 then 3",
+                "1 then 2",
+                "1, 2 then 3",
+                "3 only"
+              ],
+              "answer": 0,
+              "why": "1 is printed, the division fails, print(2) is skipped and except prints 3."
+            }
+          ]
+        },
+        {
+          "id": "python-classes-objects",
+          "title": "Classes and Objects",
+          "intro": "A class is a blueprint, and an object is one thing made from that blueprint, like many students made from one Student class. Classes group data and the functions that work on it, which is the base of object-oriented programming (OOP).",
+          "points": [
+            "class Student: defines a new type.",
+            "__init__ is the constructor; it runs automatically when an object is created.",
+            "self refers to the current object; self.name is that object's own data.",
+            "Methods are functions inside a class and always take self first.",
+            "A class variable is shared by every object; instance variables are separate.",
+            "__str__ decides what print(object) shows."
+          ],
+          "example": {
+            "language": "python",
+            "code": "class Student:\n    college = \"City Engineering College\"\n\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\n    def result(self):\n        if self.marks >= 40:\n            return \"Pass\"\n        return \"Fail\"\n\n    def __str__(self):\n        return f\"{self.name} ({self.marks})\"\n\ns1 = Student(\"Anjali\", 76)\ns2 = Student(\"Manoj\", 35)\nprint(s1.name, s1.result())\nprint(s2.name, s2.result())\nprint(s1)\ns2.marks = 45\nprint(s2.result())\nprint(Student.college)",
+            "output": "Anjali Pass\nManoj Fail\nAnjali (76)\nPass\nCity Engineering College"
+          },
+          "lines": [
+            {
+              "code": "class Student:",
+              "explain": "Starts the definition of the Student class."
+            },
+            {
+              "code": "    college = \"City Engineering College\"",
+              "explain": "A class variable, shared by all students."
+            },
+            {
+              "code": "    def __init__(self, name, marks):",
+              "explain": "The constructor, called when a Student is created."
+            },
+            {
+              "code": "        self.name = name",
+              "explain": "Saves the name inside this object."
+            },
+            {
+              "code": "        self.marks = marks",
+              "explain": "Saves the marks inside this object."
+            },
+            {
+              "code": "    def result(self):",
+              "explain": "A method that works on this object's data."
+            },
+            {
+              "code": "        if self.marks >= 40:",
+              "explain": "Checks this student's marks."
+            },
+            {
+              "code": "            return \"Pass\"",
+              "explain": "Returned for 40 or more."
+            },
+            {
+              "code": "        return \"Fail\"",
+              "explain": "Returned otherwise."
+            },
+            {
+              "code": "    def __str__(self):",
+              "explain": "Controls how the object looks when printed."
+            },
+            {
+              "code": "        return f\"{self.name} ({self.marks})\"",
+              "explain": "Returns text such as Anjali (76)."
+            },
+            {
+              "code": "s1 = Student(\"Anjali\", 76)",
+              "explain": "Creates the first object; __init__ runs with name \"Anjali\"."
+            },
+            {
+              "code": "s2 = Student(\"Manoj\", 35)",
+              "explain": "Creates a second, separate object."
+            },
+            {
+              "code": "print(s1.name, s1.result())",
+              "explain": "Anjali has 76, so Pass."
+            },
+            {
+              "code": "print(s2.name, s2.result())",
+              "explain": "Manoj has 35, so Fail."
+            },
+            {
+              "code": "print(s1)",
+              "explain": "print uses __str__ and shows Anjali (76)."
+            },
+            {
+              "code": "s2.marks = 45",
+              "explain": "Changes only s2's marks."
+            },
+            {
+              "code": "print(s2.result())",
+              "explain": "Now 45 >= 40, so Pass."
+            },
+            {
+              "code": "print(Student.college)",
+              "explain": "Reads the shared class variable."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Create s1 and s2 with __init__"
+            },
+            {
+              "kind": "step",
+              "text": "Call s1.result()"
+            },
+            {
+              "kind": "decision",
+              "text": "self.marks >= 40?",
+              "yes": "return Pass",
+              "no": "return Fail"
+            },
+            {
+              "kind": "output",
+              "text": "Print the result"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Forgetting self in a method, as in def result():, gives a TypeError when you call s1.result().",
+          "mcq": [
+            {
+              "q": "What is __init__ in a Python class?",
+              "options": [
+                "A method that deletes the object",
+                "The constructor that runs when an object is created",
+                "A method that prints the object",
+                "A required class variable"
+              ],
+              "answer": 1,
+              "why": "Python calls __init__ automatically to set up a new object."
+            },
+            {
+              "q": "What does self refer to inside a method?",
+              "options": [
+                "The class itself",
+                "The parent class",
+                "The object the method was called on",
+                "The first argument passed by the caller"
+              ],
+              "answer": 2,
+              "why": "For s1.result(), Python passes s1 as self."
+            },
+            {
+              "q": "What is printed?\nclass A:\n    def __init__(self, x):\n        self.x = x\na = A(3)\nb = A(7)\nprint(a.x + b.x)",
+              "options": [
+                "7",
+                "3",
+                "37",
+                "10"
+              ],
+              "answer": 3,
+              "why": "Each object keeps its own x: 3 + 7 = 10."
+            }
+          ]
+        },
+        {
+          "id": "python-inheritance",
+          "title": "Inheritance",
+          "intro": "Inheritance lets a new class reuse and extend an existing class. A child class gets all the methods of its parent and can add new ones or change (override) existing ones.",
+          "points": [
+            "class Child(Parent): makes Child inherit from Parent.",
+            "The child can use every method of the parent.",
+            "super() calls the parent's version of a method, often in __init__.",
+            "Overriding means writing a method with the same name in the child.",
+            "isinstance(obj, Parent) is True for objects of child classes too."
+          ],
+          "example": {
+            "language": "python",
+            "code": "class Account:\n    def __init__(self, holder, balance):\n        self.holder = holder\n        self.balance = balance\n    def deposit(self, amount):\n        self.balance += amount\n    def info(self):\n        return f\"{self.holder}: Rs {self.balance}\"\nclass SavingsAccount(Account):\n    def __init__(self, holder, balance, rate):\n        super().__init__(holder, balance)\n        self.rate = rate\n    def add_interest(self):\n        self.deposit(self.balance * self.rate // 100)\n    def info(self):\n        return \"Savings - \" + super().info()\nacc = SavingsAccount(\"Farhan\", 10000, 4)\nacc.deposit(2000)\nacc.add_interest()\nprint(acc.info())\nprint(isinstance(acc, Account))",
+            "output": "Savings - Farhan: Rs 12480\nTrue"
+          },
+          "lines": [
+            {
+              "code": "class Account:",
+              "explain": "The parent class."
+            },
+            {
+              "code": "    def __init__(self, holder, balance):",
+              "explain": "Sets up an account."
+            },
+            {
+              "code": "        self.holder = holder",
+              "explain": "Saves the holder's name."
+            },
+            {
+              "code": "        self.balance = balance",
+              "explain": "Saves the starting balance."
+            },
+            {
+              "code": "    def deposit(self, amount):",
+              "explain": "A method every account has."
+            },
+            {
+              "code": "        self.balance += amount",
+              "explain": "Adds money to the balance."
+            },
+            {
+              "code": "    def info(self):",
+              "explain": "Describes the account."
+            },
+            {
+              "code": "        return f\"{self.holder}: Rs {self.balance}\"",
+              "explain": "Returns text like Farhan: Rs 12480."
+            },
+            {
+              "code": "class SavingsAccount(Account):",
+              "explain": "A child class that inherits from Account."
+            },
+            {
+              "code": "    def __init__(self, holder, balance, rate):",
+              "explain": "The child needs one extra value, rate."
+            },
+            {
+              "code": "        super().__init__(holder, balance)",
+              "explain": "Lets the parent set holder and balance."
+            },
+            {
+              "code": "        self.rate = rate",
+              "explain": "Saves the interest rate in percent."
+            },
+            {
+              "code": "    def add_interest(self):",
+              "explain": "A new method only savings accounts have."
+            },
+            {
+              "code": "        self.deposit(self.balance * self.rate // 100)",
+              "explain": "Reuses the inherited deposit(); 12000 * 4 // 100 = 480."
+            },
+            {
+              "code": "    def info(self):",
+              "explain": "Overrides the parent's info()."
+            },
+            {
+              "code": "        return \"Savings - \" + super().info()",
+              "explain": "Adds a label in front of the parent's text."
+            },
+            {
+              "code": "acc = SavingsAccount(\"Farhan\", 10000, 4)",
+              "explain": "Creates a savings account with Rs 10000 at 4%."
+            },
+            {
+              "code": "acc.deposit(2000)",
+              "explain": "Inherited method; the balance becomes 12000."
+            },
+            {
+              "code": "acc.add_interest()",
+              "explain": "Adds 480, so the balance becomes 12480."
+            },
+            {
+              "code": "print(acc.info())",
+              "explain": "Calls the child's info(), which uses the parent's too."
+            },
+            {
+              "code": "print(isinstance(acc, Account))",
+              "explain": "A SavingsAccount is also an Account, so True."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Create SavingsAccount (super sets data)"
+            },
+            {
+              "kind": "step",
+              "text": "deposit(2000): balance = 12000"
+            },
+            {
+              "kind": "step",
+              "text": "add_interest(): balance = 12480"
+            },
+            {
+              "kind": "output",
+              "text": "Print child info() with parent text"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "If the child defines __init__, call super().__init__(...). Otherwise the parent's attributes, like balance, are never created.",
+          "mcq": [
+            {
+              "q": "Which line makes Car inherit from Vehicle?",
+              "options": [
+                "class Car(Vehicle):",
+                "class Car extends Vehicle:",
+                "class Car : Vehicle",
+                "class Car inherits Vehicle:"
+              ],
+              "answer": 0,
+              "why": "Python lists the parent class in brackets."
+            },
+            {
+              "q": "What does super().__init__(...) do in a child class?",
+              "options": [
+                "Creates a second object",
+                "Runs the parent class constructor",
+                "Deletes the parent class",
+                "Calls the child constructor again"
+              ],
+              "answer": 1,
+              "why": "super() gives access to the parent's methods, here its __init__."
+            },
+            {
+              "q": "What is printed?\nclass A:\n    def hi(self): return \"A\"\nclass B(A):\n    def hi(self): return \"B\"\nprint(B().hi())",
+              "options": [
+                "A",
+                "AB",
+                "B",
+                "Error"
+              ],
+              "answer": 2,
+              "why": "B overrides hi(), so the child's version runs."
+            }
+          ]
+        },
+        {
+          "id": "python-modules",
+          "title": "Modules and the Standard Library",
+          "intro": "A module is a Python file full of ready-made functions that you can import into your program. Python's standard library has modules for maths, dates, statistics and much more, so you rarely start from zero.",
+          "points": [
+            "import math loads a module; use its functions as math.sqrt().",
+            "from statistics import mean imports one name directly.",
+            "import string as st gives a module a short alias.",
+            "Any .py file you write is a module that other files can import.",
+            "__name__ is \"__main__\" when a file is run directly, not imported."
+          ],
+          "example": {
+            "language": "python",
+            "code": "import math\nfrom statistics import mean\nfrom datetime import date\nimport string as st\n\nprint(math.sqrt(144))\nprint(math.ceil(4.2), math.floor(4.8))\nprint(math.pi > 3.14)\nprint(mean([70, 80, 96]))\nexam = date(2025, 3, 15)\nprint(exam.year, exam.strftime(\"%d-%m-%Y\"))\nprint((date(2025, 3, 25) - exam).days)\nprint(st.ascii_uppercase[:5])\nprint(__name__)",
+            "output": "12.0\n5 4\nTrue\n82\n2025 15-03-2025\n10\nABCDE\n__main__"
+          },
+          "lines": [
+            {
+              "code": "import math",
+              "explain": "Loads the math module."
+            },
+            {
+              "code": "from statistics import mean",
+              "explain": "Imports only the mean function, so we can call it without a prefix."
+            },
+            {
+              "code": "from datetime import date",
+              "explain": "Imports the date class for working with dates."
+            },
+            {
+              "code": "import string as st",
+              "explain": "Imports the string module under the short name st."
+            },
+            {
+              "code": "print(math.sqrt(144))",
+              "explain": "Square root always returns a float: 12.0."
+            },
+            {
+              "code": "print(math.ceil(4.2), math.floor(4.8))",
+              "explain": "ceil rounds up to 5; floor rounds down to 4."
+            },
+            {
+              "code": "print(math.pi > 3.14)",
+              "explain": "math.pi is 3.14159..., so True."
+            },
+            {
+              "code": "print(mean([70, 80, 96]))",
+              "explain": "The average of the three marks is 82."
+            },
+            {
+              "code": "exam = date(2025, 3, 15)",
+              "explain": "Creates the date 15 March 2025."
+            },
+            {
+              "code": "print(exam.year, exam.strftime(\"%d-%m-%Y\"))",
+              "explain": "Prints the year and the date in day-month-year format."
+            },
+            {
+              "code": "print((date(2025, 3, 25) - exam).days)",
+              "explain": "Subtracting dates gives a gap; .days is 10."
+            },
+            {
+              "code": "print(st.ascii_uppercase[:5])",
+              "explain": "The first five capital letters."
+            },
+            {
+              "code": "print(__name__)",
+              "explain": "This file is run directly, so its name is __main__."
+            }
+          ],
+          "tip": "Do not name your own file math.py or random.py. Python would import your file instead of the real module.",
+          "mcq": [
+            {
+              "q": "What is printed by import math then print(math.floor(7.9))?",
+              "options": [
+                "8",
+                "7.9",
+                "7.0",
+                "7"
+              ],
+              "answer": 3,
+              "why": "floor rounds down to the nearest whole number."
+            },
+            {
+              "q": "After from math import sqrt, how do you call it?",
+              "options": [
+                "sqrt(25)",
+                "math.sqrt(25)",
+                "math.sqrt.call(25)",
+                "import sqrt(25)"
+              ],
+              "answer": 0,
+              "why": "from ... import puts sqrt directly in your program."
+            },
+            {
+              "q": "What is the value of __name__ inside a file that is imported by another file?",
+              "options": [
+                "\"__main__\"",
+                "The module's name, such as \"helpers\"",
+                "None",
+                "\"__import__\""
+              ],
+              "answer": 1,
+              "why": "__name__ is \"__main__\" only for the file that is run directly."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What are *args and **kwargs?",
+          "answer": "*args lets a function accept any number of positional arguments, which arrive as a tuple. **kwargs accepts any number of keyword arguments, which arrive as a dictionary. They are useful for flexible functions and for passing arguments on to another function."
+        },
+        {
+          "q": "What is a lambda function?",
+          "answer": "A lambda is a small anonymous function written in one line, such as lambda x: x * 2. It can have any number of parameters but only one expression, whose value is returned. Lambdas are often used as the key in sorted() or with map() and filter()."
+        },
+        {
+          "q": "What is a list comprehension and why use it?",
+          "answer": "A list comprehension builds a new list in one line, such as [x * x for x in nums if x > 0]. It is shorter and usually faster than a for loop with append(). For complex logic, a normal loop is clearer."
+        },
+        {
+          "q": "What is the difference between a shallow copy and a deep copy?",
+          "answer": "A shallow copy, made with list.copy() or copy.copy(), creates a new outer object but still shares the inner objects. A deep copy, made with copy.deepcopy(), copies the inner objects too. So changing a nested list affects a shallow copy but not a deep copy."
+        },
+        {
+          "q": "Explain try, except, else and finally.",
+          "answer": "Code that may fail goes in try. except runs only if a matching error occurs. else runs only if try finished without an error, and finally always runs, which makes it right for clean-up such as closing files."
+        },
+        {
+          "q": "What is self and what is __init__?",
+          "answer": "self is the first parameter of every instance method and refers to the object the method was called on. __init__ is the constructor; Python calls it automatically when an object is created, to set its starting attributes. Python does not support several constructors, but default arguments give similar flexibility."
+        },
+        {
+          "q": "What is inheritance and method overriding?",
+          "answer": "Inheritance lets a child class reuse the attributes and methods of a parent class, as in class Car(Vehicle). Overriding means the child defines a method with the same name to change its behaviour. super() lets the child still call the parent's version."
+        },
+        {
+          "q": "What is the difference between a module and a package?",
+          "answer": "A module is a single .py file containing functions, classes or variables. A package is a folder of modules, traditionally with an __init__.py file, that groups related modules together. You import both with the import statement."
+        },
+        {
+          "q": "What does if __name__ == \"__main__\": do?",
+          "answer": "It runs the code below it only when the file is executed directly. When the file is imported as a module, __name__ is the module name, so that code is skipped. It is used to keep test or demo code out of imports."
+        },
+        {
+          "q": "What is the difference between == and is?",
+          "answer": "== checks whether two values are equal. is checks whether two names point to the very same object in memory. For example, two separate lists [1, 2] are == but not is; is is mainly used for checks like x is None."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,3299 @@
+{
+  "id": "cpp",
+  "title": "C++",
+  "blurb": "Learn C++ from your first program to references, classes, exceptions and file handling, with runnable examples, line-by-line explanations and quizzes.",
+  "levels": {
+    "basic": {
+      "title": "Basic",
+      "topics": [
+        {
+          "id": "cpp-intro",
+          "title": "Introduction to C++",
+          "intro": "C++ is a fast, general-purpose language built on C that adds object-oriented features and a rich standard library. It is used for games, browsers, operating systems and competitive programming.",
+          "points": [
+            "A C++ program starts running at main().",
+            "#include <iostream> gives access to cout for printing on the screen.",
+            "using namespace std lets us write cout and string without the std:: prefix.",
+            "Most statements end with a semicolon, and blank lines are ignored.",
+            "A source file (.cpp) is compiled into an executable before it runs."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Hello, Prism!\" << endl;\n    cout << \"Welcome to C++ programming.\" << endl;\n    return 0;\n}",
+            "output": "Hello, Prism!\nWelcome to C++ programming."
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header so we can use cout and endl."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Lets us use names from the std namespace without writing std:: before each one."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Defines main, the entry point of this program."
+            },
+            {
+              "code": "    cout << \"Hello, Prism!\" << endl;",
+              "explain": "Prints Hello, Prism! and moves to a new line."
+            },
+            {
+              "code": "    cout << \"Welcome to C++ programming.\" << endl;",
+              "explain": "Prints the second line of welcome text."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and reports success to the operating system."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Program starts at main()"
+            },
+            {
+              "kind": "output",
+              "text": "Print Hello, Prism!"
+            },
+            {
+              "kind": "output",
+              "text": "Print Welcome to C++ programming."
+            },
+            {
+              "kind": "step",
+              "text": "Return 0 to the operating system"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "A missing semicolon is one of the most common first errors. If the compiler points at the next line, check the end of the line before it.",
+          "mcq": [
+            {
+              "q": "Which function is the entry point of every C++ program?",
+              "options": [
+                "start()",
+                "cout()",
+                "iostream",
+                "main()"
+              ],
+              "answer": 3,
+              "why": "The operating system calls main() first, and every other function is called from there."
+            },
+            {
+              "q": "What does the statement cout << \"Hi\" << endl; do?",
+              "options": [
+                "Prints Hi without moving to a new line",
+                "Prints Hi and moves to a new line",
+                "Reads Hi from the keyboard",
+                "Prints the word endl"
+              ],
+              "answer": 1,
+              "why": "cout prints Hi, and endl adds a newline at the end."
+            },
+            {
+              "q": "Which line correctly includes the standard input/output stream library?",
+              "options": [
+                "#include <stdio>",
+                "import iostream;",
+                "#include <iostream>",
+                "using <iostream>"
+              ],
+              "answer": 2,
+              "why": "The iostream header is included with #include and angle brackets, as #include <iostream>."
+            }
+          ]
+        },
+        {
+          "id": "cpp-variables",
+          "title": "Variables and Data Types",
+          "intro": "A variable is a named storage location that holds a value while the program runs. In C++ every variable has a data type that decides what kind of value it can store.",
+          "points": [
+            "int stores whole numbers, double stores decimals, char stores one character and bool stores true or false.",
+            "string (from <string>) stores text such as a name or a city.",
+            "Declare a variable with a type and a name, and initialize it before using it.",
+            "Names are case-sensitive and may use letters, digits and _, but cannot start with a digit.",
+            "Use const for a value that must not change after it is initialized."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name = \"Asha\";\n    int marks = 91;\n    double fee = 1250.50;\n    char grade = 'A';\n    bool passed = true;\n\n    cout << name << \" scored \" << marks << endl;\n    cout << \"Fee: \" << fee << \", Grade: \" << grade << endl;\n    cout << \"Passed: \" << passed << endl;\n    return 0;\n}",
+            "output": "Asha scored 91\nFee: 1250.5, Grade: A\nPassed: 1"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "#include <string>",
+              "explain": "Includes the string header so we can use the string type."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows names such as string, cout and endl without the std:: prefix."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, where the program begins running."
+            },
+            {
+              "code": "    string name = \"Asha\";",
+              "explain": "Declares a string variable name holding the text Asha."
+            },
+            {
+              "code": "    int marks = 91;",
+              "explain": "Declares an int variable marks holding the whole number 91."
+            },
+            {
+              "code": "    double fee = 1250.50;",
+              "explain": "Declares a double variable fee holding the decimal value 1250.50."
+            },
+            {
+              "code": "    char grade = 'A';",
+              "explain": "Declares a char variable grade holding the single character A."
+            },
+            {
+              "code": "    bool passed = true;",
+              "explain": "Declares a bool variable passed holding the value true."
+            },
+            {
+              "code": "    cout << name << \" scored \" << marks << endl;",
+              "explain": "Prints the name, a label and the marks on one line."
+            },
+            {
+              "code": "    cout << \"Fee: \" << fee << \", Grade: \" << grade << endl;",
+              "explain": "Prints the fee and grade; cout's default format omits the extra trailing zero, so 1250.50 prints as 1250.5."
+            },
+            {
+              "code": "    cout << \"Passed: \" << passed << endl;",
+              "explain": "Prints the bool value; without boolalpha, true prints as 1."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and reports success."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "tip": "A local variable such as int x; holds an unpredictable value until you set it, so always give it a starting value.",
+          "mcq": [
+            {
+              "q": "Which type is the best choice to store the price 149.75?",
+              "options": [
+                "int",
+                "double",
+                "char",
+                "bool"
+              ],
+              "answer": 1,
+              "why": "double stores numbers with a decimal part, while int can store only whole numbers."
+            },
+            {
+              "q": "What does this code print?  char grade = 'B'; cout << grade;",
+              "options": [
+                "B",
+                "'B'",
+                "66",
+                "A compile error"
+              ],
+              "answer": 0,
+              "why": "A char is printed as the character it stores, so 'B' prints as B without quotes."
+            },
+            {
+              "q": "Which of these is a valid variable name in C++?",
+              "options": [
+                "2marks",
+                "int",
+                "total_marks",
+                "total-marks"
+              ],
+              "answer": 2,
+              "why": "A name may contain letters, digits and _, cannot start with a digit, cannot be a keyword and cannot contain a hyphen."
+            }
+          ]
+        },
+        {
+          "id": "cpp-input-output",
+          "title": "Input and Output",
+          "intro": "C++ uses streams to move data: cin reads input and cout writes output. Streams make programs interactive and let them show results in a neat format.",
+          "points": [
+            "cin >> variable; reads a value into a variable, while cout << value; prints a value.",
+            "Several values can be chained in one cout or cin statement.",
+            "getline(cin, text) reads a full line including spaces.",
+            "endl ends the current line and flushes the output buffer.",
+            "When >> reads a string, it stops at whitespace. Use getline when a value contains spaces."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\n#include <sstream>\n#include <string>\nusing namespace std;\n\nint main() {\n    istringstream input(\"Asha 91\");\n    string name;\n    int marks;\n    input >> name >> marks;\n\n    cout << \"Name: \" << name << endl;\n    cout << \"Marks: \" << marks << endl;\n    cout << \"Total with bonus: \" << marks + 5 << endl;\n    cout << \"Line one\" << endl << \"Line two\" << endl;\n    return 0;\n}",
+            "output": "Name: Asha\nMarks: 91\nTotal with bonus: 96\nLine one\nLine two"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "#include <sstream>",
+              "explain": "Includes sstream so we can create an input string stream with fixed text."
+            },
+            {
+              "code": "#include <string>",
+              "explain": "Includes the string header for the string type."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Lets us write stream and string names without std::."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    istringstream input(\"Asha 91\");",
+              "explain": "Creates an input stream that supplies the fixed text Asha 91, so the example does not wait for keyboard input."
+            },
+            {
+              "code": "    string name;",
+              "explain": "Declares an empty string variable name to receive the student's name."
+            },
+            {
+              "code": "    int marks;",
+              "explain": "Declares an int variable marks to receive the score."
+            },
+            {
+              "code": "    input >> name >> marks;",
+              "explain": "Reads two whitespace-separated values from the stream into name and marks, just as cin would."
+            },
+            {
+              "code": "    cout << \"Name: \" << name << endl;",
+              "explain": "Prints the label Name and the value read into name."
+            },
+            {
+              "code": "    cout << \"Marks: \" << marks << endl;",
+              "explain": "Prints the label Marks and the number read into marks."
+            },
+            {
+              "code": "    cout << \"Total with bonus: \" << marks + 5 << endl;",
+              "explain": "Adds 5 to marks and prints the result after the label."
+            },
+            {
+              "code": "    cout << \"Line one\" << endl << \"Line two\" << endl;",
+              "explain": "Chains two output pieces to print Line one, a newline, Line two and another newline."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Open an input stream with Asha 91"
+            },
+            {
+              "kind": "input",
+              "text": "Read a name and marks from the stream"
+            },
+            {
+              "kind": "output",
+              "text": "Print name and marks"
+            },
+            {
+              "kind": "step",
+              "text": "Add 5 bonus marks"
+            },
+            {
+              "kind": "output",
+              "text": "Print bonus total and two lines"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "When reading a string, >> treats spaces as separators. If you need a full name such as Asha Patel, read it with getline instead.",
+          "mcq": [
+            {
+              "q": "What does the statement cin >> marks; do?",
+              "options": [
+                "Prints marks on the screen",
+                "Reads a value from cin into marks",
+                "Compares marks with cin",
+                "Increases marks by one"
+              ],
+              "answer": 1,
+              "why": "The >> operator extracts a value from the input stream and stores it in the variable on the right."
+            },
+            {
+              "q": "What does this code print?  int a = 4; cout << \"Value: \" << a * 2 << endl;",
+              "options": [
+                "Value: 8",
+                "Value: 42",
+                "Value: a * 2",
+                "8"
+              ],
+              "answer": 0,
+              "why": "The multiplication is done before printing, and the stream shows both the text Value: and the result 8."
+            },
+            {
+              "q": "Which manipulator ends the current output line and flushes the buffer?",
+              "options": [
+                "cin",
+                "getline",
+                "endl",
+                "\\t"
+              ],
+              "answer": 2,
+              "why": "endl writes a newline character and flushes the output buffer."
+            }
+          ]
+        },
+        {
+          "id": "cpp-operators",
+          "title": "Operators and Expressions",
+          "intro": "Operators are symbols that calculate or compare values, which are called operands. An expression combines values, variables and operators to produce a result.",
+          "points": [
+            "Arithmetic operators are +, -, *, / and % (remainder).",
+            "Integer division drops the decimal part, so 7 / 2 is 3; use a double to keep a fractional result.",
+            "++ adds 1 to a variable and -- subtracts 1.",
+            "Comparison operators such as ==, !=, < and > produce true or false.",
+            "&& means AND, || means OR and ! means NOT; parentheses control how expressions are grouped."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 17;\n    int b = 5;\n\n    cout << \"Sum = \" << a + b << endl;\n    cout << \"Remainder = \" << a % b << endl;\n    cout << \"Division = \" << a / b << endl;\n    cout << \"Decimal = \" << a / 2.0 << endl;\n\n    a++;\n    cout << \"After a++: \" << a << endl;\n    cout << \"Is a > b? \" << (a > b) << endl;\n    return 0;\n}",
+            "output": "Sum = 22\nRemainder = 2\nDivision = 3\nDecimal = 8.5\nAfter a++: 18\nIs a > b? 1"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows cout and endl to be written without std::."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    int a = 17;",
+              "explain": "Declares int a with the value 17."
+            },
+            {
+              "code": "    int b = 5;",
+              "explain": "Declares int b with the value 5."
+            },
+            {
+              "code": "    cout << \"Sum = \" << a + b << endl;",
+              "explain": "Adds a and b and prints the sum 22."
+            },
+            {
+              "code": "    cout << \"Remainder = \" << a % b << endl;",
+              "explain": "Finds the remainder when 17 is divided by 5, which is 2."
+            },
+            {
+              "code": "    cout << \"Division = \" << a / b << endl;",
+              "explain": "Divides two integers, so the decimal part is dropped and 3 is printed."
+            },
+            {
+              "code": "    cout << \"Decimal = \" << a / 2.0 << endl;",
+              "explain": "Divides by the double 2.0, so the result is the decimal 8.5."
+            },
+            {
+              "code": "    a++;",
+              "explain": "Increases a by 1 using the increment operator, making it 18."
+            },
+            {
+              "code": "    cout << \"After a++: \" << a << endl;",
+              "explain": "Prints the new value of a."
+            },
+            {
+              "code": "    cout << \"Is a > b? \" << (a > b) << endl;",
+              "explain": "Compares a and b, and prints 1 because the comparison is true."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "tip": "The single equals sign = assigns a value, while == compares two values. Mixing them inside conditions is a common bug.",
+          "mcq": [
+            {
+              "q": "What is the value of 19 % 4?",
+              "options": [
+                "4",
+                "4.75",
+                "3",
+                "5"
+              ],
+              "answer": 2,
+              "why": "The % operator gives the remainder after division; 19 divided by 4 is 4 remainder 3."
+            },
+            {
+              "q": "What does this code print?  cout << 9 / 2;",
+              "options": [
+                "4.5",
+                "4.0",
+                "4",
+                "5"
+              ],
+              "answer": 2,
+              "why": "Both 9 and 2 are integers, so integer division drops the decimal part and gives 4."
+            },
+            {
+              "q": "What is the result of true && !false?",
+              "options": [
+                "false",
+                "true",
+                "0",
+                "A compile error"
+              ],
+              "answer": 1,
+              "why": "!false is true, and true && true is true."
+            }
+          ]
+        },
+        {
+          "id": "cpp-conditions",
+          "title": "if, else if and else",
+          "intro": "Conditions let a program choose between different paths based on whether an expression is true or false. This is how programs make decisions such as finding a grade or checking a pass mark.",
+          "points": [
+            "if (condition) runs its block only when the condition is true.",
+            "else if checks another condition when all earlier conditions were false.",
+            "else runs when none of the conditions matched.",
+            "Conditions usually use comparison and logical operators.",
+            "Use braces for every block, even a single statement, to keep the logic clear."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int marks = 78;\n\n    if (marks >= 90) {\n        cout << \"Grade A\" << endl;\n    } else if (marks >= 75) {\n        cout << \"Grade B\" << endl;\n    } else if (marks >= 40) {\n        cout << \"Grade C\" << endl;\n    } else {\n        cout << \"Fail\" << endl;\n    }\n\n    if (marks >= 40) {\n        cout << \"Result: Pass\" << endl;\n    } else {\n        cout << \"Result: Fail\" << endl;\n    }\n    return 0;\n}",
+            "output": "Grade B\nResult: Pass"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows cout and endl to be used without std::."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    int marks = 78;",
+              "explain": "Stores the student's marks, 78, in an int variable."
+            },
+            {
+              "code": "    if (marks >= 90) {",
+              "explain": "Checks whether marks is at least 90; 78 is not, so this block is skipped."
+            },
+            {
+              "code": "        cout << \"Grade A\" << endl;",
+              "explain": "Would print Grade A if the first condition had been true."
+            },
+            {
+              "code": "    } else if (marks >= 75) {",
+              "explain": "Closes the first if and starts an else-if test for 75 or more."
+            },
+            {
+              "code": "        cout << \"Grade B\" << endl;",
+              "explain": "Prints Grade B because 78 is at least 75 and the earlier test failed."
+            },
+            {
+              "code": "    } else if (marks >= 40) {",
+              "explain": "Closes the previous block and checks whether marks is at least 40."
+            },
+            {
+              "code": "        cout << \"Grade C\" << endl;",
+              "explain": "Would print Grade C if marks were between 40 and 74."
+            },
+            {
+              "code": "    } else {",
+              "explain": "Closes the previous block and starts the final else, which runs when no test matched."
+            },
+            {
+              "code": "        cout << \"Fail\" << endl;",
+              "explain": "Would print Fail for marks below 40."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the grade if-else chain."
+            },
+            {
+              "code": "    if (marks >= 40) {",
+              "explain": "Starts a separate condition to decide the pass or fail result."
+            },
+            {
+              "code": "        cout << \"Result: Pass\" << endl;",
+              "explain": "Prints Result: Pass because 78 is at least 40."
+            },
+            {
+              "code": "    } else {",
+              "explain": "Starts the else branch for the result check."
+            },
+            {
+              "code": "        cout << \"Result: Fail\" << endl;",
+              "explain": "Would print Result: Fail if marks were below 40."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the result if-else block."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Check student marks"
+            },
+            {
+              "kind": "decision",
+              "text": "Is marks >= 90?",
+              "yes": "print Grade A",
+              "no": "next check"
+            },
+            {
+              "kind": "decision",
+              "text": "Is marks >= 75?",
+              "yes": "print Grade B",
+              "no": "next check"
+            },
+            {
+              "kind": "decision",
+              "text": "Is marks >= 40?",
+              "yes": "print Grade C",
+              "no": "print Fail"
+            },
+            {
+              "kind": "step",
+              "text": "Check marks >= 40 for the final result"
+            },
+            {
+              "kind": "output",
+              "text": "Print the final Pass or Fail result"
+            },
+            {
+              "kind": "end",
+              "text": "Done"
+            }
+          ],
+          "tip": "Check the highest range first. If a low condition comes first, it can catch the value before a higher condition is ever tested.",
+          "mcq": [
+            {
+              "q": "What does this code print?  int n = 40; if (n >= 50) cout << \"A\"; else if (n >= 40) cout << \"B\"; else cout << \"C\";",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "nothing"
+              ],
+              "answer": 1,
+              "why": "n is not at least 50, but it is at least 40, so the first matching else-if prints B."
+            },
+            {
+              "q": "Which keyword runs when none of the earlier if and else-if conditions is true?",
+              "options": [
+                "else if",
+                "default",
+                "elif",
+                "else"
+              ],
+              "answer": 3,
+              "why": "The else block is the fallback that runs when every condition before it is false."
+            },
+            {
+              "q": "Which operator checks whether two values are equal?",
+              "options": [
+                "=",
+                "!=",
+                ">=",
+                "=="
+              ],
+              "answer": 3,
+              "why": "== compares two values for equality, while = assigns the right value to the left variable."
+            }
+          ]
+        },
+        {
+          "id": "cpp-switch",
+          "title": "switch Statement",
+          "intro": "A switch statement compares one integer or character value against several constant cases and runs the matching block. It is often cleaner than a long chain of else-if checks for menus or grades.",
+          "points": [
+            "switch (expression) works with integer and character types, not with strings or decimals.",
+            "The program jumps to the case label that matches the value and runs until it meets a break.",
+            "break; exits the switch; without it, execution falls through into the next case.",
+            "default: runs when no case matches. It is optional.",
+            "Case labels must be unique constant values."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char grade = 'B';\n\n    switch (grade) {\n        case 'A':\n            cout << \"Excellent\" << endl;\n            break;\n        case 'B':\n            cout << \"Good\" << endl;\n            break;\n        default:\n            cout << \"Keep trying\" << endl;\n    }\n    return 0;\n}",
+            "output": "Good"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Lets us use cout and endl without the std:: prefix."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, where the program begins running."
+            },
+            {
+              "code": "    char grade = 'B';",
+              "explain": "Stores the character B in the char variable grade."
+            },
+            {
+              "code": "    switch (grade) {",
+              "explain": "Starts a switch that will compare grade with each case label."
+            },
+            {
+              "code": "        case 'A':",
+              "explain": "Defines the block for the case where grade is A."
+            },
+            {
+              "code": "            cout << \"Excellent\" << endl;",
+              "explain": "Prints Excellent if this case is chosen."
+            },
+            {
+              "code": "            break;",
+              "explain": "Leaves the switch so the following cases are not run."
+            },
+            {
+              "code": "        case 'B':",
+              "explain": "Defines the block for the case where grade is B."
+            },
+            {
+              "code": "            cout << \"Good\" << endl;",
+              "explain": "Prints Good because grade matches B."
+            },
+            {
+              "code": "            break;",
+              "explain": "Leaves the switch immediately after printing Good."
+            },
+            {
+              "code": "        default:",
+              "explain": "Marks the default block that runs if no case matches; here it is skipped."
+            },
+            {
+              "code": "            cout << \"Keep trying\" << endl;",
+              "explain": "Would print Keep trying when the grade is neither A nor B."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the switch statement."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Grade is B"
+            },
+            {
+              "kind": "decision",
+              "text": "Does grade equal A?",
+              "yes": "print Excellent",
+              "no": "check next case"
+            },
+            {
+              "kind": "decision",
+              "text": "Does grade equal B?",
+              "yes": "print Good",
+              "no": "print Keep trying"
+            },
+            {
+              "kind": "output",
+              "text": "Good is printed"
+            },
+            {
+              "kind": "step",
+              "text": "Break exits the switch"
+            },
+            {
+              "kind": "end",
+              "text": "Program continues after switch"
+            }
+          ],
+          "tip": "Do not forget break after a case unless you deliberately want fall-through. Missing break makes execution continue into the next case.",
+          "mcq": [
+            {
+              "q": "Which type cannot be used directly as the expression of a switch statement?",
+              "options": [
+                "int",
+                "char",
+                "bool",
+                "double"
+              ],
+              "answer": 3,
+              "why": "A switch expression must be an integer or enumeration type; floating-point values such as double are not allowed."
+            },
+            {
+              "q": "What does this code print?  int x = 2; switch (x) { case 1: cout << \"One\"; break; case 2: cout << \"Two\"; break; default: cout << \"None\"; }",
+              "options": [
+                "One",
+                "None",
+                "Two then None",
+                "Two"
+              ],
+              "answer": 3,
+              "why": "x matches case 2, prints Two and then break leaves the switch before default runs."
+            },
+            {
+              "q": "What happens when a matching case has no break statement?",
+              "options": [
+                "A compile error occurs",
+                "The switch runs no case",
+                "Execution continues into the following cases",
+                "The default case is always skipped"
+              ],
+              "answer": 2,
+              "why": "Without break, control falls through and keeps running the statements of the next cases until a break or the end of the switch."
+            }
+          ]
+        },
+        {
+          "id": "cpp-while",
+          "title": "while and do-while Loops",
+          "intro": "Loops repeat a block of code as long as a condition stays true. A while loop checks the condition first, while a do-while loop always runs its body at least once.",
+          "points": [
+            "while (condition) repeats its body while the condition is true.",
+            "do { body } while (condition); runs the body once and then checks the condition.",
+            "Change a variable inside the loop so the condition eventually becomes false.",
+            "Remember the semicolon after the condition of a do-while loop.",
+            "A loop runs forever if its condition never becomes false and nothing else stops it."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 1;\n    int sum = 0;\n\n    while (n <= 5) {\n        sum += n;\n        n++;\n    }\n    cout << \"Sum 1 to 5 = \" << sum << endl;\n\n    int count = 0;\n    do {\n        count++;\n    } while (count < 3);\n    cout << \"Count = \" << count << endl;\n    return 0;\n}",
+            "output": "Sum 1 to 5 = 15\nCount = 3"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows cout and endl to be used without std::."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    int n = 1;",
+              "explain": "Sets the counter n to 1 before the loop."
+            },
+            {
+              "code": "    int sum = 0;",
+              "explain": "Sets sum to 0 so values can be added to it."
+            },
+            {
+              "code": "    while (n <= 5) {",
+              "explain": "Starts a while loop that continues while n is at most 5."
+            },
+            {
+              "code": "        sum += n;",
+              "explain": "Adds the current value of n to sum; += means sum = sum + n."
+            },
+            {
+              "code": "        n++;",
+              "explain": "Increases n by 1 so the loop moves toward its stopping condition."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the while loop after n reaches 6."
+            },
+            {
+              "code": "    cout << \"Sum 1 to 5 = \" << sum << endl;",
+              "explain": "Prints the total, which is 1 + 2 + 3 + 4 + 5 = 15."
+            },
+            {
+              "code": "    int count = 0;",
+              "explain": "Sets the counter count to 0 before the next loop."
+            },
+            {
+              "code": "    do {",
+              "explain": "Starts a do-while loop whose body always runs at least once."
+            },
+            {
+              "code": "        count++;",
+              "explain": "Increases count by 1 on each pass."
+            },
+            {
+              "code": "    } while (count < 3);",
+              "explain": "Checks count < 3 after the body; the loop stops once count becomes 3."
+            },
+            {
+              "code": "    cout << \"Count = \" << count << endl;",
+              "explain": "Prints the final count, 3."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Set n = 1 and sum = 0"
+            },
+            {
+              "kind": "decision",
+              "text": "Is n <= 5?",
+              "yes": "add n, then n++",
+              "no": "leave while loop"
+            },
+            {
+              "kind": "step",
+              "text": "Go back and check n <= 5 again"
+            },
+            {
+              "kind": "output",
+              "text": "Print sum = 15"
+            },
+            {
+              "kind": "step",
+              "text": "Run do-while until count reaches 3"
+            },
+            {
+              "kind": "output",
+              "text": "Print count = 3"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "If the loop variable never changes, the condition stays true. In this example, n++ is what ends the while loop.",
+          "mcq": [
+            {
+              "q": "Which loop always runs its body at least once?",
+              "options": [
+                "for",
+                "while",
+                "do-while",
+                "switch"
+              ],
+              "answer": 2,
+              "why": "A do-while loop runs the body first and checks the condition at the end, so the body always executes once."
+            },
+            {
+              "q": "What does this code print?  int i = 3; while (i > 0) { cout << i; i--; }",
+              "options": [
+                "321",
+                "123",
+                "333",
+                "0"
+              ],
+              "answer": 0,
+              "why": "The loop prints the current value of i and then decreases it, producing 3, 2 and 1 before stopping."
+            },
+            {
+              "q": "How many times does this loop run?  int k = 0; while (k < 4) { k++; }",
+              "options": [
+                "3",
+                "5",
+                "4",
+                "infinite"
+              ],
+              "answer": 2,
+              "why": "k starts at 0 and is increased until it becomes 4, giving four passes."
+            }
+          ]
+        },
+        {
+          "id": "cpp-for",
+          "title": "for Loop",
+          "intro": "A for loop places the starting value, condition and update in one header, which makes it ideal when the number of repetitions is known. It is the usual loop for counting and visiting sequences.",
+          "points": [
+            "for (start; condition; update) runs start once, checks condition before each turn and runs update after each turn.",
+            "Any of the three parts can be omitted, but most for loops use all three.",
+            "The update can count down, such as i--, or jump by more than one, such as i += 2.",
+            "Declaring int i inside the header keeps i limited to the loop.",
+            "A range-based for loop visits every element of a container."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Even numbers:\" << endl;\n    for (int i = 2; i <= 10; i += 2) {\n        cout << i << endl;\n    }\n\n    int product = 1;\n    for (int n = 1; n <= 4; n++) {\n        product *= n;\n    }\n    cout << \"1 x 2 x 3 x 4 = \" << product << endl;\n    return 0;\n}",
+            "output": "Even numbers:\n2\n4\n6\n8\n10\n1 x 2 x 3 x 4 = 24"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows cout and endl to be used without std::."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    cout << \"Even numbers:\" << endl;",
+              "explain": "Prints the heading Even numbers and moves to a new line."
+            },
+            {
+              "code": "    for (int i = 2; i <= 10; i += 2) {",
+              "explain": "Starts a for loop with i at 2, repeats while i <= 10 and adds 2 after each pass."
+            },
+            {
+              "code": "        cout << i << endl;",
+              "explain": "Prints the current even number on its own line."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the loop after it prints 2, 4, 6, 8 and 10."
+            },
+            {
+              "code": "    int product = 1;",
+              "explain": "Sets product to 1 before multiplying numbers into it."
+            },
+            {
+              "code": "    for (int n = 1; n <= 4; n++) {",
+              "explain": "Starts a second for loop where n goes from 1 to 4 and increases by 1."
+            },
+            {
+              "code": "        product *= n;",
+              "explain": "Multiplies product by n on each pass using the *= operator."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the loop after product becomes 1 x 2 x 3 x 4 = 24."
+            },
+            {
+              "code": "    cout << \"1 x 2 x 3 x 4 = \" << product << endl;",
+              "explain": "Prints the product with a readable expression in front of it."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Print Even numbers heading and set i = 2"
+            },
+            {
+              "kind": "decision",
+              "text": "Is i <= 10?",
+              "yes": "print i, then i += 2",
+              "no": "start product loop"
+            },
+            {
+              "kind": "step",
+              "text": "Set product = 1, then multiply by each n from 1 to 4"
+            },
+            {
+              "kind": "output",
+              "text": "Print product = 24"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "Do not put a semicolon right after the for header. An extra semicolon makes the loop body empty and the update runs by itself.",
+          "mcq": [
+            {
+              "q": "How many times does the body of for (int i = 0; i < 5; i++) run?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "infinite"
+              ],
+              "answer": 1,
+              "why": "i takes the values 0, 1, 2, 3 and 4, which is five passes, and stops when i becomes 5."
+            },
+            {
+              "q": "What does this loop print?  for (int i = 5; i >= 1; i--) cout << i;",
+              "options": [
+                "54321",
+                "12345",
+                "55555",
+                "01234"
+              ],
+              "answer": 0,
+              "why": "The loop starts at 5 and decreases until 1, printing each value in descending order."
+            },
+            {
+              "q": "Which loop header prints 1, 3, 5, 7 and 9?",
+              "options": [
+                "for (int i = 1; i <= 9; i += 2)",
+                "for (int i = 1; i < 9; i += 2)",
+                "for (int i = 0; i <= 9; i += 2)",
+                "for (int i = 1; i <= 9; i++)"
+              ],
+              "answer": 0,
+              "why": "Starting at 1, repeating while i <= 9 and adding 2 each time prints 1, 3, 5, 7 and 9."
+            }
+          ]
+        },
+        {
+          "id": "cpp-break-continue",
+          "title": "break and continue",
+          "intro": "The break and continue statements change how a loop runs. break leaves the loop at once, while continue skips the rest of the current turn and starts the next one.",
+          "points": [
+            "break; stops the nearest loop or switch immediately.",
+            "continue; jumps to the next iteration of the nearest loop.",
+            "In a for loop, continue still runs the update part before the next condition check.",
+            "break is useful when a search finds its target early.",
+            "continue affects the innermost loop. break exits the innermost loop or switch."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int total = 0;\n    for (int i = 1; i <= 10; i++) {\n        if (i > 7) {\n            break;\n        }\n        if (i % 2 == 0) {\n            continue;\n        }\n        total += i;\n    }\n    cout << \"Total = \" << total << endl;\n    return 0;\n}",
+            "output": "Total = 16"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows cout and endl to be used without std::."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    int total = 0;",
+              "explain": "Sets total to 0 before adding odd numbers to it."
+            },
+            {
+              "code": "    for (int i = 1; i <= 10; i++) {",
+              "explain": "Starts a for loop that tries i from 1 up to 10."
+            },
+            {
+              "code": "        if (i > 7) {",
+              "explain": "Checks whether i has become greater than 7."
+            },
+            {
+              "code": "            break;",
+              "explain": "Leaves the for loop immediately when i is 8, because 8 is greater than 7."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the first if block."
+            },
+            {
+              "code": "        if (i % 2 == 0) {",
+              "explain": "Checks whether i is even using the remainder operator."
+            },
+            {
+              "code": "            continue;",
+              "explain": "Skips the rest of this iteration for even values and moves to the next i."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the second if block."
+            },
+            {
+              "code": "        total += i;",
+              "explain": "Adds the odd value of i to total; this runs only for 1, 3, 5 and 7."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the for loop."
+            },
+            {
+              "code": "    cout << \"Total = \" << total << endl;",
+              "explain": "Prints the total, 1 + 3 + 5 + 7 = 16."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Set total = 0 and i = 1"
+            },
+            {
+              "kind": "decision",
+              "text": "Is i <= 10?",
+              "yes": "check the number",
+              "no": "print total"
+            },
+            {
+              "kind": "decision",
+              "text": "Is i > 7?",
+              "yes": "break out of loop",
+              "no": "check if even"
+            },
+            {
+              "kind": "decision",
+              "text": "Is i even?",
+              "yes": "increment i and recheck the loop condition",
+              "no": "add i to total"
+            },
+            {
+              "kind": "step",
+              "text": "Increment i and check the loop condition again"
+            },
+            {
+              "kind": "output",
+              "text": "Print total = 16"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "Be careful when using continue in a while loop. If the update is below continue, it is skipped and the loop may never end.",
+          "mcq": [
+            {
+              "q": "What does the break statement do inside a loop?",
+              "options": [
+                "Skips only the current turn",
+                "Restarts the loop from the beginning",
+                "Exits the loop immediately",
+                "Exits the whole program"
+              ],
+              "answer": 2,
+              "why": "break ends the nearest enclosing loop or switch at once and control continues after it."
+            },
+            {
+              "q": "What does this code print?  for (int i = 1; i <= 5; i++) { if (i == 3) continue; cout << i; }",
+              "options": [
+                "12345",
+                "1245",
+                "12",
+                "45"
+              ],
+              "answer": 1,
+              "why": "When i is 3, continue skips the printing step, so the output is 1, 2, 4 and 5."
+            },
+            {
+              "q": "What does this code print?  for (int i = 1; i <= 5; i++) { if (i == 4) break; cout << i; }",
+              "options": [
+                "12345",
+                "1234",
+                "4",
+                "123"
+              ],
+              "answer": 3,
+              "why": "The loop prints 1, 2 and 3. When i becomes 4, break leaves the loop before printing it."
+            }
+          ]
+        },
+        {
+          "id": "cpp-functions",
+          "title": "Functions",
+          "intro": "A function is a named block of code that performs one job and can be called whenever needed. Breaking a program into functions makes it shorter, easier to read and easier to test.",
+          "points": [
+            "A function has a return type, a name, a parameter list and a body.",
+            "Parameters receive values from the caller, and return sends a result back and ends the function.",
+            "Put a function, or its prototype, above main so that main can call it.",
+            "A void function performs a task but returns no value.",
+            "By default arguments are passed by value, so the function works on copies."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint rectangleArea(int length, int width) {\n    return length * width;\n}\n\nvoid printResult(string label, int value) {\n    cout << label << \": \" << value << endl;\n}\n\nint main() {\n    int area = rectangleArea(12, 5);\n    printResult(\"Area\", area);\n    printResult(\"Double area\", rectangleArea(6, 10) * 2);\n    return 0;\n}",
+            "output": "Area: 60\nDouble area: 120"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "#include <string>",
+              "explain": "Includes the string header so printResult can accept a string label."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows standard names such as cout, string and endl without std::."
+            },
+            {
+              "code": "int rectangleArea(int length, int width) {",
+              "explain": "Defines rectangleArea, which takes two int parameters and returns an int."
+            },
+            {
+              "code": "    return length * width;",
+              "explain": "Multiplies length by width and sends the result back to the caller."
+            },
+            {
+              "code": "}",
+              "explain": "Closes rectangleArea."
+            },
+            {
+              "code": "void printResult(string label, int value) {",
+              "explain": "Defines a void function named printResult that takes a label and a value."
+            },
+            {
+              "code": "    cout << label << \": \" << value << endl;",
+              "explain": "Prints the label, a colon and the value, then moves to a new line."
+            },
+            {
+              "code": "}",
+              "explain": "Closes printResult."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    int area = rectangleArea(12, 5);",
+              "explain": "Calls rectangleArea(12, 5), which returns 60, and stores it in area."
+            },
+            {
+              "code": "    printResult(\"Area\", area);",
+              "explain": "Calls printResult to print the saved area as Area: 60."
+            },
+            {
+              "code": "    printResult(\"Double area\", rectangleArea(6, 10) * 2);",
+              "explain": "Calls rectangleArea(6, 10) to get 60, multiplies by 2, and prints the result as Double area: 120."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Call rectangleArea(12, 5)"
+            },
+            {
+              "kind": "step",
+              "text": "Multiply length by width and return 60"
+            },
+            {
+              "kind": "output",
+              "text": "Print Area: 60"
+            },
+            {
+              "kind": "step",
+              "text": "Call rectangleArea(6, 10) and multiply by 2"
+            },
+            {
+              "kind": "output",
+              "text": "Print Double area: 120"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "Define or declare a function before the line that calls it. Otherwise the compiler does not yet know the function's name and parameters.",
+          "mcq": [
+            {
+              "q": "What does a void function return?",
+              "options": [
+                "0",
+                "false",
+                "Its last computed value",
+                "Nothing"
+              ],
+              "answer": 3,
+              "why": "The void return type means the function does not send any value back to the caller."
+            },
+            {
+              "q": "What does this code print?  int square(int n) { return n * n; } cout << square(7);",
+              "options": [
+                "49",
+                "14",
+                "77",
+                "7"
+              ],
+              "answer": 0,
+              "why": "square(7) returns 7 * 7, which is 49."
+            },
+            {
+              "q": "In the function header int add(int a, int b), what does the first int specify?",
+              "options": [
+                "The return type",
+                "The function name",
+                "A parameter type",
+                "An argument value"
+              ],
+              "answer": 0,
+              "why": "The type written before the function name is the type of the value that the function returns."
+            }
+          ]
+        },
+        {
+          "id": "cpp-arrays",
+          "title": "Arrays",
+          "intro": "An array stores a fixed number of values of the same type under one name, using positions called indexes. Arrays make it easy to loop over related data such as marks or temperatures.",
+          "points": [
+            "Declare an array with a type, a name, a size and optional initial values.",
+            "Indexes start at 0, so the last element of an array of size 5 is at index 4.",
+            "The size must be a fixed number that is known when the program is compiled.",
+            "Access an element with arrayName[index]; going outside the valid range is a bug.",
+            "Loop with i < size to visit every element safely."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int marks[5] = {91, 78, 84, 66, 95};\n    int total = 0;\n    int highest = marks[0];\n\n    for (int i = 0; i < 5; i++) {\n        total += marks[i];\n        if (marks[i] > highest) {\n            highest = marks[i];\n        }\n    }\n\n    cout << \"Total = \" << total << endl;\n    cout << \"Average = \" << total / 5.0 << endl;\n    cout << \"Highest = \" << highest << endl;\n    return 0;\n}",
+            "output": "Total = 414\nAverage = 82.8\nHighest = 95"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows cout and endl to be used without std::."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    int marks[5] = {91, 78, 84, 66, 95};",
+              "explain": "Declares an array of five ints and fills it with five marks."
+            },
+            {
+              "code": "    int total = 0;",
+              "explain": "Sets total to 0 so every mark can be added to it."
+            },
+            {
+              "code": "    int highest = marks[0];",
+              "explain": "Starts highest at the first mark, 91, so it can be compared with the rest."
+            },
+            {
+              "code": "    for (int i = 0; i < 5; i++) {",
+              "explain": "Starts a for loop with i from 0 to 4 to visit every array element."
+            },
+            {
+              "code": "        total += marks[i];",
+              "explain": "Adds the mark at index i to total."
+            },
+            {
+              "code": "        if (marks[i] > highest) {",
+              "explain": "Checks whether the current mark is greater than the highest mark seen so far."
+            },
+            {
+              "code": "            highest = marks[i];",
+              "explain": "Updates highest when a larger mark is found."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the if block."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the for loop."
+            },
+            {
+              "code": "    cout << \"Total = \" << total << endl;",
+              "explain": "Prints the total of all five marks, 414."
+            },
+            {
+              "code": "    cout << \"Average = \" << total / 5.0 << endl;",
+              "explain": "Divides by 5.0 so the division is decimal and prints the average 82.8."
+            },
+            {
+              "code": "    cout << \"Highest = \" << highest << endl;",
+              "explain": "Prints the largest mark, 95."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Set total = 0, highest = marks[0] and i = 0"
+            },
+            {
+              "kind": "decision",
+              "text": "Is i < 5?",
+              "yes": "process marks[i]",
+              "no": "print results"
+            },
+            {
+              "kind": "step",
+              "text": "Add the mark, update highest if larger, then increment i and repeat"
+            },
+            {
+              "kind": "output",
+              "text": "Print total, average and highest"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "For an array of size 5, the valid indexes are 0 to 4. Reading marks[5] goes past the end and gives undefined behaviour.",
+          "mcq": [
+            {
+              "q": "What is the index of the first element of an array in C++?",
+              "options": [
+                "0",
+                "1",
+                "-1",
+                "The array size"
+              ],
+              "answer": 0,
+              "why": "Array indexing in C++ always starts at 0, so the first element is at index 0."
+            },
+            {
+              "q": "What does this code print?  int a[3] = {4, 8, 12}; cout << a[1] + a[2];",
+              "options": [
+                "12",
+                "16",
+                "20",
+                "24"
+              ],
+              "answer": 2,
+              "why": "a[1] is 8 and a[2] is 12, so their sum is 20."
+            },
+            {
+              "q": "How many elements can the declaration int nums[6]; store?",
+              "options": [
+                "5",
+                "6",
+                "7",
+                "0"
+              ],
+              "answer": 1,
+              "why": "The number in square brackets is the array size, so nums stores 6 elements with indexes 0 to 5."
+            }
+          ]
+        },
+        {
+          "id": "cpp-strings",
+          "title": "Strings",
+          "intro": "A string is a sequence of characters such as a name or a sentence. C++ provides the string class in the standard library, which makes storing, joining and measuring text easy and safe.",
+          "points": [
+            "Include <string> and declare a string with string name = \"Asha\";",
+            "Strings are joined with + and compared with ==.",
+            "length() (or size()) returns the number of characters in plain English text.",
+            "Indexing starts at 0, so name[0] is the first character.",
+            "A range-based for loop can visit every character in a string."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string first = \"Asha\";\n    string last = \"Patel\";\n    string full = first + \" \" + last;\n\n    cout << \"Full name: \" << full << endl;\n    cout << \"Length: \" << full.length() << endl;\n    cout << \"First letter: \" << full[0] << endl;\n\n    int vowels = 0;\n    for (char ch : full) {\n        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {\n            vowels++;\n        }\n    }\n    cout << \"Lowercase vowels: \" << vowels << endl;\n    return 0;\n}",
+            "output": "Full name: Asha Patel\nLength: 10\nFirst letter: A\nLowercase vowels: 3"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "#include <string>",
+              "explain": "Includes the string header so we can use the string type."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows string, cout and endl to be used without std::."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    string first = \"Asha\";",
+              "explain": "Stores the first name Asha in a string."
+            },
+            {
+              "code": "    string last = \"Patel\";",
+              "explain": "Stores the last name Patel in another string."
+            },
+            {
+              "code": "    string full = first + \" \" + last;",
+              "explain": "Joins the two names with a space between them using the + operator."
+            },
+            {
+              "code": "    cout << \"Full name: \" << full << endl;",
+              "explain": "Prints the complete name, Asha Patel."
+            },
+            {
+              "code": "    cout << \"Length: \" << full.length() << endl;",
+              "explain": "Prints the number of characters in full, including the space, which is 10."
+            },
+            {
+              "code": "    cout << \"First letter: \" << full[0] << endl;",
+              "explain": "Prints the character at index 0, the first letter A."
+            },
+            {
+              "code": "    int vowels = 0;",
+              "explain": "Sets the vowel counter to 0 before looking at each character."
+            },
+            {
+              "code": "    for (char ch : full) {",
+              "explain": "Starts a range-based for loop that takes each character of full one by one."
+            },
+            {
+              "code": "        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {",
+              "explain": "Checks whether the character is one of the five lowercase vowels."
+            },
+            {
+              "code": "            vowels++;",
+              "explain": "Increases vowels by 1 when a lowercase vowel is found."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the if block."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the range-based for loop."
+            },
+            {
+              "code": "    cout << \"Lowercase vowels: \" << vowels << endl;",
+              "explain": "Prints the final vowel count, which is 3 for the lowercase a, a and e."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Print the full name, length and first letter, then set vowels = 0"
+            },
+            {
+              "kind": "decision",
+              "text": "Is there another character?",
+              "yes": "check the character",
+              "no": "print vowels"
+            },
+            {
+              "kind": "decision",
+              "text": "Is it a lowercase vowel?",
+              "yes": "increase vowels",
+              "no": "skip character"
+            },
+            {
+              "kind": "output",
+              "text": "Print the lowercase vowel count"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "String indexes are positions, not counts. For a string of length 5, the valid positions are 0, 1, 2, 3 and 4.",
+          "mcq": [
+            {
+              "q": "Which header must be included to use the string type?",
+              "options": [
+                "<iostream>",
+                "<string>",
+                "<cstring>",
+                "<text>"
+              ],
+              "answer": 1,
+              "why": "The string class is declared in the <string> header."
+            },
+            {
+              "q": "What does this code print?  string s = \"India\"; cout << s.length();",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "India"
+              ],
+              "answer": 1,
+              "why": "India has five characters, so length() returns 5."
+            },
+            {
+              "q": "What does this code print?  string a = \"Hi\"; cout << a + \"!\";",
+              "options": [
+                "Hi!",
+                "Hi",
+                "!",
+                "A compile error"
+              ],
+              "answer": 0,
+              "why": "The + operator joins the string Hi with the string containing the exclamation mark."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the difference between C and C++?",
+          "answer": "C is a procedural language that focuses on functions and structures, while C++ is a multi-paradigm language that adds classes, objects, templates and exceptions. C++ also has a much larger standard library, including string and vector. C and C++ share much syntax, but some valid C programs need changes to compile as C++."
+        },
+        {
+          "q": "What is the difference between = and ==?",
+          "answer": "The single equals sign is the assignment operator: it stores the value on the right into the variable on the left. The double equals sign compares two values and produces true or false. Using = inside an if condition is a common bug because it assigns instead of comparing."
+        },
+        {
+          "q": "Why do we write using namespace std;?",
+          "answer": "It lets us write names such as cout, cin and string without the std:: prefix. Almost everything in the C++ standard library lives in the std namespace. In large projects programmers often write std:: explicitly instead to avoid name clashes."
+        },
+        {
+          "q": "What is the difference between a while loop and a do-while loop?",
+          "answer": "A while loop checks its condition before running the body, so the body may run zero times. A do-while loop runs the body first and checks the condition after, so it always runs at least once. Both repeat as long as the condition stays true."
+        },
+        {
+          "q": "What is a function prototype and why is it useful?",
+          "answer": "A function prototype declares the function's name, return type and parameter types without its body. It tells the compiler how the function will be called before its full definition appears. This lets a function defined later in the file, or in another file, be called earlier."
+        },
+        {
+          "q": "What is an array and how are its elements stored?",
+          "answer": "An array is a fixed-size collection of elements of the same type stored one after another in memory. Each element is reached by an index, and indexing starts at 0. The valid indexes for an array of size n are 0 to n-1."
+        },
+        {
+          "q": "What is the difference between char and string?",
+          "answer": "A char holds a single character written in single quotes, such as 'A'. A string holds a sequence of characters written in double quotes, such as \"Asha\", and comes from the <string> header. Strings can grow and be joined or compared easily, while char arrays need careful handling."
+        },
+        {
+          "q": "When would you use break and when would you use continue?",
+          "answer": "break leaves the loop immediately, which is useful when a search finds its target. continue skips the rest of the current turn and starts the next iteration, which is useful for ignoring unwanted values. continue affects the innermost loop. break exits the innermost loop or switch."
+        },
+        {
+          "q": "What does endl do?",
+          "answer": "endl inserts a newline character and flushes the output buffer. The newline moves the cursor to the start of the next line, while flushing forces buffered text to be written out immediately. A plain newline character is usually faster when you do not need the flush."
+        },
+        {
+          "q": "What is the difference between compilation and execution?",
+          "answer": "Compilation translates the C++ source file into machine code and reports syntax errors before the program can run. Linking combines compiled code and libraries to produce an executable. Execution loads that executable into memory and runs its instructions starting from main()."
+        }
+      ]
+    },
+    "medium": {
+      "title": "Medium",
+      "topics": [
+        {
+          "id": "cpp-vectors",
+          "title": "Vectors",
+          "intro": "A vector is a dynamic array from the C++ Standard Library that can grow or shrink while the program runs. Unlike a plain array, you do not need to know its final size in advance.",
+          "points": [
+            "Include <vector> and declare vector<int> marks; or vector<int> marks = {91, 78, 84};",
+            "push_back(value) adds an item at the end and pop_back() removes the last item.",
+            "size() returns the number of elements and empty() tells whether a vector has none.",
+            "Access elements with marks[i] or check bounds with marks.at(i), and use range-based for to visit all.",
+            "A vector manages its own memory, so you do not call delete on it."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> marks = {78, 91, 84};\n    marks.push_back(66);\n\n    int total = 0;\n    for (int mark : marks) {\n        total += mark;\n    }\n\n    cout << \"Count: \" << marks.size() << endl;\n    cout << \"Total: \" << total << endl;\n    cout << \"First: \" << marks.front() << endl;\n    cout << \"Last: \" << marks.back() << endl;\n    return 0;\n}",
+            "output": "Count: 4\nTotal: 319\nFirst: 78\nLast: 66"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "#include <vector>",
+              "explain": "Includes the vector header so the vector class is available."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows vector, cout and endl to be used without std::."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    vector<int> marks = {78, 91, 84};",
+              "explain": "Creates a vector of ints holding the three marks 78, 91 and 84."
+            },
+            {
+              "code": "    marks.push_back(66);",
+              "explain": "Adds 66 at the end, so the vector now has four marks."
+            },
+            {
+              "code": "    int total = 0;",
+              "explain": "Sets total to 0 to collect the sum of all marks."
+            },
+            {
+              "code": "    for (int mark : marks) {",
+              "explain": "Starts a range-based for loop that visits each mark in the vector in order."
+            },
+            {
+              "code": "        total += mark;",
+              "explain": "Adds the current mark to total."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the range-based for loop."
+            },
+            {
+              "code": "    cout << \"Count: \" << marks.size() << endl;",
+              "explain": "Prints the number of elements, which is 4 after push_back."
+            },
+            {
+              "code": "    cout << \"Total: \" << total << endl;",
+              "explain": "Prints the sum of all four marks, 319."
+            },
+            {
+              "code": "    cout << \"First: \" << marks.front() << endl;",
+              "explain": "Prints the first element using front(), which is 78."
+            },
+            {
+              "code": "    cout << \"Last: \" << marks.back() << endl;",
+              "explain": "Prints the last element using back(), which is 66."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Create marks vector and add 66"
+            },
+            {
+              "kind": "decision",
+              "text": "Is there another mark?",
+              "yes": "add mark to total",
+              "no": "print summary"
+            },
+            {
+              "kind": "step",
+              "text": "Move to the next mark"
+            },
+            {
+              "kind": "output",
+              "text": "Print count, total, first and last"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "Prefer a range-based for loop or a check against size() instead of guessing indexes, so you never read outside the vector.",
+          "mcq": [
+            {
+              "q": "Which member function adds an element to the end of a vector?",
+              "options": [
+                "add()",
+                "push_back()",
+                "insert_end()",
+                "append()"
+              ],
+              "answer": 1,
+              "why": "push_back() appends a new element after the current last element of the vector."
+            },
+            {
+              "q": "What does this code print?  vector<int> v = {5, 10, 15}; v.push_back(20); cout << v.size() << \" \" << v[1];",
+              "options": [
+                "4 10",
+                "3 10",
+                "4 15",
+                "3 15"
+              ],
+              "answer": 0,
+              "why": "After push_back the vector has four elements, and index 1 still holds 10."
+            },
+            {
+              "q": "Which header must be included to declare a vector?",
+              "options": [
+                "<array>",
+                "<list>",
+                "<vector>",
+                "<vector.h>"
+              ],
+              "answer": 2,
+              "why": "The vector class is defined in the standard header <vector>."
+            }
+          ]
+        },
+        {
+          "id": "cpp-references",
+          "title": "References",
+          "intro": "A reference is another name for an existing variable. Once a reference is bound to a variable, using either name changes the same value, which makes references useful for passing data to functions without copying.",
+          "points": [
+            "Declare a reference with &, for example int &alias = marks;",
+            "A reference must be initialized when declared and cannot later refer to a different variable.",
+            "Changes made through a reference change the original variable.",
+            "Pass by reference with int &x lets a function modify the caller's variable.",
+            "Use a const reference, such as const std::string &text, to read a large object without copying it or changing it through that reference."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\nusing namespace std;\n\nvoid addBonus(int &marks) {\n    marks += 5;\n}\n\nint main() {\n    int asha = 80;\n    int &ref = asha;\n\n    ref = 85;\n    cout << \"Asha: \" << asha << endl;\n\n    addBonus(asha);\n    cout << \"After bonus: \" << asha << endl;\n    return 0;\n}",
+            "output": "Asha: 85\nAfter bonus: 90"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows cout and endl to be used without std::."
+            },
+            {
+              "code": "void addBonus(int &marks) {",
+              "explain": "Defines addBonus with a reference parameter, so marks is another name for the caller's variable."
+            },
+            {
+              "code": "    marks += 5;",
+              "explain": "Adds 5 to the original variable through the reference marks."
+            },
+            {
+              "code": "}",
+              "explain": "Closes addBonus."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    int asha = 80;",
+              "explain": "Creates the int variable asha with the value 80."
+            },
+            {
+              "code": "    int &ref = asha;",
+              "explain": "Creates the reference ref bound to asha, so both names refer to the same int."
+            },
+            {
+              "code": "    ref = 85;",
+              "explain": "Assigns 85 through ref, which also changes asha to 85."
+            },
+            {
+              "code": "    cout << \"Asha: \" << asha << endl;",
+              "explain": "Prints asha and shows that it is now 85."
+            },
+            {
+              "code": "    addBonus(asha);",
+              "explain": "Calls addBonus(asha); because the parameter is a reference, the function changes asha itself."
+            },
+            {
+              "code": "    cout << \"After bonus: \" << asha << endl;",
+              "explain": "Prints asha after the function call, which is now 90."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Create asha = 80 and reference ref"
+            },
+            {
+              "kind": "step",
+              "text": "Assign 85 through ref"
+            },
+            {
+              "kind": "output",
+              "text": "Print Asha: 85"
+            },
+            {
+              "kind": "step",
+              "text": "Call addBonus(asha) by reference"
+            },
+            {
+              "kind": "step",
+              "text": "Add 5 to marks inside addBonus"
+            },
+            {
+              "kind": "output",
+              "text": "Print After bonus: 90"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "Use const references for parameters you only read. This avoids copying a large string or object while still preventing accidental changes.",
+          "mcq": [
+            {
+              "q": "What does a reference variable do in C++?",
+              "options": [
+                "It stores a copy of the original value",
+                "It creates a new memory block for its own data",
+                "It is another name for an existing variable",
+                "It can store only constant values"
+              ],
+              "answer": 2,
+              "why": "A reference is an alias for an existing variable, so it must be initialized to refer to that variable."
+            },
+            {
+              "q": "What does this code print?  int x = 10; int &r = x; r = 25; cout << x;",
+              "options": [
+                "25",
+                "10",
+                "The address of x",
+                "A compile error"
+              ],
+              "answer": 0,
+              "why": "r is another name for x, so assigning 25 through r changes x to 25."
+            },
+            {
+              "q": "Which function parameter allows the function to modify the caller's variable?",
+              "options": [
+                "void f(int x)",
+                "void f(int &x)",
+                "void f(const int x)",
+                "void f(const int &x)"
+              ],
+              "answer": 1,
+              "why": "int &x is a non-const reference parameter, so the function can change the variable passed by the caller."
+            }
+          ]
+        },
+        {
+          "id": "cpp-pointers",
+          "title": "Pointers",
+          "intro": "A pointer can hold the address of an object or be null. Pointers are used to share data between functions, build linked structures and work with arrays at a low level.",
+          "points": [
+            "Declare a pointer with *, for example int *ptr = &marks; where &marks is the address of marks.",
+            "Dereference with *ptr to read or change the value stored at that address.",
+            "A pointer must point to a valid object before it is dereferenced.",
+            "Use nullptr for a pointer that points to nothing and check it before using it.",
+            "new reserves heap memory and delete releases it when the program is done with it."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int marks = 72;\n    int *ptr = &marks;\n\n    cout << \"Value: \" << *ptr << endl;\n    *ptr = 88;\n    cout << \"Marks now: \" << marks << endl;\n\n    int *empty = nullptr;\n    if (empty == nullptr) {\n        cout << \"Pointer is empty\" << endl;\n    }\n    return 0;\n}",
+            "output": "Value: 72\nMarks now: 88\nPointer is empty"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows cout and endl to be used without std::."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    int marks = 72;",
+              "explain": "Creates the int variable marks with the value 72."
+            },
+            {
+              "code": "    int *ptr = &marks;",
+              "explain": "Stores the memory address of marks in the pointer ptr using the address operator &."
+            },
+            {
+              "code": "    cout << \"Value: \" << *ptr << endl;",
+              "explain": "Dereferences ptr with *ptr to read the value stored at that address, which is 72."
+            },
+            {
+              "code": "    *ptr = 88;",
+              "explain": "Assigns 88 through *ptr, which changes the value of marks itself."
+            },
+            {
+              "code": "    cout << \"Marks now: \" << marks << endl;",
+              "explain": "Prints marks and shows that it is now 88."
+            },
+            {
+              "code": "    int *empty = nullptr;",
+              "explain": "Creates a pointer named empty that points to nothing by using nullptr."
+            },
+            {
+              "code": "    if (empty == nullptr) {",
+              "explain": "Checks whether empty equals nullptr before trying to use it."
+            },
+            {
+              "code": "        cout << \"Pointer is empty\" << endl;",
+              "explain": "Prints Pointer is empty because the check is true."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the if block."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Store 72 in marks"
+            },
+            {
+              "kind": "step",
+              "text": "Set ptr to the address of marks"
+            },
+            {
+              "kind": "output",
+              "text": "Print Value: 72 using *ptr"
+            },
+            {
+              "kind": "step",
+              "text": "Assign 88 through *ptr"
+            },
+            {
+              "kind": "output",
+              "text": "Print Marks now: 88, then test the null pointer and print Pointer is empty"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "Never dereference a null or uninitialized pointer. Initialize it to nullptr or to a valid address first, and check for nullptr before using it.",
+          "mcq": [
+            {
+              "q": "What does the expression &marks give you?",
+              "options": [
+                "The value stored in marks",
+                "The memory address of marks",
+                "The size of marks in bytes",
+                "A copy of marks"
+              ],
+              "answer": 1,
+              "why": "The & operator takes the address of a variable, which is the value stored in a pointer."
+            },
+            {
+              "q": "What does this code print?  int x = 7; int *p = &x; *p = 20; cout << x;",
+              "options": [
+                "7",
+                "0",
+                "20",
+                "An address"
+              ],
+              "answer": 2,
+              "why": "p points to x, so assigning 20 through *p changes x to 20."
+            },
+            {
+              "q": "Which literal represents a pointer that points to nothing?",
+              "options": [
+                "null",
+                "nothing",
+                "void",
+                "nullptr"
+              ],
+              "answer": 3,
+              "why": "C++11 introduced nullptr as the type-safe literal for a pointer that does not point to any object."
+            }
+          ]
+        },
+        {
+          "id": "cpp-function-overloading",
+          "title": "Function Overloading and Default Arguments",
+          "intro": "C++ lets several functions share one name as long as their parameter lists differ, which is called overloading. Default arguments let a caller skip trailing parameters when a sensible default exists.",
+          "points": [
+            "Overloaded functions must differ in the number or types of parameters, not just in return type.",
+            "The compiler chooses the matching overload from the arguments used in the call.",
+            "Default argument values are written after parameters and must be the trailing ones.",
+            "A function with defaults can be called with fewer arguments.",
+            "Overloading keeps code readable, such as one area function for squares and rectangles."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\nusing namespace std;\n\nint area(int side) {\n    return side * side;\n}\n\nint area(int length, int width) {\n    return length * width;\n}\n\ndouble totalFee(double fee, double discount = 0.10) {\n    return fee - fee * discount;\n}\n\nint main() {\n    cout << \"Square: \" << area(6) << endl;\n    cout << \"Rectangle: \" << area(8, 5) << endl;\n    cout << \"Fee with discount: \" << totalFee(2000) << endl;\n    return 0;\n}",
+            "output": "Square: 36\nRectangle: 40\nFee with discount: 1800"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows cout and endl to be used without std::."
+            },
+            {
+              "code": "int area(int side) {",
+              "explain": "Defines one version of area that takes a single int side."
+            },
+            {
+              "code": "    return side * side;",
+              "explain": "Returns side multiplied by itself, which is the area of a square."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the one-parameter area function."
+            },
+            {
+              "code": "int area(int length, int width) {",
+              "explain": "Defines a second area function that takes two int parameters."
+            },
+            {
+              "code": "    return length * width;",
+              "explain": "Returns length multiplied by width, which is the area of a rectangle."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the two-parameter area function."
+            },
+            {
+              "code": "double totalFee(double fee, double discount = 0.10) {",
+              "explain": "Defines totalFee with fee and a discount parameter that defaults to 0.10."
+            },
+            {
+              "code": "    return fee - fee * discount;",
+              "explain": "Subtracts the discount amount from the fee and returns the result."
+            },
+            {
+              "code": "}",
+              "explain": "Closes totalFee."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    cout << \"Square: \" << area(6) << endl;",
+              "explain": "Calls area(6), so the compiler picks the one-parameter version and prints 36."
+            },
+            {
+              "code": "    cout << \"Rectangle: \" << area(8, 5) << endl;",
+              "explain": "Calls area(8, 5), so the compiler picks the two-parameter version and prints 40."
+            },
+            {
+              "code": "    cout << \"Fee with discount: \" << totalFee(2000) << endl;",
+              "explain": "Calls totalFee(2000) without a discount, so 0.10 is used and 1800 is printed."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Read the arguments of the function call"
+            },
+            {
+              "kind": "decision",
+              "text": "Is area called with one argument?",
+              "yes": "return side * side",
+              "no": "return length * width"
+            },
+            {
+              "kind": "step",
+              "text": "Use the default discount when it is omitted"
+            },
+            {
+              "kind": "output",
+              "text": "Print the square and rectangle areas, then the fee with its default discount"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "Once a parameter has a default value, every parameter after it must also have a default. Defaults are normally written in the function declaration.",
+          "mcq": [
+            {
+              "q": "What makes two functions valid overloads?",
+              "options": [
+                "Same parameter types and different return types",
+                "Same name and same parameters with different return types",
+                "Different function names",
+                "Same name with different parameter lists"
+              ],
+              "answer": 3,
+              "why": "Overloaded functions share a name but differ in the number or types of their parameters; the return type alone cannot distinguish them."
+            },
+            {
+              "q": "What does this code print?  int f(int a) { return a + 1; } int f(int a, int b) { return a + b; } cout << f(3) + f(2, 4);",
+              "options": [
+                "6",
+                "9",
+                "10",
+                "4"
+              ],
+              "answer": 2,
+              "why": "f(3) returns 4 and f(2, 4) returns 6, so their sum is 10."
+            },
+            {
+              "q": "Given double price(double base, double tax = 0.05), which call is valid?",
+              "options": [
+                "price(100, 200, 300)",
+                "price(100)",
+                "price()",
+                "price(, 0.1)"
+              ],
+              "answer": 1,
+              "why": "price(100) supplies base and lets tax use its default value of 0.05."
+            }
+          ]
+        },
+        {
+          "id": "cpp-recursion",
+          "title": "Recursion",
+          "intro": "Recursion is when a function calls itself to solve a smaller version of the same problem. It gives neat solutions for factorials, Fibonacci numbers, tree walks and divide-and-conquer algorithms.",
+          "points": [
+            "Every recursive function needs a base case that stops the calls.",
+            "Each recursive call should move closer to the base case.",
+            "The call stack remembers each unfinished call until its result returns.",
+            "If recursion keeps making calls, it can run out of stack space before it stops.",
+            "Recursion can often be replaced by a loop, which may use less memory."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\nusing namespace std;\n\nint factorial(int n) {\n    if (n <= 1) {\n        return 1;\n    }\n    return n * factorial(n - 1);\n}\n\nint main() {\n    cout << \"5! = \" << factorial(5) << endl;\n    cout << \"0! = \" << factorial(0) << endl;\n    return 0;\n}",
+            "output": "5! = 120\n0! = 1"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows cout and endl to be used without std::."
+            },
+            {
+              "code": "int factorial(int n) {",
+              "explain": "Defines factorial, which takes an int n and returns an int."
+            },
+            {
+              "code": "    if (n <= 1) {",
+              "explain": "Checks the base case: when n is 0 or 1, no further calls are needed."
+            },
+            {
+              "code": "        return 1;",
+              "explain": "Returns 1, because the factorial of 0 and 1 is 1."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the if block for the base case."
+            },
+            {
+              "code": "    return n * factorial(n - 1);",
+              "explain": "Calls factorial with n - 1, getting closer to the base case, and multiplies the result by n."
+            },
+            {
+              "code": "}",
+              "explain": "Closes factorial."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    cout << \"5! = \" << factorial(5) << endl;",
+              "explain": "Calls factorial(5), which returns 120, and prints 5! = 120."
+            },
+            {
+              "code": "    cout << \"0! = \" << factorial(0) << endl;",
+              "explain": "Calls factorial(0), which hits the base case and returns 1, so 0! = 1 is printed."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Call factorial(5)"
+            },
+            {
+              "kind": "decision",
+              "text": "Is n <= 1?",
+              "yes": "return 1",
+              "no": "call factorial(n - 1)"
+            },
+            {
+              "kind": "step",
+              "text": "Return n times the smaller factorial"
+            },
+            {
+              "kind": "output",
+              "text": "Print 5! = 120, then call factorial(0) and print 0! = 1"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "Write the base case first and test small inputs. If a recursive call does not move toward the base case, the recursion may exhaust the call stack.",
+          "mcq": [
+            {
+              "q": "What must every recursive function have so that it eventually stops calling itself?",
+              "options": [
+                "A loop",
+                "A base case",
+                "A reference",
+                "A global variable"
+              ],
+              "answer": 1,
+              "why": "The base case is the condition that returns without making another recursive call."
+            },
+            {
+              "q": "If factorial(n) returns n * factorial(n - 1) and factorial(1) is 1, what is factorial(4)?",
+              "options": [
+                "4",
+                "12",
+                "24",
+                "16"
+              ],
+              "answer": 2,
+              "why": "factorial(4) = 4 * 3 * 2 * 1 = 24."
+            },
+            {
+              "q": "What does this code print?  int sum(int n) { return n == 0 ? 0 : n + sum(n - 1); } cout << sum(3);",
+              "options": [
+                "6",
+                "3",
+                "9",
+                "0"
+              ],
+              "answer": 0,
+              "why": "sum(3) adds 3 + 2 + 1 + 0, giving 6."
+            }
+          ]
+        },
+        {
+          "id": "cpp-structs",
+          "title": "Structures",
+          "intro": "A structure groups related variables of different types under one name. It is a simple way to model a real thing, such as a student with a name, roll number and marks.",
+          "points": [
+            "Define a structure with struct Name { members }; and end the definition with a semicolon.",
+            "Each variable inside a structure is called a member.",
+            "Create variables of the structure type and access members with the dot operator.",
+            "Members can be initialized in order with braces: Student s = {\"Asha\", 101, 91};",
+            "Pass large structures to functions by const reference to avoid copying them."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Student {\n    string name;\n    int roll;\n    int marks;\n};\n\nint main() {\n    Student s = {\"Asha\", 101, 91};\n    s.marks += 4;\n\n    cout << \"Name: \" << s.name << endl;\n    cout << \"Roll: \" << s.roll << endl;\n    cout << \"Marks: \" << s.marks << endl;\n    return 0;\n}",
+            "output": "Name: Asha\nRoll: 101\nMarks: 95"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "#include <string>",
+              "explain": "Includes the string header so the Student structure can hold a string name."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows string, cout and endl to be used without std::."
+            },
+            {
+              "code": "struct Student {",
+              "explain": "Begins the definition of a structure named Student."
+            },
+            {
+              "code": "    string name;",
+              "explain": "Declares the first member, a string called name."
+            },
+            {
+              "code": "    int roll;",
+              "explain": "Declares the second member, an int called roll."
+            },
+            {
+              "code": "    int marks;",
+              "explain": "Declares the third member, an int called marks."
+            },
+            {
+              "code": "};",
+              "explain": "Closes the Student definition; the semicolon is required after the brace."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    Student s = {\"Asha\", 101, 91};",
+              "explain": "Creates a Student object s and initializes its members in order: Asha, 101 and 91."
+            },
+            {
+              "code": "    s.marks += 4;",
+              "explain": "Adds 4 to the marks member using the dot operator, making it 95."
+            },
+            {
+              "code": "    cout << \"Name: \" << s.name << endl;",
+              "explain": "Prints the name member of s after the label Name."
+            },
+            {
+              "code": "    cout << \"Roll: \" << s.roll << endl;",
+              "explain": "Prints the roll member of s after the label Roll."
+            },
+            {
+              "code": "    cout << \"Marks: \" << s.marks << endl;",
+              "explain": "Prints the updated marks member of s after the label Marks."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Define the Student structure"
+            },
+            {
+              "kind": "step",
+              "text": "Create Asha with roll 101 and marks 91"
+            },
+            {
+              "kind": "step",
+              "text": "Add 4 to the marks member"
+            },
+            {
+              "kind": "output",
+              "text": "Print name, roll and marks"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "Do not forget the semicolon after the closing brace of a struct definition. Without it the compiler reports an error on the next line.",
+          "mcq": [
+            {
+              "q": "Which operator accesses a member of a structure variable directly?",
+              "options": [
+                "The dot operator (.)",
+                "The arrow operator (->)",
+                "The scope operator (::)",
+                "The ampersand operator (&)"
+              ],
+              "answer": 0,
+              "why": "For a structure variable, the dot operator is used as in s.marks; the arrow is for pointers to structures."
+            },
+            {
+              "q": "What does this code print?  struct Point { int x; int y; }; Point p = {3, 7}; p.x += 2; cout << p.x << \",\" << p.y;",
+              "options": [
+                "3,7",
+                "5,7",
+                "5,9",
+                "3,9"
+              ],
+              "answer": 1,
+              "why": "p.x starts at 3 and becomes 5, while p.y stays 7, so the output is 5,7."
+            },
+            {
+              "q": "Which keyword begins a structure definition in C++?",
+              "options": [
+                "union",
+                "record",
+                "object",
+                "struct"
+              ],
+              "answer": 3,
+              "why": "A structure is defined with the keyword struct followed by its name and members."
+            }
+          ]
+        },
+        {
+          "id": "cpp-classes",
+          "title": "Classes and Objects",
+          "intro": "A class is a blueprint that bundles data and the functions that work on that data. An object is a value created from that blueprint, and a constructor sets up each object when it is created.",
+          "points": [
+            "Class members are private by default, and public: makes members accessible from outside.",
+            "A constructor has the same name as the class and no return type, and runs when an object is created.",
+            "Create an object like a variable, for example Account asha(\"Asha\", 500);",
+            "Public member functions give controlled access to private data.",
+            "Each object has its own copy of the data members, except static ones."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Account {\nprivate:\n    string owner;\n    int balance;\n\npublic:\n    Account(string name, int amount) : owner(name), balance(amount) {}\n\n    void deposit(int amount) {\n        balance += amount;\n    }\n\n    void show() {\n        cout << owner << \" has Rs. \" << balance << endl;\n    }\n};\n\nint main() {\n    Account asha(\"Asha\", 500);\n    Account rohan(\"Rohan\", 800);\n    asha.deposit(150);\n    asha.show();\n    rohan.show();\n    return 0;\n}",
+            "output": "Asha has Rs. 650\nRohan has Rs. 800"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "#include <string>",
+              "explain": "Includes the string header so the owner member can be a string."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows string, cout and endl to be used without std::."
+            },
+            {
+              "code": "class Account {",
+              "explain": "Begins the definition of the Account class."
+            },
+            {
+              "code": "private:",
+              "explain": "Starts the private section, whose members cannot be accessed directly from outside the class."
+            },
+            {
+              "code": "    string owner;",
+              "explain": "Declares the private string member owner to hold the account holder's name."
+            },
+            {
+              "code": "    int balance;",
+              "explain": "Declares the private int member balance to hold the money in the account."
+            },
+            {
+              "code": "public:",
+              "explain": "Starts the public section, whose members can be used outside the class."
+            },
+            {
+              "code": "    Account(string name, int amount) : owner(name), balance(amount) {}",
+              "explain": "Defines the constructor; the initializer list copies name into owner and amount into balance when an object is created."
+            },
+            {
+              "code": "    void deposit(int amount) {",
+              "explain": "Defines the public deposit function, which takes the amount to add."
+            },
+            {
+              "code": "        balance += amount;",
+              "explain": "Adds the amount to the object's balance."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes deposit."
+            },
+            {
+              "code": "    void show() {",
+              "explain": "Defines the public show function to display account details."
+            },
+            {
+              "code": "        cout << owner << \" has Rs. \" << balance << endl;",
+              "explain": "Prints the owner and balance with the text has Rs. between them."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes show."
+            },
+            {
+              "code": "};",
+              "explain": "Closes the Account class definition."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    Account asha(\"Asha\", 500);",
+              "explain": "Creates an Account object named asha by calling the constructor with Asha and 500."
+            },
+            {
+              "code": "    Account rohan(\"Rohan\", 800);",
+              "explain": "Creates a second Account object named rohan with Rohan and 800."
+            },
+            {
+              "code": "    asha.deposit(150);",
+              "explain": "Calls deposit on asha, adding 150 to her own balance only."
+            },
+            {
+              "code": "    asha.show();",
+              "explain": "Calls show on asha, printing 650 after the deposit."
+            },
+            {
+              "code": "    rohan.show();",
+              "explain": "Calls show on rohan, whose balance is still 800."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Create Account objects for Asha and Rohan"
+            },
+            {
+              "kind": "step",
+              "text": "Constructor stores owner and balance"
+            },
+            {
+              "kind": "step",
+              "text": "Deposit 150 into Asha's account"
+            },
+            {
+              "kind": "output",
+              "text": "Print both account details"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "Keep data private and check new values in member functions to help maintain a valid state.",
+          "mcq": [
+            {
+              "q": "What is an object in C++?",
+              "options": [
+                "A function inside a class",
+                "A header file",
+                "A variable created from a class",
+                "A comment"
+              ],
+              "answer": 2,
+              "why": "A class is a blueprint, and an object is a variable of that class type created from it."
+            },
+            {
+              "q": "What does this code print?  class Counter { int count = 0; public: void inc() { count++; } int get() { return count; } }; Counter c; c.inc(); c.inc(); cout << c.get();",
+              "options": [
+                "2",
+                "0",
+                "1",
+                "A compile error"
+              ],
+              "answer": 0,
+              "why": "The two inc() calls increase count from 0 to 2, and get() returns 2."
+            },
+            {
+              "q": "Which access specifier allows code outside the class to call member functions?",
+              "options": [
+                "private",
+                "public",
+                "protected",
+                "static"
+              ],
+              "answer": 1,
+              "why": "Members placed after public: can be accessed from outside the class."
+            }
+          ]
+        },
+        {
+          "id": "cpp-inheritance",
+          "title": "Inheritance and Polymorphism",
+          "intro": "Inheritance lets a new class reuse and extend an existing class, and polymorphism lets the right version of a function run through a base-class pointer or reference. Together they help model families of related types such as vehicles or employees.",
+          "points": [
+            "A derived class inherits from a base class with class Derived : public Base { };",
+            "Protected members are available to derived classes but not to outside code.",
+            "A virtual function in the base class can be overridden in derived classes.",
+            "A virtual function called through a base pointer or reference runs the derived class's version, if it has one.",
+            "Give a base class a virtual destructor if you will delete derived objects through a base pointer."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\nusing namespace std;\n\nclass Vehicle {\npublic:\n    virtual void wheels() { cout << \"Some wheels\" << endl; }\n};\n\nclass Bike : public Vehicle {\npublic:\n    void wheels() override { cout << \"Bike has 2 wheels\" << endl; }\n};\n\nclass Car : public Vehicle {\npublic:\n    void wheels() override { cout << \"Car has 4 wheels\" << endl; }\n};\n\nint main() {\n    Bike bike;\n    Car car;\n    Vehicle &v1 = bike;\n    Vehicle &v2 = car;\n    v1.wheels();\n    v2.wheels();\n    return 0;\n}",
+            "output": "Bike has 2 wheels\nCar has 4 wheels"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows cout and endl to be used without std::."
+            },
+            {
+              "code": "class Vehicle {",
+              "explain": "Begins the definition of the base class Vehicle."
+            },
+            {
+              "code": "public:",
+              "explain": "Starts the public section of Vehicle."
+            },
+            {
+              "code": "    virtual void wheels() { cout << \"Some wheels\" << endl; }",
+              "explain": "Declares wheels as a virtual function so derived classes can override it and be called through a base reference."
+            },
+            {
+              "code": "};",
+              "explain": "Closes the Vehicle class."
+            },
+            {
+              "code": "class Bike : public Vehicle {",
+              "explain": "Defines Bike as a public derived class that inherits from Vehicle."
+            },
+            {
+              "code": "public:",
+              "explain": "Starts the public section of Bike."
+            },
+            {
+              "code": "    void wheels() override { cout << \"Bike has 2 wheels\" << endl; }",
+              "explain": "Overrides wheels with the keyword override, so the Bike version prints its two-wheel message."
+            },
+            {
+              "code": "};",
+              "explain": "Closes the Bike class."
+            },
+            {
+              "code": "class Car : public Vehicle {",
+              "explain": "Defines Car as another public derived class of Vehicle."
+            },
+            {
+              "code": "public:",
+              "explain": "Starts the public section of Car."
+            },
+            {
+              "code": "    void wheels() override { cout << \"Car has 4 wheels\" << endl; }",
+              "explain": "Overrides wheels, so the Car version prints its four-wheel message."
+            },
+            {
+              "code": "};",
+              "explain": "Closes the Car class."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    Bike bike;",
+              "explain": "Creates a Bike object named bike."
+            },
+            {
+              "code": "    Car car;",
+              "explain": "Creates a Car object named car."
+            },
+            {
+              "code": "    Vehicle &v1 = bike;",
+              "explain": "Creates a Vehicle reference v1 that refers to the bike object."
+            },
+            {
+              "code": "    Vehicle &v2 = car;",
+              "explain": "Creates a Vehicle reference v2 that refers to the car object."
+            },
+            {
+              "code": "    v1.wheels();",
+              "explain": "Calls wheels through v1; because wheels is virtual, the Bike override runs and prints Bike has 2 wheels."
+            },
+            {
+              "code": "    v2.wheels();",
+              "explain": "Calls wheels through v2; the Car override runs and prints Car has 4 wheels."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Create Bike and Car objects"
+            },
+            {
+              "kind": "step",
+              "text": "Bind Vehicle references to both objects"
+            },
+            {
+              "kind": "decision",
+              "text": "Is wheels() marked virtual?",
+              "yes": "run the derived override",
+              "no": "run the base version"
+            },
+            {
+              "kind": "output",
+              "text": "Print wheel counts through the base references"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "Mark every overriding function with override. If its signature does not match a virtual base function, the compiler reports the mistake instead of silently creating a new function.",
+          "mcq": [
+            {
+              "q": "Which keyword allows a base-class function to be overridden and chosen at run time?",
+              "options": [
+                "static",
+                "virtual",
+                "inline",
+                "const"
+              ],
+              "answer": 1,
+              "why": "A virtual function can be overridden in derived classes and called through a base pointer or reference at run time."
+            },
+            {
+              "q": "What does this code print?  class Animal { public: virtual void sound() { cout << \"Some sound\"; } }; class Dog : public Animal { public: void sound() override { cout << \"Bark\"; } }; int main() { Dog d; Animal &a = d; a.sound(); }",
+              "options": [
+                "Bark",
+                "Some sound",
+                "Some sound then Bark",
+                "A compile error"
+              ],
+              "answer": 0,
+              "why": "sound is virtual and a refers to a Dog object, so the Dog override runs and prints Bark."
+            },
+            {
+              "q": "Which line correctly declares Dog as a public derived class of Animal?",
+              "options": [
+                "class Dog : Animal public",
+                "class Dog extends Animal",
+                "class Dog : public Animal",
+                "class Dog inherits Animal"
+              ],
+              "answer": 2,
+              "why": "In C++, inheritance uses a colon followed by the access specifier and base class name, as in class Dog : public Animal."
+            }
+          ]
+        },
+        {
+          "id": "cpp-exceptions",
+          "title": "Exception Handling",
+          "intro": "Exceptions let a program report a problem from deep inside a function and handle it in one safe place. Using try, throw and catch keeps error handling separate from normal logic.",
+          "points": [
+            "throw value; raises an exception and stops normal execution until a matching catch is found.",
+            "Place code that may throw inside a try { } block.",
+            "Each catch (type name) block handles a matching exception type.",
+            "If no catch matches, the program terminates, so catch the types you expect.",
+            "Catch by const reference, such as const exception &e, to avoid copies and read e.what()."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\n#include <stdexcept>\nusing namespace std;\n\ndouble divide(int a, int b) {\n    if (b == 0) {\n        throw invalid_argument(\"Cannot divide by zero\");\n    }\n    return static_cast<double>(a) / b;\n}\n\nint main() {\n    try {\n        double first = divide(10, 2);\n        cout << \"Result: \" << first << endl;\n        double second = divide(7, 0);\n        cout << \"Result: \" << second << endl;\n    } catch (const invalid_argument &e) {\n        cout << \"Error: \" << e.what() << endl;\n    }\n    cout << \"Program continues\" << endl;\n    return 0;\n}",
+            "output": "Result: 5\nError: Cannot divide by zero\nProgram continues"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "#include <stdexcept>",
+              "explain": "Includes the stdexcept header for the invalid_argument exception class."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows standard names such as cout, endl and invalid_argument without std::."
+            },
+            {
+              "code": "double divide(int a, int b) {",
+              "explain": "Defines divide, which takes two ints and returns a double."
+            },
+            {
+              "code": "    if (b == 0) {",
+              "explain": "Checks whether the divisor b is zero before dividing."
+            },
+            {
+              "code": "        throw invalid_argument(\"Cannot divide by zero\");",
+              "explain": "Throws an invalid_argument exception with a clear message when b is zero."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the if block."
+            },
+            {
+              "code": "    return static_cast<double>(a) / b;",
+              "explain": "Converts a to double using static_cast and divides by b, then returns the result."
+            },
+            {
+              "code": "}",
+              "explain": "Closes divide."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    try {",
+              "explain": "Starts the try block. The catch below handles invalid_argument."
+            },
+            {
+              "code": "        double first = divide(10, 2);",
+              "explain": "Calls divide(10, 2), which returns 5 and stores it in first."
+            },
+            {
+              "code": "        cout << \"Result: \" << first << endl;",
+              "explain": "Prints Result: 5 using the stored first value."
+            },
+            {
+              "code": "        double second = divide(7, 0);",
+              "explain": "Calls divide(7, 0), which throws before returning, so second is never initialized."
+            },
+            {
+              "code": "        cout << \"Result: \" << second << endl;",
+              "explain": "This print is skipped because the exception jumped straight to the catch block."
+            },
+            {
+              "code": "    } catch (const invalid_argument &e) {",
+              "explain": "Catches an invalid_argument exception by const reference so it can read the message without copying."
+            },
+            {
+              "code": "        cout << \"Error: \" << e.what() << endl;",
+              "explain": "Prints Error: followed by the message from e.what()."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the catch block."
+            },
+            {
+              "code": "    cout << \"Program continues\" << endl;",
+              "explain": "Prints Program continues because the exception was handled and main keeps running."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start division example"
+            },
+            {
+              "kind": "step",
+              "text": "Call divide(10, 2)"
+            },
+            {
+              "kind": "decision",
+              "text": "Is the divisor zero?",
+              "yes": "throw invalid_argument",
+              "no": "return the result as a double"
+            },
+            {
+              "kind": "output",
+              "text": "Print Result: 5"
+            },
+            {
+              "kind": "decision",
+              "text": "Is the next divisor zero?",
+              "yes": "throw invalid_argument",
+              "no": "return the result as a double"
+            },
+            {
+              "kind": "output",
+              "text": "Catch prints the error, then program continues"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "Use exceptions for unusual errors such as bad input or missing files, not for normal choices that a simple if statement can handle.",
+          "mcq": [
+            {
+              "q": "Which keyword raises an exception?",
+              "options": [
+                "catch",
+                "try",
+                "raise",
+                "throw"
+              ],
+              "answer": 3,
+              "why": "The throw keyword creates or passes an exception object to the nearest matching catch."
+            },
+            {
+              "q": "What does this code print?  try { throw runtime_error(\"Low marks\"); } catch (const exception &e) { cout << e.what(); }",
+              "options": [
+                "runtime_error",
+                "Low marks",
+                "error",
+                "nothing"
+              ],
+              "answer": 1,
+              "why": "runtime_error stores the message Low marks, and e.what() returns that message."
+            },
+            {
+              "q": "Why is an exception caught by const reference, as in catch (const invalid_argument &e)?",
+              "options": [
+                "It avoids copying the exception object",
+                "It changes the exception type",
+                "It ignores the exception message",
+                "It rethrows the exception"
+              ],
+              "answer": 0,
+              "why": "Catching by reference avoids an extra copy, and const because the handler only reads the exception."
+            }
+          ]
+        },
+        {
+          "id": "cpp-file-handling",
+          "title": "File Handling",
+          "intro": "File streams let a C++ program save data to disk and read it back later, so information survives after the program ends. The fstream header provides ifstream for reading and ofstream for writing.",
+          "points": [
+            "Include <fstream> to use ofstream for writing and ifstream for reading.",
+            "Open a file with ofstream out(\"data.txt\"); or create the stream and call open().",
+            "Check whether a file opened using is_open() before using it.",
+            "Write with << and read with >> or getline, just as with cout and cin.",
+            "A file closes by itself when its stream object goes out of scope. Use close() to finish with it earlier."
+          ],
+          "example": {
+            "language": "cpp",
+            "code": "#include <iostream>\n#include <fstream>\n#include <cstdio>\n#include <string>\nusing namespace std;\n\nint main() {\n    ofstream out(\"marks.txt\");\n    out << \"Asha 91\" << endl;\n    out << \"Rohan 78\" << endl;\n    out.close();\n\n    ifstream in(\"marks.txt\");\n    string name;\n    int marks;\n    while (in >> name >> marks) {\n        cout << name << \" scored \" << marks << endl;\n    }\n    in.close();\n\n    remove(\"marks.txt\");\n    return 0;\n}",
+            "output": "Asha scored 91\nRohan scored 78"
+          },
+          "lines": [
+            {
+              "code": "#include <iostream>",
+              "explain": "Includes the iostream header for cout and endl."
+            },
+            {
+              "code": "#include <fstream>",
+              "explain": "Includes the fstream header for the ofstream and ifstream classes."
+            },
+            {
+              "code": "#include <cstdio>",
+              "explain": "Includes the cstdio header so the remove function is available."
+            },
+            {
+              "code": "#include <string>",
+              "explain": "Includes the string header for the string name variable."
+            },
+            {
+              "code": "using namespace std;",
+              "explain": "Allows standard names such as cout, ofstream and string without std::."
+            },
+            {
+              "code": "int main() {",
+              "explain": "Starts main, the entry point of the program."
+            },
+            {
+              "code": "    ofstream out(\"marks.txt\");",
+              "explain": "Creates an ofstream that opens marks.txt for writing, creating or emptying the file."
+            },
+            {
+              "code": "    out << \"Asha 91\" << endl;",
+              "explain": "Writes the line Asha 91 followed by a newline to the file."
+            },
+            {
+              "code": "    out << \"Rohan 78\" << endl;",
+              "explain": "Writes the line Rohan 78 followed by a newline to the file."
+            },
+            {
+              "code": "    out.close();",
+              "explain": "Closes the output stream before the file is reopened for reading."
+            },
+            {
+              "code": "    ifstream in(\"marks.txt\");",
+              "explain": "Creates an ifstream that opens the same file for reading."
+            },
+            {
+              "code": "    string name;",
+              "explain": "Declares a string to receive each name read from the file."
+            },
+            {
+              "code": "    int marks;",
+              "explain": "Declares an int to receive each marks value read from the file."
+            },
+            {
+              "code": "    while (in >> name >> marks) {",
+              "explain": "Reads a name and a number and repeats while both reads succeed. End of file or invalid input can stop the loop."
+            },
+            {
+              "code": "        cout << name << \" scored \" << marks << endl;",
+              "explain": "Prints the name and marks read from the file in a sentence."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the while loop after both lines have been printed."
+            },
+            {
+              "code": "    in.close();",
+              "explain": "Closes the input file."
+            },
+            {
+              "code": "    remove(\"marks.txt\");",
+              "explain": "Removes the temporary marks.txt file so the example leaves no extra file behind."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Open marks.txt for writing"
+            },
+            {
+              "kind": "step",
+              "text": "Write Asha 91 and Rohan 78"
+            },
+            {
+              "kind": "step",
+              "text": "Close the file and open it for reading"
+            },
+            {
+              "kind": "decision",
+              "text": "Can another name and marks be read?",
+              "yes": "print the student's score",
+              "no": "finish reading"
+            },
+            {
+              "kind": "output",
+              "text": "Close the input and remove marks.txt after both scores have been printed"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "Check whether files opened successfully. This example closes the output before reopening the file for input.",
+          "mcq": [
+            {
+              "q": "Which class is used mainly to write data to a file?",
+              "options": [
+                "ifstream",
+                "ofstream",
+                "cout",
+                "scanner"
+              ],
+              "answer": 1,
+              "why": "ofstream is the output file stream class, so it is used with << to write to files."
+            },
+            {
+              "q": "A file contains the line Asha 91. What does this code print?  string name; int marks; while (in >> name >> marks) cout << name;",
+              "options": [
+                "Asha",
+                "91",
+                "Asha91",
+                "nothing"
+              ],
+              "answer": 0,
+              "why": "The loop reads Asha into name and 91 into marks, then prints only name, so the output is Asha."
+            },
+            {
+              "q": "Which header provides ifstream and ofstream?",
+              "options": [
+                "<iostream>",
+                "<file>",
+                "<fstream>",
+                "<stream>"
+              ],
+              "answer": 2,
+              "why": "Both file stream classes are declared in the <fstream> header."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the difference between an array and a vector?",
+          "answer": "An array has a fixed size chosen when it is created, while a vector can grow and shrink at run time with push_back and pop_back. A vector also knows its own size and manages its memory automatically. Arrays are slightly lighter, but vectors are safer and more flexible for most programs."
+        },
+        {
+          "q": "What is a reference and how does it differ from a pointer?",
+          "answer": "A reference is another name for an existing variable and must be initialized when it is declared. A pointer is a variable that stores an address and can be null or changed to point somewhere else. References are used like the original variable, while pointers need * to dereference and -> to access members."
+        },
+        {
+          "q": "What is function overloading and can two functions differ only in return type?",
+          "answer": "Function overloading lets several functions share the same name when their parameter lists differ in number or types. The compiler picks the right version from the arguments used in the call. They cannot differ only in return type, because the caller's argument list would not tell the compiler which one to choose."
+        },
+        {
+          "q": "What is recursion and why does every recursive function need a base case?",
+          "answer": "Recursion is a function calling itself with a smaller version of the problem. The base case is the stopping condition that returns a result without making another call. Without a base case, or if the calls never reach it, repeated calls can exhaust the call stack."
+        },
+        {
+          "q": "What is a constructor and what is special about it?",
+          "answer": "A constructor is a member function that runs automatically when an object is created and sets up its data. It has the same name as the class and has no return type, not even void. A class can have several constructors with different parameter lists."
+        },
+        {
+          "q": "What is the difference between struct and class in C++?",
+          "answer": "A struct defaults to public member access and public inheritance. A class defaults to private member access and private inheritance. Both can have constructors, methods and explicit access specifiers. Structs are often used for simple data groups and classes for objects with behaviour."
+        },
+        {
+          "q": "What is inheritance and what is polymorphism?",
+          "answer": "Inheritance creates a new class from an existing class so it can reuse its members and add or change behaviour. Polymorphism lets a base-class pointer or reference call the correct derived version of a virtual function at run time. Together they let one piece of code work with many related types."
+        },
+        {
+          "q": "Why is the virtual keyword important?",
+          "answer": "A virtual function in a base class can be overridden by derived classes, and the program decides at run time which version to call through a base pointer or reference. Without virtual, the base version is called based on the pointer's type. Marking overrides with the override keyword helps the compiler catch signature mistakes."
+        },
+        {
+          "q": "Explain exception handling with try, throw and catch.",
+          "answer": "Code that may fail is placed inside a try block. If something goes wrong, the program throws an exception object, which stops normal execution inside the try block. A matching catch block handles that object, so the program can show a message and continue safely."
+        },
+        {
+          "q": "What is the difference between ifstream and ofstream?",
+          "answer": "ifstream is an input file stream used to read data from a file, while ofstream is an output file stream used to write data to a file. Both come from the <fstream> header and work with the >> and << operators like cin and cout. Check that the file opened successfully. The stream closes the file automatically when it is destroyed."
+        }
+      ]
+    }
+  }
+}

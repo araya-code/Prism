@@ -1,4 +1,5 @@
-import { tools, type Tool } from './catalog'
+import { defaults, tools, type Tool } from './catalog'
+import { numberBases, unitConversions } from './calculators'
 
 export type Step = { tool: Tool; params: Record<string, string> }
 export type Plan = { steps: Step[] }
@@ -27,9 +28,11 @@ const isImage = (text: string) =>
   /\b(?:images?|photos?|pictures?|scans?|screenshots?|jpe?gs?|pngs?|webps?|bitmaps?|icons?)\b/.test(text)
 const isMedia = (text: string) =>
   /\b(?:videos?|audio|movies?|clips?|footage|songs?|tracks?|mp4|mp3|wav|ogg|aac|mkv|avi|mov)\b/.test(text)
+const isVideo = (text: string) =>
+  /\b(?:videos?|movies?|clips?|footage|mp4s?|mkvs?|avis?|movs?|webms?)\b/.test(text)
 
 const imageFormat = (text: string) => {
-  const output = capture(text, /\b(?:to|into|as)\s+(?:an?\s+)?(webp|jpe?g|png)\b/i)
+  const output = capture(text, /\b(?:to|into|as)\s+(?:an?\s+)?(webp|jpe?g|png|bmp|ico)\b/i)
   const found =
     output ??
     (/\bwebp\b/i.test(text) ? 'webp' : /\bjpe?g\b/i.test(text) ? 'jpeg' : /\bpng\b/i.test(text) ? 'png' : undefined)
@@ -88,7 +91,7 @@ const rules: Rule[] = [
   {
     id: 'pdf-images',
     when: text => /\bpdfs?\b[^.]*\b(?:to|into|as)\b[^.]*\b(?:images?|pngs?|jpe?gs?|pictures?)\b/.test(text),
-    params: text => ({ pages: pageList(text) }),
+    params: text => ({ pages: pageList(text), format: /\bjpe?gs?\b/i.test(text) ? 'jpeg' : 'png' }),
   },
   {
     id: 'images-pdf',
@@ -109,12 +112,35 @@ const rules: Rule[] = [
     params: text => ({ pages: pageList(text) }),
   },
   {
+    id: 'number-pdf',
+    when: text => isPdf(text) && /\b(?:page numbers?|number (?:the )?pages)\b/.test(text),
+    params: text => ({ start: whole(capture(text, /\b(?:start(?:ing)? (?:at|from)|from)\s+(\d+)\b/i), 1, 999999) }),
+  },
+  {
+    id: 'watermark-image',
+    when: text => !isPdf(text) && isImage(text) && /\bwatermark\b/.test(text),
+    params: text => ({ text: quoted(text) }),
+  },
+  {
     id: 'watermark-pdf',
     when: text => /\bwatermark\b/.test(text),
     params: text => ({
       text: quoted(text) ?? capture(text, /\bwatermark[^.]*?\b(?:with|saying|text)\s+([a-z0-9 &'#-]{1,40})/i),
     }),
   },
+  {
+    id: 'sign-pdf',
+    when: text => isPdf(text) && /\b(?:e-?sign|sign|signature)\b/.test(text),
+    params: text => ({ page: whole(capture(text, /\bpage\s+(\d+)\b/i), 1, 10000) }),
+  },
+  {
+    id: 'blur-image',
+    when: text => !isPdf(text) && !isMedia(text) && /\bblur\b/.test(text),
+    params: text => ({ radius: whole(capture(text, /\b(\d{1,3})\s*(?:px|pixels?)\b/i), 1, 100) }),
+  },
+  { id: 'pixelate-image', when: text => isImage(text) && /\bpixelate\b/.test(text) },
+  { id: 'round-image', when: text => /\b(?:round|circular)\b/.test(text) && isImage(text) },
+  { id: 'image-palette', when: text => isImage(text) && /\b(?:palette|hex colors?)\b/.test(text) },
   { id: 'protect-pdf', when: text => isPdf(text) && /\b(?:protect|encrypt|lock|secure)\b/.test(text) },
   {
     id: 'pdf-text',
@@ -128,7 +154,10 @@ const rules: Rule[] = [
       !isPdf(text) &&
       !isMedia(text) &&
       (/\b(?:resize|rescale|scale)\b/.test(text) || (widthOf(text) !== undefined && imageFormat(text) !== undefined)),
-    params: text => ({ width: widthOf(text), format: imageFormat(text), quality: qualityOf(text) }),
+    params: text => {
+      const percent = whole(capture(text, /\b(\d{1,3})\s*(?:%|percent\b)/i), 1, 400)
+      return { unit: percent ? 'Percentage' : 'Width', percent, width: percent ? undefined : widthOf(text), format: imageFormat(text), quality: qualityOf(text) }
+    },
   },
   {
     id: 'compress-image',
@@ -182,6 +211,27 @@ const rules: Rule[] = [
       /\b(?:photos?|images?|pictures?|screenshots?)\s+to\s+text\b/.test(text),
   },
   {
+    id: 'video-gif',
+    when: text => isMedia(text) && /\bgif\b/.test(text),
+    params: text => ({
+      seconds: decimal(capture(text, /\b(\d+(?:\.\d+)?)\s*(?:s|sec|seconds?)\b/i), 1, 15),
+      width: whole(capture(text, /\b(\d+)\s*(?:px|pixels)\b/i), 96, 640),
+    }),
+  },
+  {
+    id: 'resize-video',
+    when: text => isMedia(text) && /\b(?:resize|resolution|downscale)\b/.test(text),
+    params: text => ({ height: capture(text, /\b(360|480|720|1080)p?\b/i) }),
+  },
+  {
+    id: 'speed-media',
+    when: text => isMedia(text) && /\b(?:playback speed|speed up|slow down)\b/.test(text),
+    params: text => ({
+      speed: decimal(capture(text, /\b(\d+(?:\.\d+)?)\s*x\b/i), 0.5, 2),
+      format: mediaFormat(text) ?? (/\b(?:audio|song|mp3|wav)\b/i.test(text) ? 'mp3' : 'mp4'),
+    }),
+  },
+  {
     id: 'compress-video',
     when: text =>
       /\b(?:compress|shrink|reduce)\b/.test(text) && /\b(?:video|movie|clip|footage|mp4)\b/.test(text),
@@ -214,11 +264,18 @@ const rules: Rule[] = [
     when: text => /\b(?:mute|silence)\b/.test(text) || /\bremove\s+(?:the\s+)?audio\b/.test(text),
   },
   {
+    id: 'merge-video',
+    when: text => !isPdf(text) && isVideo(text) && /\b(?:merge|combine|join|stitch|concatenate|append)\b/.test(text),
+  },
+  {
     id: 'convert-media',
     when: text => (/\bconvert\b/.test(text) || isMedia(text)) && mediaFormat(text) !== undefined,
     params: text => ({ format: mediaFormat(text) }),
   },
+  { id: 'markdown-html', when: text => /\bmarkdown\b/.test(text) && /\b(?:html|web\s?page|preview)\b/.test(text) },
+  { id: 'csv-xlsx', when: text => /\bcsv\b/.test(text) && /\b(?:xlsx|excel)\b/.test(text) && !/\bjson\b/.test(text) },
   { id: 'csv-json', when: text => /\bcsv\b/.test(text) && /\bjson\b/.test(text) },
+  { id: 'xml-json', when: text => /\bxml\b/.test(text) && /\bjson\b/.test(text) },
   {
     id: 'extract-zip',
     when: text => /\bzip\b/.test(text) && /\b(?:extract|unzip|unpack|open|list)\b/.test(text),
@@ -226,6 +283,11 @@ const rules: Rule[] = [
   {
     id: 'create-zip',
     when: text => /\bzip\b/.test(text) || (/\b(?:archive|bundle)\b/.test(text) && /\bfiles?\b/.test(text)),
+  },
+  {
+    id: 'wifi-qr',
+    when: text => /\b(?:wi-?fi|wireless network)\b/.test(text) && /\bqr\b/.test(text),
+    params: text => ({ ssid: quoted(text), security: /\b(?:open|no password)\b/i.test(text) ? 'Open network' : undefined }),
   },
   {
     id: 'qr-code',
@@ -246,11 +308,48 @@ const rules: Rule[] = [
       ),
     }),
   },
+  {
+    id: 'uuid',
+    when: text => /\buuids?\b/.test(text) && /\b(?:generate|make|create|new|random)\b/.test(text),
+    params: text => ({ count: whole(capture(text, /\b(\d+)\s+uuids?\b/i), 1, 100) }),
+  },
+  {
+    id: 'text-case',
+    when: text => /\b(?:uppercase|lowercase|title case|camelcase|snake_case)\b/.test(text),
+    params: text => {
+      const format = { uppercase: 'UPPERCASE', lowercase: 'lowercase', 'title case': 'Title Case', camelcase: 'camelCase', snake_case: 'snake_case' } as const
+      const requested = capture(text, /\b(uppercase|lowercase|title case|camelcase|snake_case)\b/i)?.toLowerCase()
+      return { text: quoted(text), format: requested ? format[requested as keyof typeof format] : undefined }
+    },
+  },
+  {
+    id: 'unit-converter',
+    when: text => /\bunit converter\b/.test(text) || unitConversions.some(pair => text.includes(pair.toLowerCase())),
+    params: text => ({
+      amount: capture(text, /(?:^|\s)([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\s|$)/),
+      conversion: unitConversions.find(pair => text.toLowerCase().includes(pair.toLowerCase())),
+    }),
+  },
+  {
+    id: 'number-base',
+    when: text => /\bnumber base\b/.test(text) || /\b(?:binary|octal|decimal|hexadecimal)\s+to\s+(?:binary|octal|decimal|hexadecimal)\b/.test(text),
+    params: text => {
+      const pair = /\b(binary|octal|decimal|hexadecimal)\s+to\s+(binary|octal|decimal|hexadecimal)\b/i.exec(text)
+      return {
+        amount: capture(text, /\bconvert\s+([+-]?[0-9a-f]+)\s+(?:from\s+)?(?:binary|octal|decimal|hexadecimal)\b/i),
+        source: numberBases.find(base => base.toLowerCase() === pair?.[1].toLowerCase()),
+        target: numberBases.find(base => base.toLowerCase() === pair?.[2].toLowerCase()),
+      }
+    },
+  },
+  { id: 'cgpa', when: text => /\bcgpa\b/.test(text) },
+  { id: 'text-diff', when: text => /\btext diff\b/.test(text) || (/\bcompare\b/.test(text) && /\btexts?\b/.test(text)) },
   { id: 'word-count', when: text => /\bword count\b/.test(text) || (/\bcount\b/.test(text) && /\bwords?\b/.test(text)) },
 ]
 
 function sanitize(tool: Tool, raw: Record<string, unknown>, strict: boolean) {
-  const params: Record<string, string> = {}
+  // Start from the tool's defaults so a step never runs with a missing field.
+  const params: Record<string, string> = defaults(tool)
   for (const field of tool.fields) {
     const value = raw[field.key]
     if (value === undefined || value === null) continue
@@ -292,8 +391,10 @@ const contextFor = (tool: Tool) =>
 
 const catalogText = tools
   .map(tool => {
-    const fields = tool.fields.length
-      ? tool.fields
+    // The model cannot draw a signature.
+    const usable = tool.fields.filter(field => field.type !== 'signature')
+    const fields = usable.length
+      ? usable
           .map(field =>
             field.options
               ? `${field.key}=[${field.options.join('|')}]`

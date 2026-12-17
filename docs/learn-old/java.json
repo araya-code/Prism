@@ -1,0 +1,3151 @@
+{
+  "id": "java",
+  "title": "Java",
+  "blurb": "Learn Java from your first program to classes, inheritance, exceptions and collections, with short examples, line-by-line explanations, quizzes and interview questions.",
+  "levels": {
+    "basic": {
+      "title": "Basic",
+      "topics": [
+        {
+          "id": "java-intro",
+          "title": "Java Introduction and Hello World",
+          "intro": "Java is a popular language used for Android apps, banking software and placement tests. Every Java program starts from a main method, so printing a line is the best first step.",
+          "points": [
+            "The public class and its file share one name, so class Main goes in Main.java.",
+            "The JVM runs the program starting from the main method.",
+            "System.out.println() prints a value and moves to a new line.",
+            "System.out.print() prints without moving to a new line.",
+            "The + sign joins text with values inside println()."
+          ],
+          "example": {
+            "language": "java",
+            "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Namaste, Java!\");\n        System.out.println(\"Marks: \" + 95);\n        System.out.println(\"Total = \" + (40 + 50));\n        System.out.print(\"Prism \");\n        System.out.println(\"Learn\");\n    }\n}",
+            "output": "Namaste, Java!\nMarks: 95\nTotal = 90\nPrism Learn"
+          },
+          "lines": [
+            {
+              "code": "public class Main {",
+              "explain": "Declares a class called Main. This file is saved as Main.java, and the class name must match the file name."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "The main method is the entry point. The JVM looks for this method to start the program."
+            },
+            {
+              "code": "        System.out.println(\"Namaste, Java!\");",
+              "explain": "Prints the text inside the double quotes and then moves to a new line."
+            },
+            {
+              "code": "        System.out.println(\"Marks: \" + 95);",
+              "explain": "The + joins the text and the number, so both appear on one line."
+            },
+            {
+              "code": "        System.out.println(\"Total = \" + (40 + 50));",
+              "explain": "Brackets are calculated first, so 90 is printed. Without them Java would glue the digits and print 4050."
+            },
+            {
+              "code": "        System.out.print(\"Prism \");",
+              "explain": "print() does not move to a new line, so the next output continues on the same line."
+            },
+            {
+              "code": "        System.out.println(\"Learn\");",
+              "explain": "Prints Learn just after the space and then ends the line."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "tip": "Save the file as Main.java with a capital M. Java is case sensitive, so main and Main are different names.",
+          "mcq": [
+            {
+              "q": "Which method does the JVM call first when a Java program starts?",
+              "options": [
+                "main()",
+                "start()",
+                "run()",
+                "init()"
+              ],
+              "answer": 0,
+              "why": "The JVM always looks for the main method with the signature public static void main(String[] args)."
+            },
+            {
+              "q": "What does this line print? System.out.println(\"Sum: \" + 2 + 3);",
+              "options": [
+                "Sum: 5",
+                "Sum: 2 3",
+                "Sum: 23",
+                "A compile error"
+              ],
+              "answer": 2,
+              "why": "Java joins from left to right, so \"Sum: \" + 2 becomes text and 3 is then joined as text, giving Sum: 23."
+            },
+            {
+              "q": "Which statement prints a value and then moves the cursor to the next line?",
+              "options": [
+                "System.out.print()",
+                "System.out.println()",
+                "System.out.write()",
+                "System.out.printf()"
+              ],
+              "answer": 1,
+              "why": "println() adds a line break after the value, while print() leaves the cursor on the same line."
+            }
+          ]
+        },
+        {
+          "id": "java-variables",
+          "title": "Variables and Data Types",
+          "intro": "A variable is a named box in memory that stores a value you can use later. Java needs every variable to have a fixed type, which stops many mistakes before the program even runs.",
+          "points": [
+            "int stores whole numbers, double stores numbers with decimals.",
+            "char stores one character in single quotes, String stores text in double quotes.",
+            "boolean stores only true or false.",
+            "A variable is declared with a type and a name, then given a value with =.",
+            "Java prints 4500.50 as 4500.5 because trailing zeros are dropped."
+          ],
+          "example": {
+            "language": "java",
+            "code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Asha\";\n        int age = 19;\n        double fee = 4500.50;\n        char grade = 'A';\n        boolean passed = true;\n        System.out.println(name + \" is \" + age);\n        System.out.println(\"Fee: \" + fee);\n        System.out.println(\"Grade: \" + grade + \", passed: \" + passed);\n    }\n}",
+            "output": "Asha is 19\nFee: 4500.5\nGrade: A, passed: true"
+          },
+          "lines": [
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class that holds the program."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "The main method, where execution begins."
+            },
+            {
+              "code": "        String name = \"Asha\";",
+              "explain": "A String variable stores text. Text always uses double quotes."
+            },
+            {
+              "code": "        int age = 19;",
+              "explain": "An int stores a whole number such as an age."
+            },
+            {
+              "code": "        double fee = 4500.50;",
+              "explain": "A double stores a number with a decimal part, like a college fee."
+            },
+            {
+              "code": "        char grade = 'A';",
+              "explain": "A char stores exactly one character and uses single quotes, not double quotes."
+            },
+            {
+              "code": "        boolean passed = true;",
+              "explain": "A boolean holds only true or false, perfect for a yes or no flag."
+            },
+            {
+              "code": "        System.out.println(name + \" is \" + age);",
+              "explain": "Joins the text, the name and the age into one line."
+            },
+            {
+              "code": "        System.out.println(\"Fee: \" + fee);",
+              "explain": "Prints 4500.5, because Java drops the useless trailing zero."
+            },
+            {
+              "code": "        System.out.println(\"Grade: \" + grade + \", passed: \" + passed);",
+              "explain": "Prints the character and the boolean value after their labels."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "tip": "Use double quotes for String and single quotes for char. Mixing them up is the most common beginner error in Java.",
+          "mcq": [
+            {
+              "q": "Which data type stores only true or false?",
+              "options": [
+                "int",
+                "char",
+                "boolean",
+                "double"
+              ],
+              "answer": 2,
+              "why": "A boolean variable can hold just two values, true and false."
+            },
+            {
+              "q": "What does this print? double fee = 4500.50; System.out.println(fee);",
+              "options": [
+                "4500.50",
+                "4500.5",
+                "4500",
+                "4500.500"
+              ],
+              "answer": 1,
+              "why": "Java prints the shortest form of the number, so the trailing zero is dropped and 4500.5 is shown."
+            },
+            {
+              "q": "Which line correctly declares a char variable?",
+              "options": [
+                "char grade = \"A\";",
+                "char grade = A;",
+                "String grade = 'A';",
+                "char grade = 'A';"
+              ],
+              "answer": 3,
+              "why": "A char needs one character inside single quotes, so char grade = 'A'; is the only correct form."
+            }
+          ]
+        },
+        {
+          "id": "java-operators",
+          "title": "Arithmetic Operators",
+          "intro": "Operators let you do maths on values: add marks, find a percentage or check a remainder. Java follows the usual maths order, and division between two ints gives a whole number.",
+          "points": [
+            "+ - * / are add, subtract, multiply and divide.",
+            "% gives the remainder after division, called modulus.",
+            "int / int throws away the decimal part, so 17 / 5 is 3.",
+            "Brackets are calculated first, then * / %, then + -.",
+            "Divide by 2.0 instead of 2 to keep the decimal part."
+          ],
+          "example": {
+            "language": "java",
+            "code": "public class Main {\n    public static void main(String[] args) {\n        int a = 17;\n        int b = 5;\n        System.out.println(\"Sum: \" + (a + b));\n        System.out.println(\"Difference: \" + (a - b));\n        System.out.println(\"Product: \" + (a * b));\n        System.out.println(\"Quotient: \" + (a / b));\n        System.out.println(\"Remainder: \" + (a % b));\n        System.out.println(\"Average: \" + ((a + b) / 2.0));\n    }\n}",
+            "output": "Sum: 22\nDifference: 12\nProduct: 85\nQuotient: 3\nRemainder: 2\nAverage: 11.0"
+          },
+          "lines": [
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class for the program."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        int a = 17;",
+              "explain": "Stores the first number."
+            },
+            {
+              "code": "        int b = 5;",
+              "explain": "Stores the second number."
+            },
+            {
+              "code": "        System.out.println(\"Sum: \" + (a + b));",
+              "explain": "Adds the two ints and prints 22. The brackets keep the maths separate from the text."
+            },
+            {
+              "code": "        System.out.println(\"Difference: \" + (a - b));",
+              "explain": "Subtracts and prints 12."
+            },
+            {
+              "code": "        System.out.println(\"Product: \" + (a * b));",
+              "explain": "Multiplies and prints 85."
+            },
+            {
+              "code": "        System.out.println(\"Quotient: \" + (a / b));",
+              "explain": "Both values are int, so the decimal part is dropped and 3 is printed."
+            },
+            {
+              "code": "        System.out.println(\"Remainder: \" + (a % b));",
+              "explain": "The remainder of 17 divided by 5 is 2."
+            },
+            {
+              "code": "        System.out.println(\"Average: \" + ((a + b) / 2.0));",
+              "explain": "Dividing by 2.0 makes Java use double division, so 11.0 is printed with its decimal part."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "tip": "If an average looks wrong, check for int division. Writing / 2 instead of / 2.0 silently removes the decimal part.",
+          "mcq": [
+            {
+              "q": "What is the value of 17 % 5 in Java?",
+              "options": [
+                "3",
+                "12",
+                "3.4",
+                "2"
+              ],
+              "answer": 3,
+              "why": "Modulus gives the remainder, and 17 divided by 5 leaves 2 over."
+            },
+            {
+              "q": "What does 17 / 5 give when both numbers are int?",
+              "options": [
+                "3.4",
+                "4",
+                "3",
+                "2"
+              ],
+              "answer": 2,
+              "why": "Division of two ints keeps only the whole part, so the answer is 3."
+            },
+            {
+              "q": "What is printed by System.out.println(10 + 20 + \" marks\");",
+              "options": [
+                "1020 marks",
+                "30 marks",
+                "10 20 marks",
+                "A compile error"
+              ],
+              "answer": 1,
+              "why": "The two numbers are added first because they come before the text, giving 30 marks."
+            }
+          ]
+        },
+        {
+          "id": "java-type-casting",
+          "title": "Type Casting and Conversion",
+          "intro": "Casting means changing a value from one type to another. Java does small-to-large changes by itself, but large-to-small changes need a cast because they can lose information.",
+          "points": [
+            "Widening (int to double) happens automatically and is safe.",
+            "Narrowing (double to int) needs a cast like (int) price.",
+            "Casting a double to int cuts off the decimals, it does not round.",
+            "Integer.parseInt() turns text into a whole number.",
+            "String.valueOf() turns a number into text."
+          ],
+          "example": {
+            "language": "java",
+            "code": "public class Main {\n    public static void main(String[] args) {\n        int marks = 87;\n        double exact = marks;\n        double price = 99.75;\n        int rupees = (int) price;\n        String text = \"250\";\n        int total = Integer.parseInt(text) + 50;\n        System.out.println(\"Widened: \" + exact);\n        System.out.println(\"Narrowed: \" + rupees);\n        System.out.println(\"Total: \" + total);\n        System.out.println(\"As text: \" + String.valueOf(marks) + \" marks\");\n    }\n}",
+            "output": "Widened: 87.0\nNarrowed: 99\nTotal: 300\nAs text: 87 marks"
+          },
+          "lines": [
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class for the program."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        int marks = 87;",
+              "explain": "Stores a whole number."
+            },
+            {
+              "code": "        double exact = marks;",
+              "explain": "An int fits inside a double, so Java converts it automatically to 87.0."
+            },
+            {
+              "code": "        double price = 99.75;",
+              "explain": "Stores a number with decimals."
+            },
+            {
+              "code": "        int rupees = (int) price;",
+              "explain": "The cast (int) throws away the .75, so rupees becomes 99 and not 100."
+            },
+            {
+              "code": "        String text = \"250\";",
+              "explain": "Stores digits as text, not as a number."
+            },
+            {
+              "code": "        int total = Integer.parseInt(text) + 50;",
+              "explain": "parseInt() turns the text into 250, then 50 is added to give 300."
+            },
+            {
+              "code": "        System.out.println(\"Widened: \" + exact);",
+              "explain": "Prints 87.0 to show the int became a double."
+            },
+            {
+              "code": "        System.out.println(\"Narrowed: \" + rupees);",
+              "explain": "Prints 99, the value after the decimal part was dropped."
+            },
+            {
+              "code": "        System.out.println(\"Total: \" + total);",
+              "explain": "Prints the sum of the converted text and 50."
+            },
+            {
+              "code": "        System.out.println(\"As text: \" + String.valueOf(marks) + \" marks\");",
+              "explain": "String.valueOf() turns 87 into text so it can be joined with the word marks."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "tip": "Use Math.round(price) when you want 99.75 to become 100. A plain (int) cast gives 99.",
+          "mcq": [
+            {
+              "q": "Which conversion needs an explicit cast in Java?",
+              "options": [
+                "int to double",
+                "double to int",
+                "int to long",
+                "char to int"
+              ],
+              "answer": 1,
+              "why": "Going from a double to an int can lose the decimal part, so Java asks for a cast."
+            },
+            {
+              "q": "What is printed? double price = 99.75; int rupees = (int) price; System.out.println(rupees);",
+              "options": [
+                "99.75",
+                "100",
+                "99",
+                "98"
+              ],
+              "answer": 2,
+              "why": "Casting to int truncates the decimal part instead of rounding, so 99 is printed."
+            },
+            {
+              "q": "What does Integer.parseInt(\"250\") return?",
+              "options": [
+                "the text 250",
+                "250.0",
+                "an error",
+                "the number 250"
+              ],
+              "answer": 3,
+              "why": "parseInt() reads the digits and returns the int value 250."
+            }
+          ]
+        },
+        {
+          "id": "java-strings",
+          "title": "Working with Strings",
+          "intro": "A String is a sequence of characters such as a name or a city. Java gives many built-in methods to measure, cut and change text without writing the logic yourself.",
+          "points": [
+            "length() counts the characters in a String.",
+            "charAt(i) returns the char at position i, starting from 0.",
+            "substring(start) or substring(start, end) copies part of the text.",
+            "trim() removes spaces at both ends, toUpperCase() changes the case.",
+            "Strings never change. Methods that transform text return the result without changing the original."
+          ],
+          "example": {
+            "language": "java",
+            "code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"  Asha Rao  \";\n        String clean = name.trim();\n        System.out.println(\"Length: \" + clean.length());\n        System.out.println(\"Upper: \" + clean.toUpperCase());\n        System.out.println(\"First: \" + clean.charAt(0));\n        System.out.println(\"Last name: \" + clean.substring(5));\n        System.out.println(\"Contains Rao: \" + clean.contains(\"Rao\"));\n        System.out.println(\"Replaced: \" + clean.replace(\"Rao\", \"Sharma\"));\n    }\n}",
+            "output": "Length: 8\nUpper: ASHA RAO\nFirst: A\nLast name: Rao\nContains Rao: true\nReplaced: Asha Sharma"
+          },
+          "lines": [
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class for the program."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        String name = \"  Asha Rao  \";",
+              "explain": "Stores a name with extra spaces on both sides."
+            },
+            {
+              "code": "        String clean = name.trim();",
+              "explain": "trim() removes the outer spaces and returns the new String \"Asha Rao\"."
+            },
+            {
+              "code": "        System.out.println(\"Length: \" + clean.length());",
+              "explain": "Asha Rao has 8 characters including the space, so 8 is printed."
+            },
+            {
+              "code": "        System.out.println(\"Upper: \" + clean.toUpperCase());",
+              "explain": "toUpperCase() returns a new String with every letter in capitals."
+            },
+            {
+              "code": "        System.out.println(\"First: \" + clean.charAt(0));",
+              "explain": "Position 0 is the first character, so A is printed."
+            },
+            {
+              "code": "        System.out.println(\"Last name: \" + clean.substring(5));",
+              "explain": "substring(5) copies from position 5 to the end, which is Rao."
+            },
+            {
+              "code": "        System.out.println(\"Contains Rao: \" + clean.contains(\"Rao\"));",
+              "explain": "contains() checks the text and returns true or false."
+            },
+            {
+              "code": "        System.out.println(\"Replaced: \" + clean.replace(\"Rao\", \"Sharma\"));",
+              "explain": "replace() returns a new String with Rao changed to Sharma."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "tip": "String positions start at 0, so charAt(1) is the second character. Asking for charAt(length) throws an error.",
+          "mcq": [
+            {
+              "q": "What does \"Asha\".length() return?",
+              "options": [
+                "3",
+                "5",
+                "4",
+                "8"
+              ],
+              "answer": 2,
+              "why": "The word Asha has four characters, and length() counts them all."
+            },
+            {
+              "q": "What is printed? String s = \"Rao\"; System.out.println(s.charAt(0));",
+              "options": [
+                "Ra",
+                "a",
+                "0",
+                "R"
+              ],
+              "answer": 3,
+              "why": "charAt(0) returns the first character, which is R."
+            },
+            {
+              "q": "Which method removes spaces from both ends of a String?",
+              "options": [
+                "trim()",
+                "stripSpace()",
+                "clean()",
+                "replaceAll()"
+              ],
+              "answer": 0,
+              "why": "trim() returns a copy without the leading and trailing spaces."
+            }
+          ]
+        },
+        {
+          "id": "java-if-else",
+          "title": "if, else if and else",
+          "intro": "Programs need to make decisions, such as passing a student only when marks and attendance are enough. The if statement runs a block only when its condition is true.",
+          "points": [
+            "A condition inside if must give true or false.",
+            "Use == to compare values and = only to assign.",
+            "&& means both conditions must be true, || means at least one.",
+            "else runs when the if condition is false.",
+            "else if lets you test several ranges in order."
+          ],
+          "example": {
+            "language": "java",
+            "code": "public class Main {\n    public static void main(String[] args) {\n        int marks = 72;\n        int attendance = 80;\n        if (marks >= 40 && attendance >= 75) {\n            System.out.println(\"Pass\");\n        } else {\n            System.out.println(\"Fail\");\n        }\n        if (marks >= 90) {\n            System.out.println(\"Grade A\");\n        } else if (marks >= 60) {\n            System.out.println(\"Grade B\");\n        } else {\n            System.out.println(\"Grade C\");\n        }\n    }\n}",
+            "output": "Pass\nGrade B"
+          },
+          "lines": [
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class for the program."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        int marks = 72;",
+              "explain": "Stores the marks of one student."
+            },
+            {
+              "code": "        int attendance = 80;",
+              "explain": "Stores the attendance percentage."
+            },
+            {
+              "code": "        if (marks >= 40 && attendance >= 75) {",
+              "explain": "Both conditions must be true, because they are joined with &&."
+            },
+            {
+              "code": "            System.out.println(\"Pass\");",
+              "explain": "Runs only when marks and attendance are both enough."
+            },
+            {
+              "code": "        } else {",
+              "explain": "The else branch is used when the condition above is false."
+            },
+            {
+              "code": "            System.out.println(\"Fail\");",
+              "explain": "Prints Fail when either condition fails."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the first if-else."
+            },
+            {
+              "code": "        if (marks >= 90) {",
+              "explain": "A new decision for the grade. 72 is not 90 or more, so this block is skipped."
+            },
+            {
+              "code": "            System.out.println(\"Grade A\");",
+              "explain": "Would print for marks of 90 and above."
+            },
+            {
+              "code": "        } else if (marks >= 60) {",
+              "explain": "Tested only because the first condition was false. 72 is at least 60."
+            },
+            {
+              "code": "            System.out.println(\"Grade B\");",
+              "explain": "Prints Grade B."
+            },
+            {
+              "code": "        } else {",
+              "explain": "Used when marks are below 60."
+            },
+            {
+              "code": "            System.out.println(\"Grade C\");",
+              "explain": "Prints Grade C for the remaining cases."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the grade if-else chain."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Set marks to 72 and attendance to 80"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 40 and attendance >= 75?",
+              "yes": "print Pass",
+              "no": "print Fail"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 90?",
+              "yes": "print Grade A",
+              "no": "check the next range"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 60?",
+              "yes": "print Grade B",
+              "no": "print Grade C"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Write if (marks = 40) by mistake and Java reports an error, because = assigns instead of comparing. Use == for comparison.",
+          "mcq": [
+            {
+              "q": "With marks = 40, what does if (marks >= 40) print in a block that prints Pass?",
+              "options": [
+                "Nothing is printed",
+                "Fail",
+                "Pass",
+                "An error occurs"
+              ],
+              "answer": 2,
+              "why": "The condition 40 >= 40 is true, so the if block runs and prints Pass."
+            },
+            {
+              "q": "What grade prints when marks = 60 and the chain tests >= 90, then >= 60, then else?",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "Nothing"
+              ],
+              "answer": 1,
+              "why": "60 is not at least 90, but it is at least 60, so Grade B prints."
+            },
+            {
+              "q": "Which operator means both conditions must be true?",
+              "options": [
+                "||",
+                "!",
+                "&&",
+                "=="
+              ],
+              "answer": 2,
+              "why": "&& is logical AND, so the whole condition is true only when both sides are true."
+            }
+          ]
+        },
+        {
+          "id": "java-switch",
+          "title": "The switch Statement",
+          "intro": "A switch picks one block out of many fixed choices, like a menu or a day number. It is cleaner than a long chain of else if when you compare one value against exact options.",
+          "points": [
+            "switch works with int, char and String values.",
+            "Each case compares the value with one constant.",
+            "break stops the switch so the next case is not run too.",
+            "default runs when no case matches.",
+            "Forgetting break makes the program fall into the following cases."
+          ],
+          "example": {
+            "language": "java",
+            "code": "public class Main {\n    public static void main(String[] args) {\n        int day = 3;\n        switch (day) {\n            case 1:\n                System.out.println(\"Monday\");\n                break;\n            case 2:\n                System.out.println(\"Tuesday\");\n                break;\n            case 3:\n                System.out.println(\"Wednesday\");\n                break;\n            default:\n                System.out.println(\"Another day\");\n        }\n    }\n}",
+            "output": "Wednesday"
+          },
+          "lines": [
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class for the program."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        int day = 3;",
+              "explain": "Stores the number of the day to check."
+            },
+            {
+              "code": "        switch (day) {",
+              "explain": "Starts a switch on the value of day."
+            },
+            {
+              "code": "            case 1:",
+              "explain": "Compares day with 1. It does not match, so this block is skipped."
+            },
+            {
+              "code": "                System.out.println(\"Monday\");",
+              "explain": "Would print Monday when day is 1."
+            },
+            {
+              "code": "                break;",
+              "explain": "break leaves the switch instead of falling into the next case."
+            },
+            {
+              "code": "            case 2:",
+              "explain": "Compares day with 2. Still no match."
+            },
+            {
+              "code": "                System.out.println(\"Tuesday\");",
+              "explain": "Would print Tuesday when day is 2."
+            },
+            {
+              "code": "                break;",
+              "explain": "Leaves the switch after printing Tuesday."
+            },
+            {
+              "code": "            case 3:",
+              "explain": "Compares day with 3, which matches, so the block below runs."
+            },
+            {
+              "code": "                System.out.println(\"Wednesday\");",
+              "explain": "Prints Wednesday."
+            },
+            {
+              "code": "                break;",
+              "explain": "Leaves the switch so default is not run."
+            },
+            {
+              "code": "            default:",
+              "explain": "Runs only when no case matched."
+            },
+            {
+              "code": "                System.out.println(\"Another day\");",
+              "explain": "Prints for any value other than 1, 2 or 3."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the switch block."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "day = 3"
+            },
+            {
+              "kind": "decision",
+              "text": "day == 1?",
+              "yes": "print Monday",
+              "no": "check case 2"
+            },
+            {
+              "kind": "decision",
+              "text": "day == 2?",
+              "yes": "print Tuesday",
+              "no": "check case 3"
+            },
+            {
+              "kind": "decision",
+              "text": "day == 3?",
+              "yes": "print Wednesday",
+              "no": "print Another day"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "In this switch, use break after each numbered case to prevent fall-through. The last block can end without break.",
+          "mcq": [
+            {
+              "q": "Which keyword stops a switch case from running into the next case?",
+              "options": [
+                "stop",
+                "return",
+                "exit",
+                "break"
+              ],
+              "answer": 3,
+              "why": "break jumps out of the switch immediately after the matching case finishes."
+            },
+            {
+              "q": "In the example, what is printed when day = 3?",
+              "options": [
+                "Tuesday",
+                "Wednesday",
+                "Monday",
+                "Another day"
+              ],
+              "answer": 1,
+              "why": "The case for 3 matches, so Wednesday is printed and break ends the switch."
+            },
+            {
+              "q": "What is printed when day = 9 in the example?",
+              "options": [
+                "Monday",
+                "Nothing at all",
+                "Another day",
+                "A compile error"
+              ],
+              "answer": 2,
+              "why": "No case matches 9, so control reaches the default block and prints Another day."
+            }
+          ]
+        },
+        {
+          "id": "java-while-loop",
+          "title": "The while Loop",
+          "intro": "A loop repeats the same work without copying code. A while loop keeps going as long as its condition stays true, which suits counts you do not know in advance.",
+          "points": [
+            "The condition is checked before every round of the loop.",
+            "The loop stops as soon as the condition becomes false.",
+            "Something inside the loop must make the condition false or break out, otherwise it runs forever.",
+            "day++ adds 1 to day, which is the same as day = day + 1.",
+            "A while loop may run zero times if the condition is false at the start."
+          ],
+          "example": {
+            "language": "java",
+            "code": "public class Main {\n    public static void main(String[] args) {\n        int day = 1;\n        int total = 0;\n        while (day <= 5) {\n            total = total + day;\n            System.out.println(\"Day \" + day + \", total \" + total);\n            day++;\n        }\n        System.out.println(\"Sum: \" + total);\n    }\n}",
+            "output": "Day 1, total 1\nDay 2, total 3\nDay 3, total 6\nDay 4, total 10\nDay 5, total 15\nSum: 15"
+          },
+          "lines": [
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class for the program."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        int day = 1;",
+              "explain": "Starts counting from day 1."
+            },
+            {
+              "code": "        int total = 0;",
+              "explain": "Starts the running total at 0."
+            },
+            {
+              "code": "        while (day <= 5) {",
+              "explain": "The loop runs while day is 1 to 5."
+            },
+            {
+              "code": "            total = total + day;",
+              "explain": "Adds the current day number to the total."
+            },
+            {
+              "code": "            System.out.println(\"Day \" + day + \", total \" + total);",
+              "explain": "Prints the day and the total so far."
+            },
+            {
+              "code": "            day++;",
+              "explain": "Adds 1 to day. Without this line the loop would never end."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the while block."
+            },
+            {
+              "code": "        System.out.println(\"Sum: \" + total);",
+              "explain": "Prints the final total after the loop finishes."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "day = 1, total = 0"
+            },
+            {
+              "kind": "decision",
+              "text": "day <= 5?",
+              "yes": "add day to total",
+              "no": "leave the loop"
+            },
+            {
+              "kind": "step",
+              "text": "print day and total"
+            },
+            {
+              "kind": "step",
+              "text": "day++, then check day <= 5 again"
+            },
+            {
+              "kind": "output",
+              "text": "print the final sum"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "If a while loop never stops, look for the missing update line such as day++. The condition must be able to become false.",
+          "mcq": [
+            {
+              "q": "How many times does while (day <= 5) run when day starts at 1 and increases by 1?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "Forever"
+              ],
+              "answer": 1,
+              "why": "day takes the values 1, 2, 3, 4 and 5, so the body runs five times."
+            },
+            {
+              "q": "What is the final total printed by the example?",
+              "options": [
+                "10",
+                "21",
+                "15",
+                "5"
+              ],
+              "answer": 2,
+              "why": "The loop adds 1 + 2 + 3 + 4 + 5, which is 15."
+            },
+            {
+              "q": "What happens if day++ is removed from the example?",
+              "options": [
+                "The loop runs once",
+                "The loop never ends",
+                "A compile error appears",
+                "The total prints 0"
+              ],
+              "answer": 1,
+              "why": "day stays 1 forever, so the condition day <= 5 is always true and the loop never ends."
+            }
+          ]
+        },
+        {
+          "id": "java-for-loop",
+          "title": "The for Loop",
+          "intro": "A for loop puts the start, the condition and the update on one line, which makes counting loops short and clear. It is the loop you will use most for arrays and tables.",
+          "points": [
+            "for (start; condition; update) keeps all loop control in one place.",
+            "i++ runs after each round of the body.",
+            "Use i < 5 for five rounds when i starts at 0.",
+            "A for-each loop reads every item of an array without an index.",
+            "+= adds to the variable on its left, as in sum += mark."
+          ],
+          "example": {
+            "language": "java",
+            "code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 5; i++) {\n            System.out.println(i + \" x 7 = \" + (i * 7));\n        }\n        int sum = 0;\n        for (int mark : new int[]{45, 78, 91}) {\n            sum += mark;\n        }\n        System.out.println(\"Sum of marks: \" + sum);\n    }\n}",
+            "output": "1 x 7 = 7\n2 x 7 = 14\n3 x 7 = 21\n4 x 7 = 28\n5 x 7 = 35\nSum of marks: 214"
+          },
+          "lines": [
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class for the program."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        for (int i = 1; i <= 5; i++) {",
+              "explain": "Starts i at 1, runs while i is at most 5, and adds 1 after each round."
+            },
+            {
+              "code": "            System.out.println(i + \" x 7 = \" + (i * 7));",
+              "explain": "Prints the 7 times table line for the current i."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the counting loop."
+            },
+            {
+              "code": "        int sum = 0;",
+              "explain": "Starts the marks total at 0."
+            },
+            {
+              "code": "        for (int mark : new int[]{45, 78, 91}) {",
+              "explain": "A for-each loop takes each value of the array in turn."
+            },
+            {
+              "code": "            sum += mark;",
+              "explain": "Adds the current mark to sum. This is the same as sum = sum + mark."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the for-each loop."
+            },
+            {
+              "code": "        System.out.println(\"Sum of marks: \" + sum);",
+              "explain": "Prints the total of the three marks."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Start i at 1"
+            },
+            {
+              "kind": "decision",
+              "text": "i <= 5?",
+              "yes": "print i x 7",
+              "no": "stop counting"
+            },
+            {
+              "kind": "step",
+              "text": "Increase i by 1 and check i <= 5 again"
+            },
+            {
+              "kind": "step",
+              "text": "Set sum = 0 and add each mark to sum"
+            },
+            {
+              "kind": "output",
+              "text": "print the sum of marks"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Off-by-one errors are common: starting at i = 1 and adding 1 each time, i <= 5 runs five times and i < 5 runs four. Choose the condition that matches the count you need.",
+          "mcq": [
+            {
+              "q": "How many times does for (int i = 1; i <= 5; i++) run?",
+              "options": [
+                "4",
+                "1",
+                "6",
+                "5"
+              ],
+              "answer": 3,
+              "why": "i takes the values 1 to 5 inclusive, which is five rounds."
+            },
+            {
+              "q": "What is the last line printed by the multiplication loop?",
+              "options": [
+                "5 x 7 = 35",
+                "1 x 7 = 7",
+                "7 x 7 = 49",
+                "5 x 5 = 25"
+              ],
+              "answer": 0,
+              "why": "The final round has i = 5, so the line is 5 x 7 = 35."
+            },
+            {
+              "q": "What does sum contain after adding the marks 45, 78 and 91?",
+              "options": [
+                "213",
+                "214",
+                "45",
+                "296"
+              ],
+              "answer": 1,
+              "why": "45 + 78 is 123 and 123 + 91 is 214."
+            }
+          ]
+        },
+        {
+          "id": "java-arrays",
+          "title": "Arrays",
+          "intro": "An array stores many values of the same type under one name, such as all the marks of a class. You reach each value by its position, called the index.",
+          "points": [
+            "An array has a fixed length decided when it is created.",
+            "Positions start at 0, so the last index is length - 1.",
+            "marks.length gives the number of items.",
+            "Curly braces fill an array with values in one line.",
+            "Reading past the last index throws ArrayIndexOutOfBoundsException."
+          ],
+          "example": {
+            "language": "java",
+            "code": "public class Main {\n    public static void main(String[] args) {\n        int[] marks = {72, 91, 45, 88};\n        System.out.println(\"First: \" + marks[0]);\n        System.out.println(\"Count: \" + marks.length);\n        int total = 0;\n        for (int i = 0; i < marks.length; i++) {\n            total += marks[i];\n        }\n        double average = (double) total / marks.length;\n        System.out.println(\"Total: \" + total);\n        System.out.println(\"Average: \" + average);\n        System.out.println(\"Highest: \" + Math.max(Math.max(marks[0], marks[1]), Math.max(marks[2], marks[3])));\n    }\n}",
+            "output": "First: 72\nCount: 4\nTotal: 296\nAverage: 74.0\nHighest: 91"
+          },
+          "lines": [
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class for the program."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        int[] marks = {72, 91, 45, 88};",
+              "explain": "Creates an int array with four marks. Its length is fixed at 4."
+            },
+            {
+              "code": "        System.out.println(\"First: \" + marks[0]);",
+              "explain": "Index 0 is the first mark, so 72 is printed."
+            },
+            {
+              "code": "        System.out.println(\"Count: \" + marks.length);",
+              "explain": "length gives the number of items in the array."
+            },
+            {
+              "code": "        int total = 0;",
+              "explain": "Starts the total at 0."
+            },
+            {
+              "code": "        for (int i = 0; i < marks.length; i++) {",
+              "explain": "Visits every index from 0 up to length - 1."
+            },
+            {
+              "code": "            total += marks[i];",
+              "explain": "Adds the mark at position i to the total."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the loop."
+            },
+            {
+              "code": "        double average = (double) total / marks.length;",
+              "explain": "Casts total to double so the division keeps the decimal part."
+            },
+            {
+              "code": "        System.out.println(\"Total: \" + total);",
+              "explain": "Prints the sum of all four marks."
+            },
+            {
+              "code": "        System.out.println(\"Average: \" + average);",
+              "explain": "Prints 74.0, the average of the marks."
+            },
+            {
+              "code": "        System.out.println(\"Highest: \" + Math.max(Math.max(marks[0], marks[1]), Math.max(marks[2], marks[3])));",
+              "explain": "Math.max compares two numbers, so nesting it finds the largest of the four."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "marks = {72, 91, 45, 88}"
+            },
+            {
+              "kind": "step",
+              "text": "Print the first mark and array length, then set total = 0 and i = 0"
+            },
+            {
+              "kind": "decision",
+              "text": "i < 4?",
+              "yes": "add marks[i] to total",
+              "no": "stop the loop"
+            },
+            {
+              "kind": "step",
+              "text": "Increment i and check i < 4 again"
+            },
+            {
+              "kind": "output",
+              "text": "print total, average and highest"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "An array of length 4 has indexes 0, 1, 2 and 3. Reading marks[4] is an error, so always use i < marks.length.",
+          "mcq": [
+            {
+              "q": "What is marks.length for the array {72, 91, 45, 88}?",
+              "options": [
+                "3",
+                "4",
+                "5",
+                "72"
+              ],
+              "answer": 1,
+              "why": "The array holds four values, so length is 4."
+            },
+            {
+              "q": "What is marks[1] in {72, 91, 45, 88}?",
+              "options": [
+                "72",
+                "45",
+                "91",
+                "88"
+              ],
+              "answer": 2,
+              "why": "Index 1 is the second value, which is 91."
+            },
+            {
+              "q": "What average does the example print?",
+              "options": [
+                "74",
+                "74.0",
+                "296",
+                "74.5"
+              ],
+              "answer": 1,
+              "why": "296 divided by 4 gives 74.0, and the double type keeps the .0."
+            }
+          ]
+        },
+        {
+          "id": "java-methods",
+          "title": "Methods",
+          "intro": "A method is a named block of code that does one job, so you can call it again instead of copying the same lines. Methods with a return type send a value back to the caller.",
+          "points": [
+            "A method header has a return type, a name and a parameter list.",
+            "return sends a value back and ends the method immediately.",
+            "void means the method returns nothing.",
+            "Arguments are the values you pass when calling the method.",
+            "static methods can be called without creating an object."
+          ],
+          "example": {
+            "language": "java",
+            "code": "public class Main {\n    static double average(int a, int b, int c) {\n        return (a + b + c) / 3.0;\n    }\n    static String verdict(double avg) {\n        if (avg >= 40) {\n            return \"Pass\";\n        }\n        return \"Fail\";\n    }\n    public static void main(String[] args) {\n        double avg = average(72, 91, 47);\n        System.out.println(\"Average: \" + avg);\n        System.out.println(\"Verdict: \" + verdict(avg));\n        System.out.println(\"Verdict: \" + verdict(25.0));\n    }\n}",
+            "output": "Average: 70.0\nVerdict: Pass\nVerdict: Fail"
+          },
+          "lines": [
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class that holds the methods."
+            },
+            {
+              "code": "    static double average(int a, int b, int c) {",
+              "explain": "Defines a static method that takes three ints and returns a double."
+            },
+            {
+              "code": "        return (a + b + c) / 3.0;",
+              "explain": "Adds the three marks and divides by 3.0 so the answer keeps its decimals."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the average method."
+            },
+            {
+              "code": "    static String verdict(double avg) {",
+              "explain": "Defines a method that takes a double and returns text."
+            },
+            {
+              "code": "        if (avg >= 40) {",
+              "explain": "Checks whether the average is enough to pass."
+            },
+            {
+              "code": "            return \"Pass\";",
+              "explain": "Sends back Pass and ends the method here."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the if block."
+            },
+            {
+              "code": "        return \"Fail\";",
+              "explain": "Runs only when the average is below 40."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the verdict method."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here, after the two helper methods are defined."
+            },
+            {
+              "code": "        double avg = average(72, 91, 47);",
+              "explain": "Calls average with three marks and stores the returned 70.0."
+            },
+            {
+              "code": "        System.out.println(\"Average: \" + avg);",
+              "explain": "Prints the value that came back from the method."
+            },
+            {
+              "code": "        System.out.println(\"Verdict: \" + verdict(avg));",
+              "explain": "Passes the average to verdict and prints what it returns."
+            },
+            {
+              "code": "        System.out.println(\"Verdict: \" + verdict(25.0));",
+              "explain": "Calls the same method with a low value to see the other result."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "main calls average(72, 91, 47)"
+            },
+            {
+              "kind": "step",
+              "text": "average adds and divides by 3.0"
+            },
+            {
+              "kind": "output",
+              "text": "return 70.0 and print Average: 70.0"
+            },
+            {
+              "kind": "decision",
+              "text": "Is the verdict argument at least 40? Check 70.0, then 25.0.",
+              "yes": "return and print Verdict: Pass",
+              "no": "return and print Verdict: Fail"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "A method that returns a value must do so on every path. If the compiler says missing return statement, one branch has no return.",
+          "mcq": [
+            {
+              "q": "What does the return statement do?",
+              "options": [
+                "Prints a value",
+                "Sends a value back to the caller",
+                "Stops the whole program",
+                "Declares a variable"
+              ],
+              "answer": 1,
+              "why": "return hands the value to the code that called the method and leaves the method."
+            },
+            {
+              "q": "What does average(72, 91, 47) return?",
+              "options": [
+                "70.0",
+                "210",
+                "69.3",
+                "70"
+              ],
+              "answer": 0,
+              "why": "72 + 91 + 47 is 210, and 210 / 3.0 is 70.0."
+            },
+            {
+              "q": "Which header declares a method that returns nothing?",
+              "options": [
+                "static int show()",
+                "static show()",
+                "static void show()",
+                "void static()"
+              ],
+              "answer": 2,
+              "why": "void is the return type that means the method sends no value back."
+            }
+          ]
+        },
+        {
+          "id": "java-format-strings",
+          "title": "Formatting Output with printf",
+          "intro": "Marks, fees and percentages often need a fixed number of decimals or columns. printf and String.format let you control exactly how a value looks without changing the value itself.",
+          "points": [
+            "%s is a placeholder for text, %d for a whole number, %f for a decimal.",
+            "%.2f prints a decimal with exactly two places.",
+            "%-8s pads text on the right to at least eight characters.",
+            "%5d pads a number on the left to at least five characters.",
+            "String.format returns the text; printf prints it directly."
+          ],
+          "example": {
+            "language": "java",
+            "code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Rohan\";\n        int marks = 91;\n        double fee = 4500.5;\n        System.out.printf(\"%s scored %d marks\\n\", name, marks);\n        System.out.printf(\"Fee: %.2f rupees\\n\", fee);\n        String line = String.format(\"%-8s|%5d\", name, marks);\n        System.out.println(line);\n        System.out.printf(\"Percentage: %.1f%%\\n\", 91.0);\n    }\n}",
+            "output": "Rohan scored 91 marks\nFee: 4500.50 rupees\nRohan   |   91\nPercentage: 91.0%"
+          },
+          "lines": [
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class for the program."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        String name = \"Rohan\";",
+              "explain": "Stores the student name."
+            },
+            {
+              "code": "        int marks = 91;",
+              "explain": "Stores the marks as a whole number."
+            },
+            {
+              "code": "        double fee = 4500.5;",
+              "explain": "Stores the fee with a decimal part."
+            },
+            {
+              "code": "        System.out.printf(\"%s scored %d marks\\n\", name, marks);",
+              "explain": "The first %s takes the name and %d takes the marks, then \\n starts a new line."
+            },
+            {
+              "code": "        System.out.printf(\"Fee: %.2f rupees\\n\", fee);",
+              "explain": "%.2f prints the fee with two decimal places, so 4500.50 appears."
+            },
+            {
+              "code": "        String line = String.format(\"%-8s|%5d\", name, marks);",
+              "explain": "String.format builds the text instead of printing it, padding the name to 8 and the marks to 5."
+            },
+            {
+              "code": "        System.out.println(line);",
+              "explain": "Prints the built line with its padding spaces."
+            },
+            {
+              "code": "        System.out.printf(\"Percentage: %.1f%%\\n\", 91.0);",
+              "explain": "%.1f shows one decimal place and %% prints a single percent sign."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "tip": "Use \\n for a new line inside printf. %n also works but writes a different line ending on Windows, which breaks exact output comparisons.",
+          "mcq": [
+            {
+              "q": "What does %.2f do in printf?",
+              "options": [
+                "Prints two values",
+                "Prints the number with two decimal places",
+                "Rounds the value permanently",
+                "Prints a percent sign"
+              ],
+              "answer": 1,
+              "why": "The .2 sets two digits after the decimal point for that one print only."
+            },
+            {
+              "q": "Which placeholder expects a whole number?",
+              "options": [
+                "%s",
+                "%f",
+                "%c",
+                "%d"
+              ],
+              "answer": 3,
+              "why": "%d stands for a decimal integer, so it expects a whole number."
+            },
+            {
+              "q": "What is printed by String.format(\"%-6s|\", \"Rao\")?",
+              "options": [
+                "Rao|",
+                "Rao |",
+                "Rao   |",
+                "Rao    |"
+              ],
+              "answer": 2,
+              "why": "%-6s pads on the right to six characters, so Rao gets three spaces before the bar."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the JVM and why is it important?",
+          "answer": "JVM stands for Java Virtual Machine. It loads the compiled bytecode and runs it, hiding the differences between operating systems. It also manages memory and removes unused objects with garbage collection. That is why the same class file runs on Windows, Linux or macOS."
+        },
+        {
+          "q": "What is the difference between the JDK, the JRE and the JVM?",
+          "answer": "The JVM is the engine that runs bytecode. The JRE is the JVM plus the standard libraries needed to run a Java program. The JDK is the JRE plus the compiler javac and other tools, so you need the JDK to write and compile code."
+        },
+        {
+          "q": "Why is Java called platform independent?",
+          "answer": "javac compiles source code into bytecode, which is not tied to any processor. A machine with a compatible JVM and the required libraries can run that bytecode. The JVM itself is written for each platform, but your program is not changed."
+        },
+        {
+          "q": "What is the difference between == and equals() for strings?",
+          "answer": "== compares references, that is whether both variables point to the same object. equals() compares the characters inside the two strings. Two strings with the same text can fail == and still pass equals(), so use equals() for text comparison."
+        },
+        {
+          "q": "How is the main method declared in these examples, and why is it static?",
+          "answer": "The examples use public static void main(String[] args). It is static so the JVM can call it without creating an object of the class. The String array carries any command-line arguments passed to the program."
+        },
+        {
+          "q": "What is the difference between a primitive type and a reference type?",
+          "answer": "A primitive such as int, double, char or boolean holds a primitive value. A reference type such as String, an array or a class holds a reference to an object or null. Primitives cannot be null, but references can."
+        },
+        {
+          "q": "What does the static keyword mean?",
+          "answer": "A static member belongs to the class rather than to any single object. It is shared by all objects and can be used with the class name, as in Math.max(). Static methods cannot directly use instance fields because there is no object."
+        },
+        {
+          "q": "What is the difference between print() and println()?",
+          "answer": "print() writes the value and leaves the cursor on the same line. println() writes the value and then moves to a new line. println() with no argument simply prints a blank line."
+        },
+        {
+          "q": "Why is String immutable in Java?",
+          "answer": "Once a String is created its characters cannot change, so methods like toUpperCase() return a String with the result. This makes strings safe to share, safe as HashMap keys and safe across threads. The JVM can also reuse them from the string pool."
+        },
+        {
+          "q": "What is the difference between implicit and explicit type conversion?",
+          "answer": "Widening conversions such as int to double can happen automatically. A narrowing conversion such as double to int normally needs a cast like (int) price. A cast from double to int truncates the decimal part instead of rounding it."
+        }
+      ]
+    },
+    "medium": {
+      "title": "Medium",
+      "topics": [
+        {
+          "id": "java-classes-objects",
+          "title": "Classes and Objects",
+          "intro": "A class is a blueprint that groups related data and actions, and an object is one real thing built from it. Object-oriented programming lets you model students, accounts and other real items naturally.",
+          "points": [
+            "A class groups fields (data) and methods (actions) in one place.",
+            "An object is created with the new keyword.",
+            "Every object has its own copy of the instance fields.",
+            "Use the dot operator, as in one.name, to reach a field or method.",
+            "The class holding main does not have to be the class you create objects from."
+          ],
+          "example": {
+            "language": "java",
+            "code": "class Student {\n    String name;\n    int marks;\n    void show() {\n        System.out.println(name + \" scored \" + marks);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Student one = new Student();\n        one.name = \"Asha\";\n        one.marks = 91;\n        Student two = new Student();\n        two.name = \"Rohan\";\n        two.marks = 78;\n        one.show();\n        two.show();\n    }\n}",
+            "output": "Asha scored 91\nRohan scored 78"
+          },
+          "lines": [
+            {
+              "code": "class Student {",
+              "explain": "Defines a blueprint called Student. It has no public keyword, so it can share the file with Main."
+            },
+            {
+              "code": "    String name;",
+              "explain": "Each Student object gets its own name field."
+            },
+            {
+              "code": "    int marks;",
+              "explain": "Each Student object gets its own marks field."
+            },
+            {
+              "code": "    void show() {",
+              "explain": "A method that belongs to every Student object and returns nothing."
+            },
+            {
+              "code": "        System.out.println(name + \" scored \" + marks);",
+              "explain": "Uses the fields of the object the method was called on."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the show method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Student class."
+            },
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class that contains the program entry point."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        Student one = new Student();",
+              "explain": "Creates the first Student object with new. name is null and marks is 0 for now."
+            },
+            {
+              "code": "        one.name = \"Asha\";",
+              "explain": "Sets the name field of the first object."
+            },
+            {
+              "code": "        one.marks = 91;",
+              "explain": "Sets the marks field of the first object."
+            },
+            {
+              "code": "        Student two = new Student();",
+              "explain": "Creates a second, separate Student object."
+            },
+            {
+              "code": "        two.name = \"Rohan\";",
+              "explain": "Sets the name of the second object without touching the first."
+            },
+            {
+              "code": "        two.marks = 78;",
+              "explain": "Sets the marks of the second object."
+            },
+            {
+              "code": "        one.show();",
+              "explain": "Calls show on the first object, so its name and marks are printed."
+            },
+            {
+              "code": "        two.show();",
+              "explain": "Calls show on the second object, printing its own values."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "tip": "If you write Student one; without new, no object exists yet, and the compiler will not let you call one.show(). If one is null, the call throws NullPointerException.",
+          "mcq": [
+            {
+              "q": "Which line creates an object of class Student?",
+              "options": [
+                "class Student {}",
+                "new Student()",
+                "Student s;",
+                "extends Student"
+              ],
+              "answer": 1,
+              "why": "The new keyword allocates a real object in memory and runs its constructor."
+            },
+            {
+              "q": "What does one.show() print in the example?",
+              "options": [
+                "Asha scored 91",
+                "name scored marks",
+                "91",
+                "A NullPointerException"
+              ],
+              "answer": 0,
+              "why": "one holds Asha and 91, so show uses those fields."
+            },
+            {
+              "q": "Where are the fields of a class normally declared?",
+              "options": [
+                "Inside a method",
+                "Inside the class, outside methods",
+                "In main only",
+                "In the constructor only"
+              ],
+              "answer": 1,
+              "why": "Fields are class-level variables written inside the class body but outside any method."
+            }
+          ]
+        },
+        {
+          "id": "java-constructors",
+          "title": "Constructors",
+          "intro": "A constructor runs when an object is created and gives it sensible starting values. One constructor can call another, as in this example.",
+          "points": [
+            "A constructor has the same name as the class and no return type.",
+            "It runs automatically when new is used.",
+            "this refers to the current object and tells a field from a parameter.",
+            "this(arguments) calls another constructor of the same class.",
+            "Once you write any constructor, Java no longer adds the free no-argument one."
+          ],
+          "example": {
+            "language": "java",
+            "code": "class Student {\n    String name;\n    int marks;\n    Student(String name, int marks) {\n        this.name = name;\n        this.marks = marks;\n    }\n    Student() {\n        this(\"Unknown\", 0);\n    }\n    void show() {\n        System.out.println(name + \": \" + marks);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Student a = new Student(\"Asha\", 91);\n        Student b = new Student();\n        a.show();\n        b.show();\n    }\n}",
+            "output": "Asha: 91\nUnknown: 0"
+          },
+          "lines": [
+            {
+              "code": "class Student {",
+              "explain": "Defines the Student class."
+            },
+            {
+              "code": "    String name;",
+              "explain": "Field that stores the name."
+            },
+            {
+              "code": "    int marks;",
+              "explain": "Field that stores the marks."
+            },
+            {
+              "code": "    Student(String name, int marks) {",
+              "explain": "A parameterised constructor. Its name matches the class and it has no return type."
+            },
+            {
+              "code": "        this.name = name;",
+              "explain": "this.name is the field and name is the parameter, so the field gets the argument."
+            },
+            {
+              "code": "        this.marks = marks;",
+              "explain": "Stores the marks argument in the object field."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the parameterised constructor."
+            },
+            {
+              "code": "    Student() {",
+              "explain": "A second constructor with no parameters."
+            },
+            {
+              "code": "        this(\"Unknown\", 0);",
+              "explain": "Calls the other constructor with default values instead of repeating code."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the no-argument constructor."
+            },
+            {
+              "code": "    void show() {",
+              "explain": "A method to print this object."
+            },
+            {
+              "code": "        System.out.println(name + \": \" + marks);",
+              "explain": "Prints the name and marks of the object."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes show."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Student class."
+            },
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class with the entry point."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        Student a = new Student(\"Asha\", 91);",
+              "explain": "Calls the two-argument constructor, so a is Asha with 91."
+            },
+            {
+              "code": "        Student b = new Student();",
+              "explain": "Calls the no-argument constructor, which forwards default values."
+            },
+            {
+              "code": "        a.show();",
+              "explain": "Prints Asha: 91."
+            },
+            {
+              "code": "        b.show();",
+              "explain": "Prints Unknown: 0."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "tip": "A constructor must not write void in its header. Student() is a constructor; void Student() is an ordinary method that is never called by new.",
+          "mcq": [
+            {
+              "q": "What is the return type of a constructor?",
+              "options": [
+                "void",
+                "int",
+                "None; it has no return type",
+                "The class name"
+              ],
+              "answer": 2,
+              "why": "A constructor is written without any return type, not even void."
+            },
+            {
+              "q": "Which constructor runs for new Student() in the example?",
+              "options": [
+                "The two-argument constructor",
+                "The no-argument constructor",
+                "Both at once",
+                "None"
+              ],
+              "answer": 1,
+              "why": "There are no arguments, so Java picks Student() with zero parameters."
+            },
+            {
+              "q": "What does this(\"Unknown\", 0); do inside Student()?",
+              "options": [
+                "Creates a new object",
+                "Prints Unknown and 0",
+                "Calls the parent class constructor",
+                "Calls the other constructor of the same class"
+              ],
+              "answer": 3,
+              "why": "this(arguments) is a constructor call to another constructor of the same class, and it must be the first line."
+            }
+          ]
+        },
+        {
+          "id": "java-encapsulation",
+          "title": "Encapsulation",
+          "intro": "Encapsulation means hiding an object's data and letting other code change it only through methods you control. For example, a deposit method can reject negative amounts.",
+          "points": [
+            "Make fields private so outside code cannot change them directly.",
+            "Give public methods such as getBalance() to read a private field.",
+            "Set a value only after checking it is valid.",
+            "The class controls its own rules in one place.",
+            "You can change the private insides later without breaking other code."
+          ],
+          "example": {
+            "language": "java",
+            "code": "class Account {\n    private double balance;\n    Account(double opening) {\n        balance = opening;\n    }\n    public double getBalance() {\n        return balance;\n    }\n    public void deposit(double amount) {\n        if (amount > 0) {\n            balance = balance + amount;\n        }\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Account acc = new Account(500.0);\n        acc.deposit(250.5);\n        acc.deposit(-100.0);\n        System.out.println(\"Balance: \" + acc.getBalance());\n    }\n}",
+            "output": "Balance: 750.5"
+          },
+          "lines": [
+            {
+              "code": "class Account {",
+              "explain": "Defines a blueprint for a bank account."
+            },
+            {
+              "code": "    private double balance;",
+              "explain": "private hides balance so code outside Account cannot read or change it directly."
+            },
+            {
+              "code": "    Account(double opening) {",
+              "explain": "Constructor that sets the starting balance."
+            },
+            {
+              "code": "        balance = opening;",
+              "explain": "Stores the opening amount in the private field."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the constructor."
+            },
+            {
+              "code": "    public double getBalance() {",
+              "explain": "A public getter that lets other classes read the balance."
+            },
+            {
+              "code": "        return balance;",
+              "explain": "Sends the balance back to the caller."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes getBalance."
+            },
+            {
+              "code": "    public void deposit(double amount) {",
+              "explain": "A public method that changes the balance only through a rule."
+            },
+            {
+              "code": "        if (amount > 0) {",
+              "explain": "Only a positive amount is allowed, so a negative deposit is ignored."
+            },
+            {
+              "code": "            balance = balance + amount;",
+              "explain": "Adds the valid amount to the balance."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the if block."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes deposit."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Account class."
+            },
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class with the entry point."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        Account acc = new Account(500.0);",
+              "explain": "Creates an account starting with 500.0."
+            },
+            {
+              "code": "        acc.deposit(250.5);",
+              "explain": "250.5 is positive, so the balance becomes 750.5."
+            },
+            {
+              "code": "        acc.deposit(-100.0);",
+              "explain": "The check rejects -100.0, so the balance stays 750.5."
+            },
+            {
+              "code": "        System.out.println(\"Balance: \" + acc.getBalance());",
+              "explain": "Reads the balance through the getter and prints 750.5."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "opening balance 500.0"
+            },
+            {
+              "kind": "step",
+              "text": "Call deposit with 250.5, then with -100.0"
+            },
+            {
+              "kind": "decision",
+              "text": "amount > 0?",
+              "yes": "add amount to balance",
+              "no": "ignore the amount"
+            },
+            {
+              "kind": "output",
+              "text": "print balance through getBalance()"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "A private field cannot be read as acc.balance from main. That compile error is the point: use the getter or setter methods instead.",
+          "mcq": [
+            {
+              "q": "Why are fields usually marked private?",
+              "options": [
+                "To use less memory",
+                "So only the class's own methods control them",
+                "To make them run faster",
+                "Because Java requires it"
+              ],
+              "answer": 1,
+              "why": "private blocks outside access, so every change must go through the class's checked methods."
+            },
+            {
+              "q": "What is the balance printed by the example?",
+              "options": [
+                "750.5",
+                "650.5",
+                "500.0",
+                "850.5"
+              ],
+              "answer": 0,
+              "why": "500.0 plus 250.5 is 750.5, and the negative 100.0 is rejected."
+            },
+            {
+              "q": "What happens to the balance when deposit(-100.0) runs?",
+              "options": [
+                "It becomes -100.0",
+                "It stays the same",
+                "The program crashes",
+                "It doubles"
+              ],
+              "answer": 1,
+              "why": "The if condition amount > 0 is false, so the balance is not changed."
+            }
+          ]
+        },
+        {
+          "id": "java-inheritance",
+          "title": "Inheritance and super",
+          "intro": "Inheritance lets a new class reuse the fields and methods of an existing class, so common behaviour is written once. A child class adds its own details on top of the parent.",
+          "points": [
+            "extends makes a class the child of another class.",
+            "The child inherits accessible fields and methods from its parent.",
+            "super(arguments) calls the parent constructor and must come first.",
+            "A child can also call a parent method with super.methodName().",
+            "Java allows only one parent class per class."
+          ],
+          "example": {
+            "language": "java",
+            "code": "class Person {\n    String name;\n    Person(String name) {\n        this.name = name;\n    }\n    void greet() {\n        System.out.println(\"Hello, I am \" + name);\n    }\n}\nclass Student extends Person {\n    int marks;\n    Student(String name, int marks) {\n        super(name);\n        this.marks = marks;\n    }\n    void result() {\n        System.out.println(name + \" scored \" + marks);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Student s = new Student(\"Asha\", 91);\n        s.greet();\n        s.result();\n    }\n}",
+            "output": "Hello, I am Asha\nAsha scored 91"
+          },
+          "lines": [
+            {
+              "code": "class Person {",
+              "explain": "Defines the parent class that holds what every person has."
+            },
+            {
+              "code": "    String name;",
+              "explain": "An instance field that each Person or Student object has."
+            },
+            {
+              "code": "    Person(String name) {",
+              "explain": "Parent constructor that sets the name."
+            },
+            {
+              "code": "        this.name = name;",
+              "explain": "Stores the name in the object."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the Person constructor."
+            },
+            {
+              "code": "    void greet() {",
+              "explain": "A method every child inherits without rewriting it."
+            },
+            {
+              "code": "        System.out.println(\"Hello, I am \" + name);",
+              "explain": "Prints a greeting using the name field."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes greet."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Person class."
+            },
+            {
+              "code": "class Student extends Person {",
+              "explain": "Student inherits from Person, so it already has name and greet()."
+            },
+            {
+              "code": "    int marks;",
+              "explain": "An extra field that only a Student has."
+            },
+            {
+              "code": "    Student(String name, int marks) {",
+              "explain": "The Student constructor takes both the name and the marks."
+            },
+            {
+              "code": "        super(name);",
+              "explain": "Calls the Person constructor to set the inherited name field."
+            },
+            {
+              "code": "        this.marks = marks;",
+              "explain": "Sets the marks field that belongs to Student."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the Student constructor."
+            },
+            {
+              "code": "    void result() {",
+              "explain": "A method that only Student has."
+            },
+            {
+              "code": "        System.out.println(name + \" scored \" + marks);",
+              "explain": "Uses the inherited name and its own marks field."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes result."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Student class."
+            },
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class with the entry point."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        Student s = new Student(\"Asha\", 91);",
+              "explain": "Creates a Student, which also runs the Person constructor through super."
+            },
+            {
+              "code": "        s.greet();",
+              "explain": "Calls the inherited greet method, printing Hello, I am Asha."
+            },
+            {
+              "code": "        s.result();",
+              "explain": "Calls Student's own result method, printing Asha scored 91."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "tip": "super(name) must be the first statement in the child constructor. If you leave it out, Java tries to call the parent's no-argument constructor, which may not exist.",
+          "mcq": [
+            {
+              "q": "Which keyword makes a class inherit from another class?",
+              "options": [
+                "implements",
+                "extends",
+                "inherits",
+                "super"
+              ],
+              "answer": 1,
+              "why": "extends is used in the class header, as in class Student extends Person."
+            },
+            {
+              "q": "What does super(name) do inside the Student constructor?",
+              "options": [
+                "Calls the parent constructor with name",
+                "Creates a copy of the Student",
+                "Sets the marks field",
+                "Prints the name"
+              ],
+              "answer": 0,
+              "why": "super(name) forwards the value to the Person constructor that sets the inherited name field."
+            },
+            {
+              "q": "What does s.greet() print in the example?",
+              "options": [
+                "Hello, I am Asha",
+                "Asha scored 91",
+                "Hello, I am Student",
+                "A compile error"
+              ],
+              "answer": 0,
+              "why": "Student inherits greet() from Person, and the name field was set to Asha."
+            }
+          ]
+        },
+        {
+          "id": "java-polymorphism",
+          "title": "Polymorphism: Overloading and Overriding",
+          "intro": "Polymorphism means one name can behave in different ways. Overloading picks a method by its parameters, while overriding lets a child replace a parent method and have it chosen at run time.",
+          "points": [
+            "Overloading: same method name, different parameter lists, in one class.",
+            "The compiler chooses the overloaded method from the argument types.",
+            "Overriding: a child class rewrites a parent method with the same signature.",
+            "The JVM chooses the overridden method from the real object, not the variable type.",
+            "@Override is an optional tag that lets the compiler catch mistakes."
+          ],
+          "example": {
+            "language": "java",
+            "code": "class Shape {\n    double area() {\n        return 0;\n    }\n}\nclass Circle extends Shape {\n    double radius;\n    Circle(double radius) {\n        this.radius = radius;\n    }\n    @Override\n    double area() {\n        return 3.14 * radius * radius;\n    }\n}\npublic class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n    static double add(double a, double b) {\n        return a + b;\n    }\n    public static void main(String[] args) {\n        Shape s = new Circle(2.0);\n        System.out.println(\"Area: \" + s.area());\n        System.out.println(\"Int sum: \" + add(3, 4));\n        System.out.println(\"Double sum: \" + add(1.5, 2.5));\n    }\n}",
+            "output": "Area: 12.56\nInt sum: 7\nDouble sum: 4.0"
+          },
+          "lines": [
+            {
+              "code": "class Shape {",
+              "explain": "Defines a parent class for shapes."
+            },
+            {
+              "code": "    double area() {",
+              "explain": "The parent version of area, which every shape may override."
+            },
+            {
+              "code": "        return 0;",
+              "explain": "A plain shape has no area, so the default is 0."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes area."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Shape class."
+            },
+            {
+              "code": "class Circle extends Shape {",
+              "explain": "Circle inherits from Shape and will override area."
+            },
+            {
+              "code": "    double radius;",
+              "explain": "A field that only a circle needs."
+            },
+            {
+              "code": "    Circle(double radius) {",
+              "explain": "Constructor that stores the radius."
+            },
+            {
+              "code": "        this.radius = radius;",
+              "explain": "Copies the argument into the field."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the Circle constructor."
+            },
+            {
+              "code": "    @Override",
+              "explain": "Tells the compiler this method is meant to override a parent method."
+            },
+            {
+              "code": "    double area() {",
+              "explain": "The Circle version with the same signature as in Shape."
+            },
+            {
+              "code": "        return 3.14 * radius * radius;",
+              "explain": "Calculates the area of the circle."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the overridden area."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Circle class."
+            },
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class with the entry point."
+            },
+            {
+              "code": "    static int add(int a, int b) {",
+              "explain": "The int version of add, chosen when both arguments are ints."
+            },
+            {
+              "code": "        return a + b;",
+              "explain": "Adds two whole numbers."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the int version."
+            },
+            {
+              "code": "    static double add(double a, double b) {",
+              "explain": "An overloaded add with the same name but double parameters."
+            },
+            {
+              "code": "        return a + b;",
+              "explain": "Adds two decimal numbers."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the double version."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        Shape s = new Circle(2.0);",
+              "explain": "A Shape variable that points to a real Circle object."
+            },
+            {
+              "code": "        System.out.println(\"Area: \" + s.area());",
+              "explain": "The real object is a Circle, so Circle's area runs and prints 12.56."
+            },
+            {
+              "code": "        System.out.println(\"Int sum: \" + add(3, 4));",
+              "explain": "Both arguments are ints, so the int version runs and prints 7."
+            },
+            {
+              "code": "        System.out.println(\"Double sum: \" + add(1.5, 2.5));",
+              "explain": "The arguments are doubles, so the double version runs and prints 4.0."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Shape s = new Circle(2.0)"
+            },
+            {
+              "kind": "decision",
+              "text": "does Circle override area()?",
+              "yes": "run Circle.area()",
+              "no": "run Shape.area()"
+            },
+            {
+              "kind": "output",
+              "text": "print 12.56"
+            },
+            {
+              "kind": "step",
+              "text": "call add() with two ints, then with two doubles"
+            },
+            {
+              "kind": "output",
+              "text": "print 7 and 4.0"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Overriding needs the same parameter types and a matching return type. If you change a parameter, you have overloaded instead, so @Override will report a compile error.",
+          "mcq": [
+            {
+              "q": "Which best describes method overloading?",
+              "options": [
+                "Same name, different parameter lists",
+                "Same name and parameters in a child class",
+                "Two methods with different names",
+                "Any method that returns void"
+              ],
+              "answer": 0,
+              "why": "Overloaded methods share a name but differ in the number or types of their parameters."
+            },
+            {
+              "q": "Shape s = new Circle(2.0); What does s.area() call?",
+              "options": [
+                "Shape.area()",
+                "Circle.area()",
+                "Both methods",
+                "Neither method"
+              ],
+              "answer": 1,
+              "why": "Java uses the real object type at run time, and the object is a Circle."
+            },
+            {
+              "q": "What does add(1.5, 2.5) print?",
+              "options": [
+                "4",
+                "4.0",
+                "3.0",
+                "4.5"
+              ],
+              "answer": 1,
+              "why": "The double overload is chosen and 1.5 + 2.5 is 4.0, printed with its decimal part."
+            }
+          ]
+        },
+        {
+          "id": "java-interfaces",
+          "title": "Interfaces",
+          "intro": "An interface is a contract: it lists methods that a class promises to provide, without saying how. Different classes can implement the same interface, and code can then treat them all the same way.",
+          "points": [
+            "An interface lists method headers without bodies. It can also have default methods, which do have a body.",
+            "A class uses implements to adopt an interface.",
+            "A class must mark the interface methods it implements as public.",
+            "A class can implement many interfaces, unlike extending classes.",
+            "A variable of the interface type can hold any object that implements it."
+          ],
+          "example": {
+            "language": "java",
+            "code": "interface Payment {\n    void pay(double amount);\n}\nclass Upi implements Payment {\n    public void pay(double amount) {\n        System.out.println(\"UPI paid \" + amount);\n    }\n}\nclass Card implements Payment {\n    public void pay(double amount) {\n        System.out.println(\"Card paid \" + amount);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Payment[] methods = {new Upi(), new Card()};\n        for (Payment p : methods) {\n            p.pay(250.0);\n        }\n    }\n}",
+            "output": "UPI paid 250.0\nCard paid 250.0"
+          },
+          "lines": [
+            {
+              "code": "interface Payment {",
+              "explain": "Declares a contract called Payment."
+            },
+            {
+              "code": "    void pay(double amount);",
+              "explain": "Every class that implements Payment must provide this method. Interface methods are public by default."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the interface."
+            },
+            {
+              "code": "class Upi implements Payment {",
+              "explain": "Upi promises to follow the Payment contract."
+            },
+            {
+              "code": "    public void pay(double amount) {",
+              "explain": "The public keyword is required because interface methods are public."
+            },
+            {
+              "code": "        System.out.println(\"UPI paid \" + amount);",
+              "explain": "Upi's own way of paying."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes pay."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Upi class."
+            },
+            {
+              "code": "class Card implements Payment {",
+              "explain": "Card also follows the same Payment contract."
+            },
+            {
+              "code": "    public void pay(double amount) {",
+              "explain": "Card's version of pay."
+            },
+            {
+              "code": "        System.out.println(\"Card paid \" + amount);",
+              "explain": "Card's own way of paying."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes pay."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Card class."
+            },
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class with the entry point."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        Payment[] methods = {new Upi(), new Card()};",
+              "explain": "One Payment array can hold objects of different classes because both implement Payment."
+            },
+            {
+              "code": "        for (Payment p : methods) {",
+              "explain": "Visits each payment method through the common Payment type."
+            },
+            {
+              "code": "            p.pay(250.0);",
+              "explain": "Calls pay on the real object, so Upi runs first and Card runs second."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the loop."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "create one Upi and one Card object"
+            },
+            {
+              "kind": "step",
+              "text": "store both in a Payment array"
+            },
+            {
+              "kind": "decision",
+              "text": "more payments left?",
+              "yes": "call pay() on the next object, print its line, and repeat",
+              "no": "finish the loop"
+            },
+            {
+              "kind": "output",
+              "text": "The two payment lines have been printed"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "If a class implements an interface but forgets one method, the compiler refuses to build it. Add every listed method with the public keyword.",
+          "mcq": [
+            {
+              "q": "Which keyword does a class use to adopt an interface?",
+              "options": [
+                "extends",
+                "implements",
+                "interface",
+                "import"
+              ],
+              "answer": 1,
+              "why": "A class implements an interface, while it extends another class."
+            },
+            {
+              "q": "Why must Upi.pay be marked public?",
+              "options": [
+                "It is a good habit only",
+                "Because it prints text",
+                "To allow overloading",
+                "Interface methods are public, so the implementing method must be public too"
+              ],
+              "answer": 3,
+              "why": "An implementing method cannot reduce visibility, and interface methods are public by default."
+            },
+            {
+              "q": "What does the loop in the example print?",
+              "options": [
+                "UPI paid 250.0 only",
+                "Card paid 250.0 only",
+                "UPI paid 250.0 then Card paid 250.0",
+                "Nothing"
+              ],
+              "answer": 2,
+              "why": "The array holds a Upi first and a Card second, so each object's pay method runs in order."
+            }
+          ]
+        },
+        {
+          "id": "java-exceptions",
+          "title": "Exceptions and try-catch",
+          "intro": "An exception is a problem that happens while the program runs, such as dividing by zero or reading a missing array index. Handling it with try and catch lets the program show a useful message instead of crashing.",
+          "points": [
+            "Put risky code inside a try block.",
+            "catch handles one type of exception with a message you choose.",
+            "Java checks catch blocks in order and runs the first matching one.",
+            "finally runs whether an exception happened or not, so use it for cleanup.",
+            "Printing the exception message is friendlier than a raw stack trace."
+          ],
+          "example": {
+            "language": "java",
+            "code": "public class Main {\n    static int divide(int a, int b) {\n        return a / b;\n    }\n    public static void main(String[] args) {\n        int[] marks = {72, 91, 45};\n        try {\n            System.out.println(\"Result: \" + divide(10, 2));\n            System.out.println(\"Mark: \" + marks[5]);\n        } catch (ArithmeticException e) {\n            System.out.println(\"Cannot divide by zero\");\n        } catch (ArrayIndexOutOfBoundsException e) {\n            System.out.println(\"No such mark\");\n        } finally {\n            System.out.println(\"Done\");\n        }\n    }\n}",
+            "output": "Result: 5\nNo such mark\nDone"
+          },
+          "lines": [
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class for the program."
+            },
+            {
+              "code": "    static int divide(int a, int b) {",
+              "explain": "A method that divides a by b and can throw an exception."
+            },
+            {
+              "code": "        return a / b;",
+              "explain": "Dividing an int by zero throws ArithmeticException."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes divide."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        int[] marks = {72, 91, 45};",
+              "explain": "An array of three marks with indexes 0 to 2."
+            },
+            {
+              "code": "        try {",
+              "explain": "Starts a block where exceptions are watched for."
+            },
+            {
+              "code": "            System.out.println(\"Result: \" + divide(10, 2));",
+              "explain": "10 / 2 is fine, so Result: 5 is printed."
+            },
+            {
+              "code": "            System.out.println(\"Mark: \" + marks[5]);",
+              "explain": "Index 5 does not exist, so this line throws ArrayIndexOutOfBoundsException."
+            },
+            {
+              "code": "        } catch (ArithmeticException e) {",
+              "explain": "Handles division problems, but this is not the exception that was thrown."
+            },
+            {
+              "code": "            System.out.println(\"Cannot divide by zero\");",
+              "explain": "Would print if the exception were ArithmeticException."
+            },
+            {
+              "code": "        } catch (ArrayIndexOutOfBoundsException e) {",
+              "explain": "Matches the exception that was thrown, so this block runs."
+            },
+            {
+              "code": "            System.out.println(\"No such mark\");",
+              "explain": "Prints a clear message instead of crashing."
+            },
+            {
+              "code": "        } finally {",
+              "explain": "The finally block runs whether an exception happened or not."
+            },
+            {
+              "code": "            System.out.println(\"Done\");",
+              "explain": "Prints Done at the end."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the finally block."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Create the marks array with three items"
+            },
+            {
+              "kind": "step",
+              "text": "Enter try, print Result: 5, then read marks[5]"
+            },
+            {
+              "kind": "decision",
+              "text": "an exception thrown?",
+              "yes": "jump to the matching catch",
+              "no": "skip all catch blocks"
+            },
+            {
+              "kind": "output",
+              "text": "print the friendly message"
+            },
+            {
+              "kind": "step",
+              "text": "run the finally block"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Code after the line that throws never runs inside try. In the example, Mark: is never printed because marks[5] fails before it can print.",
+          "mcq": [
+            {
+              "q": "Which block always runs whether an exception occurred or not?",
+              "options": [
+                "try",
+                "catch",
+                "finally",
+                "throw"
+              ],
+              "answer": 2,
+              "why": "finally is designed for cleanup that must happen in every case."
+            },
+            {
+              "q": "What does the example print instead of Mark: for marks[5]?",
+              "options": [
+                "Mark: 0",
+                "No such mark",
+                "Result: 5",
+                "A raw stack trace"
+              ],
+              "answer": 1,
+              "why": "The ArrayIndexOutOfBoundsException is caught and the message No such mark is printed."
+            },
+            {
+              "q": "What does divide(10, 2) return?",
+              "options": [
+                "5",
+                "5.0",
+                "2",
+                "0"
+              ],
+              "answer": 0,
+              "why": "Both arguments are ints, so 10 / 2 gives the int 5."
+            }
+          ]
+        },
+        {
+          "id": "java-arraylist",
+          "title": "ArrayList",
+          "intro": "An ArrayList is a growable list from the java.util package, so you do not need to fix its size in advance. You can add, remove and loop over items by name or position, which makes it ideal for real lists.",
+          "points": [
+            "ArrayList<Type> stores objects of one type and grows as needed.",
+            "add(item) appends, remove(item) deletes, size() returns the count.",
+            "get(i) reads the item at index i, starting at 0.",
+            "The for-each loop visits every item in order.",
+            "ArrayList stores reference types such as String and wrappers such as Integer."
+          ],
+          "example": {
+            "language": "java",
+            "code": "import java.util.ArrayList;\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<String> names = new ArrayList<>();\n        names.add(\"Asha\");\n        names.add(\"Rohan\");\n        names.add(\"Meera\");\n        names.remove(\"Rohan\");\n        System.out.println(\"Size: \" + names.size());\n        System.out.println(\"First: \" + names.get(0));\n        for (String name : names) {\n            System.out.println(\"Hello, \" + name);\n        }\n    }\n}",
+            "output": "Size: 2\nFirst: Asha\nHello, Asha\nHello, Meera"
+          },
+          "lines": [
+            {
+              "code": "import java.util.ArrayList;",
+              "explain": "Brings the ArrayList class into the file."
+            },
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class for the program."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        ArrayList<String> names = new ArrayList<>();",
+              "explain": "Creates an empty list that will hold Strings."
+            },
+            {
+              "code": "        names.add(\"Asha\");",
+              "explain": "Adds Asha at the end. The list is now [Asha]."
+            },
+            {
+              "code": "        names.add(\"Rohan\");",
+              "explain": "Adds Rohan at the end. The list is now [Asha, Rohan]."
+            },
+            {
+              "code": "        names.add(\"Meera\");",
+              "explain": "Adds Meera at the end. The list is now [Asha, Rohan, Meera]."
+            },
+            {
+              "code": "        names.remove(\"Rohan\");",
+              "explain": "Removes Rohan by value, leaving [Asha, Meera]."
+            },
+            {
+              "code": "        System.out.println(\"Size: \" + names.size());",
+              "explain": "Prints 2, the number of items left."
+            },
+            {
+              "code": "        System.out.println(\"First: \" + names.get(0));",
+              "explain": "Index 0 is the first item, so Asha is printed."
+            },
+            {
+              "code": "        for (String name : names) {",
+              "explain": "Visits each name in the list in order."
+            },
+            {
+              "code": "            System.out.println(\"Hello, \" + name);",
+              "explain": "Greets the current name."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the loop."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "add Asha, Rohan and Meera"
+            },
+            {
+              "kind": "step",
+              "text": "remove Rohan"
+            },
+            {
+              "kind": "output",
+              "text": "Print size and first name"
+            },
+            {
+              "kind": "decision",
+              "text": "More names left?",
+              "yes": "print Hello to the next name and repeat",
+              "no": "finish the loop"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Use names.size() for an ArrayList, not names.length. length is for arrays; ArrayList has no length field.",
+          "mcq": [
+            {
+              "q": "How do you read the first item of an ArrayList named names?",
+              "options": [
+                "names[0]",
+                "names.first()",
+                "names.get(0)",
+                "names.read(0)"
+              ],
+              "answer": 2,
+              "why": "ArrayList items are read with the get method and the index, starting at 0."
+            },
+            {
+              "q": "What is the size after names.remove(\"Rohan\") in the example?",
+              "options": [
+                "3",
+                "1",
+                "4",
+                "2"
+              ],
+              "answer": 3,
+              "why": "Three names were added and one was removed, leaving 2."
+            },
+            {
+              "q": "What does the for-each loop print?",
+              "options": [
+                "Hello, Asha then Hello, Meera",
+                "Size: 2",
+                "Hello, Asha then Hello, Rohan then Hello, Meera",
+                "Hello, Meera then Hello, Asha"
+              ],
+              "answer": 0,
+              "why": "Rohan was removed, so the loop greets Asha and then Meera."
+            }
+          ]
+        },
+        {
+          "id": "java-hashmap",
+          "title": "HashMap",
+          "intro": "A HashMap stores pairs of a key and a value, so you can find marks by student name in one step. It is the standard tool for lookups such as roll numbers to names or items to prices.",
+          "points": [
+            "HashMap<Key, Value> stores values that are found by key.",
+            "put(key, value) adds a pair or replaces the value of an existing key.",
+            "get(key) returns the value, or null if the key is missing.",
+            "A map cannot have duplicate keys.",
+            "containsKey(key) checks whether a key exists before you use its value."
+          ],
+          "example": {
+            "language": "java",
+            "code": "import java.util.HashMap;\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> marks = new HashMap<>();\n        marks.put(\"Asha\", 91);\n        marks.put(\"Rohan\", 78);\n        marks.put(\"Meera\", 85);\n        marks.put(\"Asha\", 95);\n        System.out.println(\"Size: \" + marks.size());\n        System.out.println(\"Asha: \" + marks.get(\"Asha\"));\n        System.out.println(\"Has Rohan: \" + marks.containsKey(\"Rohan\"));\n        System.out.println(\"Total: \" + (marks.get(\"Asha\") + marks.get(\"Rohan\") + marks.get(\"Meera\")));\n        System.out.println(\"Absent: \" + marks.get(\"Kiran\"));\n    }\n}",
+            "output": "Size: 3\nAsha: 95\nHas Rohan: true\nTotal: 258\nAbsent: null"
+          },
+          "lines": [
+            {
+              "code": "import java.util.HashMap;",
+              "explain": "Brings the HashMap class into the file."
+            },
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class for the program."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        HashMap<String, Integer> marks = new HashMap<>();",
+              "explain": "Creates an empty map from a String name to an Integer marks value."
+            },
+            {
+              "code": "        marks.put(\"Asha\", 91);",
+              "explain": "Stores the pair Asha and 91."
+            },
+            {
+              "code": "        marks.put(\"Rohan\", 78);",
+              "explain": "Stores the pair Rohan and 78."
+            },
+            {
+              "code": "        marks.put(\"Meera\", 85);",
+              "explain": "Stores the pair Meera and 85. The map now has 3 keys."
+            },
+            {
+              "code": "        marks.put(\"Asha\", 95);",
+              "explain": "Asha already exists, so the old value 91 is replaced by 95. Size stays 3."
+            },
+            {
+              "code": "        System.out.println(\"Size: \" + marks.size());",
+              "explain": "Prints 3 because duplicate keys are not added twice."
+            },
+            {
+              "code": "        System.out.println(\"Asha: \" + marks.get(\"Asha\"));",
+              "explain": "Looks up Asha and prints the latest value 95."
+            },
+            {
+              "code": "        System.out.println(\"Has Rohan: \" + marks.containsKey(\"Rohan\"));",
+              "explain": "Rohan is in the map, so true is printed."
+            },
+            {
+              "code": "        System.out.println(\"Total: \" + (marks.get(\"Asha\") + marks.get(\"Rohan\") + marks.get(\"Meera\")));",
+              "explain": "Adds the three stored marks, giving 95 + 78 + 85 = 258."
+            },
+            {
+              "code": "        System.out.println(\"Absent: \" + marks.get(\"Kiran\"));",
+              "explain": "Kiran has no entry, so get returns null."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "tip": "HashMap does not keep insertion order, so never print the whole map expecting a fixed order. Look values up by key, or use TreeMap or LinkedHashMap when order matters.",
+          "mcq": [
+            {
+              "q": "What happens when put is called with a key that already exists?",
+              "options": [
+                "The old value is replaced",
+                "Two values are stored for that key",
+                "An error is thrown",
+                "The key is removed"
+              ],
+              "answer": 0,
+              "why": "A map keeps exactly one value per key, so the new value overwrites the old one."
+            },
+            {
+              "q": "What does get(\"Kiran\") return when Kiran is not in the map?",
+              "options": [
+                "0",
+                "An empty string",
+                "null",
+                "An error"
+              ],
+              "answer": 2,
+              "why": "get returns null when the key is not present, so use containsKey first when you need to avoid null."
+            },
+            {
+              "q": "What is the size after the four put calls in the example?",
+              "options": [
+                "4",
+                "1",
+                "2",
+                "3"
+              ],
+              "answer": 3,
+              "why": "Asha is put twice with different marks, but a duplicate key only replaces its value, so the map holds three keys."
+            }
+          ]
+        },
+        {
+          "id": "java-recursion",
+          "title": "Recursion",
+          "intro": "Recursion is a method that calls itself with a smaller problem until it reaches an easy base case. Some tasks, like factorials and walking a tree of folders, become short and clear when written recursively.",
+          "points": [
+            "Every recursive method needs a base case that stops the calls.",
+            "Each call must move closer to the base case.",
+            "The calls wait on the stack and return one by one.",
+            "Missing the base case causes StackOverflowError.",
+            "Recursion is elegant, but a loop uses less memory for large counts."
+          ],
+          "example": {
+            "language": "java",
+            "code": "public class Main {\n    static int factorial(int n) {\n        if (n <= 1) {\n            return 1;\n        }\n        return n * factorial(n - 1);\n    }\n    static int sum(int[] marks, int index) {\n        if (index == marks.length) {\n            return 0;\n        }\n        return marks[index] + sum(marks, index + 1);\n    }\n    public static void main(String[] args) {\n        System.out.println(\"5! = \" + factorial(5));\n        int[] marks = {72, 91, 45};\n        System.out.println(\"Sum: \" + sum(marks, 0));\n    }\n}",
+            "output": "5! = 120\nSum: 208"
+          },
+          "lines": [
+            {
+              "code": "public class Main {",
+              "explain": "Declares the class for the program."
+            },
+            {
+              "code": "    static int factorial(int n) {",
+              "explain": "A recursive method that calculates n factorial."
+            },
+            {
+              "code": "        if (n <= 1) {",
+              "explain": "The base case: factorial of 1 or 0 is 1, so stop calling."
+            },
+            {
+              "code": "            return 1;",
+              "explain": "Returns 1 without any further call."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the if block."
+            },
+            {
+              "code": "        return n * factorial(n - 1);",
+              "explain": "Calls itself with a smaller number and multiplies the results on the way back."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes factorial."
+            },
+            {
+              "code": "    static int sum(int[] marks, int index) {",
+              "explain": "A recursive method that adds the marks from index to the end."
+            },
+            {
+              "code": "        if (index == marks.length) {",
+              "explain": "The base case: no marks left, so stop."
+            },
+            {
+              "code": "            return 0;",
+              "explain": "Returns 0 so the additions can finish."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the if block."
+            },
+            {
+              "code": "        return marks[index] + sum(marks, index + 1);",
+              "explain": "Adds the current mark and calls itself with the next index."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes sum."
+            },
+            {
+              "code": "    public static void main(String[] args) {",
+              "explain": "Execution starts here."
+            },
+            {
+              "code": "        System.out.println(\"5! = \" + factorial(5));",
+              "explain": "Prints the result of 5 factorial, which is 120."
+            },
+            {
+              "code": "        int[] marks = {72, 91, 45};",
+              "explain": "Creates an array of three marks."
+            },
+            {
+              "code": "        System.out.println(\"Sum: \" + sum(marks, 0));",
+              "explain": "Starts the recursion at index 0, adding 72 + 91 + 45 = 208."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the main method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Main class."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "factorial(5)"
+            },
+            {
+              "kind": "decision",
+              "text": "n <= 1?",
+              "yes": "return 1",
+              "no": "return n * factorial(n - 1)"
+            },
+            {
+              "kind": "step",
+              "text": "unwind the waiting calls"
+            },
+            {
+              "kind": "output",
+              "text": "print 120, then recursively sum the three marks and print 208"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "StackOverflowError means the recursion went too deep, usually because it never stops. Check that the base case is reachable and the argument gets smaller.",
+          "mcq": [
+            {
+              "q": "What stops a recursive method from calling itself forever?",
+              "options": [
+                "The loop condition",
+                "The base case",
+                "The return type",
+                "The compiler"
+              ],
+              "answer": 1,
+              "why": "The base case is the case that returns a value without making another recursive call."
+            },
+            {
+              "q": "What does factorial(4) return?",
+              "options": [
+                "24",
+                "12",
+                "4",
+                "120"
+              ],
+              "answer": 0,
+              "why": "4 * 3 * 2 * 1 is 24."
+            },
+            {
+              "q": "In sum(marks, 0), what does the method do first?",
+              "options": [
+                "Adds marks[0] and calls sum(marks, 1)",
+                "Calls sum(marks, 0) again",
+                "Returns 0 immediately",
+                "Adds all the marks at once"
+              ],
+              "answer": 0,
+              "why": "Index 0 is not the end of the array, so it adds marks[0] and recurses with index 1."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the difference between a class and an object?",
+          "answer": "A class is the blueprint that defines which fields and methods its objects will have. An object is one real instance created with new, and each object has its own copy of the instance fields. One class can create any number of objects."
+        },
+        {
+          "q": "What is a constructor and what are its rules?",
+          "answer": "A constructor has the same name as its class and no return type. It runs during object creation to set initial values. It can call another constructor. If you write no constructor, Java adds a default no-argument one, but that default disappears as soon as you write any constructor yourself."
+        },
+        {
+          "q": "What is encapsulation and how do you achieve it?",
+          "answer": "Encapsulation means keeping data private and allowing changes only through methods that you control. Fields are marked private and read or updated with public getters and setters. Those methods can check for invalid values, and you can change the internal design later without breaking other code."
+        },
+        {
+          "q": "What is inheritance and what does super do?",
+          "answer": "Inheritance lets a child class reuse the fields and methods of a parent class with the extends keyword. super(arguments) calls the parent constructor, and super.method() calls the parent implementation of a method, even if the child overrides it. Java allows only one parent class, but a class can implement many interfaces."
+        },
+        {
+          "q": "What is the difference between overloading and overriding?",
+          "answer": "Overloading gives one class several methods with the same name but different parameter lists, and the compiler chooses one. Overriding replaces a parent method with the same signature in a child class, and the JVM chooses it at run time from the real object. So overloading is compile-time polymorphism and overriding is run-time polymorphism."
+        },
+        {
+          "q": "Can you override a static method?",
+          "answer": "No. Static methods belong to the class, so a child method with the same signature hides the parent method instead of overriding it. The version that runs depends on the reference type, not on the real object. Overriding needs instance methods."
+        },
+        {
+          "q": "What is an interface and how is it different from an abstract class?",
+          "answer": "An interface lists methods that a class promises to provide, and a class can implement many interfaces. An abstract class can hold fields, constructors and some finished methods, but a class can extend only one. Use an interface for a capability and an abstract class for shared code."
+        },
+        {
+          "q": "What is the difference between checked and unchecked exceptions?",
+          "answer": "Checked exceptions such as IOException must be caught or declared with throws, and the compiler enforces this. Unchecked exceptions such as NullPointerException or ArithmeticException are usually programming errors and are not forced. finally runs whether or not an exception was thrown."
+        },
+        {
+          "q": "What is the difference between an ArrayList and an array?",
+          "answer": "An array has a fixed size chosen when it is created. An ArrayList grows and shrinks as items are added or removed and offers methods like add(), remove() and size(). An ArrayList cannot hold primitives directly, so it uses wrapper classes such as Integer."
+        },
+        {
+          "q": "What is recursion and when should you avoid it?",
+          "answer": "Recursion is a method that calls itself with a smaller input until a base case stops it. It makes problems like factorials, tree walks and divide-and-conquer sorting short and clear. Every call uses stack memory, so very deep recursion can overflow the stack and a loop is safer for huge counts."
+        }
+      ]
+    }
+  }
+}

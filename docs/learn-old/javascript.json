@@ -1,0 +1,3031 @@
+{
+  "id": "javascript",
+  "title": "JavaScript",
+  "blurb": "The language of the web. Learn variables, conditions, loops, functions, arrays and objects, then move on to array methods, classes, errors, JSON, async code and the DOM.",
+  "levels": {
+    "basic": {
+      "title": "Basic",
+      "topics": [
+        {
+          "id": "console-output",
+          "title": "Output with console.log",
+          "intro": "console.log() prints a value so you can see what your program is doing. It is the first tool every JavaScript programmer uses to test and debug code.",
+          "points": [
+            "console.log() prints its value on a new line.",
+            "Text (a string) goes inside quotes; numbers do not need quotes.",
+            "You can print several values in one call by separating them with commas.",
+            "Lines starting with // are comments and are not run.",
+            "In Node the output appears in the terminal; in a browser it appears in the Console tab of the developer tools."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "// Print messages to the console\nconsole.log(\"Namaste, Prism!\");\nconsole.log(\"Marks:\", 91);\nconsole.log(10 + 5);\nconsole.log(\"10\" + 5);",
+            "output": "Namaste, Prism!\nMarks: 91\n15\n105"
+          },
+          "lines": [
+            {
+              "code": "// Print messages to the console",
+              "explain": "A comment. JavaScript ignores everything after // on this line."
+            },
+            {
+              "code": "console.log(\"Namaste, Prism!\");",
+              "explain": "Prints the text inside the quotes."
+            },
+            {
+              "code": "console.log(\"Marks:\", 91);",
+              "explain": "Prints two values separated by a space: the text \"Marks:\" and the number 91."
+            },
+            {
+              "code": "console.log(10 + 5);",
+              "explain": "Adds the two numbers first, then prints the result 15."
+            },
+            {
+              "code": "console.log(\"10\" + 5);",
+              "explain": "\"10\" is text, so + joins it with 5 to make the text \"105\" instead of adding."
+            }
+          ],
+          "tip": "Writing console.log(\"10\" + 5) gives 105, not 15. When one side of + is a string, JavaScript joins instead of adding.",
+          "mcq": [
+            {
+              "q": "What does console.log(2 + 3) print?",
+              "options": [
+                "2 + 3",
+                "5",
+                "23",
+                "An error"
+              ],
+              "answer": 1,
+              "why": "Both values are numbers, so + adds them and prints 5."
+            },
+            {
+              "q": "Which statement prints Hello in JavaScript?",
+              "options": [
+                "print(\"Hello\");",
+                "echo(\"Hello\");",
+                "console.log(\"Hello\");",
+                "printf(\"Hello\");"
+              ],
+              "answer": 2,
+              "why": "console.log() is the standard way to print a value in JavaScript."
+            },
+            {
+              "q": "What does console.log(\"Score:\", 50) print?",
+              "options": [
+                "Score:50",
+                "Score:, 50",
+                "\"Score:\" 50",
+                "Score: 50"
+              ],
+              "answer": 3,
+              "why": "Values separated by commas are printed with one space between them."
+            }
+          ]
+        },
+        {
+          "id": "variables",
+          "title": "Variables: let, const and var",
+          "intro": "A variable is a named box that stores a value, such as a name or marks. JavaScript has three keywords to create one: let, const and var.",
+          "points": [
+            "let creates a variable whose value can change later.",
+            "const creates a variable that cannot be reassigned.",
+            "var is the old way; prefer let and const in new code.",
+            "Names can use letters, digits, _ and $, but cannot start with a digit.",
+            "Names are case sensitive: marks and Marks are different variables."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "let name = \"Asha\";\nconst rollNo = 21;\nlet marks = 78;\nmarks = marks + 10;\nconsole.log(name, rollNo, marks);\nvar city = \"Pune\";\nconsole.log(`${name} lives in ${city}`);",
+            "output": "Asha 21 88\nAsha lives in Pune"
+          },
+          "lines": [
+            {
+              "code": "let name = \"Asha\";",
+              "explain": "Creates a variable name that holds the text \"Asha\"."
+            },
+            {
+              "code": "const rollNo = 21;",
+              "explain": "Creates a constant rollNo with value 21. It cannot be reassigned."
+            },
+            {
+              "code": "let marks = 78;",
+              "explain": "Creates a variable marks with value 78."
+            },
+            {
+              "code": "marks = marks + 10;",
+              "explain": "Reads the old value 78, adds 10 and stores 88 back in marks."
+            },
+            {
+              "code": "console.log(name, rollNo, marks);",
+              "explain": "Prints the three values separated by spaces."
+            },
+            {
+              "code": "var city = \"Pune\";",
+              "explain": "Creates a variable city with the older keyword var."
+            },
+            {
+              "code": "console.log(`${name} lives in ${city}`);",
+              "explain": "Prints a template string; ${name} and ${city} are replaced by their values."
+            }
+          ],
+          "tip": "Use const by default and switch to let only when the value really needs to change. This avoids accidental changes.",
+          "mcq": [
+            {
+              "q": "Which keyword creates a variable that cannot be reassigned?",
+              "options": [
+                "let",
+                "var",
+                "const",
+                "set"
+              ],
+              "answer": 2,
+              "why": "A const variable must get its value once and cannot be given a new value later."
+            },
+            {
+              "q": "What does this print? let x = 5; x = x * 2; console.log(x);",
+              "options": [
+                "10",
+                "5",
+                "25",
+                "x"
+              ],
+              "answer": 0,
+              "why": "x starts at 5, is multiplied by 2 and becomes 10."
+            },
+            {
+              "q": "Which of these is a valid variable name?",
+              "options": [
+                "total-marks",
+                "_count",
+                "2ndPlace",
+                "class"
+              ],
+              "answer": 1,
+              "why": "Names may start with _; a hyphen is not allowed, a name cannot start with a digit, and class is a reserved word."
+            }
+          ]
+        },
+        {
+          "id": "data-types",
+          "title": "Data types and typeof",
+          "intro": "Every value in JavaScript has a type, such as text, number or true/false. The typeof operator tells you the type, which helps you avoid mistakes.",
+          "points": [
+            "string is text, written inside quotes.",
+            "number covers both whole numbers and decimals.",
+            "boolean has only two values: true and false.",
+            "undefined means a variable was declared but given no value.",
+            "null means \"no value\" on purpose; typeof null gives \"object\" (an old quirk)."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "let student = \"Rohan\";\nlet age = 19;\nlet fees = 45000.5;\nlet isPresent = true;\nlet phone;\nlet bonus = null;\nconsole.log(typeof student);\nconsole.log(typeof age, typeof fees);\nconsole.log(typeof isPresent);\nconsole.log(typeof phone);\nconsole.log(typeof bonus);",
+            "output": "string\nnumber number\nboolean\nundefined\nobject"
+          },
+          "lines": [
+            {
+              "code": "let student = \"Rohan\";",
+              "explain": "Stores text, so its type is string."
+            },
+            {
+              "code": "let age = 19;",
+              "explain": "Stores a whole number, so its type is number."
+            },
+            {
+              "code": "let fees = 45000.5;",
+              "explain": "Stores a decimal; JavaScript still calls this a number."
+            },
+            {
+              "code": "let isPresent = true;",
+              "explain": "Stores true, which is a boolean."
+            },
+            {
+              "code": "let phone;",
+              "explain": "Declares phone without a value, so it holds undefined."
+            },
+            {
+              "code": "let bonus = null;",
+              "explain": "Sets bonus to null, meaning \"no value\" on purpose."
+            },
+            {
+              "code": "console.log(typeof student);",
+              "explain": "Prints the type of student: string."
+            },
+            {
+              "code": "console.log(typeof age, typeof fees);",
+              "explain": "Prints the types of age and fees; both are number."
+            },
+            {
+              "code": "console.log(typeof isPresent);",
+              "explain": "Prints boolean."
+            },
+            {
+              "code": "console.log(typeof phone);",
+              "explain": "Prints undefined because phone was never given a value."
+            },
+            {
+              "code": "console.log(typeof bonus);",
+              "explain": "Prints object. This is a well-known quirk of JavaScript for null."
+            }
+          ],
+          "mcq": [
+            {
+              "q": "What does typeof null return?",
+              "options": [
+                "\"object\"",
+                "\"null\"",
+                "\"undefined\"",
+                "\"empty\""
+              ],
+              "answer": 0,
+              "why": "For historical reasons typeof null returns \"object\", even though null is its own type."
+            },
+            {
+              "q": "What does console.log(typeof 3.5) print?",
+              "options": [
+                "float",
+                "double",
+                "decimal",
+                "number"
+              ],
+              "answer": 3,
+              "why": "JavaScript has a single number type for both whole numbers and decimals."
+            },
+            {
+              "q": "let phone; What value does phone hold?",
+              "options": [
+                "null",
+                "0",
+                "undefined",
+                "An empty string \"\""
+              ],
+              "answer": 2,
+              "why": "A declared variable with no assigned value holds undefined."
+            }
+          ]
+        },
+        {
+          "id": "operators",
+          "title": "Operators",
+          "intro": "Operators do work on values: arithmetic operators calculate, comparison operators compare and logical operators combine conditions. They are used in almost every line of a real program.",
+          "points": [
+            "+ - * / do arithmetic; % gives the remainder; ** is power.",
+            "=== checks value and type; == converts types first, so prefer ===.",
+            "> < >= <= compare two values and give true or false.",
+            "&& (and) is true only if both sides are true; || (or) if at least one is.",
+            "! (not) flips true to false and false to true."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "let a = 17;\nlet b = 5;\nconsole.log(a + b, a - b, a * b);\nconsole.log(a / b);\nconsole.log(a % b);\nconsole.log(2 ** 3);\nconsole.log(5 == \"5\");\nconsole.log(5 === \"5\");\nconsole.log(a > b && b > 10);\nconsole.log(a > b || b > 10);\nconsole.log(!(a > b));",
+            "output": "22 12 85\n3.4\n2\n8\ntrue\nfalse\nfalse\ntrue\nfalse"
+          },
+          "lines": [
+            {
+              "code": "let a = 17;",
+              "explain": "Stores 17 in a."
+            },
+            {
+              "code": "let b = 5;",
+              "explain": "Stores 5 in b."
+            },
+            {
+              "code": "console.log(a + b, a - b, a * b);",
+              "explain": "Prints the sum 22, the difference 12 and the product 85."
+            },
+            {
+              "code": "console.log(a / b);",
+              "explain": "Division gives a decimal answer, 3.4."
+            },
+            {
+              "code": "console.log(a % b);",
+              "explain": "% gives the remainder of 17 divided by 5, which is 2."
+            },
+            {
+              "code": "console.log(2 ** 3);",
+              "explain": "** raises 2 to the power 3, which is 8."
+            },
+            {
+              "code": "console.log(5 == \"5\");",
+              "explain": "== converts \"5\" to the number 5 before comparing, so it is true."
+            },
+            {
+              "code": "console.log(5 === \"5\");",
+              "explain": "=== also checks the type; a number is not a string, so it is false."
+            },
+            {
+              "code": "console.log(a > b && b > 10);",
+              "explain": "a > b is true but b > 10 is false, so && gives false."
+            },
+            {
+              "code": "console.log(a > b || b > 10);",
+              "explain": "a > b is true, so || gives true without needing the second part."
+            },
+            {
+              "code": "console.log(!(a > b));",
+              "explain": "a > b is true and ! flips it to false."
+            }
+          ],
+          "tip": "Always use === and !== for comparison. == can give surprising results such as 0 == \"\" being true.",
+          "mcq": [
+            {
+              "q": "What is the value of 17 % 5?",
+              "options": [
+                "3",
+                "12",
+                "3.4",
+                "2"
+              ],
+              "answer": 3,
+              "why": "% gives the remainder: 17 = 5 x 3 + 2."
+            },
+            {
+              "q": "What does console.log(5 === \"5\") print?",
+              "options": [
+                "true",
+                "undefined",
+                "false",
+                "An error"
+              ],
+              "answer": 2,
+              "why": "=== checks the type too, and a number is not equal to a string."
+            },
+            {
+              "q": "Which operator means logical AND?",
+              "options": [
+                "&&",
+                "||",
+                "!",
+                "&"
+              ],
+              "answer": 0,
+              "why": "&& gives true only when both conditions are true; & is a bitwise operator."
+            }
+          ]
+        },
+        {
+          "id": "strings",
+          "title": "Strings",
+          "intro": "A string is a piece of text, such as a name or a message. JavaScript gives strings many built-in methods to measure, change and search text.",
+          "points": [
+            "Write strings in \"double\", 'single' or `backtick` quotes.",
+            ".length gives the number of characters.",
+            "Characters are counted from index 0.",
+            "Methods like toUpperCase(), slice() and includes() return new values; the original string never changes.",
+            "Template literals use backticks and ${ } to put values inside text."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const first = \"Priya\";\nconst last = \"Sharma\";\nconst full = first + \" \" + last;\nconsole.log(full);\nconsole.log(full.length);\nconsole.log(full.toUpperCase());\nconsole.log(full[0]);\nconsole.log(full.slice(0, 5));\nconsole.log(full.includes(\"Sharma\"));\nconst marks = 88;\nconsole.log(`${first} scored ${marks} marks`);",
+            "output": "Priya Sharma\n12\nPRIYA SHARMA\nP\nPriya\ntrue\nPriya scored 88 marks"
+          },
+          "lines": [
+            {
+              "code": "const first = \"Priya\";",
+              "explain": "Stores the first name."
+            },
+            {
+              "code": "const last = \"Sharma\";",
+              "explain": "Stores the last name."
+            },
+            {
+              "code": "const full = first + \" \" + last;",
+              "explain": "Joins the two names with a space in between to make \"Priya Sharma\"."
+            },
+            {
+              "code": "console.log(full);",
+              "explain": "Prints the full name."
+            },
+            {
+              "code": "console.log(full.length);",
+              "explain": "Prints the number of characters, 12 (the space counts too)."
+            },
+            {
+              "code": "console.log(full.toUpperCase());",
+              "explain": "Prints a capital-letter copy of the name."
+            },
+            {
+              "code": "console.log(full[0]);",
+              "explain": "Prints the character at index 0, which is P."
+            },
+            {
+              "code": "console.log(full.slice(0, 5));",
+              "explain": "slice(0, 5) takes characters from index 0 up to, but not including, index 5."
+            },
+            {
+              "code": "console.log(full.includes(\"Sharma\"));",
+              "explain": "Prints true because the text \"Sharma\" appears inside full."
+            },
+            {
+              "code": "const marks = 88;",
+              "explain": "Stores the number 88 in marks."
+            },
+            {
+              "code": "console.log(`${first} scored ${marks} marks`);",
+              "explain": "A template literal puts the values of first and marks into the sentence."
+            }
+          ],
+          "tip": "Strings cannot be changed in place. full.toUpperCase() returns a new string; store it in a variable if you need it later.",
+          "mcq": [
+            {
+              "q": "What does console.log(\"Prism\".length) print?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "An error"
+              ],
+              "answer": 1,
+              "why": "\"Prism\" has five characters: P, r, i, s and m."
+            },
+            {
+              "q": "Which quotes are used for a template literal with ${ }?",
+              "options": [
+                "Single quotes ' '",
+                "Double quotes \" \"",
+                "Backticks ` `",
+                "Slashes / /"
+              ],
+              "answer": 2,
+              "why": "Only backtick strings replace ${ } with the value inside it."
+            },
+            {
+              "q": "What does console.log(\"Kolkata\".slice(0, 3)) print?",
+              "options": [
+                "Kol",
+                "Kolk",
+                "olk",
+                "ata"
+              ],
+              "answer": 0,
+              "why": "slice(0, 3) returns indexes 0, 1 and 2, which are K, o and l."
+            }
+          ]
+        },
+        {
+          "id": "conditions",
+          "title": "If, else and the ternary operator",
+          "intro": "Conditions let a program choose what to do, for example print a grade based on marks. The if statement runs a block only when its condition is true.",
+          "points": [
+            "if runs its block when the condition is true.",
+            "else if checks another condition when the earlier ones were false.",
+            "else runs when no condition above it was true.",
+            "Only the first matching branch runs; the rest are skipped.",
+            "The ternary operator condition ? a : b is a short if-else that gives a value."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const marks = 72;\nif (marks >= 90) {\n  console.log(\"Grade A\");\n} else if (marks >= 60) {\n  console.log(\"Grade B\");\n} else if (marks >= 40) {\n  console.log(\"Grade C\");\n} else {\n  console.log(\"Fail\");\n}\nconst result = marks >= 40 ? \"Pass\" : \"Fail\";\nconsole.log(result);",
+            "output": "Grade B\nPass"
+          },
+          "lines": [
+            {
+              "code": "const marks = 72;",
+              "explain": "Stores the marks to check."
+            },
+            {
+              "code": "if (marks >= 90) {",
+              "explain": "Checks whether marks is 90 or more. 72 is not, so this block is skipped."
+            },
+            {
+              "code": "  console.log(\"Grade A\");",
+              "explain": "Would print Grade A for 90 or more."
+            },
+            {
+              "code": "} else if (marks >= 60) {",
+              "explain": "Checks the next condition: 72 >= 60 is true."
+            },
+            {
+              "code": "  console.log(\"Grade B\");",
+              "explain": "Prints Grade B, and the rest of the chain is skipped."
+            },
+            {
+              "code": "} else if (marks >= 40) {",
+              "explain": "Would check for 40 or more if the earlier checks had failed."
+            },
+            {
+              "code": "  console.log(\"Grade C\");",
+              "explain": "Would print Grade C."
+            },
+            {
+              "code": "} else {",
+              "explain": "The else branch runs only when every condition above was false."
+            },
+            {
+              "code": "  console.log(\"Fail\");",
+              "explain": "Would print Fail for marks below 40."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the whole if-else chain."
+            },
+            {
+              "code": "const result = marks >= 40 ? \"Pass\" : \"Fail\";",
+              "explain": "The ternary operator gives \"Pass\" if marks >= 40, otherwise \"Fail\"."
+            },
+            {
+              "code": "console.log(result);",
+              "explain": "Prints Pass."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "marks = 72"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 90?",
+              "yes": "print Grade A",
+              "no": "check next"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 60?",
+              "yes": "print Grade B",
+              "no": "check next"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 40?",
+              "yes": "print Grade C",
+              "no": "print Fail"
+            },
+            {
+              "kind": "output",
+              "text": "Grade B"
+            },
+            {
+              "kind": "output",
+              "text": "Pass (ternary: marks >= 40)"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Order matters. If you check marks >= 40 first, a student with 95 would get Grade C because the first true branch wins.",
+          "mcq": [
+            {
+              "q": "In the example, what would print first if marks were 35?",
+              "options": [
+                "Grade C",
+                "Grade B",
+                "Pass",
+                "Fail"
+              ],
+              "answer": 3,
+              "why": "35 fails all three conditions, so the else branch prints Fail."
+            },
+            {
+              "q": "What does this print? let x = 10; console.log(x > 5 ? \"big\" : \"small\");",
+              "options": [
+                "small",
+                "big",
+                "true",
+                "10"
+              ],
+              "answer": 1,
+              "why": "x > 5 is true, so the ternary gives the first value, \"big\"."
+            },
+            {
+              "q": "When does the else block run?",
+              "options": [
+                "Always, after the if block",
+                "Only when the first condition is true",
+                "Only when none of the conditions above it are true",
+                "Only when there is no else if"
+              ],
+              "answer": 2,
+              "why": "else is the fallback branch for when every earlier condition was false."
+            }
+          ]
+        },
+        {
+          "id": "switch",
+          "title": "The switch statement",
+          "intro": "switch compares one value against many fixed cases. It is a neat replacement for a long if-else chain, for example turning a day number into a day name.",
+          "points": [
+            "switch compares the value with each case using strict equality (===).",
+            "break stops the switch after a matching case.",
+            "Without break, execution falls through into the next case.",
+            "default runs when no case matches."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const day = 3;\nlet name;\nswitch (day) {\n  case 1:\n    name = \"Monday\";\n    break;\n  case 2:\n    name = \"Tuesday\";\n    break;\n  case 3:\n    name = \"Wednesday\";\n    break;\n  default:\n    name = \"Another day\";\n}\nconsole.log(name);",
+            "output": "Wednesday"
+          },
+          "lines": [
+            {
+              "code": "const day = 3;",
+              "explain": "The value we want to match."
+            },
+            {
+              "code": "let name;",
+              "explain": "Declares name; it will be set inside the switch."
+            },
+            {
+              "code": "switch (day) {",
+              "explain": "Starts comparing day with each case."
+            },
+            {
+              "code": "  case 1:",
+              "explain": "Checks whether day === 1. It does not."
+            },
+            {
+              "code": "    name = \"Monday\";",
+              "explain": "Would store Monday."
+            },
+            {
+              "code": "    break;",
+              "explain": "Would leave the switch."
+            },
+            {
+              "code": "  case 2:",
+              "explain": "Checks whether day === 2. It does not."
+            },
+            {
+              "code": "    name = \"Tuesday\";",
+              "explain": "Would store Tuesday."
+            },
+            {
+              "code": "    break;",
+              "explain": "Would leave the switch."
+            },
+            {
+              "code": "  case 3:",
+              "explain": "Checks whether day === 3. It matches."
+            },
+            {
+              "code": "    name = \"Wednesday\";",
+              "explain": "Stores Wednesday in name."
+            },
+            {
+              "code": "    break;",
+              "explain": "Leaves the switch so no other case runs."
+            },
+            {
+              "code": "  default:",
+              "explain": "Runs only if no case matched."
+            },
+            {
+              "code": "    name = \"Another day\";",
+              "explain": "Stores a fallback name."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the switch block."
+            },
+            {
+              "code": "console.log(name);",
+              "explain": "Prints Wednesday."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "day = 3"
+            },
+            {
+              "kind": "decision",
+              "text": "day === 1?",
+              "yes": "name = Monday",
+              "no": "check next case"
+            },
+            {
+              "kind": "decision",
+              "text": "day === 2?",
+              "yes": "name = Tuesday",
+              "no": "check next case"
+            },
+            {
+              "kind": "decision",
+              "text": "day === 3?",
+              "yes": "name = Wednesday",
+              "no": "default: Another day"
+            },
+            {
+              "kind": "output",
+              "text": "Print name"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Forgetting break is the most common switch bug. The code keeps running into the next case until it meets a break or the end.",
+          "mcq": [
+            {
+              "q": "What does this print? switch (2) { case 1: console.log(\"A\"); case 2: console.log(\"B\"); case 3: console.log(\"C\"); }",
+              "options": [
+                "B",
+                "B and then C, on two lines",
+                "A, B and C, on three lines",
+                "C"
+              ],
+              "answer": 1,
+              "why": "There is no break, so after case 2 matches, execution falls through into case 3."
+            },
+            {
+              "q": "Which keyword handles values that match no case?",
+              "options": [
+                "else",
+                "otherwise",
+                "default",
+                "final"
+              ],
+              "answer": 2,
+              "why": "The default label runs when none of the cases matched."
+            },
+            {
+              "q": "const v = \"1\"; switch (v) { case 1: console.log(\"number\"); break; default: console.log(\"other\"); } What prints?",
+              "options": [
+                "number",
+                "other",
+                "Nothing",
+                "An error"
+              ],
+              "answer": 1,
+              "why": "switch uses ===, and the string \"1\" is not strictly equal to the number 1."
+            }
+          ]
+        },
+        {
+          "id": "for-loops",
+          "title": "For loops",
+          "intro": "A loop repeats code without writing it again and again. The for loop is used when you know how many times to repeat, such as printing a times table.",
+          "points": [
+            "for (start; condition; update) has three parts inside the brackets.",
+            "The start part runs once; the condition is checked before every round.",
+            "The update (like i++) runs after every round.",
+            "The loop stops as soon as the condition becomes false.",
+            "Declare the counter with let so it belongs only to the loop."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "for (let i = 1; i <= 5; i++) {\n  console.log(`5 x ${i} = ${5 * i}`);\n}\nlet total = 0;\nfor (let n = 1; n <= 10; n++) {\n  total += n;\n}\nconsole.log(\"Sum of 1 to 10:\", total);",
+            "output": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\nSum of 1 to 10: 55"
+          },
+          "lines": [
+            {
+              "code": "for (let i = 1; i <= 5; i++) {",
+              "explain": "Starts i at 1, repeats while i <= 5, and adds 1 to i after each round."
+            },
+            {
+              "code": "  console.log(`5 x ${i} = ${5 * i}`);",
+              "explain": "Prints one line of the 5 times table using the current i."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the first loop."
+            },
+            {
+              "code": "let total = 0;",
+              "explain": "Creates total to collect a sum, starting at 0."
+            },
+            {
+              "code": "for (let n = 1; n <= 10; n++) {",
+              "explain": "Loops n from 1 to 10."
+            },
+            {
+              "code": "  total += n;",
+              "explain": "Adds the current n to total. total += n means total = total + n."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the second loop."
+            },
+            {
+              "code": "console.log(\"Sum of 1 to 10:\", total);",
+              "explain": "Prints the final sum, 55."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "i = 1"
+            },
+            {
+              "kind": "decision",
+              "text": "i <= 5?",
+              "yes": "print 5 x i, then i++",
+              "no": "leave the loop"
+            },
+            {
+              "kind": "step",
+              "text": "total = 0, n = 1"
+            },
+            {
+              "kind": "decision",
+              "text": "n <= 10?",
+              "yes": "total += n, then n++",
+              "no": "leave the loop"
+            },
+            {
+              "kind": "output",
+              "text": "Print total (55)"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Writing i <= 5 versus i < 5 changes the number of rounds. Off-by-one mistakes are very common, so trace the first and last round.",
+          "mcq": [
+            {
+              "q": "What does this print? for (let i = 0; i < 3; i++) console.log(i);",
+              "options": [
+                "1, 2, 3 on separate lines",
+                "0, 1, 2, 3 on separate lines",
+                "0, 1, 2 on separate lines",
+                "3"
+              ],
+              "answer": 2,
+              "why": "i takes the values 0, 1 and 2; when i becomes 3 the condition i < 3 is false."
+            },
+            {
+              "q": "How many times does for (let i = 2; i <= 10; i += 2) run its body?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "10"
+              ],
+              "answer": 1,
+              "why": "i takes 2, 4, 6, 8 and 10, which is five rounds."
+            },
+            {
+              "q": "Which part of a for loop runs only once?",
+              "options": [
+                "The start part, like let i = 0",
+                "The condition, like i < 5",
+                "The update, like i++",
+                "The loop body"
+              ],
+              "answer": 0,
+              "why": "Initialisation happens once; the condition and update run on every round."
+            }
+          ]
+        },
+        {
+          "id": "while-loops",
+          "title": "While loops, break and continue",
+          "intro": "A while loop repeats as long as a condition stays true, which is useful when you do not know the number of rounds in advance. break and continue give you extra control inside any loop.",
+          "points": [
+            "while checks the condition before each round, so it may run zero times.",
+            "do...while checks after each round, so it always runs at least once.",
+            "Change something inside the loop, or it will run forever.",
+            "break leaves the loop immediately.",
+            "continue skips the rest of this round and goes to the next one."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "let tickets = 3;\nwhile (tickets > 0) {\n  console.log(\"Ticket booked, left:\", tickets - 1);\n  tickets--;\n}\nlet n = 1;\ndo {\n  console.log(\"do runs:\", n);\n  n++;\n} while (n < 1);\nfor (let i = 1; i <= 10; i++) {\n  if (i % 2 === 0) continue;\n  if (i > 7) break;\n  console.log(\"odd\", i);\n}",
+            "output": "Ticket booked, left: 2\nTicket booked, left: 1\nTicket booked, left: 0\ndo runs: 1\nodd 1\nodd 3\nodd 5\nodd 7"
+          },
+          "lines": [
+            {
+              "code": "let tickets = 3;",
+              "explain": "Starts with 3 tickets."
+            },
+            {
+              "code": "while (tickets > 0) {",
+              "explain": "Repeats as long as at least one ticket is left."
+            },
+            {
+              "code": "  console.log(\"Ticket booked, left:\", tickets - 1);",
+              "explain": "Prints how many tickets will be left after this booking."
+            },
+            {
+              "code": "  tickets--;",
+              "explain": "Reduces tickets by one so the loop can end."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the while loop."
+            },
+            {
+              "code": "let n = 1;",
+              "explain": "Starts n at 1."
+            },
+            {
+              "code": "do {",
+              "explain": "do starts a loop whose body runs before the condition is checked."
+            },
+            {
+              "code": "  console.log(\"do runs:\", n);",
+              "explain": "Prints the current n."
+            },
+            {
+              "code": "  n++;",
+              "explain": "Adds 1 to n."
+            },
+            {
+              "code": "} while (n < 1);",
+              "explain": "Checks n < 1 only after the first round; it is false, so the loop stops after one run."
+            },
+            {
+              "code": "for (let i = 1; i <= 10; i++) {",
+              "explain": "Loops i from 1 to 10."
+            },
+            {
+              "code": "  if (i % 2 === 0) continue;",
+              "explain": "If i is even, continue skips to the next number."
+            },
+            {
+              "code": "  if (i > 7) break;",
+              "explain": "If i is more than 7, break ends the loop completely."
+            },
+            {
+              "code": "  console.log(\"odd\", i);",
+              "explain": "Prints the odd numbers that reach this line."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the for loop."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "tickets = 3"
+            },
+            {
+              "kind": "decision",
+              "text": "tickets > 0?",
+              "yes": "print, tickets--",
+              "no": "go to next loop"
+            },
+            {
+              "kind": "step",
+              "text": "i = 1"
+            },
+            {
+              "kind": "decision",
+              "text": "i is even?",
+              "yes": "continue to next i",
+              "no": "check i > 7"
+            },
+            {
+              "kind": "decision",
+              "text": "i > 7?",
+              "yes": "break out of loop",
+              "no": "print odd i"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "If you forget tickets-- inside the while loop, the condition never becomes false and the program hangs. Always make sure the loop can end.",
+          "mcq": [
+            {
+              "q": "Which loop always runs its body at least once?",
+              "options": [
+                "for",
+                "while",
+                "do...while",
+                "for...of"
+              ],
+              "answer": 2,
+              "why": "do...while checks its condition only after running the body once."
+            },
+            {
+              "q": "What does this print? let k = 0; while (k < 3) { k++; } console.log(k);",
+              "options": [
+                "3",
+                "2",
+                "4",
+                "0"
+              ],
+              "answer": 0,
+              "why": "The loop stops when k becomes 3, and then 3 is printed."
+            },
+            {
+              "q": "What does continue do inside a loop?",
+              "options": [
+                "Ends the loop completely",
+                "Restarts the loop from the first round",
+                "Pauses the program",
+                "Skips the rest of the current round and starts the next one"
+              ],
+              "answer": 3,
+              "why": "continue jumps to the next round, while break leaves the loop."
+            }
+          ]
+        },
+        {
+          "id": "functions",
+          "title": "Functions",
+          "intro": "A function is a named block of code that does one job and can be reused. You give it inputs (parameters) and it can give back a result with return.",
+          "points": [
+            "Declare a function with the function keyword, a name and parameters.",
+            "Call a function by writing its name with brackets, like add(2, 3).",
+            "Values passed in a call are called arguments.",
+            "return sends a value back and ends the function.",
+            "A function with no return gives back undefined."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "function add(a, b) {\n  return a + b;\n}\nfunction greet(name) {\n  console.log(\"Hello, \" + name + \"!\");\n}\nfunction percentage(scored, total) {\n  return (scored / total) * 100;\n}\ngreet(\"Vikram\");\nconsole.log(add(40, 35));\nconsole.log(percentage(450, 500) + \"%\");\nconst result = greet(\"Meena\");\nconsole.log(result);",
+            "output": "Hello, Vikram!\n75\n90%\nHello, Meena!\nundefined"
+          },
+          "lines": [
+            {
+              "code": "function add(a, b) {",
+              "explain": "Declares add with two parameters, a and b."
+            },
+            {
+              "code": "  return a + b;",
+              "explain": "Sends back the sum of a and b."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the add function."
+            },
+            {
+              "code": "function greet(name) {",
+              "explain": "Declares greet with one parameter, name."
+            },
+            {
+              "code": "  console.log(\"Hello, \" + name + \"!\");",
+              "explain": "Prints a greeting. This function does not return anything."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the greet function."
+            },
+            {
+              "code": "function percentage(scored, total) {",
+              "explain": "Declares percentage with two parameters."
+            },
+            {
+              "code": "  return (scored / total) * 100;",
+              "explain": "Calculates the percentage and returns it."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the percentage function."
+            },
+            {
+              "code": "greet(\"Vikram\");",
+              "explain": "Calls greet with the argument \"Vikram\", which prints the greeting."
+            },
+            {
+              "code": "console.log(add(40, 35));",
+              "explain": "Calls add(40, 35) and prints the returned value, 75."
+            },
+            {
+              "code": "console.log(percentage(450, 500) + \"%\");",
+              "explain": "450 out of 500 is 90; the + joins \"%\" to it."
+            },
+            {
+              "code": "const result = greet(\"Meena\");",
+              "explain": "Calls greet, which prints \"Hello, Meena!\", and stores its return value."
+            },
+            {
+              "code": "console.log(result);",
+              "explain": "greet has no return, so result is undefined."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Call greet(\"Vikram\")"
+            },
+            {
+              "kind": "output",
+              "text": "Print Hello, Vikram!"
+            },
+            {
+              "kind": "step",
+              "text": "Call add(40, 35), returns 75"
+            },
+            {
+              "kind": "output",
+              "text": "Print 75"
+            },
+            {
+              "kind": "step",
+              "text": "Call percentage(450, 500), returns 90"
+            },
+            {
+              "kind": "output",
+              "text": "Print 90%"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Printing inside a function is not the same as returning. If you need the value later, use return.",
+          "mcq": [
+            {
+              "q": "What does a function return if it has no return statement?",
+              "options": [
+                "0",
+                "null",
+                "undefined",
+                "An empty string"
+              ],
+              "answer": 2,
+              "why": "Without return, a function call gives the value undefined."
+            },
+            {
+              "q": "What does this print? function sq(x) { return x * x; } console.log(sq(4) + 1);",
+              "options": [
+                "16",
+                "17",
+                "41",
+                "9"
+              ],
+              "answer": 1,
+              "why": "sq(4) returns 16, and 16 + 1 is 17."
+            },
+            {
+              "q": "In function add(a, b), what are a and b called?",
+              "options": [
+                "Parameters",
+                "Arguments",
+                "Return values",
+                "Keywords"
+              ],
+              "answer": 0,
+              "why": "Names in the function definition are parameters; the values passed in a call are arguments."
+            }
+          ]
+        },
+        {
+          "id": "arrays",
+          "title": "Arrays",
+          "intro": "An array stores many values in one variable, in order, like the marks of a whole class. You can read, add and remove items and loop through them.",
+          "points": [
+            "Create an array with square brackets: [78, 92, 65].",
+            "Items are numbered from index 0.",
+            ".length gives the number of items.",
+            "push() adds at the end, pop() removes from the end, unshift() adds at the start.",
+            "for...of loops through every item."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const marks = [78, 92, 65];\nconsole.log(marks[0]);\nconsole.log(marks.length);\nmarks.push(88);\nconsole.log(marks.join(\", \"));\nmarks.pop();\nmarks.unshift(70);\nconsole.log(marks.join(\", \"));\nconsole.log(marks.indexOf(92));\nlet total = 0;\nfor (const m of marks) {\n  total += m;\n}\nconsole.log(\"Total:\", total);",
+            "output": "78\n3\n78, 92, 65, 88\n70, 78, 92, 65\n2\nTotal: 305"
+          },
+          "lines": [
+            {
+              "code": "const marks = [78, 92, 65];",
+              "explain": "Creates an array of three marks."
+            },
+            {
+              "code": "console.log(marks[0]);",
+              "explain": "Prints the first item, at index 0."
+            },
+            {
+              "code": "console.log(marks.length);",
+              "explain": "Prints the number of items, 3."
+            },
+            {
+              "code": "marks.push(88);",
+              "explain": "Adds 88 at the end of the array."
+            },
+            {
+              "code": "console.log(marks.join(\", \"));",
+              "explain": "join(\", \") turns the array into one string with commas between items."
+            },
+            {
+              "code": "marks.pop();",
+              "explain": "Removes the last item, 88."
+            },
+            {
+              "code": "marks.unshift(70);",
+              "explain": "Adds 70 at the start of the array."
+            },
+            {
+              "code": "console.log(marks.join(\", \"));",
+              "explain": "Prints the array again: 70, 78, 92, 65."
+            },
+            {
+              "code": "console.log(marks.indexOf(92));",
+              "explain": "indexOf finds the position of 92, which is now index 2."
+            },
+            {
+              "code": "let total = 0;",
+              "explain": "Creates total to add up the marks."
+            },
+            {
+              "code": "for (const m of marks) {",
+              "explain": "for...of gives each mark in turn as m."
+            },
+            {
+              "code": "  total += m;",
+              "explain": "Adds the current mark to total."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the loop."
+            },
+            {
+              "code": "console.log(\"Total:\", total);",
+              "explain": "Prints the total, 70 + 78 + 92 + 65 = 305."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "marks = [78, 92, 65]"
+            },
+            {
+              "kind": "step",
+              "text": "push 88, pop, unshift 70"
+            },
+            {
+              "kind": "step",
+              "text": "total = 0"
+            },
+            {
+              "kind": "decision",
+              "text": "More marks left?",
+              "yes": "total += m",
+              "no": "leave the loop"
+            },
+            {
+              "kind": "output",
+              "text": "Print Total: 305"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "A const array can still change its items with push or pop. const only stops you from assigning a whole new array to the name.",
+          "mcq": [
+            {
+              "q": "const a = [10, 20, 30]; What is a[1]?",
+              "options": [
+                "10",
+                "20",
+                "30",
+                "undefined"
+              ],
+              "answer": 1,
+              "why": "Indexes start at 0, so a[1] is the second item, 20."
+            },
+            {
+              "q": "Which method adds an item to the end of an array?",
+              "options": [
+                "pop()",
+                "unshift()",
+                "shift()",
+                "push()"
+              ],
+              "answer": 3,
+              "why": "push() appends at the end; unshift() adds at the start."
+            },
+            {
+              "q": "What does this print? const a = [5, 6]; a.push(7); console.log(a.length);",
+              "options": [
+                "2",
+                "3",
+                "7",
+                "6"
+              ],
+              "answer": 1,
+              "why": "After push the array is [5, 6, 7], which has 3 items."
+            }
+          ]
+        },
+        {
+          "id": "objects",
+          "title": "Objects",
+          "intro": "An object groups related data under named keys, like a student's name, roll number and marks. Objects are how JavaScript represents real-world things.",
+          "points": [
+            "Write an object with curly braces and key: value pairs.",
+            "Read a value with dot notation (student.name) or brackets (student[\"name\"]).",
+            "You can add or change properties at any time.",
+            "A function stored in an object is called a method.",
+            "Inside a method, this refers to the object."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const student = {\n  name: \"Kabir\",\n  rollNo: 14,\n  marks: 84,\n  greet() {\n    return \"Hi, I am \" + this.name;\n  }\n};\nconsole.log(student.name);\nconsole.log(student[\"rollNo\"]);\nstudent.marks = 90;\nstudent.city = \"Chennai\";\nconsole.log(student.marks, student.city);\nconsole.log(student.greet());\nconsole.log(Object.keys(student).join(\", \"));",
+            "output": "Kabir\n14\n90 Chennai\nHi, I am Kabir\nname, rollNo, marks, greet, city"
+          },
+          "lines": [
+            {
+              "code": "const student = {",
+              "explain": "Starts an object stored in student."
+            },
+            {
+              "code": "  name: \"Kabir\",",
+              "explain": "The key name holds \"Kabir\"."
+            },
+            {
+              "code": "  rollNo: 14,",
+              "explain": "The key rollNo holds 14."
+            },
+            {
+              "code": "  marks: 84,",
+              "explain": "The key marks holds 84."
+            },
+            {
+              "code": "  greet() {",
+              "explain": "Defines a method called greet."
+            },
+            {
+              "code": "    return \"Hi, I am \" + this.name;",
+              "explain": "this.name reads the name of this same object."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes the greet method."
+            },
+            {
+              "code": "};",
+              "explain": "Closes the object."
+            },
+            {
+              "code": "console.log(student.name);",
+              "explain": "Dot notation reads name: Kabir."
+            },
+            {
+              "code": "console.log(student[\"rollNo\"]);",
+              "explain": "Bracket notation reads rollNo: 14."
+            },
+            {
+              "code": "student.marks = 90;",
+              "explain": "Changes marks from 84 to 90."
+            },
+            {
+              "code": "student.city = \"Chennai\";",
+              "explain": "Adds a new key city."
+            },
+            {
+              "code": "console.log(student.marks, student.city);",
+              "explain": "Prints the updated marks and the new city."
+            },
+            {
+              "code": "console.log(student.greet());",
+              "explain": "Calls the greet method and prints its result."
+            },
+            {
+              "code": "console.log(Object.keys(student).join(\", \"));",
+              "explain": "Object.keys gives all key names in the order they were added."
+            }
+          ],
+          "tip": "Use bracket notation when the key is stored in a variable, for example student[field], because student.field looks for a key literally named \"field\".",
+          "mcq": [
+            {
+              "q": "const p = { name: \"Asha\", age: 20 }; What does console.log(p.age) print?",
+              "options": [
+                "Asha",
+                "age",
+                "20",
+                "undefined"
+              ],
+              "answer": 2,
+              "why": "p.age reads the value stored under the key age, which is 20."
+            },
+            {
+              "q": "What is a function stored inside an object called?",
+              "options": [
+                "A property name",
+                "A method",
+                "A constructor",
+                "A key"
+              ],
+              "answer": 1,
+              "why": "A function that belongs to an object is called a method."
+            },
+            {
+              "q": "What does this print? const s = { a: 1 }; s.b = 2; console.log(Object.keys(s).length);",
+              "options": [
+                "1",
+                "3",
+                "undefined",
+                "2"
+              ],
+              "answer": 3,
+              "why": "Adding s.b creates a second key, so there are two keys."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the difference between let, const and var?",
+          "answer": "let and const are block scoped, so they exist only inside the { } where they are declared, while var is function scoped. A const variable cannot be reassigned after it gets its value, but let can. var is the older keyword and can be redeclared, which leads to bugs, so modern code uses const by default and let when the value must change."
+        },
+        {
+          "q": "What is the difference between == and ===?",
+          "answer": "== compares values after converting them to the same type, so 5 == \"5\" is true. === compares both value and type without any conversion, so 5 === \"5\" is false. Using === avoids surprising results and is the recommended practice."
+        },
+        {
+          "q": "What are the primitive data types in JavaScript?",
+          "answer": "The primitive types are string, number, boolean, undefined, null, bigint and symbol. Primitives hold a single value and are copied by value. Everything else, such as arrays, functions and objects, is an object and is copied by reference."
+        },
+        {
+          "q": "What is the difference between null and undefined?",
+          "answer": "undefined means a variable has been declared but no value has been given to it yet. null is a value a programmer assigns on purpose to say \"nothing here\". typeof undefined is \"undefined\", while typeof null is \"object\" because of an old quirk in the language."
+        },
+        {
+          "q": "What is hoisting?",
+          "answer": "Hoisting means JavaScript processes declarations before running the code. Function declarations are hoisted fully, so you can call them before the line where they are written. var declarations are hoisted and start as undefined, while let and const are hoisted but cannot be used before their line; this zone is called the temporal dead zone."
+        },
+        {
+          "q": "What are truthy and falsy values?",
+          "answer": "When a value is used in a condition, JavaScript treats it as true or false. The falsy values are false, 0, \"\" (empty string), null, undefined and NaN; every other value, including \"0\" and an empty array, is truthy. This is why if (name) is a quick way to check that a string is not empty."
+        },
+        {
+          "q": "What is a template literal?",
+          "answer": "A template literal is a string written with backticks. It can put values inside the text with ${ } and can span several lines without special characters. It is cleaner than joining many pieces with +."
+        },
+        {
+          "q": "What is the difference between break and continue?",
+          "answer": "break stops the loop completely and moves to the code after it. continue skips only the rest of the current round and moves on to the next round of the same loop. Both work in for, while and do...while loops."
+        },
+        {
+          "q": "What is NaN?",
+          "answer": "NaN stands for Not a Number and is the result of a failed number operation, such as Number(\"abc\") or 0 / 0. Its type is still number. NaN is not equal to anything, even itself, so you check for it with Number.isNaN(value)."
+        },
+        {
+          "q": "What is the difference between an array and an object?",
+          "answer": "An array stores values in order and you reach them by a numeric index starting at 0. An object stores values under named keys, like name or marks, and is used to describe one thing with many properties. Arrays also come with list methods such as push, pop and map."
+        }
+      ]
+    },
+    "medium": {
+      "title": "Medium",
+      "topics": [
+        {
+          "id": "arrow-functions",
+          "title": "Arrow functions and default parameters",
+          "intro": "Arrow functions are a shorter way to write functions and are used everywhere in modern JavaScript. Default parameters give a parameter a value when the caller leaves it out.",
+          "points": [
+            "An arrow function looks like (a, b) => a + b.",
+            "With a single expression, the value is returned automatically.",
+            "With curly braces you must write return yourself.",
+            "A default parameter, like discount = 10, is used when no argument is passed.",
+            "Arrow functions do not have their own this; they use this from the surrounding code."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const square = (n) => n * n;\nconst add = (a, b) => {\n  const sum = a + b;\n  return sum;\n};\nconst greet = (name = \"Student\") => `Welcome, ${name}`;\nconst fee = (amount, discount = 10) => amount - (amount * discount) / 100;\nconsole.log(square(6));\nconsole.log(add(12, 30));\nconsole.log(greet());\nconsole.log(greet(\"Ananya\"));\nconsole.log(fee(5000));\nconsole.log(fee(5000, 20));",
+            "output": "36\n42\nWelcome, Student\nWelcome, Ananya\n4500\n4000"
+          },
+          "lines": [
+            {
+              "code": "const square = (n) => n * n;",
+              "explain": "A one-line arrow function; n * n is returned automatically."
+            },
+            {
+              "code": "const add = (a, b) => {",
+              "explain": "An arrow function with a block body in curly braces."
+            },
+            {
+              "code": "  const sum = a + b;",
+              "explain": "Calculates the sum inside the block."
+            },
+            {
+              "code": "  return sum;",
+              "explain": "A block body needs an explicit return."
+            },
+            {
+              "code": "};",
+              "explain": "Closes the add function."
+            },
+            {
+              "code": "const greet = (name = \"Student\") => `Welcome, ${name}`;",
+              "explain": "name gets \"Student\" when no argument is given."
+            },
+            {
+              "code": "const fee = (amount, discount = 10) => amount - (amount * discount) / 100;",
+              "explain": "discount is 10 percent unless the caller passes another value."
+            },
+            {
+              "code": "console.log(square(6));",
+              "explain": "Prints 6 x 6 = 36."
+            },
+            {
+              "code": "console.log(add(12, 30));",
+              "explain": "Prints 12 + 30 = 42."
+            },
+            {
+              "code": "console.log(greet());",
+              "explain": "No argument, so the default name \"Student\" is used."
+            },
+            {
+              "code": "console.log(greet(\"Ananya\"));",
+              "explain": "The argument \"Ananya\" replaces the default."
+            },
+            {
+              "code": "console.log(fee(5000));",
+              "explain": "10 percent of 5000 is 500, so 4500 is printed."
+            },
+            {
+              "code": "console.log(fee(5000, 20));",
+              "explain": "With 20 percent the discount is 1000, so 4000 is printed."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Call fee(5000)"
+            },
+            {
+              "kind": "decision",
+              "text": "discount passed?",
+              "yes": "use the given value",
+              "no": "use default 10"
+            },
+            {
+              "kind": "step",
+              "text": "amount - amount * discount / 100"
+            },
+            {
+              "kind": "output",
+              "text": "Print 4500"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "const f = (a, b) => { a + b } returns undefined, because curly braces make a block and a block needs return.",
+          "mcq": [
+            {
+              "q": "What does this print? const double = x => x * 2; console.log(double(7));",
+              "options": [
+                "7",
+                "72",
+                "14",
+                "undefined"
+              ],
+              "answer": 2,
+              "why": "The single expression x * 2 is returned automatically, giving 14."
+            },
+            {
+              "q": "const f = (a, b) => { a + b }; What does f(2, 3) return?",
+              "options": [
+                "5",
+                "undefined",
+                "\"23\"",
+                "An error"
+              ],
+              "answer": 1,
+              "why": "With curly braces the body is a block, and since there is no return the result is undefined."
+            },
+            {
+              "q": "const hi = (name = \"Guest\") => \"Hi \" + name; What does hi() return?",
+              "options": [
+                "Hi undefined",
+                "Hi",
+                "Hi name",
+                "Hi Guest"
+              ],
+              "answer": 3,
+              "why": "No argument was passed, so the default value \"Guest\" is used."
+            }
+          ]
+        },
+        {
+          "id": "array-methods",
+          "title": "Array methods: map, filter and reduce",
+          "intro": "Array methods let you process a whole list in one line, such as finding passed students or adding up marks. They take a small function (a callback) that runs for every item.",
+          "points": [
+            "filter() keeps only the items for which the callback returns true.",
+            "map() makes a new array by changing every item.",
+            "reduce() combines all items into one value, like a total.",
+            "find() returns the first matching item; every() checks that all items match.",
+            "map and filter return new arrays and do not change the original."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const marks = [45, 82, 37, 91, 68];\nconst passed = marks.filter((m) => m >= 40);\nconsole.log(passed.join(\", \"));\nconst withGrace = marks.map((m) => m + 5);\nconsole.log(withGrace.join(\", \"));\nconst total = marks.reduce((sum, m) => sum + m, 0);\nconsole.log(\"Total:\", total);\nconst topper = marks.find((m) => m > 90);\nconsole.log(\"First above 90:\", topper);\nconst allPassed = marks.every((m) => m >= 40);\nconsole.log(\"All passed?\", allPassed);\nconst sorted = marks.slice().sort((a, b) => b - a);\nconsole.log(sorted.join(\", \"));",
+            "output": "45, 82, 91, 68\n50, 87, 42, 96, 73\nTotal: 323\nFirst above 90: 91\nAll passed? false\n91, 82, 68, 45, 37"
+          },
+          "lines": [
+            {
+              "code": "const marks = [45, 82, 37, 91, 68];",
+              "explain": "The list of marks we will process."
+            },
+            {
+              "code": "const passed = marks.filter((m) => m >= 40);",
+              "explain": "Keeps only marks of 40 or more; 37 is dropped."
+            },
+            {
+              "code": "console.log(passed.join(\", \"));",
+              "explain": "Prints the passed marks."
+            },
+            {
+              "code": "const withGrace = marks.map((m) => m + 5);",
+              "explain": "Adds 5 grace marks to every item and makes a new array."
+            },
+            {
+              "code": "console.log(withGrace.join(\", \"));",
+              "explain": "Prints the marks with grace added."
+            },
+            {
+              "code": "const total = marks.reduce((sum, m) => sum + m, 0);",
+              "explain": "Starts sum at 0 and adds each mark to it, giving one total."
+            },
+            {
+              "code": "console.log(\"Total:\", total);",
+              "explain": "Prints 45 + 82 + 37 + 91 + 68 = 323."
+            },
+            {
+              "code": "const topper = marks.find((m) => m > 90);",
+              "explain": "Returns the first mark greater than 90."
+            },
+            {
+              "code": "console.log(\"First above 90:\", topper);",
+              "explain": "Prints 91."
+            },
+            {
+              "code": "const allPassed = marks.every((m) => m >= 40);",
+              "explain": "Checks whether every mark is 40 or more; 37 is not, so false."
+            },
+            {
+              "code": "console.log(\"All passed?\", allPassed);",
+              "explain": "Prints false."
+            },
+            {
+              "code": "const sorted = marks.slice().sort((a, b) => b - a);",
+              "explain": "slice() copies the array, then sort with b - a orders it from high to low."
+            },
+            {
+              "code": "console.log(sorted.join(\", \"));",
+              "explain": "Prints the sorted copy. The original marks array is unchanged."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Take next mark m"
+            },
+            {
+              "kind": "decision",
+              "text": "m >= 40?",
+              "yes": "keep m in passed",
+              "no": "skip m"
+            },
+            {
+              "kind": "decision",
+              "text": "More marks?",
+              "yes": "take next mark",
+              "no": "finish filter"
+            },
+            {
+              "kind": "output",
+              "text": "Print passed marks"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "sort() without a compare function sorts numbers as text, so [10, 9, 1] becomes [1, 10, 9]. Always pass (a, b) => a - b for numbers.",
+          "mcq": [
+            {
+              "q": "What does [1, 2, 3].map(x => x * 10) return?",
+              "options": [
+                "[10, 20, 30]",
+                "[1, 2, 3]",
+                "60",
+                "[10]"
+              ],
+              "answer": 0,
+              "why": "map applies the callback to every item and returns a new array of results."
+            },
+            {
+              "q": "What does [5, 12, 8, 20].filter(n => n > 10) return?",
+              "options": [
+                "[5, 8]",
+                "true",
+                "[12, 20]",
+                "[12]"
+              ],
+              "answer": 2,
+              "why": "filter keeps every item for which the condition is true, here 12 and 20."
+            },
+            {
+              "q": "What does [2, 4, 6].reduce((s, n) => s + n, 0) return?",
+              "options": [
+                "[2, 4, 6]",
+                "6",
+                "0",
+                "12"
+              ],
+              "answer": 3,
+              "why": "reduce starts at 0 and adds each item: 0 + 2 + 4 + 6 = 12."
+            }
+          ]
+        },
+        {
+          "id": "destructuring-spread",
+          "title": "Destructuring, spread and rest",
+          "intro": "Destructuring pulls values out of arrays and objects into variables in one line. The spread and rest operators (...) copy, combine and collect values, which keeps code short and clear.",
+          "points": [
+            "const { name } = student takes the name property into a variable.",
+            "const [first, second] = list takes items by position.",
+            "Spread (...) expands an array or object into another one.",
+            "{ ...obj, key: newValue } makes an updated copy without changing obj.",
+            "Rest (...nums) in a parameter list collects all extra arguments into an array."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const student = { name: \"Farhan\", branch: \"CSE\", cgpa: 8.4 };\nconst { name, branch } = student;\nconsole.log(name, branch);\nconst scores = [88, 76, 93];\nconst [first, second] = scores;\nconsole.log(first, second);\nconst moreScores = [...scores, 81];\nconsole.log(moreScores.join(\", \"));\nconst updated = { ...student, cgpa: 8.7 };\nconsole.log(student.cgpa, updated.cgpa);\nfunction average(...nums) {\n  const total = nums.reduce((s, n) => s + n, 0);\n  return total / nums.length;\n}\nconsole.log(average(70, 80, 90));",
+            "output": "Farhan CSE\n88 76\n88, 76, 93, 81\n8.4 8.7\n80"
+          },
+          "lines": [
+            {
+              "code": "const student = { name: \"Farhan\", branch: \"CSE\", cgpa: 8.4 };",
+              "explain": "An object with three properties."
+            },
+            {
+              "code": "const { name, branch } = student;",
+              "explain": "Object destructuring creates variables name and branch from the matching keys."
+            },
+            {
+              "code": "console.log(name, branch);",
+              "explain": "Prints Farhan CSE."
+            },
+            {
+              "code": "const scores = [88, 76, 93];",
+              "explain": "An array of three scores."
+            },
+            {
+              "code": "const [first, second] = scores;",
+              "explain": "Array destructuring takes the first two items by position."
+            },
+            {
+              "code": "console.log(first, second);",
+              "explain": "Prints 88 76."
+            },
+            {
+              "code": "const moreScores = [...scores, 81];",
+              "explain": "Spread copies all scores into a new array and adds 81 at the end."
+            },
+            {
+              "code": "console.log(moreScores.join(\", \"));",
+              "explain": "Prints the new, longer array."
+            },
+            {
+              "code": "const updated = { ...student, cgpa: 8.7 };",
+              "explain": "Copies student and replaces cgpa in the copy only."
+            },
+            {
+              "code": "console.log(student.cgpa, updated.cgpa);",
+              "explain": "The original still has 8.4; the copy has 8.7."
+            },
+            {
+              "code": "function average(...nums) {",
+              "explain": "The rest parameter ...nums collects all arguments into an array."
+            },
+            {
+              "code": "  const total = nums.reduce((s, n) => s + n, 0);",
+              "explain": "Adds all numbers in nums."
+            },
+            {
+              "code": "  return total / nums.length;",
+              "explain": "Divides the total by how many numbers were passed."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the function."
+            },
+            {
+              "code": "console.log(average(70, 80, 90));",
+              "explain": "(70 + 80 + 90) / 3 = 80."
+            }
+          ],
+          "tip": "Spread makes a shallow copy. Nested objects or arrays inside are still shared, so changing them changes both copies.",
+          "mcq": [
+            {
+              "q": "const [a, b] = [10, 20, 30]; What is b?",
+              "options": [
+                "10",
+                "20",
+                "30",
+                "[20, 30]"
+              ],
+              "answer": 1,
+              "why": "Array destructuring assigns by position, so b gets the second item, 20."
+            },
+            {
+              "q": "What does this print? const o = { x: 1, y: 2 }; const c = { ...o, y: 5 }; console.log(o.y, c.y);",
+              "options": [
+                "5 5",
+                "2 2",
+                "2 5",
+                "5 2"
+              ],
+              "answer": 2,
+              "why": "Spread made a copy, and only the copy's y was set to 5."
+            },
+            {
+              "q": "In function sum(...nums), what is nums?",
+              "options": [
+                "The first argument only",
+                "The last argument only",
+                "A string of all arguments",
+                "An array of all the arguments passed"
+              ],
+              "answer": 3,
+              "why": "A rest parameter collects the arguments into a real array."
+            }
+          ]
+        },
+        {
+          "id": "scope-closures",
+          "title": "Scope and closures",
+          "intro": "Scope decides where a variable can be seen in your code. A closure is a function that remembers the variables around it even after the outer function has finished, which lets you keep private state.",
+          "points": [
+            "A variable declared with let or const inside { } exists only in that block.",
+            "A function can read variables from the code around it.",
+            "A closure keeps those outer variables alive after the outer function returns.",
+            "Each call to the outer function creates a fresh, separate set of variables.",
+            "typeof on a name that does not exist returns \"undefined\" instead of an error."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const college = \"Prism College\";\nfunction makeCounter() {\n  let count = 0;\n  return function () {\n    count++;\n    return count;\n  };\n}\nconst attendance = makeCounter();\nconsole.log(attendance());\nconsole.log(attendance());\nconst other = makeCounter();\nconsole.log(other());\nif (true) {\n  let inside = \"block\";\n  console.log(inside, college);\n}\nconsole.log(typeof inside);",
+            "output": "1\n2\n1\nblock Prism College\nundefined"
+          },
+          "lines": [
+            {
+              "code": "const college = \"Prism College\";",
+              "explain": "A global variable, visible everywhere in this file."
+            },
+            {
+              "code": "function makeCounter() {",
+              "explain": "Declares an outer function."
+            },
+            {
+              "code": "  let count = 0;",
+              "explain": "count is local to each call of makeCounter."
+            },
+            {
+              "code": "  return function () {",
+              "explain": "Returns an inner function that still uses count."
+            },
+            {
+              "code": "    count++;",
+              "explain": "Adds 1 to the remembered count."
+            },
+            {
+              "code": "    return count;",
+              "explain": "Returns the new count."
+            },
+            {
+              "code": "  };",
+              "explain": "Closes the inner function."
+            },
+            {
+              "code": "}",
+              "explain": "Closes makeCounter."
+            },
+            {
+              "code": "const attendance = makeCounter();",
+              "explain": "attendance is a closure with its own count starting at 0."
+            },
+            {
+              "code": "console.log(attendance());",
+              "explain": "First call: count becomes 1."
+            },
+            {
+              "code": "console.log(attendance());",
+              "explain": "Second call: the same count becomes 2."
+            },
+            {
+              "code": "const other = makeCounter();",
+              "explain": "A new call to makeCounter gives a new, separate count."
+            },
+            {
+              "code": "console.log(other());",
+              "explain": "Prints 1 because other has its own count."
+            },
+            {
+              "code": "if (true) {",
+              "explain": "Starts a block."
+            },
+            {
+              "code": "  let inside = \"block\";",
+              "explain": "inside exists only within this block."
+            },
+            {
+              "code": "  console.log(inside, college);",
+              "explain": "Inside the block both inside and the global college can be read."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the block."
+            },
+            {
+              "code": "console.log(typeof inside);",
+              "explain": "Outside the block inside does not exist, so typeof gives \"undefined\"."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "makeCounter() creates count = 0"
+            },
+            {
+              "kind": "step",
+              "text": "Return inner function (closure)"
+            },
+            {
+              "kind": "step",
+              "text": "attendance() adds 1 to count"
+            },
+            {
+              "kind": "output",
+              "text": "Print 1, then 2"
+            },
+            {
+              "kind": "step",
+              "text": "other = makeCounter() gets a new count"
+            },
+            {
+              "kind": "output",
+              "text": "Print 1"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Closures are how you keep data private in JavaScript: no outside code can change count except through the returned function.",
+          "mcq": [
+            {
+              "q": "In the example, what would one more console.log(attendance()) print at the end?",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "0"
+              ],
+              "answer": 2,
+              "why": "attendance keeps its own count, which was 2, so the next call gives 3."
+            },
+            {
+              "q": "What is a closure?",
+              "options": [
+                "A function that remembers variables from the scope where it was created",
+                "A function that closes the program",
+                "A loop that ends with break",
+                "An object with no methods"
+              ],
+              "answer": 0,
+              "why": "A closure keeps access to outer variables even after the outer function has returned."
+            },
+            {
+              "q": "What happens here? { let x = 5; } console.log(x);",
+              "options": [
+                "It prints 5",
+                "It prints undefined",
+                "It prints null",
+                "It throws a ReferenceError"
+              ],
+              "answer": 3,
+              "why": "x is block scoped, so it does not exist outside the braces and reading it throws an error."
+            }
+          ]
+        },
+        {
+          "id": "classes",
+          "title": "Classes and inheritance",
+          "intro": "A class is a blueprint for creating many similar objects, such as many students. Inheritance lets a new class reuse and extend an existing one.",
+          "points": [
+            "constructor() runs when you create an object with new.",
+            "Methods written in the class are shared by all its objects.",
+            "extends makes a child class that inherits from a parent class.",
+            "super(...) calls the parent constructor; super.method() calls the parent method.",
+            "instanceof checks whether an object was made from a class or its parents."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "class Student {\n  constructor(name, marks) {\n    this.name = name;\n    this.marks = marks;\n  }\n  result() {\n    return this.marks >= 40 ? \"Pass\" : \"Fail\";\n  }\n}\nclass Monitor extends Student {\n  constructor(name, marks, section) {\n    super(name, marks);\n    this.section = section;\n  }\n  result() {\n    return `${super.result()} (monitor of ${this.section})`;\n  }\n}\nconst s1 = new Student(\"Ravi\", 35);\nconst s2 = new Monitor(\"Divya\", 88, \"B\");\nconsole.log(s1.name, s1.result());\nconsole.log(s2.name, s2.result());\nconsole.log(s2 instanceof Student);",
+            "output": "Ravi Fail\nDivya Pass (monitor of B)\ntrue"
+          },
+          "lines": [
+            {
+              "code": "class Student {",
+              "explain": "Declares the Student class."
+            },
+            {
+              "code": "  constructor(name, marks) {",
+              "explain": "The constructor receives name and marks when an object is created."
+            },
+            {
+              "code": "    this.name = name;",
+              "explain": "Stores name on the new object."
+            },
+            {
+              "code": "    this.marks = marks;",
+              "explain": "Stores marks on the new object."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes the constructor."
+            },
+            {
+              "code": "  result() {",
+              "explain": "Declares a method result shared by all students."
+            },
+            {
+              "code": "    return this.marks >= 40 ? \"Pass\" : \"Fail\";",
+              "explain": "Returns Pass for 40 or more, otherwise Fail."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes the method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Student class."
+            },
+            {
+              "code": "class Monitor extends Student {",
+              "explain": "Monitor inherits everything from Student."
+            },
+            {
+              "code": "  constructor(name, marks, section) {",
+              "explain": "Its constructor takes one extra value, section."
+            },
+            {
+              "code": "    super(name, marks);",
+              "explain": "super calls the Student constructor to set name and marks."
+            },
+            {
+              "code": "    this.section = section;",
+              "explain": "Stores the extra section property."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes the constructor."
+            },
+            {
+              "code": "  result() {",
+              "explain": "Overrides result with a new version."
+            },
+            {
+              "code": "    return `${super.result()} (monitor of ${this.section})`;",
+              "explain": "Calls the parent result() and adds the section to the text."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes the method."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the Monitor class."
+            },
+            {
+              "code": "const s1 = new Student(\"Ravi\", 35);",
+              "explain": "Creates a Student with 35 marks."
+            },
+            {
+              "code": "const s2 = new Monitor(\"Divya\", 88, \"B\");",
+              "explain": "Creates a Monitor with 88 marks in section B."
+            },
+            {
+              "code": "console.log(s1.name, s1.result());",
+              "explain": "35 is below 40, so Ravi gets Fail."
+            },
+            {
+              "code": "console.log(s2.name, s2.result());",
+              "explain": "Uses the overridden method of Monitor."
+            },
+            {
+              "code": "console.log(s2 instanceof Student);",
+              "explain": "A Monitor is also a Student, so this prints true."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "new Monitor(\"Divya\", 88, \"B\")"
+            },
+            {
+              "kind": "step",
+              "text": "super() sets name and marks"
+            },
+            {
+              "kind": "step",
+              "text": "Call s2.result()"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 40?",
+              "yes": "parent gives Pass",
+              "no": "parent gives Fail"
+            },
+            {
+              "kind": "output",
+              "text": "Print Divya Pass (monitor of B)"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "In a child constructor you must call super() before using this, otherwise JavaScript throws a ReferenceError.",
+          "mcq": [
+            {
+              "q": "Which keyword creates a child class?",
+              "options": [
+                "inherits",
+                "extends",
+                "super",
+                "implements"
+              ],
+              "answer": 1,
+              "why": "class Child extends Parent sets up inheritance in JavaScript."
+            },
+            {
+              "q": "What does this print? class A { hi() { return \"A\"; } } class B extends A {} console.log(new B().hi());",
+              "options": [
+                "A",
+                "B",
+                "undefined",
+                "An error"
+              ],
+              "answer": 0,
+              "why": "B has no hi method of its own, so it uses the one inherited from A."
+            },
+            {
+              "q": "What does super(name, marks) do inside a child constructor?",
+              "options": [
+                "Creates a new parent object separately",
+                "Deletes the parent's properties",
+                "Calls the parent class constructor",
+                "Makes the class static"
+              ],
+              "answer": 2,
+              "why": "super(...) runs the parent constructor so the inherited properties are set up."
+            }
+          ]
+        },
+        {
+          "id": "map-set",
+          "title": "Map and Set",
+          "intro": "Map stores key-value pairs where keys can be any type and order is kept. Set stores only unique values, which makes removing duplicates easy.",
+          "points": [
+            "map.set(key, value) adds or updates an entry; map.get(key) reads it.",
+            "map.has(key) checks for a key; map.size gives the count.",
+            "A Map can be looped with for...of to get [key, value] pairs.",
+            "A Set ignores values it already has.",
+            "[...set] turns a Set back into an array."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const attendance = new Map();\nattendance.set(\"Asha\", 22);\nattendance.set(\"Rohan\", 18);\nattendance.set(\"Asha\", 23);\nconsole.log(attendance.get(\"Asha\"));\nconsole.log(attendance.size);\nconsole.log(attendance.has(\"Meena\"));\nfor (const [name, days] of attendance) {\n  console.log(name, days);\n}\nconst cities = new Set([\"Delhi\", \"Pune\", \"Delhi\", \"Goa\"]);\ncities.add(\"Pune\");\nconsole.log(cities.size);\nconsole.log([...cities].join(\", \"));",
+            "output": "23\n2\nfalse\nAsha 23\nRohan 18\n3\nDelhi, Pune, Goa"
+          },
+          "lines": [
+            {
+              "code": "const attendance = new Map();",
+              "explain": "Creates an empty Map."
+            },
+            {
+              "code": "attendance.set(\"Asha\", 22);",
+              "explain": "Adds the key \"Asha\" with 22 days."
+            },
+            {
+              "code": "attendance.set(\"Rohan\", 18);",
+              "explain": "Adds the key \"Rohan\" with 18 days."
+            },
+            {
+              "code": "attendance.set(\"Asha\", 23);",
+              "explain": "The key \"Asha\" already exists, so its value is updated to 23."
+            },
+            {
+              "code": "console.log(attendance.get(\"Asha\"));",
+              "explain": "Prints the value for Asha: 23."
+            },
+            {
+              "code": "console.log(attendance.size);",
+              "explain": "There are still only 2 keys."
+            },
+            {
+              "code": "console.log(attendance.has(\"Meena\"));",
+              "explain": "Prints false because Meena was never added."
+            },
+            {
+              "code": "for (const [name, days] of attendance) {",
+              "explain": "Loops over the Map; each entry is destructured into name and days."
+            },
+            {
+              "code": "  console.log(name, days);",
+              "explain": "Prints each name with its days, in the order they were first added."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the loop."
+            },
+            {
+              "code": "const cities = new Set([\"Delhi\", \"Pune\", \"Delhi\", \"Goa\"]);",
+              "explain": "Creates a Set; the second \"Delhi\" is ignored."
+            },
+            {
+              "code": "cities.add(\"Pune\");",
+              "explain": "\"Pune\" is already in the Set, so nothing changes."
+            },
+            {
+              "code": "console.log(cities.size);",
+              "explain": "Prints 3 unique cities."
+            },
+            {
+              "code": "console.log([...cities].join(\", \"));",
+              "explain": "Spreads the Set into an array and joins it into text."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "Value to add to the Set"
+            },
+            {
+              "kind": "decision",
+              "text": "Already in the Set?",
+              "yes": "ignore it",
+              "no": "add it"
+            },
+            {
+              "kind": "output",
+              "text": "Print size and values"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "The quickest way to remove duplicates from an array is [...new Set(array)].",
+          "mcq": [
+            {
+              "q": "What does this print? const s = new Set([1, 2, 2, 3, 3]); console.log(s.size);",
+              "options": [
+                "5",
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 2,
+              "why": "A Set keeps only unique values: 1, 2 and 3."
+            },
+            {
+              "q": "Which method reads a value from a Map?",
+              "options": [
+                "get()",
+                "read()",
+                "find()",
+                "at()"
+              ],
+              "answer": 0,
+              "why": "map.get(key) returns the value stored for that key."
+            },
+            {
+              "q": "const m = new Map(); m.set(\"a\", 1); m.set(\"a\", 5); What is m.get(\"a\")?",
+              "options": [
+                "1",
+                "[1, 5]",
+                "undefined",
+                "5"
+              ],
+              "answer": 3,
+              "why": "Setting an existing key replaces its old value."
+            }
+          ]
+        },
+        {
+          "id": "error-handling",
+          "title": "Error handling with try and catch",
+          "intro": "Errors happen, for example when data is missing or a payment is too large. try and catch let your program handle the problem with a clear message instead of crashing.",
+          "points": [
+            "Code that may fail goes inside try { }.",
+            "If an error happens, the rest of try is skipped and catch (err) runs.",
+            "finally { } always runs, with or without an error.",
+            "throw new Error(\"message\") creates your own error.",
+            "err.message gives the text and err.name gives the kind of error."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "function payFees(balance, fee) {\n  if (fee <= 0) {\n    throw new Error(\"Fee must be positive\");\n  }\n  if (fee > balance) {\n    throw new Error(\"Not enough balance\");\n  }\n  return balance - fee;\n}\ntry {\n  console.log(\"Left:\", payFees(10000, 4000));\n  console.log(\"Left:\", payFees(3000, 4000));\n  console.log(\"This line is skipped\");\n} catch (err) {\n  console.log(\"Error:\", err.message);\n} finally {\n  console.log(\"Payment check finished\");\n}\ntry {\n  const student = null;\n  console.log(student.name);\n} catch (err) {\n  console.log(err.name);\n}",
+            "output": "Left: 6000\nError: Not enough balance\nPayment check finished\nTypeError"
+          },
+          "lines": [
+            {
+              "code": "function payFees(balance, fee) {",
+              "explain": "A function that pays a fee from a balance."
+            },
+            {
+              "code": "  if (fee <= 0) {",
+              "explain": "Checks for a zero or negative fee."
+            },
+            {
+              "code": "    throw new Error(\"Fee must be positive\");",
+              "explain": "Stops the function by throwing an error with a message."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes the first check."
+            },
+            {
+              "code": "  if (fee > balance) {",
+              "explain": "Checks whether the fee is more than the balance."
+            },
+            {
+              "code": "    throw new Error(\"Not enough balance\");",
+              "explain": "Throws a different error."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes the second check."
+            },
+            {
+              "code": "  return balance - fee;",
+              "explain": "If both checks pass, returns the remaining balance."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the function."
+            },
+            {
+              "code": "try {",
+              "explain": "Starts a block that might fail."
+            },
+            {
+              "code": "  console.log(\"Left:\", payFees(10000, 4000));",
+              "explain": "10000 - 4000 works, so Left: 6000 is printed."
+            },
+            {
+              "code": "  console.log(\"Left:\", payFees(3000, 4000));",
+              "explain": "4000 is more than 3000, so payFees throws an error here."
+            },
+            {
+              "code": "  console.log(\"This line is skipped\");",
+              "explain": "Skipped, because the error jumped straight to catch."
+            },
+            {
+              "code": "} catch (err) {",
+              "explain": "Catches the error object in err."
+            },
+            {
+              "code": "  console.log(\"Error:\", err.message);",
+              "explain": "Prints the message given to the error."
+            },
+            {
+              "code": "} finally {",
+              "explain": "finally starts a block that runs in every case."
+            },
+            {
+              "code": "  console.log(\"Payment check finished\");",
+              "explain": "Prints that the check is over."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the finally block."
+            },
+            {
+              "code": "try {",
+              "explain": "Starts a second try block."
+            },
+            {
+              "code": "  const student = null;",
+              "explain": "student holds null, not an object."
+            },
+            {
+              "code": "  console.log(student.name);",
+              "explain": "Reading a property of null throws a TypeError."
+            },
+            {
+              "code": "} catch (err) {",
+              "explain": "Catches that error."
+            },
+            {
+              "code": "  console.log(err.name);",
+              "explain": "Prints the kind of error, TypeError."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the catch block."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "try: call payFees(3000, 4000)"
+            },
+            {
+              "kind": "decision",
+              "text": "fee > balance?",
+              "yes": "throw Error",
+              "no": "return balance - fee"
+            },
+            {
+              "kind": "output",
+              "text": "catch: print Error: Not enough balance"
+            },
+            {
+              "kind": "output",
+              "text": "finally: print Payment check finished"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Never leave catch empty. At least show or log a clear message, or the error will be hidden and hard to find.",
+          "mcq": [
+            {
+              "q": "When does the finally block run?",
+              "options": [
+                "Only when an error happens",
+                "Only when no error happens",
+                "Always, after try and catch",
+                "Never, unless called"
+              ],
+              "answer": 2,
+              "why": "finally runs whether or not an error was thrown, which makes it good for clean-up."
+            },
+            {
+              "q": "What does this print? try { throw new Error(\"Oops\"); } catch (e) { console.log(e.message); }",
+              "options": [
+                "Error",
+                "Oops",
+                "Error: Oops",
+                "undefined"
+              ],
+              "answer": 1,
+              "why": "e.message holds only the text passed to new Error."
+            },
+            {
+              "q": "What happens to the lines inside try after an error is thrown?",
+              "options": [
+                "They still run",
+                "They run after catch",
+                "They run inside finally",
+                "They are skipped"
+              ],
+              "answer": 3,
+              "why": "Control jumps straight to catch, so the remaining lines in try never run."
+            }
+          ]
+        },
+        {
+          "id": "json",
+          "title": "Working with JSON",
+          "intro": "JSON is a text format for storing and sending data, used by almost every web app and API. JavaScript can turn objects into JSON text and read JSON text back into objects.",
+          "points": [
+            "JSON.stringify(value) turns an object or array into a JSON string.",
+            "JSON.parse(text) turns a JSON string back into an object.",
+            "In JSON, keys and strings must use double quotes.",
+            "JSON.stringify(value, null, 2) adds line breaks and 2-space indentation.",
+            "Functions and undefined values are left out by JSON.stringify."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const student = { name: \"Sneha\", marks: [90, 85], hostel: false };\nconst text = JSON.stringify(student);\nconsole.log(text);\nconsole.log(typeof text);\nconst back = JSON.parse(text);\nconsole.log(back.marks[1]);\nconst pretty = JSON.stringify({ id: 7, city: \"Jaipur\" }, null, 2);\nconsole.log(pretty);\nconst train = JSON.parse('{\"number\": 12951, \"name\": \"Rajdhani\"}');\nconsole.log(train.name, train.number);",
+            "output": "{\"name\":\"Sneha\",\"marks\":[90,85],\"hostel\":false}\nstring\n85\n{\n  \"id\": 7,\n  \"city\": \"Jaipur\"\n}\nRajdhani 12951"
+          },
+          "lines": [
+            {
+              "code": "const student = { name: \"Sneha\", marks: [90, 85], hostel: false };",
+              "explain": "An ordinary JavaScript object with a string, an array and a boolean."
+            },
+            {
+              "code": "const text = JSON.stringify(student);",
+              "explain": "Turns the object into one line of JSON text."
+            },
+            {
+              "code": "console.log(text);",
+              "explain": "Prints the JSON; note the double quotes around every key."
+            },
+            {
+              "code": "console.log(typeof text);",
+              "explain": "The result of stringify is a string."
+            },
+            {
+              "code": "const back = JSON.parse(text);",
+              "explain": "Parses the text back into a new object."
+            },
+            {
+              "code": "console.log(back.marks[1]);",
+              "explain": "Reads the second mark from the parsed object: 85."
+            },
+            {
+              "code": "const pretty = JSON.stringify({ id: 7, city: \"Jaipur\" }, null, 2);",
+              "explain": "Stringifies with 2-space indentation for easy reading."
+            },
+            {
+              "code": "console.log(pretty);",
+              "explain": "Prints the formatted JSON over several lines."
+            },
+            {
+              "code": "const train = JSON.parse('{\"number\": 12951, \"name\": \"Rajdhani\"}');",
+              "explain": "Parses JSON text written by hand, as it might come from a server."
+            },
+            {
+              "code": "console.log(train.name, train.number);",
+              "explain": "Prints the train name and number."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "JSON.stringify(student)"
+            },
+            {
+              "kind": "output",
+              "text": "Print JSON text"
+            },
+            {
+              "kind": "step",
+              "text": "JSON.parse(text)"
+            },
+            {
+              "kind": "output",
+              "text": "Print back.marks[1]"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "JSON.parse throws a SyntaxError if the text is not valid JSON, for example with single quotes around keys. Wrap it in try/catch when the text comes from outside.",
+          "mcq": [
+            {
+              "q": "What type does JSON.stringify({ a: 1 }) return?",
+              "options": [
+                "object",
+                "string",
+                "number",
+                "array"
+              ],
+              "answer": 1,
+              "why": "stringify always produces a string of JSON text."
+            },
+            {
+              "q": "Which of these is valid JSON?",
+              "options": [
+                "{name: \"Asha\"}",
+                "{'name': 'Asha'}",
+                "{\"name\": \"Asha\"}",
+                "{\"name\": Asha}"
+              ],
+              "answer": 2,
+              "why": "JSON requires double quotes around both keys and string values."
+            },
+            {
+              "q": "What does this print? const o = JSON.parse('{\"x\": 4}'); console.log(o.x * 2);",
+              "options": [
+                "8",
+                "44",
+                "\"x\"",
+                "NaN"
+              ],
+              "answer": 0,
+              "why": "JSON.parse gives an object whose x is the number 4, and 4 x 2 = 8."
+            }
+          ]
+        },
+        {
+          "id": "async-await",
+          "title": "Promises and async/await",
+          "intro": "Some work takes time, such as waiting for a server reply. A Promise represents a result that will arrive later, and async/await lets you write that waiting code in a simple top-to-bottom style.",
+          "points": [
+            "A Promise is pending, then becomes fulfilled (resolve) or rejected (reject).",
+            "await pauses an async function until the Promise settles.",
+            "While one async function waits, the rest of the program keeps running.",
+            "Use try/catch around await to handle a rejected Promise.",
+            "setTimeout(fn, ms) runs fn once after a delay."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "function bookTicket(seats) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (seats > 0) resolve(`Booked! Seats left: ${seats - 1}`);\n      else reject(new Error(\"Train is full\"));\n    }, 100);\n  });\n}\nasync function main() {\n  console.log(\"Booking started\");\n  try {\n    const msg = await bookTicket(2);\n    console.log(msg);\n    await bookTicket(0);\n  } catch (err) {\n    console.log(\"Failed:\", err.message);\n  }\n  console.log(\"Done\");\n}\nmain();\nconsole.log(\"Waiting for reply...\");",
+            "output": "Booking started\nWaiting for reply...\nBooked! Seats left: 1\nFailed: Train is full\nDone"
+          },
+          "lines": [
+            {
+              "code": "function bookTicket(seats) {",
+              "explain": "A function that pretends to book a train ticket."
+            },
+            {
+              "code": "  return new Promise((resolve, reject) => {",
+              "explain": "Returns a Promise; resolve means success and reject means failure."
+            },
+            {
+              "code": "    setTimeout(() => {",
+              "explain": "Waits 100 milliseconds, like a slow server."
+            },
+            {
+              "code": "      if (seats > 0) resolve(`Booked! Seats left: ${seats - 1}`);",
+              "explain": "If seats are free, the Promise succeeds with a message."
+            },
+            {
+              "code": "      else reject(new Error(\"Train is full\"));",
+              "explain": "Otherwise the Promise fails with an error."
+            },
+            {
+              "code": "    }, 100);",
+              "explain": "Closes the setTimeout call; 100 is the delay in milliseconds."
+            },
+            {
+              "code": "  });",
+              "explain": "Closes the Promise."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the function."
+            },
+            {
+              "code": "async function main() {",
+              "explain": "async lets us use await inside this function."
+            },
+            {
+              "code": "  console.log(\"Booking started\");",
+              "explain": "Runs immediately, before any waiting."
+            },
+            {
+              "code": "  try {",
+              "explain": "Starts a block that may fail."
+            },
+            {
+              "code": "    const msg = await bookTicket(2);",
+              "explain": "await pauses main until the first booking finishes."
+            },
+            {
+              "code": "    console.log(msg);",
+              "explain": "Prints the success message."
+            },
+            {
+              "code": "    await bookTicket(0);",
+              "explain": "The second booking rejects, so control jumps to catch."
+            },
+            {
+              "code": "  } catch (err) {",
+              "explain": "Catches the rejection as err."
+            },
+            {
+              "code": "    console.log(\"Failed:\", err.message);",
+              "explain": "Prints the error message."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes the catch block."
+            },
+            {
+              "code": "  console.log(\"Done\");",
+              "explain": "Runs after the try/catch, so it prints last."
+            },
+            {
+              "code": "}",
+              "explain": "Closes main."
+            },
+            {
+              "code": "main();",
+              "explain": "Starts main; it runs until its first await and then lets other code continue."
+            },
+            {
+              "code": "console.log(\"Waiting for reply...\");",
+              "explain": "Prints while main is still waiting for the first booking."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "output",
+              "text": "Print Booking started"
+            },
+            {
+              "kind": "step",
+              "text": "await bookTicket(2), other code keeps running"
+            },
+            {
+              "kind": "output",
+              "text": "Print Waiting for reply..."
+            },
+            {
+              "kind": "decision",
+              "text": "seats > 0?",
+              "yes": "resolve: print Booked!",
+              "no": "reject: go to catch"
+            },
+            {
+              "kind": "output",
+              "text": "catch: print Failed: Train is full"
+            },
+            {
+              "kind": "output",
+              "text": "Print Done"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "You can use await only inside an async function (or at the top level of a module). Forgetting await gives you a Promise object instead of the result.",
+          "mcq": [
+            {
+              "q": "In the example, why is \"Waiting for reply...\" printed second?",
+              "options": [
+                "Because console.log is faster than functions",
+                "Because main pauses at await and the rest of the program continues",
+                "Because setTimeout runs before main",
+                "Because the try block failed"
+              ],
+              "answer": 1,
+              "why": "await pauses only main, so the next line outside main runs while the booking waits."
+            },
+            {
+              "q": "What does this print? async function f() { return 5; } console.log(typeof f());",
+              "options": [
+                "number",
+                "undefined",
+                "function",
+                "object"
+              ],
+              "answer": 3,
+              "why": "An async function always returns a Promise, and typeof a Promise is \"object\"."
+            },
+            {
+              "q": "Which call marks a Promise as failed?",
+              "options": [
+                "resolve()",
+                "reject()",
+                "await()",
+                "finally()"
+              ],
+              "answer": 1,
+              "why": "reject() moves the Promise to the rejected state, which await turns into an error."
+            }
+          ]
+        },
+        {
+          "id": "dom-events",
+          "title": "The DOM and events",
+          "intro": "The DOM is the browser's live tree of a web page, and JavaScript can read and change it. Events such as click let the page react when the user does something.",
+          "points": [
+            "document.createElement() makes a new element; appendChild() puts it on the page.",
+            "textContent reads or changes the text inside an element.",
+            "querySelector() finds one element; querySelectorAll() finds all matches.",
+            "addEventListener(\"click\", fn) runs fn every time the element is clicked.",
+            "This topic needs a browser; it does not run in plain Node."
+          ],
+          "example": {
+            "language": "javascript",
+            "code": "const list = document.createElement(\"ul\");\ndocument.body.appendChild(list);\nconst names = [\"Asha\", \"Rohan\", \"Meena\"];\nfor (const name of names) {\n  const item = document.createElement(\"li\");\n  item.textContent = name;\n  list.appendChild(item);\n}\nconst button = document.createElement(\"button\");\nbutton.textContent = \"Mark present\";\ndocument.body.appendChild(button);\nlet present = 0;\nbutton.addEventListener(\"click\", () => {\n  present++;\n  button.textContent = `Present: ${present}`;\n  console.log(\"Clicked\", present);\n});\nconsole.log(document.querySelectorAll(\"li\").length);\nbutton.click();\nbutton.click();\nconsole.log(button.textContent);",
+            "output": "3\nClicked 1\nClicked 2\nPresent: 2"
+          },
+          "lines": [
+            {
+              "code": "const list = document.createElement(\"ul\");",
+              "explain": "Creates a new, empty <ul> element in memory."
+            },
+            {
+              "code": "document.body.appendChild(list);",
+              "explain": "Adds the list to the page body so it becomes visible."
+            },
+            {
+              "code": "const names = [\"Asha\", \"Rohan\", \"Meena\"];",
+              "explain": "The names we want to show."
+            },
+            {
+              "code": "for (const name of names) {",
+              "explain": "Loops over each name."
+            },
+            {
+              "code": "  const item = document.createElement(\"li\");",
+              "explain": "Creates a new <li> element."
+            },
+            {
+              "code": "  item.textContent = name;",
+              "explain": "Puts the name inside the list item."
+            },
+            {
+              "code": "  list.appendChild(item);",
+              "explain": "Adds the list item to the <ul>."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the loop."
+            },
+            {
+              "code": "const button = document.createElement(\"button\");",
+              "explain": "Creates a button."
+            },
+            {
+              "code": "button.textContent = \"Mark present\";",
+              "explain": "Sets the button's label."
+            },
+            {
+              "code": "document.body.appendChild(button);",
+              "explain": "Adds the button to the page."
+            },
+            {
+              "code": "let present = 0;",
+              "explain": "A counter for the number of clicks."
+            },
+            {
+              "code": "button.addEventListener(\"click\", () => {",
+              "explain": "Registers a function to run on every click of the button."
+            },
+            {
+              "code": "  present++;",
+              "explain": "Adds 1 to the counter."
+            },
+            {
+              "code": "  button.textContent = `Present: ${present}`;",
+              "explain": "Changes the button's label to show the count."
+            },
+            {
+              "code": "  console.log(\"Clicked\", present);",
+              "explain": "Logs the click number to the console."
+            },
+            {
+              "code": "});",
+              "explain": "Closes the event handler and the addEventListener call."
+            },
+            {
+              "code": "console.log(document.querySelectorAll(\"li\").length);",
+              "explain": "Counts all <li> elements on the page: 3."
+            },
+            {
+              "code": "button.click();",
+              "explain": "Simulates a click from code; the handler runs at once."
+            },
+            {
+              "code": "button.click();",
+              "explain": "Simulates a second click."
+            },
+            {
+              "code": "console.log(button.textContent);",
+              "explain": "Prints the button's new label."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Create <ul> and three <li> items"
+            },
+            {
+              "kind": "step",
+              "text": "Create button and add click listener"
+            },
+            {
+              "kind": "decision",
+              "text": "Button clicked?",
+              "yes": "present++, update label",
+              "no": "keep waiting"
+            },
+            {
+              "kind": "output",
+              "text": "Log Clicked n"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Run this in the browser console of a blank page (or in a script at the end of <body>). The page shows a list of three names and a button labelled \"Present: 2\"; each real click adds one more.",
+          "mcq": [
+            {
+              "q": "Which method runs a function every time a button is clicked?",
+              "options": [
+                "button.onEvent(\"click\", fn)",
+                "button.listen(fn)",
+                "button.addEventListener(\"click\", fn)",
+                "button.click(fn)"
+              ],
+              "answer": 2,
+              "why": "addEventListener registers a handler that runs on every matching event."
+            },
+            {
+              "q": "What does el.textContent = \"Hi\" do?",
+              "options": [
+                "Replaces the text inside el with Hi",
+                "Adds Hi to the console",
+                "Creates a new element called Hi",
+                "Sets the element's id to Hi"
+              ],
+              "answer": 0,
+              "why": "Setting textContent replaces the element's text content."
+            },
+            {
+              "q": "A page has 4 <li> elements. What does document.querySelectorAll(\"li\").length give?",
+              "options": [
+                "1",
+                "0",
+                "undefined",
+                "4"
+              ],
+              "answer": 3,
+              "why": "querySelectorAll returns every matching element, so its length is 4."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is a closure, and where is it useful?",
+          "answer": "A closure is a function that remembers the variables from the place where it was created, even after the outer function has finished. It is useful to keep data private, for example a counter that can only be changed through the function returned to you. Closures are also used in event handlers and in functions that create other functions."
+        },
+        {
+          "q": "How is an arrow function different from a normal function?",
+          "answer": "An arrow function has a shorter syntax and returns a single expression automatically. It does not have its own this or arguments; it uses this from the surrounding code. Because of this, arrow functions should not be used as object methods that need this, or as constructors with new."
+        },
+        {
+          "q": "What is the difference between map() and forEach()?",
+          "answer": "map() runs a function on every item and returns a new array of the results. forEach() also runs the function on every item but returns undefined, so it is used only for side effects such as printing. Use map when you need a transformed array."
+        },
+        {
+          "q": "What is a Promise and what are its states?",
+          "answer": "A Promise is an object that stands for a value that will be ready in the future, such as a server reply. It starts as pending, and then becomes either fulfilled with a value or rejected with an error. You read the result with .then()/.catch() or with await inside an async function."
+        },
+        {
+          "q": "What does async/await do?",
+          "answer": "async marks a function that always returns a Promise. Inside it, await pauses that function until a Promise settles and then gives its result, so asynchronous code reads like normal step-by-step code. Errors from rejected Promises are handled with try/catch."
+        },
+        {
+          "q": "What is the event loop?",
+          "answer": "JavaScript runs on a single thread, so long-running work like timers and network calls is handed to the environment. When that work finishes, its callback is put in a queue. The event loop takes callbacks from the queue and runs them when the call stack is empty, which is why setTimeout(fn, 0) still runs after the current code finishes."
+        },
+        {
+          "q": "What is the difference between the spread and rest operators?",
+          "answer": "Both are written as three dots. Spread expands an array or object into separate items, for example to copy or merge them: [...a, ...b]. Rest collects several items into one array, for example the extra arguments of a function: function f(...nums)."
+        },
+        {
+          "q": "What is the difference between a shallow copy and a deep copy?",
+          "answer": "A shallow copy, made with spread or Object.assign, copies only the top level; nested objects are still shared between the copy and the original. A deep copy duplicates every level, so changing nested data in one does not affect the other. structuredClone(value) is a built-in way to make a deep copy."
+        },
+        {
+          "q": "What is event bubbling and event delegation?",
+          "answer": "When an element is clicked, the event first runs on that element and then bubbles up to its parent, grandparent and so on. Event delegation uses this: you put one listener on a parent, such as a list, and check event.target to see which child was clicked. This saves memory and also works for items added later."
+        },
+        {
+          "q": "How is inheritance done in JavaScript?",
+          "answer": "JavaScript uses prototypal inheritance: every object has a link to a prototype object, and if a property is not found, it is looked up on the prototype. The class and extends keywords are a cleaner syntax built on top of prototypes. super() calls the parent constructor and super.method() calls a parent method."
+        }
+      ]
+    }
+  }
+}

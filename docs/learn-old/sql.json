@@ -1,0 +1,2351 @@
+{
+  "id": "sql",
+  "title": "SQL & MySQL",
+  "blurb": "Store, filter, sort and summarise data, then join tables, write subqueries and design a small schema.",
+  "levels": {
+    "basic": {
+      "title": "Basic",
+      "topics": [
+        {
+          "id": "sql-intro",
+          "title": "Introduction to SQL",
+          "intro": "SQL (Structured Query Language) is how we store and read data in a relational database such as MySQL. A database holds tables, and a table holds rows of records.",
+          "points": [
+            "A database holds tables; a table holds rows and columns.",
+            "Each row is one record, such as one student.",
+            "SQL keywords are not case-sensitive, but capitals are a common habit.",
+            "End each statement with a semicolon, so the database knows where it stops.",
+            "SELECT reads data; INSERT, UPDATE and DELETE change it."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(20),\n  marks INT\n);\nINSERT INTO students VALUES (1, 'Asha', 91), (2, 'Rohan', 78), (3, 'Meera', 85);\nSELECT * FROM students ORDER BY id;",
+            "output": "id | name  | marks\n1  | Asha  | 91\n2  | Rohan | 78\n3  | Meera | 85"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE students (",
+              "explain": "Creates a new table called students."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Declares an integer id column and makes it the primary key."
+            },
+            {
+              "code": "  name VARCHAR(20),",
+              "explain": "Declares a name column that holds up to 20 characters."
+            },
+            {
+              "code": "  marks INT",
+              "explain": "Declares an integer marks column."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list and the CREATE TABLE statement."
+            },
+            {
+              "code": "INSERT INTO students VALUES (1, 'Asha', 91), (2, 'Rohan', 78), (3, 'Meera', 85);",
+              "explain": "Adds three rows in one statement, one set of brackets per row."
+            },
+            {
+              "code": "SELECT * FROM students ORDER BY id;",
+              "explain": "Reads every column of every row and shows the result. Rows appear in order of their IDs."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Open the database"
+            },
+            {
+              "kind": "step",
+              "text": "Create the students table"
+            },
+            {
+              "kind": "step",
+              "text": "Insert three rows"
+            },
+            {
+              "kind": "step",
+              "text": "Read all columns with SELECT * and sort by id"
+            },
+            {
+              "kind": "output",
+              "text": "Three rows are shown"
+            },
+            {
+              "kind": "end",
+              "text": "The statement finishes"
+            }
+          ],
+          "tip": "Run a SELECT before an UPDATE or DELETE so you can see exactly which rows will be affected.",
+          "mcq": [
+            {
+              "q": "Which SQL statement reads data from a table?",
+              "options": [
+                "SELECT",
+                "INSERT",
+                "UPDATE",
+                "CREATE"
+              ],
+              "answer": 0,
+              "why": "SELECT asks the database for rows, while the other statements change data or structure."
+            },
+            {
+              "q": "Which statement adds a new row to a table?",
+              "options": [
+                "SELECT",
+                "INSERT",
+                "DELETE",
+                "DROP"
+              ],
+              "answer": 1,
+              "why": "INSERT INTO adds one or more rows to an existing table."
+            },
+            {
+              "q": "Reading code: SELECT name FROM students; How many columns does the result have?",
+              "options": [
+                "All the columns",
+                "Two",
+                "One",
+                "None"
+              ],
+              "answer": 2,
+              "why": "Only name is listed after SELECT, so the result has one column."
+            }
+          ]
+        },
+        {
+          "id": "sql-select",
+          "title": "SELECT",
+          "intro": "SELECT chooses which columns to show. Naming the columns instead of using * keeps the result small and tells the reader what matters.",
+          "points": [
+            "The pattern is SELECT column1, column2 FROM table;",
+            "* means every column.",
+            "The result columns follow the order of the SELECT list.",
+            "AS renames a column in the result.",
+            "SELECT 2 + 3; works without a table and returns 5."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE books (\n  id INT PRIMARY KEY,\n  title VARCHAR(30),\n  price INT\n);\nINSERT INTO books VALUES (1, 'Learn SQL', 350), (2, 'Python Basics', 420), (3, 'Web Design', 300);\nSELECT title, price FROM books ORDER BY id;",
+            "output": "title         | price\nLearn SQL     | 350\nPython Basics | 420\nWeb Design    | 300"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE books (",
+              "explain": "Creates a table for the book list."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Declares the id column as the primary key."
+            },
+            {
+              "code": "  title VARCHAR(30),",
+              "explain": "Declares a title of up to 30 characters."
+            },
+            {
+              "code": "  price INT",
+              "explain": "Declares an integer price in rupees."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO books VALUES (1, 'Learn SQL', 350), (2, 'Python Basics', 420), (3, 'Web Design', 300);",
+              "explain": "Inserts three books, each with an id, title and price."
+            },
+            {
+              "code": "SELECT title, price FROM books ORDER BY id;",
+              "explain": "Shows only the title and price columns, in that order. Rows appear in order of their IDs."
+            }
+          ],
+          "tip": "SELECT * is fine while exploring a table, but name the columns in real code so a new column does not change your output by surprise.",
+          "mcq": [
+            {
+              "q": "What does SELECT * return?",
+              "options": [
+                "Only the first column",
+                "Only the primary key",
+                "One row",
+                "Every column"
+              ],
+              "answer": 3,
+              "why": "The star is a shortcut for all the columns in the table."
+            },
+            {
+              "q": "Which query shows only the title and price from books?",
+              "options": [
+                "SELECT title, price FROM books;",
+                "SELECT books FROM title, price;",
+                "SELECT * FROM books WHERE title, price;",
+                "SELECT title AND price FROM books;"
+              ],
+              "answer": 0,
+              "why": "Columns are separated by commas and follow the SELECT keyword."
+            },
+            {
+              "q": "Reading code: SELECT price, title FROM books; In what order do the columns appear?",
+              "options": [
+                "title then price",
+                "price then title",
+                "Only price",
+                "Alphabetical order"
+              ],
+              "answer": 1,
+              "why": "The result follows the order written in the SELECT list, not the table order."
+            }
+          ]
+        },
+        {
+          "id": "sql-where",
+          "title": "The WHERE Clause",
+          "intro": "WHERE filters rows, so only the rows that match a condition appear. It lets you show only the rows you need.",
+          "points": [
+            "WHERE comes after FROM and before ORDER BY.",
+            "Comparison operators: =, <>, >, <, >= and <=.",
+            "AND needs both conditions to be true; OR needs either one.",
+            "Use brackets when you mix AND with OR.",
+            "Text values go in single quotes, numbers do not."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(20),\n  marks INT,\n  city VARCHAR(20)\n);\nINSERT INTO students VALUES\n  (1, 'Asha', 91, 'Pune'),\n  (2, 'Rohan', 78, 'Mumbai'),\n  (3, 'Meera', 85, 'Pune'),\n  (4, 'Kabir', 62, 'Delhi');\nSELECT name, marks FROM students WHERE marks >= 80 AND city = 'Pune' ORDER BY id;",
+            "output": "name  | marks\nAsha  | 91\nMeera | 85"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE students (",
+              "explain": "Creates the students table."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes id the primary key."
+            },
+            {
+              "code": "  name VARCHAR(20),",
+              "explain": "Stores each student name."
+            },
+            {
+              "code": "  marks INT,",
+              "explain": "Stores the marks as a number."
+            },
+            {
+              "code": "  city VARCHAR(20)",
+              "explain": "Stores the city as text."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO students VALUES",
+              "explain": "Starts one INSERT with several rows."
+            },
+            {
+              "code": "  (1, 'Asha', 91, 'Pune'),",
+              "explain": "First row: Asha from Pune."
+            },
+            {
+              "code": "  (2, 'Rohan', 78, 'Mumbai'),",
+              "explain": "Second row: Rohan from Mumbai."
+            },
+            {
+              "code": "  (3, 'Meera', 85, 'Pune'),",
+              "explain": "Third row: Meera from Pune."
+            },
+            {
+              "code": "  (4, 'Kabir', 62, 'Delhi');",
+              "explain": "Fourth row: Kabir from Delhi."
+            },
+            {
+              "code": "SELECT name, marks FROM students WHERE marks >= 80 AND city = 'Pune' ORDER BY id;",
+              "explain": "Shows name and marks only where the marks are 80 or more and the city is Pune. Rows appear in order of their IDs."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Read the students table"
+            },
+            {
+              "kind": "decision",
+              "text": "Are the marks 80 or more?",
+              "yes": "check the city",
+              "no": "skip the row"
+            },
+            {
+              "kind": "decision",
+              "text": "Is the city Pune?",
+              "yes": "show the row",
+              "no": "skip the row"
+            },
+            {
+              "kind": "output",
+              "text": "Show matching rows in id order"
+            },
+            {
+              "kind": "end",
+              "text": "All rows have been checked"
+            }
+          ],
+          "tip": "AND has higher precedence than OR. Write (a OR b) AND c when c must be true along with at least one of a or b.",
+          "mcq": [
+            {
+              "q": "Which clause filters the rows of a query?",
+              "options": [
+                "ORDER BY",
+                "GROUP BY",
+                "WHERE",
+                "LIMIT"
+              ],
+              "answer": 2,
+              "why": "WHERE keeps only the rows that satisfy its condition."
+            },
+            {
+              "q": "Which condition finds students from Pune with more than 80 marks?",
+              "options": [
+                "city = Pune OR marks > 80",
+                "city = 'Pune' OR marks > 80",
+                "city = 'Pune' AND marks = 80",
+                "city = 'Pune' AND marks > 80"
+              ],
+              "answer": 3,
+              "why": "Both conditions must hold, so AND is used and the text value is quoted."
+            },
+            {
+              "q": "Reading code: SELECT * FROM students WHERE marks >= 80; The marks are 91, 78 and 85. How many rows return?",
+              "options": [
+                "Two rows",
+                "Three rows",
+                "One row",
+                "No rows"
+              ],
+              "answer": 0,
+              "why": "91 and 85 are 80 or more, and 78 is not, so two rows match."
+            }
+          ]
+        },
+        {
+          "id": "sql-order-by-limit",
+          "title": "ORDER BY and LIMIT",
+          "intro": "ORDER BY sorts the result, and LIMIT keeps only the first few rows. Together they answer questions like who scored the highest.",
+          "points": [
+            "ORDER BY column sorts ascending by default.",
+            "DESC reverses the order; ASC is the default.",
+            "Sort by several columns: ORDER BY city, marks DESC.",
+            "LIMIT 3 returns at most three rows.",
+            "ORDER BY goes after WHERE and before LIMIT."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE scores (\n  player VARCHAR(20),\n  runs INT\n);\nINSERT INTO scores VALUES ('Virat', 82), ('Rohit', 45), ('Gill', 77), ('Pant', 31);\nSELECT player, runs FROM scores ORDER BY runs DESC LIMIT 3;",
+            "output": "player | runs\nVirat  | 82\nGill   | 77\nRohit  | 45"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE scores (",
+              "explain": "Creates a table of cricket scores."
+            },
+            {
+              "code": "  player VARCHAR(20),",
+              "explain": "Stores the player name."
+            },
+            {
+              "code": "  runs INT",
+              "explain": "Stores the runs as a number."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO scores VALUES ('Virat', 82), ('Rohit', 45), ('Gill', 77), ('Pant', 31);",
+              "explain": "Inserts four players and their runs."
+            },
+            {
+              "code": "SELECT player, runs FROM scores ORDER BY runs DESC LIMIT 3;",
+              "explain": "Sorts all rows by runs from highest to lowest, then keeps only the first three."
+            }
+          ],
+          "tip": "LIMIT without ORDER BY returns any rows, because a table has no natural order. Always sort first when the order matters.",
+          "mcq": [
+            {
+              "q": "Which clause sorts the result?",
+              "options": [
+                "WHERE",
+                "ORDER BY",
+                "LIMIT",
+                "GROUP BY"
+              ],
+              "answer": 1,
+              "why": "ORDER BY sorts the returned rows by the columns you list."
+            },
+            {
+              "q": "What does LIMIT 3 do?",
+              "options": [
+                "Skips three rows",
+                "Returns rows 3 to the end",
+                "Returns at most three rows",
+                "Sorts by three columns"
+              ],
+              "answer": 2,
+              "why": "LIMIT caps the number of rows in the result."
+            },
+            {
+              "q": "Reading code: SELECT player FROM scores ORDER BY runs DESC; Which player comes first?",
+              "options": [
+                "The one with the lowest runs",
+                "The one with no runs",
+                "Any player",
+                "The one with the highest runs"
+              ],
+              "answer": 3,
+              "why": "DESC sorts from the largest value down, so the top scorer comes first."
+            }
+          ]
+        },
+        {
+          "id": "sql-distinct",
+          "title": "DISTINCT",
+          "intro": "DISTINCT removes duplicate rows from a result, so each value, or each combination of the selected columns, appears once. It is useful for lists of cities, subjects or categories.",
+          "points": [
+            "SELECT DISTINCT column returns unique values.",
+            "DISTINCT applies to the whole selected row, not to one column alone.",
+            "COUNT(DISTINCT column) counts distinct non-NULL values.",
+            "DISTINCT adds work on a large table, so use it only when needed.",
+            "ORDER BY can sort the distinct result."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(20),\n  city VARCHAR(20)\n);\nINSERT INTO students VALUES (1, 'Asha', 'Pune'), (2, 'Rohan', 'Mumbai'), (3, 'Meera', 'Pune'), (4, 'Kabir', 'Pune');\nSELECT DISTINCT city FROM students ORDER BY city;",
+            "output": "city\nMumbai\nPune"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE students (",
+              "explain": "Creates the students table."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes id the primary key."
+            },
+            {
+              "code": "  name VARCHAR(20),",
+              "explain": "Stores the student name."
+            },
+            {
+              "code": "  city VARCHAR(20)",
+              "explain": "Stores the city."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO students VALUES (1, 'Asha', 'Pune'), (2, 'Rohan', 'Mumbai'), (3, 'Meera', 'Pune'), (4, 'Kabir', 'Pune');",
+              "explain": "Inserts four students, three of them from Pune."
+            },
+            {
+              "code": "SELECT DISTINCT city FROM students ORDER BY city;",
+              "explain": "Returns each city once and sorts the list alphabetically."
+            }
+          ],
+          "tip": "DISTINCT city, state keeps a row only when the whole pair is new, which is different from DISTINCT city alone.",
+          "mcq": [
+            {
+              "q": "What does SELECT DISTINCT city return?",
+              "options": [
+                "Each city once",
+                "Every row",
+                "Only the first city",
+                "A count of cities"
+              ],
+              "answer": 0,
+              "why": "DISTINCT removes repeated values, so each city appears a single time."
+            },
+            {
+              "q": "Which expression counts the unique cities?",
+              "options": [
+                "SUM(DISTINCT city)",
+                "COUNT(city)",
+                "COUNT(DISTINCT city)",
+                "MAX(DISTINCT city)"
+              ],
+              "answer": 2,
+              "why": "COUNT(DISTINCT city) counts each different value once."
+            },
+            {
+              "q": "Reading code: the city column holds Pune, Mumbai, Pune and Pune. How many rows does SELECT DISTINCT city return?",
+              "options": [
+                "Four",
+                "Two",
+                "Three",
+                "One"
+              ],
+              "answer": 1,
+              "why": "Only two different cities exist, so the result has two rows."
+            }
+          ]
+        },
+        {
+          "id": "sql-insert",
+          "title": "INSERT INTO",
+          "intro": "INSERT adds new rows to a table. You can add one row or several rows in a single statement.",
+          "points": [
+            "INSERT INTO fees VALUES (1, 'Asha', 25000) adds one row in column order.",
+            "Naming the columns lets you skip some and avoid order mistakes.",
+            "Several rows can be added in one statement, separated by commas.",
+            "Text goes in single quotes; numbers do not.",
+            "A primary key value must be unique."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE fees (\n  id INT PRIMARY KEY,\n  student VARCHAR(20),\n  amount INT\n);\nINSERT INTO fees (id, student, amount) VALUES (1, 'Asha', 25000);\nINSERT INTO fees VALUES (2, 'Rohan', 24000), (3, 'Meera', 25000);\nSELECT * FROM fees ORDER BY id;",
+            "output": "id | student | amount\n1  | Asha    | 25000\n2  | Rohan   | 24000\n3  | Meera   | 25000"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE fees (",
+              "explain": "Creates a table for fee payments."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes the payment id the primary key."
+            },
+            {
+              "code": "  student VARCHAR(20),",
+              "explain": "Stores the student name."
+            },
+            {
+              "code": "  amount INT",
+              "explain": "Stores the amount in rupees."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO fees (id, student, amount) VALUES (1, 'Asha', 25000);",
+              "explain": "Adds one row and names the columns it fills."
+            },
+            {
+              "code": "INSERT INTO fees VALUES (2, 'Rohan', 24000), (3, 'Meera', 25000);",
+              "explain": "Adds two rows in one statement, in the table column order."
+            },
+            {
+              "code": "SELECT * FROM fees ORDER BY id;",
+              "explain": "Shows the whole table to check the inserted rows. Rows appear in order of their IDs."
+            }
+          ],
+          "tip": "Name the columns in every INSERT. Without column names, INSERT depends on table column order and may fail if a column is added.",
+          "mcq": [
+            {
+              "q": "Which statement adds rows to a table?",
+              "options": [
+                "UPDATE",
+                "SELECT",
+                "ALTER",
+                "INSERT"
+              ],
+              "answer": 3,
+              "why": "INSERT INTO adds new rows, while UPDATE changes existing ones."
+            },
+            {
+              "q": "Why is it useful to name the columns in an INSERT?",
+              "options": [
+                "It makes the query shorter",
+                "It lets you skip columns and avoid order mistakes",
+                "It creates the table",
+                "It is required by MySQL"
+              ],
+              "answer": 1,
+              "why": "With column names you can leave out columns that have defaults and list the rest in any order."
+            },
+            {
+              "q": "Reading code: INSERT INTO fees VALUES (1, 'Asha', 25000); The columns are id, student and amount. What is stored in amount?",
+              "options": [
+                "25000",
+                "Asha",
+                "1",
+                "NULL"
+              ],
+              "answer": 0,
+              "why": "Values fill the columns in table order, so the third value is the amount."
+            }
+          ]
+        },
+        {
+          "id": "sql-update",
+          "title": "UPDATE",
+          "intro": "UPDATE changes existing rows. The WHERE clause decides which rows change, and without it every row changes.",
+          "points": [
+            "The pattern is UPDATE table SET column = value WHERE condition;",
+            "Always write WHERE unless you truly want every row changed.",
+            "Set several columns in one statement, separated by commas.",
+            "The WHERE clause works exactly as it does in SELECT.",
+            "Run a SELECT with the same WHERE first to check the rows."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(20),\n  marks INT\n);\nINSERT INTO students VALUES (1, 'Asha', 91), (2, 'Rohan', 55), (3, 'Meera', 85);\nUPDATE students SET marks = marks + 5 WHERE marks < 60;\nSELECT name, marks FROM students ORDER BY id;",
+            "output": "name  | marks\nAsha  | 91\nRohan | 60\nMeera | 85"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE students (",
+              "explain": "Creates the students table."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes id the primary key."
+            },
+            {
+              "code": "  name VARCHAR(20),",
+              "explain": "Stores the student name."
+            },
+            {
+              "code": "  marks INT",
+              "explain": "Stores the marks."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO students VALUES (1, 'Asha', 91), (2, 'Rohan', 55), (3, 'Meera', 85);",
+              "explain": "Inserts three students, with Rohan below 60."
+            },
+            {
+              "code": "UPDATE students SET marks = marks + 5 WHERE marks < 60;",
+              "explain": "Adds 5 marks to every row whose marks are below 60."
+            },
+            {
+              "code": "SELECT name, marks FROM students ORDER BY id;",
+              "explain": "Shows the table after the update; only Rohan changed. Rows appear in order of their IDs."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Read the students table"
+            },
+            {
+              "kind": "decision",
+              "text": "Do the marks fall below 60?",
+              "yes": "add 5 to the marks",
+              "no": "leave the row unchanged"
+            },
+            {
+              "kind": "step",
+              "text": "Save the changed rows"
+            },
+            {
+              "kind": "output",
+              "text": "Rohan now has 60 marks"
+            },
+            {
+              "kind": "end",
+              "text": "The update is complete"
+            }
+          ],
+          "tip": "MySQL may block an UPDATE without WHERE in safe mode. That protection exists because a missing WHERE can wipe a whole column.",
+          "mcq": [
+            {
+              "q": "What happens if UPDATE has no WHERE clause?",
+              "options": [
+                "Nothing changes",
+                "Only the first row changes",
+                "Every row changes",
+                "MySQL refuses the query"
+              ],
+              "answer": 2,
+              "why": "Without a condition every row in the table matches and is updated."
+            },
+            {
+              "q": "Which statement gives every student 5 extra marks?",
+              "options": [
+                "UPDATE students SET marks = marks + 5;",
+                "UPDATE students ADD marks 5;",
+                "SELECT marks + 5 FROM students;",
+                "UPDATE marks SET students = 5;"
+              ],
+              "answer": 0,
+              "why": "SET marks = marks + 5 adds five to the current value of each row."
+            },
+            {
+              "q": "Reading code: UPDATE students SET marks = 60 WHERE marks < 60; A student has 55. What are the marks now?",
+              "options": [
+                "55",
+                "65",
+                "5",
+                "60"
+              ],
+              "answer": 3,
+              "why": "SET replaces the value, so 55 becomes exactly 60."
+            }
+          ]
+        },
+        {
+          "id": "sql-delete",
+          "title": "DELETE",
+          "intro": "DELETE removes rows from a table. The table itself stays, and only the rows that match the condition are removed.",
+          "points": [
+            "The pattern is DELETE FROM table WHERE condition;",
+            "Without WHERE, every row is deleted.",
+            "DELETE removes rows; DROP TABLE removes the whole table.",
+            "TRUNCATE empties a table quickly but cannot take WHERE.",
+            "Check the rows with SELECT before you delete them."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE bookings (\n  id INT PRIMARY KEY,\n  passenger VARCHAR(20),\n  status VARCHAR(10)\n);\nINSERT INTO bookings VALUES (1, 'Asha', 'confirmed'), (2, 'Rohan', 'waiting'), (3, 'Meera', 'cancelled');\nDELETE FROM bookings WHERE status = 'cancelled';\nSELECT * FROM bookings ORDER BY id;",
+            "output": "id | passenger | status\n1  | Asha      | confirmed\n2  | Rohan     | waiting"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE bookings (",
+              "explain": "Creates a table for train bookings."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes the booking id the primary key."
+            },
+            {
+              "code": "  passenger VARCHAR(20),",
+              "explain": "Stores the passenger name."
+            },
+            {
+              "code": "  status VARCHAR(10)",
+              "explain": "Stores the booking status."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO bookings VALUES (1, 'Asha', 'confirmed'), (2, 'Rohan', 'waiting'), (3, 'Meera', 'cancelled');",
+              "explain": "Inserts three bookings, one of them cancelled."
+            },
+            {
+              "code": "DELETE FROM bookings WHERE status = 'cancelled';",
+              "explain": "Deletes only the row whose status is cancelled."
+            },
+            {
+              "code": "SELECT * FROM bookings ORDER BY id;",
+              "explain": "Shows the two rows that remain. Rows appear in order of their IDs."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Read the bookings table"
+            },
+            {
+              "kind": "decision",
+              "text": "Does the row match the condition?",
+              "yes": "remove the row",
+              "no": "keep the row"
+            },
+            {
+              "kind": "step",
+              "text": "Save the table without those rows"
+            },
+            {
+              "kind": "output",
+              "text": "Two bookings remain"
+            },
+            {
+              "kind": "end",
+              "text": "The table still exists"
+            }
+          ],
+          "tip": "A DELETE cannot be undone unless you are inside a transaction. Run a SELECT with the same WHERE first, so you know exactly which rows will disappear.",
+          "mcq": [
+            {
+              "q": "Which statement removes rows from a table?",
+              "options": [
+                "DROP",
+                "DELETE",
+                "REMOVE",
+                "CLEAR"
+              ],
+              "answer": 1,
+              "why": "DELETE FROM removes rows, while DROP removes the table itself."
+            },
+            {
+              "q": "What is the difference between DELETE and DROP TABLE?",
+              "options": [
+                "They are the same",
+                "DELETE removes the table",
+                "DROP removes rows only",
+                "DELETE removes rows; DROP removes the table"
+              ],
+              "answer": 3,
+              "why": "DELETE keeps the table structure, but DROP removes the table and its data."
+            },
+            {
+              "q": "Reading code: DELETE FROM bookings WHERE status = 'cancelled'; The rows are confirmed, waiting and cancelled. How many remain?",
+              "options": [
+                "One",
+                "Three",
+                "Two",
+                "None"
+              ],
+              "answer": 2,
+              "why": "Only the cancelled row is removed, so two rows remain."
+            }
+          ]
+        },
+        {
+          "id": "sql-null",
+          "title": "NULL Values",
+          "intro": "NULL means a value is missing or unknown. It is not zero and not an empty string, so it needs its own checks.",
+          "points": [
+            "Use IS NULL and IS NOT NULL to test for NULL.",
+            "column = NULL never matches anything, not even NULL.",
+            "COUNT(column) ignores NULLs; COUNT(*) counts rows.",
+            "IFNULL(value, 0) replaces NULL with a default.",
+            "Use NOT NULL to require a value. DEFAULT supplies a value when the column is omitted."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE hostel (\n  id INT PRIMARY KEY,\n  student VARCHAR(20),\n  room INT\n);\nINSERT INTO hostel VALUES (1, 'Asha', 101), (2, 'Rohan', NULL), (3, 'Meera', 105);\nSELECT student, room FROM hostel WHERE room IS NULL;",
+            "output": "student | room\nRohan   | NULL"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE hostel (",
+              "explain": "Creates a table for hostel rooms."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes the student id the primary key."
+            },
+            {
+              "code": "  student VARCHAR(20),",
+              "explain": "Stores the student name."
+            },
+            {
+              "code": "  room INT",
+              "explain": "Stores the room number, which may be unknown."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO hostel VALUES (1, 'Asha', 101), (2, 'Rohan', NULL), (3, 'Meera', 105);",
+              "explain": "Inserts three students; Rohan has no room yet, so the value is NULL."
+            },
+            {
+              "code": "SELECT student, room FROM hostel WHERE room IS NULL;",
+              "explain": "Shows only the students whose room is missing."
+            }
+          ],
+          "tip": "In MySQL, NULL = NULL gives NULL, not true. That is why IS NULL exists and why = NULL silently returns no rows.",
+          "mcq": [
+            {
+              "q": "Which condition finds rows where the room is missing?",
+              "options": [
+                "room IS NULL",
+                "room = NULL",
+                "room == NULL",
+                "room = ''"
+              ],
+              "answer": 0,
+              "why": "IS NULL is the only comparison that matches a missing value."
+            },
+            {
+              "q": "What does COUNT(room) do with NULL values?",
+              "options": [
+                "Counts them as zero",
+                "Ignores them",
+                "Counts them as one",
+                "Returns an error"
+              ],
+              "answer": 1,
+              "why": "COUNT on a column counts only the rows where that column has a value."
+            },
+            {
+              "q": "Reading code: SELECT student FROM hostel WHERE room IS NULL; One of three rooms is NULL. How many rows return?",
+              "options": [
+                "Three",
+                "Zero",
+                "Two",
+                "One"
+              ],
+              "answer": 3,
+              "why": "Only the single row with a missing room matches the condition."
+            }
+          ]
+        },
+        {
+          "id": "sql-aggregates",
+          "title": "Aggregate Functions",
+          "intro": "Aggregate functions turn many rows into one summary: how many, how much, the average, the largest or the smallest.",
+          "points": [
+            "COUNT(*) counts rows; COUNT(column) skips NULLs.",
+            "SUM adds the values and AVG gives the mean.",
+            "MAX and MIN find the largest and smallest values.",
+            "SUM, AVG, MIN, MAX and COUNT(column) ignore NULL values.",
+            "Do not select a plain column next to an aggregate unless you group by that column."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE sales (\n  id INT PRIMARY KEY,\n  item VARCHAR(20),\n  amount INT\n);\nINSERT INTO sales VALUES (1, 'Pen', 20), (2, 'Notebook', 60), (3, 'Bag', 450), (4, 'Pen', 20);\nSELECT COUNT(*) AS orders, SUM(amount) AS total, MAX(amount) AS biggest FROM sales;",
+            "output": "orders | total | biggest\n4      | 550   | 450"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE sales (",
+              "explain": "Creates a table for shop sales."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes the sale id the primary key."
+            },
+            {
+              "code": "  item VARCHAR(20),",
+              "explain": "Stores the item name."
+            },
+            {
+              "code": "  amount INT",
+              "explain": "Stores the amount for that sale."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO sales VALUES (1, 'Pen', 20), (2, 'Notebook', 60), (3, 'Bag', 450), (4, 'Pen', 20);",
+              "explain": "Inserts four sales, two of them pens."
+            },
+            {
+              "code": "SELECT COUNT(*) AS orders, SUM(amount) AS total, MAX(amount) AS biggest FROM sales;",
+              "explain": "Returns one row with the row count, the total amount and the largest amount."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start reading the sales rows"
+            },
+            {
+              "kind": "step",
+              "text": "Count the rows and add the amounts"
+            },
+            {
+              "kind": "step",
+              "text": "Remember the largest amount"
+            },
+            {
+              "kind": "decision",
+              "text": "Any rows left?",
+              "yes": "process the next row",
+              "no": "finish the summary"
+            },
+            {
+              "kind": "output",
+              "text": "One summary row with three values"
+            },
+            {
+              "kind": "end",
+              "text": "The summary is returned"
+            }
+          ],
+          "tip": "COUNT(*) counts rows, while COUNT(column) counts only rows where that column is not NULL. Mixing them up is a common interview trap.",
+          "mcq": [
+            {
+              "q": "Which function finds the average?",
+              "options": [
+                "SUM",
+                "COUNT",
+                "AVG",
+                "MAX"
+              ],
+              "answer": 2,
+              "why": "AVG divides the total by the number of values."
+            },
+            {
+              "q": "Which function counts rows even when columns hold NULL?",
+              "options": [
+                "COUNT(column)",
+                "SUM(column)",
+                "MAX(column)",
+                "COUNT(*)"
+              ],
+              "answer": 3,
+              "why": "COUNT(*) counts rows, so NULL values do not reduce the count."
+            },
+            {
+              "q": "Reading code: SELECT SUM(amount) FROM sales; The amounts are 20, 60, 450 and 20. What is returned?",
+              "options": [
+                "4",
+                "550",
+                "450",
+                "110"
+              ],
+              "answer": 1,
+              "why": "20 + 60 + 450 + 20 adds up to 550."
+            }
+          ]
+        },
+        {
+          "id": "sql-group-by-having",
+          "title": "GROUP BY and HAVING",
+          "intro": "GROUP BY makes one summary row per group, and HAVING filters those summary rows. They answer questions like which item sold the most.",
+          "points": [
+            "GROUP BY column puts rows with the same value together.",
+            "Every selected column should be grouped or inside an aggregate.",
+            "WHERE filters rows before grouping; HAVING filters groups after it.",
+            "HAVING can test an aggregate, like HAVING SUM(amount) > 55.",
+            "ORDER BY can sort the grouped result."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE sales (\n  id INT PRIMARY KEY,\n  item VARCHAR(20),\n  amount INT\n);\nINSERT INTO sales VALUES (1, 'Pen', 20), (2, 'Notebook', 60), (3, 'Pen', 30), (4, 'Bag', 450);\nSELECT item, SUM(amount) AS total FROM sales GROUP BY item HAVING SUM(amount) > 55 ORDER BY total;",
+            "output": "item     | total\nNotebook | 60\nBag      | 450"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE sales (",
+              "explain": "Creates the sales table."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes the sale id the primary key."
+            },
+            {
+              "code": "  item VARCHAR(20),",
+              "explain": "Stores the item name."
+            },
+            {
+              "code": "  amount INT",
+              "explain": "Stores the sale amount."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO sales VALUES (1, 'Pen', 20), (2, 'Notebook', 60), (3, 'Pen', 30), (4, 'Bag', 450);",
+              "explain": "Inserts four sales; the two pens will form one group."
+            },
+            {
+              "code": "SELECT item, SUM(amount) AS total FROM sales GROUP BY item HAVING SUM(amount) > 55 ORDER BY total;",
+              "explain": "Groups rows by item, keeps groups whose total is over 55, and sorts by the total."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Read every sales row"
+            },
+            {
+              "kind": "step",
+              "text": "Group the rows by item"
+            },
+            {
+              "kind": "step",
+              "text": "Add the amount inside each group"
+            },
+            {
+              "kind": "decision",
+              "text": "Is the group total over 55?",
+              "yes": "keep the group",
+              "no": "drop the group"
+            },
+            {
+              "kind": "output",
+              "text": "Sort by total and show Notebook, then Bag"
+            },
+            {
+              "kind": "end",
+              "text": "One row per kept group"
+            }
+          ],
+          "tip": "Pen has a total of 50, so HAVING removes it. A WHERE amount > 55 would instead remove the individual small sales before grouping.",
+          "mcq": [
+            {
+              "q": "Which clause creates one summary row per group?",
+              "options": [
+                "ORDER BY",
+                "GROUP BY",
+                "WHERE",
+                "LIMIT"
+              ],
+              "answer": 1,
+              "why": "GROUP BY collects rows that share a value into one group."
+            },
+            {
+              "q": "Which clause filters groups after grouping?",
+              "options": [
+                "HAVING",
+                "WHERE",
+                "LIMIT",
+                "ORDER BY"
+              ],
+              "answer": 0,
+              "why": "HAVING runs after grouping, so it can test aggregate results."
+            },
+            {
+              "q": "Reading code: SELECT item, SUM(amount) FROM sales GROUP BY item; The Pen rows are 20 and 30. What total does the Pen group show?",
+              "options": [
+                "20",
+                "30",
+                "50",
+                "2"
+              ],
+              "answer": 2,
+              "why": "SUM adds both Pen amounts, 20 + 30, giving 50."
+            }
+          ]
+        },
+        {
+          "id": "sql-like-in-between",
+          "title": "LIKE, IN and BETWEEN",
+          "intro": "LIKE matches text patterns, IN checks a list of values, and BETWEEN checks a range. They make conditions shorter and easier to read.",
+          "points": [
+            "% matches any number of characters; _ matches exactly one.",
+            "LIKE 'A%' finds text starting with A, and LIKE '%a' finds text ending with a.",
+            "IN (1, 2, 3) is a short way to write several OR conditions.",
+            "BETWEEN 50 AND 90 includes both ends.",
+            "NOT reverses LIKE, IN and BETWEEN."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(20),\n  marks INT\n);\nINSERT INTO students VALUES (1, 'Asha', 91), (2, 'Amit', 58), (3, 'Rohan', 72), (4, 'Anita', 45);\nSELECT name, marks FROM students WHERE name LIKE 'A%' AND marks BETWEEN 50 AND 90;",
+            "output": "name | marks\nAmit | 58"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE students (",
+              "explain": "Creates the students table."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes id the primary key."
+            },
+            {
+              "code": "  name VARCHAR(20),",
+              "explain": "Stores the student name."
+            },
+            {
+              "code": "  marks INT",
+              "explain": "Stores the marks."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO students VALUES (1, 'Asha', 91), (2, 'Amit', 58), (3, 'Rohan', 72), (4, 'Anita', 45);",
+              "explain": "Inserts four students with Indian names."
+            },
+            {
+              "code": "SELECT name, marks FROM students WHERE name LIKE 'A%' AND marks BETWEEN 50 AND 90;",
+              "explain": "Keeps names starting with A whose marks are between 50 and 90, including both ends."
+            }
+          ],
+          "tip": "Patterns are case-insensitive in MySQL's default collation, so LIKE 'a%' also finds Asha and Amit.",
+          "mcq": [
+            {
+              "q": "Which pattern finds names that start with A?",
+              "options": [
+                "LIKE '%A'",
+                "LIKE 'A_'",
+                "LIKE '_A%'",
+                "LIKE 'A%'"
+              ],
+              "answer": 3,
+              "why": "The percent sign matches any number of characters after the A."
+            },
+            {
+              "q": "What does BETWEEN 50 AND 90 include?",
+              "options": [
+                "Only 50",
+                "Only 90",
+                "Both 50 and 90",
+                "Neither end"
+              ],
+              "answer": 2,
+              "why": "BETWEEN includes the lower and upper values, so it behaves like >= 50 AND <= 90."
+            },
+            {
+              "q": "Reading code: SELECT * FROM students WHERE marks BETWEEN 50 AND 90; The marks are 91, 58, 72 and 45. How many rows return?",
+              "options": [
+                "Two",
+                "Three",
+                "One",
+                "Four"
+              ],
+              "answer": 0,
+              "why": "58 and 72 are inside the range, while 91 and 45 are outside it."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is SQL and what is it used for?",
+          "answer": "SQL stands for Structured Query Language and it is used to talk to a relational database. With SQL you create tables, add and change rows, and ask questions about the stored data. Many web applications use SQL databases to store data such as users, orders and payments."
+        },
+        {
+          "q": "What is the difference between SQL and MySQL?",
+          "answer": "SQL is the language, and MySQL is one database system that understands it. SQL is a standard, so the same SELECT works in MySQL, PostgreSQL and Oracle with small differences. MySQL is the popular open-source product that stores the data and runs the SQL you send it."
+        },
+        {
+          "q": "What is a primary key?",
+          "answer": "A primary key is a column or set of columns that uniquely identifies each row. It cannot be NULL and no two rows may share the same key value. MySQL also creates an index for it, so lookups by the key are fast."
+        },
+        {
+          "q": "What is the difference between WHERE and HAVING?",
+          "answer": "WHERE filters individual rows before any grouping happens. HAVING filters groups after GROUP BY, so it can test aggregate values like SUM or COUNT. A condition on a normal column belongs in WHERE, while a condition on an aggregate belongs in HAVING."
+        },
+        {
+          "q": "What is the difference between DELETE, TRUNCATE and DROP?",
+          "answer": "DELETE removes rows that match a WHERE clause and can be rolled back before commit on a transactional table. TRUNCATE empties the whole table quickly and cannot use WHERE. DROP TABLE removes the table definition and all its data, so the table no longer exists."
+        },
+        {
+          "q": "What is NULL and why is column = NULL wrong?",
+          "answer": "NULL means that a value is missing or unknown, not zero and not an empty string. Comparing anything with NULL gives an unknown result, so column = NULL never matches. Use IS NULL or IS NOT NULL to test for it."
+        },
+        {
+          "q": "What is the difference between CHAR and VARCHAR?",
+          "answer": "CHAR is a fixed length and pads the value with spaces, while VARCHAR stores only the characters used. CHAR suits values that are always the same length, such as a two-letter state code. VARCHAR is better for names and addresses, where lengths vary."
+        },
+        {
+          "q": "What is a foreign key?",
+          "answer": "A foreign key is one or more columns that reference a key, often the primary key of another table. It creates a link, such as marks.student_id pointing to students.id, and the database can reject rows that point at nothing. This keeps related tables consistent."
+        },
+        {
+          "q": "What does GROUP BY do?",
+          "answer": "GROUP BY collects rows that share a value into one group, so aggregates like COUNT and SUM run once per group. Every column in the SELECT list should either be grouped or wrapped in an aggregate. The result has one row per group instead of one row per record."
+        },
+        {
+          "q": "What does LIKE do, and what do % and _ mean?",
+          "answer": "LIKE compares text against a pattern. The percent sign matches any number of characters, and the underscore matches exactly one character. So A% finds names starting with A, and A_ finds two-letter names that start with A."
+        }
+      ]
+    },
+    "medium": {
+      "title": "Medium",
+      "topics": [
+        {
+          "id": "sql-inner-join",
+          "title": "INNER JOIN",
+          "intro": "A join combines rows from two tables using a related column, such as a student id. INNER JOIN keeps only the rows that match in both tables.",
+          "points": [
+            "JOIN and INNER JOIN mean the same thing in MySQL.",
+            "ON states which columns must match: ON s.id = m.student_id.",
+            "Short table aliases like s and m keep the query readable.",
+            "Rows without a match on the other side are left out.",
+            "Name the columns you need instead of using * to avoid repeated names."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(20)\n);\nCREATE TABLE marks (\n  student_id INT,\n  subject VARCHAR(20),\n  marks INT\n);\nINSERT INTO students VALUES (1, 'Asha'), (2, 'Rohan'), (3, 'Meera');\nINSERT INTO marks VALUES (1, 'Maths', 91), (2, 'Maths', 78), (1, 'Science', 88);\nSELECT s.name, m.subject, m.marks FROM students s JOIN marks m ON s.id = m.student_id ORDER BY s.name, m.subject;",
+            "output": "name  | subject | marks\nAsha  | Maths   | 91\nAsha  | Science | 88\nRohan | Maths   | 78"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE students (",
+              "explain": "Creates the students table."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes the student id the primary key."
+            },
+            {
+              "code": "  name VARCHAR(20)",
+              "explain": "Stores the student name."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the student column list."
+            },
+            {
+              "code": "CREATE TABLE marks (",
+              "explain": "Creates a marks table that refers to students by id."
+            },
+            {
+              "code": "  student_id INT,",
+              "explain": "Stores the student id for each marks row."
+            },
+            {
+              "code": "  subject VARCHAR(20),",
+              "explain": "Stores the subject name."
+            },
+            {
+              "code": "  marks INT",
+              "explain": "Stores the marks for that subject."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the marks column list."
+            },
+            {
+              "code": "INSERT INTO students VALUES (1, 'Asha'), (2, 'Rohan'), (3, 'Meera');",
+              "explain": "Inserts three students, including Meera who has no marks yet."
+            },
+            {
+              "code": "INSERT INTO marks VALUES (1, 'Maths', 91), (2, 'Maths', 78), (1, 'Science', 88);",
+              "explain": "Inserts three marks rows; Asha has two subjects."
+            },
+            {
+              "code": "SELECT s.name, m.subject, m.marks FROM students s JOIN marks m ON s.id = m.student_id ORDER BY s.name, m.subject;",
+              "explain": "Joins the tables on the student id and sorts the pairs by name and subject."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Take one student row"
+            },
+            {
+              "kind": "decision",
+              "text": "Does a marks row match the id?",
+              "yes": "combine the student with each matching marks row",
+              "no": "drop the student row"
+            },
+            {
+              "kind": "step",
+              "text": "Repeat for every student"
+            },
+            {
+              "kind": "output",
+              "text": "Sort matching pairs by student name and subject"
+            },
+            {
+              "kind": "end",
+              "text": "The join finishes"
+            }
+          ],
+          "tip": "Meera has no marks, so an INNER JOIN silently leaves her out. Use a LEFT JOIN when every student must appear.",
+          "mcq": [
+            {
+              "q": "Which join returns only the rows that match in both tables?",
+              "options": [
+                "INNER JOIN",
+                "LEFT JOIN",
+                "RIGHT JOIN",
+                "FULL JOIN"
+              ],
+              "answer": 0,
+              "why": "INNER JOIN keeps a row only when both sides satisfy the ON condition."
+            },
+            {
+              "q": "What does ON s.id = m.student_id do?",
+              "options": [
+                "Sorts the rows",
+                "Matches rows from the two tables",
+                "Creates a new table",
+                "Deletes duplicate rows"
+              ],
+              "answer": 1,
+              "why": "The ON condition decides which rows from each table are paired."
+            },
+            {
+              "q": "Reading code: students has 3 rows and marks has one row each for 2 students. How many rows does an INNER JOIN return?",
+              "options": [
+                "5",
+                "3",
+                "2",
+                "1"
+              ],
+              "answer": 2,
+              "why": "Only the two students with a marks row match, so two rows are returned."
+            }
+          ]
+        },
+        {
+          "id": "sql-left-right-join",
+          "title": "LEFT and RIGHT JOIN",
+          "intro": "LEFT JOIN keeps every row from the left table, even when no row matches on the right. Missing values come back as NULL.",
+          "points": [
+            "LEFT JOIN returns all left rows plus any matching right rows.",
+            "RIGHT JOIN is the mirror: all right rows plus matches from the left.",
+            "Unmatched columns from the other table are NULL.",
+            "To find left rows with no match, use IS NULL on a right-side column that is never empty in a real match, such as m.student_id.",
+            "INNER JOIN drops unmatched rows; LEFT JOIN keeps them."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(20)\n);\nCREATE TABLE marks (\n  student_id INT,\n  marks INT\n);\nINSERT INTO students VALUES (1, 'Asha'), (2, 'Rohan'), (3, 'Meera');\nINSERT INTO marks VALUES (1, 91), (2, 78);\nSELECT s.name, m.marks FROM students s LEFT JOIN marks m ON s.id = m.student_id ORDER BY s.name;",
+            "output": "name  | marks\nAsha  | 91\nMeera | NULL\nRohan | 78"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE students (",
+              "explain": "Creates the students table."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes the student id the primary key."
+            },
+            {
+              "code": "  name VARCHAR(20)",
+              "explain": "Stores the student name."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the student column list."
+            },
+            {
+              "code": "CREATE TABLE marks (",
+              "explain": "Creates a marks table."
+            },
+            {
+              "code": "  student_id INT,",
+              "explain": "Stores the student id for each marks row."
+            },
+            {
+              "code": "  marks INT",
+              "explain": "Stores the marks value."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the marks column list."
+            },
+            {
+              "code": "INSERT INTO students VALUES (1, 'Asha'), (2, 'Rohan'), (3, 'Meera');",
+              "explain": "Inserts three students."
+            },
+            {
+              "code": "INSERT INTO marks VALUES (1, 91), (2, 78);",
+              "explain": "Inserts marks for only two of them."
+            },
+            {
+              "code": "SELECT s.name, m.marks FROM students s LEFT JOIN marks m ON s.id = m.student_id ORDER BY s.name;",
+              "explain": "Keeps every student and shows NULL for Meera, who has no marks row."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Take one student row"
+            },
+            {
+              "kind": "decision",
+              "text": "Does a marks row match the id?",
+              "yes": "show the marks",
+              "no": "show NULL for marks"
+            },
+            {
+              "kind": "step",
+              "text": "Move to the next student"
+            },
+            {
+              "kind": "output",
+              "text": "Sort by name and show every student once in this example"
+            },
+            {
+              "kind": "end",
+              "text": "The left join finishes"
+            }
+          ],
+          "tip": "To list students with no marks, add WHERE m.student_id IS NULL after the LEFT JOIN.",
+          "mcq": [
+            {
+              "q": "Which join keeps every row from the left table?",
+              "options": [
+                "INNER JOIN",
+                "RIGHT JOIN",
+                "CROSS JOIN",
+                "LEFT JOIN"
+              ],
+              "answer": 3,
+              "why": "LEFT JOIN keeps all left rows and fills the right side with NULL when there is no match."
+            },
+            {
+              "q": "What appears in the marks column for a student with no marks in a LEFT JOIN?",
+              "options": [
+                "NULL",
+                "0",
+                "An empty string",
+                "The row is dropped"
+              ],
+              "answer": 0,
+              "why": "When no right row matches, its columns are NULL in the result."
+            },
+            {
+              "q": "Reading code: students has 3 rows, marks matches 2 of them, and you use LEFT JOIN. How many rows return?",
+              "options": [
+                "2",
+                "3",
+                "5",
+                "0"
+              ],
+              "answer": 1,
+              "why": "A left join keeps all three students, including the one without marks."
+            }
+          ]
+        },
+        {
+          "id": "sql-self-join",
+          "title": "Self Join",
+          "intro": "A self join joins a table to itself. It is used for hierarchies, such as employees and their managers.",
+          "points": [
+            "Use two aliases for the same table, such as e and m.",
+            "The ON condition links the two roles: e.manager_id = m.id.",
+            "Self joins are useful for manager lists and friend pairs.",
+            "With LEFT JOIN, rows that have no manager show NULL.",
+            "Always use aliases, or the column names become ambiguous."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE employees (\n  id INT PRIMARY KEY,\n  name VARCHAR(20),\n  manager_id INT\n);\nINSERT INTO employees VALUES (1, 'Rao', NULL), (2, 'Asha', 1), (3, 'Rohan', 1), (4, 'Meera', 2);\nSELECT e.name AS employee, m.name AS manager FROM employees e LEFT JOIN employees m ON e.manager_id = m.id ORDER BY e.name;",
+            "output": "employee | manager\nAsha     | Rao\nMeera    | Asha\nRao      | NULL\nRohan    | Rao"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE employees (",
+              "explain": "Creates an employees table."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes the employee id the primary key."
+            },
+            {
+              "code": "  name VARCHAR(20),",
+              "explain": "Stores the employee name."
+            },
+            {
+              "code": "  manager_id INT",
+              "explain": "Stores the id of that employee manager."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO employees VALUES (1, 'Rao', NULL), (2, 'Asha', 1), (3, 'Rohan', 1), (4, 'Meera', 2);",
+              "explain": "Inserts four employees; Rao has no manager, so the value is NULL."
+            },
+            {
+              "code": "SELECT e.name AS employee, m.name AS manager FROM employees e LEFT JOIN employees m ON e.manager_id = m.id ORDER BY e.name;",
+              "explain": "Joins the table to itself, using e for the employee and m for the manager."
+            }
+          ],
+          "tip": "Aliases are mandatory here. Without them MySQL cannot tell which copy of employees a column name belongs to.",
+          "mcq": [
+            {
+              "q": "What is a self join?",
+              "options": [
+                "A join with no ON clause",
+                "A join of three tables",
+                "A table joined to itself with two aliases",
+                "A join that removes duplicates"
+              ],
+              "answer": 2,
+              "why": "A self join uses two aliases for the same table and links rows through a column like manager_id."
+            },
+            {
+              "q": "Why are aliases required in a self join?",
+              "options": [
+                "To sort the rows",
+                "To make the query shorter",
+                "To create an index",
+                "To tell the two copies of the table apart"
+              ],
+              "answer": 3,
+              "why": "Both copies share the same table name, so aliases give each one a distinct name."
+            },
+            {
+              "q": "Reading code: employees e JOIN employees m ON e.manager_id = m.id; What does m stand for?",
+              "options": [
+                "The manager row",
+                "The employee row",
+                "The marks table",
+                "A new table"
+              ],
+              "answer": 0,
+              "why": "m is the alias for the copy of employees that plays the manager role."
+            }
+          ]
+        },
+        {
+          "id": "sql-aliases",
+          "title": "Aliases",
+          "intro": "An alias gives a column or a table a temporary name for one query. Aliases make the result easier to read and the query shorter.",
+          "points": [
+            "AS names a column in the result: marks + 5 AS bonus_marks.",
+            "A table alias goes after the table name: students s.",
+            "If the alias has spaces, quote it: AS \"Total Marks\".",
+            "An alias lasts for that query only; the table is not renamed.",
+            "MySQL also allows aliases in GROUP BY, ORDER BY and HAVING."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(20),\n  marks INT\n);\nINSERT INTO students VALUES (1, 'Asha', 91), (2, 'Rohan', 78), (3, 'Meera', 85);\nSELECT s.name AS student, s.marks + 5 AS bonus_marks FROM students s ORDER BY s.marks DESC;",
+            "output": "student | bonus_marks\nAsha    | 96\nMeera   | 90\nRohan   | 83"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE students (",
+              "explain": "Creates the students table."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes id the primary key."
+            },
+            {
+              "code": "  name VARCHAR(20),",
+              "explain": "Stores the student name."
+            },
+            {
+              "code": "  marks INT",
+              "explain": "Stores the marks."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO students VALUES (1, 'Asha', 91), (2, 'Rohan', 78), (3, 'Meera', 85);",
+              "explain": "Inserts three students."
+            },
+            {
+              "code": "SELECT s.name AS student, s.marks + 5 AS bonus_marks FROM students s ORDER BY s.marks DESC;",
+              "explain": "Uses the alias s for students, renames name to student and shows marks plus 5 as bonus_marks, sorted by the real marks."
+            }
+          ],
+          "tip": "In MySQL you can use a column alias in ORDER BY and HAVING, but not in WHERE. Repeat the expression in WHERE instead.",
+          "mcq": [
+            {
+              "q": "What does AS do in SELECT marks + 5 AS bonus_marks?",
+              "options": [
+                "Adds a new column to the table",
+                "Names the column in the result",
+                "Sorts by the column",
+                "Filters the rows"
+              ],
+              "answer": 1,
+              "why": "AS sets the heading of the result column without changing the stored table."
+            },
+            {
+              "q": "How long does a table alias last?",
+              "options": [
+                "Forever",
+                "Until the table is dropped",
+                "For that query only",
+                "Until the next INSERT"
+              ],
+              "answer": 2,
+              "why": "An alias exists only while that one query runs."
+            },
+            {
+              "q": "Reading code: SELECT s.name FROM students s; What does s refer to?",
+              "options": [
+                "A column",
+                "A database",
+                "A keyword",
+                "The students table"
+              ],
+              "answer": 3,
+              "why": "s is a short alias for the students table, so s.name means students.name."
+            }
+          ]
+        },
+        {
+          "id": "sql-subqueries",
+          "title": "Subqueries",
+          "intro": "A subquery is a query inside another query. The outer query can use the inner query's result. Some subqueries depend on a row from the outer query.",
+          "points": [
+            "Put the inner query in parentheses.",
+            "A subquery that returns one value can be compared with =, > or <.",
+            "IN (subquery) checks against a list of values.",
+            "EXISTS (subquery) is true when the inner query returns any row.",
+            "A subquery in FROM is a derived table and needs an alias."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(20),\n  marks INT\n);\nINSERT INTO students VALUES (1, 'Asha', 91), (2, 'Rohan', 78), (3, 'Meera', 85);\nSELECT name, marks FROM students WHERE marks > (SELECT AVG(marks) FROM students) ORDER BY marks DESC;",
+            "output": "name  | marks\nAsha  | 91\nMeera | 85"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE students (",
+              "explain": "Creates the students table."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes id the primary key."
+            },
+            {
+              "code": "  name VARCHAR(20),",
+              "explain": "Stores the student name."
+            },
+            {
+              "code": "  marks INT",
+              "explain": "Stores the marks."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO students VALUES (1, 'Asha', 91), (2, 'Rohan', 78), (3, 'Meera', 85);",
+              "explain": "Inserts three students."
+            },
+            {
+              "code": "SELECT name, marks FROM students WHERE marks > (SELECT AVG(marks) FROM students) ORDER BY marks DESC;",
+              "explain": "Finds the average marks with the inner query, then shows the students above that average."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Run the inner query"
+            },
+            {
+              "kind": "output",
+              "text": "Average marks are about 84.67"
+            },
+            {
+              "kind": "step",
+              "text": "Compare each row with the average"
+            },
+            {
+              "kind": "decision",
+              "text": "Are the marks above average?",
+              "yes": "include the row",
+              "no": "skip the row"
+            },
+            {
+              "kind": "end",
+              "text": "Sort by marks descending and return two rows"
+            }
+          ],
+          "tip": "For a plain comparison such as >, the inner query must return a single value. If it returns several rows, use IN or a join instead.",
+          "mcq": [
+            {
+              "q": "Where does a subquery go?",
+              "options": [
+                "Inside parentheses in another query",
+                "Before CREATE TABLE",
+                "Only in ORDER BY",
+                "In a separate file"
+              ],
+              "answer": 0,
+              "why": "A subquery sits in brackets inside the outer statement and runs first."
+            },
+            {
+              "q": "Which operator checks a value against a list returned by a subquery?",
+              "options": [
+                "LIKE",
+                "BETWEEN",
+                "IN",
+                "AS"
+              ],
+              "answer": 2,
+              "why": "IN compares a value with every value the subquery returns."
+            },
+            {
+              "q": "Reading code: SELECT name FROM students WHERE marks > (SELECT AVG(marks) FROM students); Asha has 91, Rohan 78 and Meera 85. Which students return?",
+              "options": [
+                "All three",
+                "Asha and Meera",
+                "Only Asha",
+                "Rohan only"
+              ],
+              "answer": 1,
+              "why": "The average is 84.67, so only 91 and 85 are above it."
+            }
+          ]
+        },
+        {
+          "id": "sql-case-when",
+          "title": "CASE WHEN",
+          "intro": "CASE works like if-else inside SQL. It returns a value based on conditions, so you can label rows in the result.",
+          "points": [
+            "The pattern is CASE WHEN condition THEN result ELSE result END.",
+            "CASE can appear in SELECT, ORDER BY and WHERE.",
+            "Without ELSE, unmatched rows get NULL.",
+            "All the THEN results should have the same type.",
+            "In this SELECT, CASE labels the result without changing stored data."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(20),\n  marks INT\n);\nINSERT INTO students VALUES (1, 'Asha', 91), (2, 'Rohan', 38), (3, 'Meera', 85), (4, 'Kabir', 55);\nSELECT name, marks, CASE WHEN marks >= 90 THEN 'A' WHEN marks >= 60 THEN 'B' WHEN marks >= 40 THEN 'C' ELSE 'F' END AS grade FROM students ORDER BY marks DESC;",
+            "output": "name  | marks | grade\nAsha  | 91    | A\nMeera | 85    | B\nKabir | 55    | C\nRohan | 38    | F"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE students (",
+              "explain": "Creates the students table."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes id the primary key."
+            },
+            {
+              "code": "  name VARCHAR(20),",
+              "explain": "Stores the student name."
+            },
+            {
+              "code": "  marks INT",
+              "explain": "Stores the marks."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO students VALUES (1, 'Asha', 91), (2, 'Rohan', 38), (3, 'Meera', 85), (4, 'Kabir', 55);",
+              "explain": "Inserts four students with a range of marks."
+            },
+            {
+              "code": "SELECT name, marks, CASE WHEN marks >= 90 THEN 'A' WHEN marks >= 60 THEN 'B' WHEN marks >= 40 THEN 'C' ELSE 'F' END AS grade FROM students ORDER BY marks DESC;",
+              "explain": "Checks the ranges in order, gives a grade letter, and sorts the result by marks."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Read one student row"
+            },
+            {
+              "kind": "decision",
+              "text": "Are the marks 90 or more?",
+              "yes": "grade A",
+              "no": "check the next range"
+            },
+            {
+              "kind": "decision",
+              "text": "Are the marks 60 or more?",
+              "yes": "grade B",
+              "no": "check 40"
+            },
+            {
+              "kind": "decision",
+              "text": "Are the marks 40 or more?",
+              "yes": "grade C",
+              "no": "grade F"
+            },
+            {
+              "kind": "output",
+              "text": "Give each row a letter grade and sort by marks descending"
+            },
+            {
+              "kind": "end",
+              "text": "The result is returned"
+            }
+          ],
+          "tip": "Conditions are checked from top to bottom, and the first true one wins. Put the highest range first.",
+          "mcq": [
+            {
+              "q": "Which keyword ends a CASE expression?",
+              "options": [
+                "STOP",
+                "CLOSE",
+                "FINISH",
+                "END"
+              ],
+              "answer": 3,
+              "why": "CASE is closed with END, just as the WHEN list is opened with CASE."
+            },
+            {
+              "q": "What happens to a row that matches no WHEN and has no ELSE?",
+              "options": [
+                "It is deleted",
+                "It gets NULL for that column",
+                "It gets zero",
+                "The query fails"
+              ],
+              "answer": 1,
+              "why": "Without ELSE, the expression returns NULL for rows that match no condition."
+            },
+            {
+              "q": "Reading code: CASE WHEN marks >= 40 THEN 'Pass' ELSE 'Fail' END; A student has 38. What is shown?",
+              "options": [
+                "Fail",
+                "Pass",
+                "NULL",
+                "38"
+              ],
+              "answer": 0,
+              "why": "38 is below 40, so the WHEN condition is false and the ELSE value is used."
+            }
+          ]
+        },
+        {
+          "id": "sql-create-table",
+          "title": "CREATE TABLE and Constraints",
+          "intro": "CREATE TABLE defines a new table: its columns, their data types and the rules each row must follow.",
+          "points": [
+            "Each column has a name, a data type and optional rules.",
+            "PRIMARY KEY makes a column unique and not NULL.",
+            "NOT NULL requires a value; UNIQUE forbids duplicates.",
+            "DEFAULT fills a value when the INSERT leaves it out.",
+            "FOREIGN KEY links a column to a key, usually the primary key of another table."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(20) NOT NULL,\n  city VARCHAR(20) DEFAULT 'Pune',\n  email VARCHAR(40) UNIQUE\n);\nINSERT INTO students (id, name, email) VALUES (1, 'Asha', 'asha@college.in'), (2, 'Rohan', 'rohan@college.in'), (3, 'Meera', 'meera@college.in');\nSELECT * FROM students ORDER BY id;",
+            "output": "id | name  | city | email\n1  | Asha  | Pune | asha@college.in\n2  | Rohan | Pune | rohan@college.in\n3  | Meera | Pune | meera@college.in"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE students (",
+              "explain": "Creates the students table."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes id the primary key, so it is unique and never NULL."
+            },
+            {
+              "code": "  name VARCHAR(20) NOT NULL,",
+              "explain": "Requires a name and limits it to 20 characters."
+            },
+            {
+              "code": "  city VARCHAR(20) DEFAULT 'Pune',",
+              "explain": "Gives city a default of Pune when no value is supplied."
+            },
+            {
+              "code": "  email VARCHAR(40) UNIQUE",
+              "explain": "Requires non-NULL emails to be unique across the table."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO students (id, name, email) VALUES (1, 'Asha', 'asha@college.in'), (2, 'Rohan', 'rohan@college.in'), (3, 'Meera', 'meera@college.in');",
+              "explain": "Inserts three students and leaves out city, so the default is used."
+            },
+            {
+              "code": "SELECT * FROM students ORDER BY id;",
+              "explain": "Shows the table with the default city filled in. Rows appear in order of their IDs."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Choose the table name"
+            },
+            {
+              "kind": "step",
+              "text": "Define each column and its type"
+            },
+            {
+              "kind": "step",
+              "text": "Add PRIMARY KEY and NOT NULL"
+            },
+            {
+              "kind": "step",
+              "text": "Add DEFAULT and UNIQUE rules"
+            },
+            {
+              "kind": "output",
+              "text": "An empty table is created"
+            },
+            {
+              "kind": "step",
+              "text": "Insert three students"
+            },
+            {
+              "kind": "output",
+              "text": "Show them in id order with the default city"
+            },
+            {
+              "kind": "end",
+              "text": "The query is complete"
+            }
+          ],
+          "tip": "Constraints protect your data. It is much cheaper to reject a bad row when it is inserted than to clean it up months later.",
+          "mcq": [
+            {
+              "q": "Which rule makes a column unique and never NULL?",
+              "options": [
+                "UNIQUE",
+                "NOT NULL",
+                "PRIMARY KEY",
+                "DEFAULT"
+              ],
+              "answer": 2,
+              "why": "A primary key combines uniqueness with a mandatory value."
+            },
+            {
+              "q": "What does DEFAULT 'Pune' do?",
+              "options": [
+                "Fills Pune when no value is given",
+                "Forbids other values",
+                "Makes the column a key",
+                "Sorts by city"
+              ],
+              "answer": 0,
+              "why": "A default is used only when the INSERT does not supply that column."
+            },
+            {
+              "q": "Reading code: INSERT INTO students (id, name) VALUES (1, 'Asha'); city has DEFAULT 'Pune'. What is stored in city?",
+              "options": [
+                "NULL",
+                "An empty string",
+                "0",
+                "Pune"
+              ],
+              "answer": 3,
+              "why": "The column is not in the INSERT list, so MySQL stores its default value."
+            }
+          ]
+        },
+        {
+          "id": "sql-alter-drop",
+          "title": "ALTER and DROP",
+          "intro": "ALTER TABLE changes an existing table, and DROP TABLE removes it completely. These statements change the structure, not just the data.",
+          "points": [
+            "ALTER TABLE students ADD COLUMN city VARCHAR(20) adds a text column.",
+            "MODIFY changes a column type or rule.",
+            "RENAME COLUMN gives a column a new name.",
+            "DROP COLUMN removes a column and its data.",
+            "DROP TABLE deletes the table and all of its rows."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(20)\n);\nINSERT INTO students VALUES (1, 'Asha'), (2, 'Rohan'), (3, 'Meera');\nALTER TABLE students ADD COLUMN city VARCHAR(20) DEFAULT 'Pune';\nUPDATE students SET city = 'Mumbai' WHERE id = 2;\nSELECT * FROM students ORDER BY id;",
+            "output": "id | name  | city\n1  | Asha  | Pune\n2  | Rohan | Mumbai\n3  | Meera | Pune"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE students (",
+              "explain": "Creates a small students table."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes id the primary key."
+            },
+            {
+              "code": "  name VARCHAR(20)",
+              "explain": "Stores the student name."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO students VALUES (1, 'Asha'), (2, 'Rohan'), (3, 'Meera');",
+              "explain": "Inserts three students."
+            },
+            {
+              "code": "ALTER TABLE students ADD COLUMN city VARCHAR(20) DEFAULT 'Pune';",
+              "explain": "Adds a city column; existing rows get the default Pune."
+            },
+            {
+              "code": "UPDATE students SET city = 'Mumbai' WHERE id = 2;",
+              "explain": "Changes Rohan city to Mumbai."
+            },
+            {
+              "code": "SELECT * FROM students ORDER BY id;",
+              "explain": "Shows the table with the new column filled in. Rows appear in order of their IDs."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Choose the table to change"
+            },
+            {
+              "kind": "step",
+              "text": "ALTER TABLE changes the structure"
+            },
+            {
+              "kind": "step",
+              "text": "Add city with a default of Pune"
+            },
+            {
+              "kind": "step",
+              "text": "Change the city to Mumbai for id 2"
+            },
+            {
+              "kind": "output",
+              "text": "Show the updated rows in id order"
+            },
+            {
+              "kind": "end",
+              "text": "Existing rows keep their data"
+            }
+          ],
+          "tip": "Always back up a table before ALTER or DROP. A dropped column takes its data with it, and there is no undo.",
+          "mcq": [
+            {
+              "q": "Which statement adds a column to an existing table?",
+              "options": [
+                "CREATE COLUMN city IN students",
+                "ALTER TABLE students ADD COLUMN city",
+                "UPDATE TABLE students ADD city",
+                "INSERT COLUMN city INTO students"
+              ],
+              "answer": 1,
+              "why": "ALTER TABLE changes an existing table, and ADD COLUMN adds the new column."
+            },
+            {
+              "q": "What does DROP TABLE do?",
+              "options": [
+                "Deletes the rows only",
+                "Hides the table",
+                "Renames the table",
+                "Deletes the table and its rows"
+              ],
+              "answer": 3,
+              "why": "DROP removes the table definition and every row inside it."
+            },
+            {
+              "q": "Reading code: ALTER TABLE students ADD COLUMN city VARCHAR(20) DEFAULT 'Pune'; What happens to the three existing rows?",
+              "options": [
+                "They are deleted",
+                "They get NULL",
+                "They get Pune in the new column",
+                "They are duplicated"
+              ],
+              "answer": 2,
+              "why": "The new column is filled with its default for the rows that already exist."
+            }
+          ]
+        },
+        {
+          "id": "sql-views",
+          "title": "Views",
+          "intro": "A view is a saved query that behaves like a table. It hides complex SQL behind a simple name.",
+          "points": [
+            "Create one with CREATE VIEW passed AS SELECT student FROM marks;",
+            "A view stores the query, not the rows, so it always shows current data.",
+            "You can SELECT from a view like a normal table.",
+            "Views simplify long joins and hide columns people should not see.",
+            "DROP VIEW removes the view; the base tables stay."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE marks (\n  id INT PRIMARY KEY,\n  student VARCHAR(20),\n  marks INT\n);\nINSERT INTO marks VALUES (1, 'Asha', 91), (2, 'Rohan', 38), (3, 'Meera', 85);\nCREATE VIEW passed AS SELECT student, marks FROM marks WHERE marks >= 40;\nSELECT * FROM passed ORDER BY student;",
+            "output": "student | marks\nAsha    | 91\nMeera   | 85"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE marks (",
+              "explain": "Creates the marks table."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes the row id the primary key."
+            },
+            {
+              "code": "  student VARCHAR(20),",
+              "explain": "Stores the student name."
+            },
+            {
+              "code": "  marks INT",
+              "explain": "Stores the marks."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO marks VALUES (1, 'Asha', 91), (2, 'Rohan', 38), (3, 'Meera', 85);",
+              "explain": "Inserts three students, one of them below the pass mark."
+            },
+            {
+              "code": "CREATE VIEW passed AS SELECT student, marks FROM marks WHERE marks >= 40;",
+              "explain": "Saves a query called passed that keeps only rows with 40 or more marks."
+            },
+            {
+              "code": "SELECT * FROM passed ORDER BY student;",
+              "explain": "Reads the view as if it were a table, so Rohan is not shown. Rows are sorted by name."
+            }
+          ],
+          "tip": "A view is a window, not a copy. If a row changes in marks, the next SELECT from passed shows the new value.",
+          "mcq": [
+            {
+              "q": "What is a view?",
+              "options": [
+                "A saved query that acts like a table",
+                "A copy of the table rows",
+                "An index on a column",
+                "A backup file"
+              ],
+              "answer": 0,
+              "why": "A view stores a query, and reading it runs that query against the base tables."
+            },
+            {
+              "q": "Does a view store its own copy of the rows?",
+              "options": [
+                "Yes, updated hourly",
+                "No, it reads the base tables each time",
+                "Yes, forever",
+                "Only for large tables"
+              ],
+              "answer": 1,
+              "why": "A view has no data of its own, so it always reflects the current base tables."
+            },
+            {
+              "q": "Reading code: CREATE VIEW passed AS SELECT student FROM marks WHERE marks >= 40; The marks are 91, 38 and 85. How many rows does SELECT * FROM passed show?",
+              "options": [
+                "Three",
+                "One",
+                "Zero",
+                "Two"
+              ],
+              "answer": 3,
+              "why": "Only 91 and 85 pass the filter, so the view returns two rows."
+            }
+          ]
+        },
+        {
+          "id": "sql-indexes",
+          "title": "Indexes",
+          "intro": "An index is a lookup structure that helps MySQL find rows without reading the whole table. It is the first tool for making a slow query fast.",
+          "points": [
+            "Create one with CREATE INDEX idx_name ON table (column);",
+            "A primary key is indexed automatically.",
+            "Indexes can speed up WHERE, JOIN and ORDER BY on that column.",
+            "Indexes use disk space and add work on inserts and updates to indexed values.",
+            "Avoid indexing columns that change constantly or hold few different values."
+          ],
+          "example": {
+            "language": "sql",
+            "code": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(20),\n  city VARCHAR(20)\n);\nINSERT INTO students VALUES (1, 'Asha', 'Pune'), (2, 'Rohan', 'Mumbai'), (3, 'Meera', 'Pune');\nCREATE INDEX idx_city ON students (city);\nSELECT name FROM students WHERE city = 'Pune' ORDER BY name;",
+            "output": "name\nAsha\nMeera"
+          },
+          "lines": [
+            {
+              "code": "CREATE TABLE students (",
+              "explain": "Creates the students table."
+            },
+            {
+              "code": "  id INT PRIMARY KEY,",
+              "explain": "Makes id the primary key, which is indexed automatically."
+            },
+            {
+              "code": "  name VARCHAR(20),",
+              "explain": "Stores the student name."
+            },
+            {
+              "code": "  city VARCHAR(20)",
+              "explain": "Stores the city."
+            },
+            {
+              "code": ");",
+              "explain": "Closes the column list."
+            },
+            {
+              "code": "INSERT INTO students VALUES (1, 'Asha', 'Pune'), (2, 'Rohan', 'Mumbai'), (3, 'Meera', 'Pune');",
+              "explain": "Inserts three students, two of them from Pune."
+            },
+            {
+              "code": "CREATE INDEX idx_city ON students (city);",
+              "explain": "Creates an index on city that MySQL can use for lookups."
+            },
+            {
+              "code": "SELECT name FROM students WHERE city = 'Pune' ORDER BY name;",
+              "explain": "Finds Pune rows and lists the names in order. MySQL decides whether to use the index."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Run a query with WHERE"
+            },
+            {
+              "kind": "decision",
+              "text": "Does MySQL choose the city index?",
+              "yes": "use the index lookup",
+              "no": "scan every row"
+            },
+            {
+              "kind": "step",
+              "text": "Filter for Pune and sort by name"
+            },
+            {
+              "kind": "output",
+              "text": "Asha and Meera are returned"
+            },
+            {
+              "kind": "end",
+              "text": "The query returns the same rows either way"
+            }
+          ],
+          "tip": "An index is like the index at the back of a book. It helps you find a page quickly, but it adds work every time the book is reprinted.",
+          "mcq": [
+            {
+              "q": "Which statement creates an index?",
+              "options": [
+                "ADD INDEX ON students (city)",
+                "INDEX students.city",
+                "CREATE INDEX idx_city ON students (city);",
+                "CREATE TABLE INDEX students;"
+              ],
+              "answer": 2,
+              "why": "CREATE INDEX takes a name, the table and the column in brackets."
+            },
+            {
+              "q": "What is a cost of adding an index?",
+              "options": [
+                "Slower SELECT queries",
+                "More rows in the table",
+                "Less disk space",
+                "Slower INSERT and UPDATE"
+              ],
+              "answer": 3,
+              "why": "Every insert or update must also update the index, and the index takes disk space."
+            },
+            {
+              "q": "Reading code: a PRIMARY KEY is defined on id. Is id indexed?",
+              "options": [
+                "No, only UNIQUE columns are",
+                "Yes, the primary key is indexed automatically",
+                "Only if you add CREATE INDEX",
+                "Only in large tables"
+              ],
+              "answer": 1,
+              "why": "MySQL indexes the primary key automatically, because it must be unique and fast to look up."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the difference between INNER JOIN and LEFT JOIN?",
+          "answer": "An INNER JOIN returns only the rows that match in both tables. A LEFT JOIN returns every row from the left table and fills the right side with NULL when there is no match. Use LEFT JOIN when the missing rows matter, such as students who have not paid fees."
+        },
+        {
+          "q": "What is a self join and when would you use it?",
+          "answer": "A self join joins a table to itself using two aliases, so one row can be compared with another row in the same table. It is the standard way to show an employee and their manager, because both live in the employees table. The ON condition links manager_id to the manager id."
+        },
+        {
+          "q": "What is a subquery and where can it appear?",
+          "answer": "A subquery is a SELECT inside another statement, written in brackets. It can appear in WHERE to compare against a value or list, in FROM as a derived table, or in SELECT to compute a column. The outer query can use the inner query's result. A correlated subquery refers to a row of the outer query."
+        },
+        {
+          "q": "What is an index and what are its trade-offs?",
+          "answer": "An index is a lookup structure that lets the database find rows without scanning the whole table. It can speed up WHERE, JOIN and ORDER BY on the indexed column. The cost is extra disk space and slower INSERT, UPDATE and DELETE, because the index must be updated too."
+        },
+        {
+          "q": "What is a view and why use one?",
+          "answer": "A view is a saved query that you can read like a table. It does not store rows, so it always shows current data from the base tables. Views hide complicated joins and can limit which columns a user is allowed to see."
+        },
+        {
+          "q": "What is normalization? Explain 1NF, 2NF and 3NF briefly.",
+          "answer": "Normalization organises tables to remove repeated data and avoid update mistakes. First normal form removes repeating groups so every cell holds one value. Second normal form removes partial dependencies on part of a composite key, and third normal form removes columns that depend on another non-key column."
+        },
+        {
+          "q": "What is the difference between UNION and UNION ALL?",
+          "answer": "UNION combines the results of two queries and removes duplicate rows. UNION ALL keeps every row, including duplicates, so it is usually faster. Both need the same number of columns with compatible types in the same order."
+        },
+        {
+          "q": "What is a composite key?",
+          "answer": "A composite key is a key made of two or more columns together, often the primary key. Each column alone may repeat, but the combination must be unique, such as student_id and subject in a marks table. It is common in tables that link two other tables."
+        },
+        {
+          "q": "How does COUNT(*) differ from COUNT(column)?",
+          "answer": "COUNT(*) counts rows, so it includes rows where some columns are NULL. COUNT(column) counts only the rows where that column has a value, so NULLs are skipped. On a column with missing values the two numbers can be different, which surprises many people."
+        },
+        {
+          "q": "What are the ACID properties of a transaction?",
+          "answer": "ACID describes the guarantees of a database transaction. Atomicity means all steps succeed or none do, consistency keeps the data valid, isolation stops transactions from interfering, and durability keeps committed changes after a crash. Together they let a bank transfer be safe even if the power fails midway."
+        }
+      ]
+    }
+  }
+}

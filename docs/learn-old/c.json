@@ -1,0 +1,3266 @@
+{
+  "id": "c",
+  "title": "C",
+  "blurb": "Learn C from your first printf to pointers, structures, dynamic memory and files, with runnable examples.",
+  "levels": {
+    "basic": {
+      "title": "Basic",
+      "topics": [
+        {
+          "id": "c-intro",
+          "title": "Introduction to C",
+          "intro": "C is a fast, simple programming language that is used to write operating systems, drivers and embedded software. Learning C teaches you how a computer really runs your code.",
+          "points": [
+            "A C program is a set of functions; it always starts running from main().",
+            "#include <stdio.h> brings in printf and other input/output functions.",
+            "Every statement ends with a semicolon (;).",
+            "printf prints text; \\n moves the cursor to a new line.",
+            "The source file (.c) is compiled into an executable (.exe on Windows) before it runs."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, Prism!\\n\");\n    printf(\"Welcome to C programming.\\n\");\n    return 0;\n}",
+            "output": "Hello, Prism!\nWelcome to C programming."
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    printf(\"Hello, Prism!\\n\");",
+              "explain": "Prints Hello, Prism! and then moves to a new line because of \\n."
+            },
+            {
+              "code": "    printf(\"Welcome to C programming.\\n\");",
+              "explain": "Prints the second line of text."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Program starts at main()"
+            },
+            {
+              "kind": "output",
+              "text": "Print \"Hello, Prism!\""
+            },
+            {
+              "kind": "output",
+              "text": "Print \"Welcome to C programming.\""
+            },
+            {
+              "kind": "step",
+              "text": "Return 0 to the operating system"
+            },
+            {
+              "kind": "end",
+              "text": "Program ends"
+            }
+          ],
+          "tip": "A missing semicolon is the most common first error. If gcc says \"expected ';'\", look at the end of the line just before the one it reports.",
+          "mcq": [
+            {
+              "q": "From which function does every C program start running?",
+              "options": [
+                "start()",
+                "printf()",
+                "main()",
+                "stdio()"
+              ],
+              "answer": 2,
+              "why": "The operating system always calls main() first; all other functions are called from there."
+            },
+            {
+              "q": "What does this code print?  printf(\"A\"); printf(\"B\\n\");",
+              "options": [
+                "AB on one line",
+                "A and B on separate lines",
+                "A B with a space between them",
+                "BA on one line"
+              ],
+              "answer": 0,
+              "why": "The first printf has no \\n, so B is printed right after A on the same line."
+            },
+            {
+              "q": "Why do we write #include <stdio.h> at the top of the program?",
+              "options": [
+                "It creates the main function for us",
+                "It compiles the program into an .exe file",
+                "It reserves memory for all our variables",
+                "It declares standard input/output functions such as printf"
+              ],
+              "answer": 3,
+              "why": "stdio.h is a header file that tells the compiler about printf, scanf and other I/O functions."
+            }
+          ]
+        },
+        {
+          "id": "c-variables",
+          "title": "Variables and Data Types",
+          "intro": "A variable is a named box in memory that holds a value. Its data type tells C what kind of value it holds and how much memory it needs.",
+          "points": [
+            "int stores whole numbers, float and double store decimals, char stores one character.",
+            "Declare a variable before using it: type name = value;",
+            "Variable names are case-sensitive: marks and Marks are different.",
+            "A name can use letters, digits and _, but cannot start with a digit or be a keyword.",
+            "sizeof tells you how many bytes a type uses (int is usually 4 bytes)."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint main(void) {\n    int rollNo = 23;\n    float marks = 87.5f;\n    char grade = 'A';\n    double fees = 45250.75;\n    printf(\"Roll no: %d\\n\", rollNo);\n    printf(\"Marks: %.1f\\n\", marks);\n    printf(\"Grade: %c\\n\", grade);\n    printf(\"Fees: %.2f\\n\", fees);\n    printf(\"Size of int: %zu bytes\\n\", sizeof(int));\n    return 0;\n}",
+            "output": "Roll no: 23\nMarks: 87.5\nGrade: A\nFees: 45250.75\nSize of int: 4 bytes"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    int rollNo = 23;",
+              "explain": "Creates an int variable rollNo and stores the whole number 23 in it."
+            },
+            {
+              "code": "    float marks = 87.5f;",
+              "explain": "Creates a float variable for a decimal value. The f suffix marks 87.5 as a float."
+            },
+            {
+              "code": "    char grade = 'A';",
+              "explain": "Creates a char variable holding one character. Characters use single quotes."
+            },
+            {
+              "code": "    double fees = 45250.75;",
+              "explain": "Creates a double, which stores decimals with more precision than float."
+            },
+            {
+              "code": "    printf(\"Roll no: %d\\n\", rollNo);",
+              "explain": "Prints the int using the %d format specifier."
+            },
+            {
+              "code": "    printf(\"Marks: %.1f\\n\", marks);",
+              "explain": "Prints the float with one digit after the decimal point using %.1f."
+            },
+            {
+              "code": "    printf(\"Grade: %c\\n\", grade);",
+              "explain": "Prints the single character using %c."
+            },
+            {
+              "code": "    printf(\"Fees: %.2f\\n\", fees);",
+              "explain": "Prints the double with two decimal places."
+            },
+            {
+              "code": "    printf(\"Size of int: %zu bytes\\n\", sizeof(int));",
+              "explain": "sizeof(int) gives the size of an int in bytes; %zu is the specifier for sizes."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "tip": "Always give a variable a starting value. An uninitialised local variable holds garbage, and printing it gives unpredictable results.",
+          "mcq": [
+            {
+              "q": "Which data type is best for storing a single letter such as 'B'?",
+              "options": [
+                "int",
+                "char",
+                "float",
+                "double"
+              ],
+              "answer": 1,
+              "why": "char is the type made for one character and uses one byte."
+            },
+            {
+              "q": "What does this print?  int x = 7 / 2; printf(\"%d\", x);",
+              "options": [
+                "3.5",
+                "3",
+                "4",
+                "3.0"
+              ],
+              "answer": 1,
+              "why": "Both 7 and 2 are ints, so C does integer division and drops the fraction."
+            },
+            {
+              "q": "Which of these is a valid variable name in C?",
+              "options": [
+                "2marks",
+                "total marks",
+                "int",
+                "total_marks"
+              ],
+              "answer": 3,
+              "why": "Names may contain letters, digits and _, but cannot start with a digit, contain spaces or be a keyword."
+            }
+          ]
+        },
+        {
+          "id": "c-constants",
+          "title": "Constants and printf Formatting",
+          "intro": "A constant is a value that must not change while the program runs, like a pass mark. printf format options let you control exactly how numbers appear on screen.",
+          "points": [
+            "#define NAME value creates a constant that the preprocessor pastes into the code.",
+            "const before a variable makes it read-only; changing it is a compile error.",
+            "%.2f prints a decimal with exactly 2 digits after the point.",
+            "%5d prints a number right-aligned in 5 spaces; %-5d left-aligns it.",
+            "Write %% to print a single % sign."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n#define PASS_MARK 40\n\nint main(void) {\n    const float PI = 3.14159f;\n    int marks = 72;\n    printf(\"Pass mark is %d\\n\", PASS_MARK);\n    printf(\"PI to 2 places: %.2f\\n\", PI);\n    printf(\"[%5d]\\n\", marks);\n    printf(\"[%-5d]\\n\", marks);\n    printf(\"100%% attendance\\n\");\n    return 0;\n}",
+            "output": "Pass mark is 40\nPI to 2 places: 3.14\n[   72]\n[72   ]\n100% attendance"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "#define PASS_MARK 40",
+              "explain": "Defines a constant PASS_MARK. The preprocessor replaces every PASS_MARK with 40 before compiling."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    const float PI = 3.14159f;",
+              "explain": "Declares a read-only float. Any later attempt to change PI is a compile error."
+            },
+            {
+              "code": "    int marks = 72;",
+              "explain": "Stores a student's marks in an ordinary int variable."
+            },
+            {
+              "code": "    printf(\"Pass mark is %d\\n\", PASS_MARK);",
+              "explain": "Prints the constant; the compiler sees this as printing 40."
+            },
+            {
+              "code": "    printf(\"PI to 2 places: %.2f\\n\", PI);",
+              "explain": "%.2f rounds PI to two decimal places, giving 3.14."
+            },
+            {
+              "code": "    printf(\"[%5d]\\n\", marks);",
+              "explain": "%5d uses a width of 5 and right-aligns 72, so three spaces come first."
+            },
+            {
+              "code": "    printf(\"[%-5d]\\n\", marks);",
+              "explain": "The minus sign left-aligns 72 in 5 spaces, so the spaces come after it."
+            },
+            {
+              "code": "    printf(\"100%% attendance\\n\");",
+              "explain": "%% prints a single percent sign."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "tip": "Write constant names in CAPITAL_LETTERS so readers can tell at a glance that the value never changes.",
+          "mcq": [
+            {
+              "q": "What does this print?  printf(\"[%4d]\", 7);",
+              "options": [
+                "[   7]",
+                "[7   ]",
+                "[0007]",
+                "[7]"
+              ],
+              "answer": 0,
+              "why": "%4d right-aligns the number in a width of 4, so three spaces come before 7."
+            },
+            {
+              "q": "How do you print a percent sign with printf?",
+              "options": [
+                "\\%",
+                "%p",
+                "%%",
+                "\"%\""
+              ],
+              "answer": 2,
+              "why": "printf treats % as the start of a format specifier, so %% is used for a literal % sign."
+            },
+            {
+              "q": "What is the main difference between #define PASS 40 and const int PASS = 40;?",
+              "options": [
+                "#define values can be changed later in main, const values cannot",
+                "const is replaced before compiling, #define is checked at run time",
+                "There is no difference; both create a normal variable",
+                "#define is a text replacement done by the preprocessor; const is a typed, read-only variable"
+              ],
+              "answer": 3,
+              "why": "The preprocessor simply pastes 40 wherever PASS appears, while const creates a real variable with a type that the compiler checks."
+            }
+          ]
+        },
+        {
+          "id": "c-operators",
+          "title": "Operators",
+          "intro": "Operators are symbols that do work on values: add, compare, combine conditions or update a variable. They are the building blocks of every calculation and decision.",
+          "points": [
+            "Arithmetic: + - * / and % (remainder). int / int drops the decimal part.",
+            "Relational: > < >= <= == != give 1 for true and 0 for false.",
+            "Logical: && (and), || (or), ! (not).",
+            "Assignment shortcuts: += -= *= /= update a variable in place.",
+            "++ adds 1 and -- subtracts 1; x++ uses the old value first, ++x uses the new value."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 17, b = 5;\n    printf(\"a + b = %d\\n\", a + b);\n    printf(\"a - b = %d\\n\", a - b);\n    printf(\"a * b = %d\\n\", a * b);\n    printf(\"a / b = %d\\n\", a / b);\n    printf(\"a %% b = %d\\n\", a % b);\n    printf(\"a > b is %d\\n\", a > b);\n    printf(\"a == b is %d\\n\", a == b);\n    printf(\"(a > 10 && b > 10) is %d\\n\", a > 10 && b > 10);\n    a += 3;\n    printf(\"a after += 3 is %d\\n\", a);\n    return 0;\n}",
+            "output": "a + b = 22\na - b = 12\na * b = 85\na / b = 3\na % b = 2\na > b is 1\na == b is 0\n(a > 10 && b > 10) is 0\na after += 3 is 20"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    int a = 17, b = 5;",
+              "explain": "Declares two int variables in one line: a is 17 and b is 5."
+            },
+            {
+              "code": "    printf(\"a + b = %d\\n\", a + b);",
+              "explain": "Adds the two numbers and prints 22."
+            },
+            {
+              "code": "    printf(\"a - b = %d\\n\", a - b);",
+              "explain": "Subtracts b from a and prints 12."
+            },
+            {
+              "code": "    printf(\"a * b = %d\\n\", a * b);",
+              "explain": "Multiplies the numbers and prints 85."
+            },
+            {
+              "code": "    printf(\"a / b = %d\\n\", a / b);",
+              "explain": "Integer division: 17 / 5 is 3 because the remainder is dropped."
+            },
+            {
+              "code": "    printf(\"a %% b = %d\\n\", a % b);",
+              "explain": "% gives the remainder of 17 / 5, which is 2. The %% in the text prints a % sign."
+            },
+            {
+              "code": "    printf(\"a > b is %d\\n\", a > b);",
+              "explain": "A comparison gives 1 when true, so this prints 1."
+            },
+            {
+              "code": "    printf(\"a == b is %d\\n\", a == b);",
+              "explain": "== checks equality; 17 is not equal to 5, so it prints 0."
+            },
+            {
+              "code": "    printf(\"(a > 10 && b > 10) is %d\\n\", a > 10 && b > 10);",
+              "explain": "&& is true only when both sides are true; b > 10 is false, so the result is 0."
+            },
+            {
+              "code": "    a += 3;",
+              "explain": "Shortcut for a = a + 3, so a becomes 20."
+            },
+            {
+              "code": "    printf(\"a after += 3 is %d\\n\", a);",
+              "explain": "Prints the updated value of a."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "tip": "To get a decimal answer, make one side a decimal: 17 / 5.0 gives 3.4, but 17 / 5 gives 3.",
+          "mcq": [
+            {
+              "q": "What is the value of 17 % 5 in C?",
+              "options": [
+                "3",
+                "3.4",
+                "2",
+                "5"
+              ],
+              "answer": 2,
+              "why": "% gives the remainder: 17 = 5 × 3 + 2."
+            },
+            {
+              "q": "What is y after this code?  int x = 5; int y = x++ + 2;",
+              "options": [
+                "8",
+                "7",
+                "6",
+                "5"
+              ],
+              "answer": 1,
+              "why": "x++ gives the old value 5 to the expression and only then makes x 6, so y = 5 + 2."
+            },
+            {
+              "q": "What does printf(\"%d\", 10 / 4); print?",
+              "options": [
+                "2",
+                "2.5",
+                "3",
+                "2.50"
+              ],
+              "answer": 0,
+              "why": "Both operands are ints, so the division drops the fraction and gives 2."
+            }
+          ]
+        },
+        {
+          "id": "c-if-else",
+          "title": "if, else if and else",
+          "intro": "if statements let a program choose what to do based on a condition. They are how a program decides things like pass or fail.",
+          "points": [
+            "if (condition) runs its block only when the condition is true (non-zero).",
+            "else if checks another condition when the earlier ones were false.",
+            "else runs when none of the conditions above were true.",
+            "Only the first matching branch runs; the rest are skipped.",
+            "Use == to compare; a single = assigns a value."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint main(void) {\n    int marks = 68;\n    if (marks >= 75) {\n        printf(\"Distinction\\n\");\n    } else if (marks >= 60) {\n        printf(\"First class\\n\");\n    } else if (marks >= 40) {\n        printf(\"Pass\\n\");\n    } else {\n        printf(\"Fail\\n\");\n    }\n    return 0;\n}",
+            "output": "First class"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    int marks = 68;",
+              "explain": "Stores the marks we want to grade."
+            },
+            {
+              "code": "    if (marks >= 75) {",
+              "explain": "Checks for distinction. 68 >= 75 is false, so this block is skipped."
+            },
+            {
+              "code": "        printf(\"Distinction\\n\");",
+              "explain": "Would print Distinction if marks were 75 or more."
+            },
+            {
+              "code": "    } else if (marks >= 60) {",
+              "explain": "Closes the first block and checks the next condition. 68 >= 60 is true."
+            },
+            {
+              "code": "        printf(\"First class\\n\");",
+              "explain": "This line runs and prints First class."
+            },
+            {
+              "code": "    } else if (marks >= 40) {",
+              "explain": "Closes the previous block. This check is skipped because a branch already matched."
+            },
+            {
+              "code": "        printf(\"Pass\\n\");",
+              "explain": "Would print Pass for marks from 40 to 59."
+            },
+            {
+              "code": "    } else {",
+              "explain": "Closes the previous block; else handles every remaining case."
+            },
+            {
+              "code": "        printf(\"Fail\\n\");",
+              "explain": "Would print Fail for marks below 40."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the whole if-else chain."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Set marks = 68"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 75?",
+              "yes": "print Distinction",
+              "no": "check next condition"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 60?",
+              "yes": "print First class",
+              "no": "check next condition"
+            },
+            {
+              "kind": "decision",
+              "text": "marks >= 40?",
+              "yes": "print Pass",
+              "no": "print Fail"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Order matters: check the highest range first. If you test marks >= 40 first, a student with 90 would only get Pass.",
+          "mcq": [
+            {
+              "q": "What does this print?  int x = 5; if (x = 0) printf(\"Zero\"); else printf(\"Not zero\");",
+              "options": [
+                "Zero",
+                "Nothing; it is a compile error",
+                "Not zero",
+                "Zero and then Not zero"
+              ],
+              "answer": 2,
+              "why": "x = 0 assigns 0, and 0 counts as false, so the else branch runs. Use == to compare."
+            },
+            {
+              "q": "Which value does C treat as false in a condition?",
+              "options": [
+                "0",
+                "1",
+                "-1",
+                "Any negative number"
+              ],
+              "answer": 0,
+              "why": "In C, 0 is false and every non-zero value is true."
+            },
+            {
+              "q": "Using the example program, what is printed if marks is 40?",
+              "options": [
+                "Fail",
+                "First class",
+                "Nothing",
+                "Pass"
+              ],
+              "answer": 3,
+              "why": "40 is not >= 75 or >= 60, but it is >= 40, so the Pass branch runs."
+            }
+          ]
+        },
+        {
+          "id": "c-switch",
+          "title": "switch Statement",
+          "intro": "switch picks one block of code from many choices based on a single value. It is cleaner than a long else-if chain when you compare one variable with fixed values, like a menu.",
+          "points": [
+            "switch (value) compares the value with each case label.",
+            "Case labels must be constant integers or characters, not strings or floats.",
+            "break ends the switch; without it, execution falls through to the next case.",
+            "default runs when no case matches."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint main(void) {\n    int choice = 2;\n    switch (choice) {\n        case 1:\n            printf(\"AC 3-tier: Rs 1200\\n\");\n            break;\n        case 2:\n            printf(\"Sleeper: Rs 450\\n\");\n            break;\n        case 3:\n            printf(\"General: Rs 180\\n\");\n            break;\n        default:\n            printf(\"Invalid choice\\n\");\n    }\n    return 0;\n}",
+            "output": "Sleeper: Rs 450"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    int choice = 2;",
+              "explain": "The menu option chosen by the passenger: 2 means sleeper class."
+            },
+            {
+              "code": "    switch (choice) {",
+              "explain": "Starts a switch that compares choice with each case below."
+            },
+            {
+              "code": "        case 1:",
+              "explain": "Matches when choice is 1. It does not match here."
+            },
+            {
+              "code": "            printf(\"AC 3-tier: Rs 1200\\n\");",
+              "explain": "Would print the AC 3-tier fare."
+            },
+            {
+              "code": "            break;",
+              "explain": "Leaves the switch so the next case does not run."
+            },
+            {
+              "code": "        case 2:",
+              "explain": "Matches because choice is 2, so execution starts here."
+            },
+            {
+              "code": "            printf(\"Sleeper: Rs 450\\n\");",
+              "explain": "Prints the sleeper fare."
+            },
+            {
+              "code": "            break;",
+              "explain": "Leaves the switch after printing the sleeper fare."
+            },
+            {
+              "code": "        case 3:",
+              "explain": "Matches when choice is 3."
+            },
+            {
+              "code": "            printf(\"General: Rs 180\\n\");",
+              "explain": "Would print the general class fare."
+            },
+            {
+              "code": "            break;",
+              "explain": "Leaves the switch."
+            },
+            {
+              "code": "        default:",
+              "explain": "Runs when choice matches none of the cases."
+            },
+            {
+              "code": "            printf(\"Invalid choice\\n\");",
+              "explain": "Would print an error message for any other number."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the switch block."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Set choice = 2"
+            },
+            {
+              "kind": "decision",
+              "text": "choice == 1?",
+              "yes": "print AC fare",
+              "no": "check case 2"
+            },
+            {
+              "kind": "decision",
+              "text": "choice == 2?",
+              "yes": "print Sleeper fare",
+              "no": "check case 3"
+            },
+            {
+              "kind": "decision",
+              "text": "choice == 3?",
+              "yes": "print General fare",
+              "no": "print Invalid choice"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Forgetting break is a classic bug: the code keeps running into the next case. Add break at the end of every case unless you want fall-through on purpose.",
+          "mcq": [
+            {
+              "q": "What does this print?  int n = 1; switch (n) { case 1: printf(\"A\"); case 2: printf(\"B\"); break; case 3: printf(\"C\"); }",
+              "options": [
+                "A",
+                "AB",
+                "ABC",
+                "B"
+              ],
+              "answer": 1,
+              "why": "case 1 has no break, so execution falls through into case 2 and stops at its break."
+            },
+            {
+              "q": "Which of these can be used as a case label?",
+              "options": [
+                "case 2.5:",
+                "case 'Y':",
+                "case \"yes\":",
+                "case x > 5:"
+              ],
+              "answer": 1,
+              "why": "Case labels must be constant integer values, and a char like 'Y' is an integer constant."
+            },
+            {
+              "q": "If each case ends with break, when does the default block of a switch run?",
+              "options": [
+                "Always, after the matching case",
+                "Only when the value is 0",
+                "Before any case is checked",
+                "When no case label matches the value"
+              ],
+              "answer": 3,
+              "why": "With each case ending in break, execution reaches default only when no case label matches."
+            }
+          ]
+        },
+        {
+          "id": "c-while",
+          "title": "while and do-while Loops",
+          "intro": "A loop repeats code while a condition stays true. while checks the condition first; do-while runs the body once before it checks.",
+          "points": [
+            "while (condition) { ... } may run zero times if the condition starts false.",
+            "do { ... } while (condition); always runs at least once.",
+            "Change something inside the loop, or the loop may never end.",
+            "A do-while needs a semicolon after while (condition)."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint main(void) {\n    int balance = 1000;\n    int day = 0;\n    while (balance >= 300) {\n        balance -= 300;\n        day++;\n        printf(\"Day %d: balance Rs %d\\n\", day, balance);\n    }\n    int n = 10;\n    do {\n        printf(\"do-while ran once with n = %d\\n\", n);\n    } while (n < 5);\n    return 0;\n}",
+            "output": "Day 1: balance Rs 700\nDay 2: balance Rs 400\nDay 3: balance Rs 100\ndo-while ran once with n = 10"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    int balance = 1000;",
+              "explain": "A student's canteen card starts with Rs 1000."
+            },
+            {
+              "code": "    int day = 0;",
+              "explain": "Counts how many days the money has been spent."
+            },
+            {
+              "code": "    while (balance >= 300) {",
+              "explain": "Repeats while there is enough money for one day's spending of Rs 300."
+            },
+            {
+              "code": "        balance -= 300;",
+              "explain": "Spends Rs 300 from the balance."
+            },
+            {
+              "code": "        day++;",
+              "explain": "Moves to the next day."
+            },
+            {
+              "code": "        printf(\"Day %d: balance Rs %d\\n\", day, balance);",
+              "explain": "Prints the day number and the money left."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the while loop. After day 3 the balance is 100, so the loop stops."
+            },
+            {
+              "code": "    int n = 10;",
+              "explain": "Sets n to 10 for the do-while demonstration."
+            },
+            {
+              "code": "    do {",
+              "explain": "Starts a do-while loop; its body runs before the condition is checked."
+            },
+            {
+              "code": "        printf(\"do-while ran once with n = %d\\n\", n);",
+              "explain": "Prints once even though the condition below is false."
+            },
+            {
+              "code": "    } while (n < 5);",
+              "explain": "Checks the condition after the body. 10 < 5 is false, so the loop ends."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "balance = 1000, day = 0"
+            },
+            {
+              "kind": "decision",
+              "text": "balance >= 300?",
+              "yes": "spend 300 and print the day",
+              "no": "leave the while loop"
+            },
+            {
+              "kind": "output",
+              "text": "Run the do-while body once"
+            },
+            {
+              "kind": "decision",
+              "text": "n < 5?",
+              "yes": "run the body again",
+              "no": "leave the do-while loop"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "If a loop never stops, check that the loop variable actually changes inside the body and moves toward making the condition false.",
+          "mcq": [
+            {
+              "q": "What is the main difference between while and do-while?",
+              "options": [
+                "do-while always runs its body at least once",
+                "while always runs its body at least once",
+                "do-while cannot use a condition",
+                "while loops are faster than do-while loops"
+              ],
+              "answer": 0,
+              "why": "do-while checks its condition after the body, so the body runs once even if the condition is false."
+            },
+            {
+              "q": "What does this print?  int i = 5; while (i < 5) { printf(\"%d\", i); i++; }",
+              "options": [
+                "5",
+                "01234",
+                "Nothing",
+                "It loops forever"
+              ],
+              "answer": 2,
+              "why": "The condition 5 < 5 is false at the start, so the body never runs."
+            },
+            {
+              "q": "What is printed?  int i = 0; do { i += 2; } while (i < 5); printf(\"%d\", i);",
+              "options": [
+                "4",
+                "5",
+                "2",
+                "6"
+              ],
+              "answer": 3,
+              "why": "i goes 2, 4, 6; after it becomes 6 the condition 6 < 5 is false and the loop ends."
+            }
+          ]
+        },
+        {
+          "id": "c-for",
+          "title": "for Loop",
+          "intro": "A for loop repeats code a known number of times. It keeps the start value, the condition and the update together in one line, so counting loops are easy to read.",
+          "points": [
+            "for (start; condition; update) { body }",
+            "The start part runs once; the condition is checked before every round.",
+            "The update (like i++) runs after each round of the body.",
+            "Use a for loop when you know how many times to repeat.",
+            "A variable declared in the for header exists only inside the loop."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 7;\n    for (int i = 1; i <= 5; i++) {\n        printf(\"%d x %d = %d\\n\", n, i, n * i);\n    }\n    int sum = 0;\n    for (int i = 1; i <= 10; i++) {\n        sum += i;\n    }\n    printf(\"Sum of 1 to 10 = %d\\n\", sum);\n    return 0;\n}",
+            "output": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\nSum of 1 to 10 = 55"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    int n = 7;",
+              "explain": "The number whose multiplication table we print."
+            },
+            {
+              "code": "    for (int i = 1; i <= 5; i++) {",
+              "explain": "Starts i at 1 and repeats while i <= 5, adding 1 to i after each round."
+            },
+            {
+              "code": "        printf(\"%d x %d = %d\\n\", n, i, n * i);",
+              "explain": "Prints one line of the table, such as 7 x 3 = 21."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the first for loop."
+            },
+            {
+              "code": "    int sum = 0;",
+              "explain": "Starts a running total at 0."
+            },
+            {
+              "code": "    for (int i = 1; i <= 10; i++) {",
+              "explain": "Loops through the numbers 1 to 10."
+            },
+            {
+              "code": "        sum += i;",
+              "explain": "Adds the current number to the total."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the second for loop."
+            },
+            {
+              "code": "    printf(\"Sum of 1 to 10 = %d\\n\", sum);",
+              "explain": "Prints the final total, 55."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Set i = 1"
+            },
+            {
+              "kind": "decision",
+              "text": "i <= 5?",
+              "yes": "print n x i, then i++",
+              "no": "leave the loop"
+            },
+            {
+              "kind": "step",
+              "text": "Add 1 to 10 into sum with a second loop"
+            },
+            {
+              "kind": "output",
+              "text": "Print the sum"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "A semicolon right after the for header, like for (i = 0; i < 5; i++); makes an empty loop, and the block below runs only once.",
+          "mcq": [
+            {
+              "q": "What does this print?  for (int i = 0; i < 10; i += 3) printf(\"%d \", i);",
+              "options": [
+                "0 3 6",
+                "3 6 9",
+                "0 3 6 9",
+                "0 3 6 9 12"
+              ],
+              "answer": 2,
+              "why": "i takes the values 0, 3, 6 and 9; the next value 12 fails i < 10."
+            },
+            {
+              "q": "How many times does the body of  for (int i = 10; i > 0; i--)  run?",
+              "options": [
+                "9",
+                "10",
+                "11",
+                "It never stops"
+              ],
+              "answer": 1,
+              "why": "i takes the values 10 down to 1, which is 10 rounds."
+            },
+            {
+              "q": "Which part of a for loop header runs only once?",
+              "options": [
+                "The initialisation (start) part",
+                "The condition",
+                "The update part",
+                "The body"
+              ],
+              "answer": 0,
+              "why": "The start part runs once before the loop begins; the condition and update run every round."
+            }
+          ]
+        },
+        {
+          "id": "c-break-continue",
+          "title": "break and continue",
+          "intro": "break stops a loop immediately, and continue skips the rest of the current round and moves to the next one. They give you finer control inside loops.",
+          "points": [
+            "break exits the nearest loop (or switch) at once.",
+            "continue skips the remaining statements of this round only.",
+            "In a for loop, continue jumps to the update part (i++).",
+            "In nested loops, break leaves only the innermost loop."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint main(void) {\n    for (int roll = 1; roll <= 10; roll++) {\n        if (roll == 4) {\n            continue;\n        }\n        if (roll == 7) {\n            break;\n        }\n        printf(\"Roll %d present\\n\", roll);\n    }\n    printf(\"Attendance stopped\\n\");\n    return 0;\n}",
+            "output": "Roll 1 present\nRoll 2 present\nRoll 3 present\nRoll 5 present\nRoll 6 present\nAttendance stopped"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    for (int roll = 1; roll <= 10; roll++) {",
+              "explain": "Goes through roll numbers 1 to 10 for attendance."
+            },
+            {
+              "code": "        if (roll == 4) {",
+              "explain": "Checks whether this is roll number 4, who is on leave."
+            },
+            {
+              "code": "            continue;",
+              "explain": "Skips the printf for roll 4 and moves on to roll 5."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the first if block."
+            },
+            {
+              "code": "        if (roll == 7) {",
+              "explain": "Checks whether we have reached roll 7, when the bell rings."
+            },
+            {
+              "code": "            break;",
+              "explain": "Ends the whole loop, so rolls 7 to 10 are never printed."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the second if block."
+            },
+            {
+              "code": "        printf(\"Roll %d present\\n\", roll);",
+              "explain": "Marks the current roll number present."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the for loop."
+            },
+            {
+              "code": "    printf(\"Attendance stopped\\n\");",
+              "explain": "Runs after the loop ends because of break."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start with roll = 1"
+            },
+            {
+              "kind": "decision",
+              "text": "roll == 4?",
+              "yes": "skip this roll (continue)",
+              "no": "check for 7"
+            },
+            {
+              "kind": "decision",
+              "text": "roll == 7?",
+              "yes": "leave the loop (break)",
+              "no": "print roll present"
+            },
+            {
+              "kind": "step",
+              "text": "roll++ and repeat while roll <= 10"
+            },
+            {
+              "kind": "output",
+              "text": "Print \"Attendance stopped\""
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Use break and continue sparingly. If a loop has many of them, rewriting the condition often makes the code clearer.",
+          "mcq": [
+            {
+              "q": "What does this print?  for (int i = 1; i <= 5; i++) { if (i == 3) continue; printf(\"%d\", i); }",
+              "options": [
+                "12",
+                "12345",
+                "1245",
+                "345"
+              ],
+              "answer": 2,
+              "why": "continue skips only the round where i is 3; the loop carries on with 4 and 5."
+            },
+            {
+              "q": "In nested loops, what does break inside the inner loop do?",
+              "options": [
+                "Exits only the inner loop",
+                "Exits both loops",
+                "Ends the whole program",
+                "Skips to the next round of the inner loop"
+              ],
+              "answer": 0,
+              "why": "break leaves only the nearest enclosing loop."
+            },
+            {
+              "q": "In a for loop, where does continue send the program?",
+              "options": [
+                "To the very first line of main",
+                "Out of the loop",
+                "To the start part of the for header",
+                "To the update part, then the condition check"
+              ],
+              "answer": 3,
+              "why": "continue ends the current round, so the update (like i++) runs next, then the condition is tested."
+            }
+          ]
+        },
+        {
+          "id": "c-arrays",
+          "title": "Arrays",
+          "intro": "An array stores many values of the same type under one name, like the marks of a whole class. Each value is reached by its index, which starts at 0.",
+          "points": [
+            "Declare with type name[size]; for example int marks[5];",
+            "Indexes run from 0 to size - 1.",
+            "Values are stored next to each other in memory.",
+            "C does not check bounds; reading marks[5] in a 5-element array is a bug.",
+            "A for loop is the usual way to visit every element."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint main(void) {\n    int marks[5] = {78, 92, 65, 88, 71};\n    int total = 0;\n    int highest = marks[0];\n    for (int i = 0; i < 5; i++) {\n        total += marks[i];\n        if (marks[i] > highest) {\n            highest = marks[i];\n        }\n    }\n    printf(\"First mark: %d\\n\", marks[0]);\n    printf(\"Total: %d\\n\", total);\n    printf(\"Average: %.1f\\n\", total / 5.0);\n    printf(\"Highest: %d\\n\", highest);\n    return 0;\n}",
+            "output": "First mark: 78\nTotal: 394\nAverage: 78.8\nHighest: 92"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    int marks[5] = {78, 92, 65, 88, 71};",
+              "explain": "Creates an array of 5 ints and fills it with five students' marks."
+            },
+            {
+              "code": "    int total = 0;",
+              "explain": "Starts the total at 0."
+            },
+            {
+              "code": "    int highest = marks[0];",
+              "explain": "Assumes the first mark is the highest to begin with."
+            },
+            {
+              "code": "    for (int i = 0; i < 5; i++) {",
+              "explain": "Visits indexes 0 to 4, one per student."
+            },
+            {
+              "code": "        total += marks[i];",
+              "explain": "Adds the current student's marks to the total."
+            },
+            {
+              "code": "        if (marks[i] > highest) {",
+              "explain": "Checks whether this mark beats the highest seen so far."
+            },
+            {
+              "code": "            highest = marks[i];",
+              "explain": "Remembers the new highest mark."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the if block."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the for loop."
+            },
+            {
+              "code": "    printf(\"First mark: %d\\n\", marks[0]);",
+              "explain": "Index 0 is the first element, 78."
+            },
+            {
+              "code": "    printf(\"Total: %d\\n\", total);",
+              "explain": "Prints the sum of all five marks, 394."
+            },
+            {
+              "code": "    printf(\"Average: %.1f\\n\", total / 5.0);",
+              "explain": "Dividing by 5.0 gives a decimal average, 78.8."
+            },
+            {
+              "code": "    printf(\"Highest: %d\\n\", highest);",
+              "explain": "Prints the highest mark, 92."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "total = 0, highest = marks[0], i = 0"
+            },
+            {
+              "kind": "decision",
+              "text": "i < 5?",
+              "yes": "add marks[i] to total",
+              "no": "leave the loop"
+            },
+            {
+              "kind": "decision",
+              "text": "marks[i] > highest?",
+              "yes": "highest = marks[i]",
+              "no": "keep highest, i++"
+            },
+            {
+              "kind": "output",
+              "text": "Print first mark, total, average, highest"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "The last valid index is size - 1. Writing i <= 5 instead of i < 5 reads past the end of a 5-element array.",
+          "mcq": [
+            {
+              "q": "What is the index of the last element of  int a[10];?",
+              "options": [
+                "10",
+                "9",
+                "11",
+                "1"
+              ],
+              "answer": 1,
+              "why": "Indexes start at 0, so a 10-element array uses indexes 0 to 9."
+            },
+            {
+              "q": "After  int a[5] = {1, 2};  what is the value of a[3]?",
+              "options": [
+                "2",
+                "0",
+                "A garbage value",
+                "It is a compile error"
+              ],
+              "answer": 1,
+              "why": "When an array is partly initialised, C sets the remaining elements to 0."
+            },
+            {
+              "q": "What does this print?  int a[] = {4, 8, 15}; printf(\"%d\", a[1] + a[2]);",
+              "options": [
+                "12",
+                "19",
+                "27",
+                "23"
+              ],
+              "answer": 3,
+              "why": "a[1] is 8 and a[2] is 15, so the sum is 23."
+            }
+          ]
+        },
+        {
+          "id": "c-strings",
+          "title": "Strings",
+          "intro": "In C, a string is an array of characters that ends with a special null character '\\0'. Names, cities and messages are all stored this way.",
+          "points": [
+            "char name[] = \"Priya\"; stores 'P','r','i','y','a' and then '\\0'.",
+            "The '\\0' marks where the string ends; it is added for you with double quotes.",
+            "%s prints a whole string; %c prints one character.",
+            "A string needs one extra byte for '\\0', so \"Priya\" uses 6 bytes.",
+            "You cannot assign a string with = after declaring it; use strcpy instead."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint main(void) {\n    char name[] = \"Priya\";\n    char city[20] = \"Pune\";\n    int length = 0;\n    while (name[length] != '\\0') {\n        length++;\n    }\n    printf(\"Name: %s\\n\", name);\n    printf(\"City: %s\\n\", city);\n    printf(\"First letter: %c\\n\", name[0]);\n    printf(\"Length of name: %d\\n\", length);\n    printf(\"Bytes used by name: %zu\\n\", sizeof(name));\n    return 0;\n}",
+            "output": "Name: Priya\nCity: Pune\nFirst letter: P\nLength of name: 5\nBytes used by name: 6"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    char name[] = \"Priya\";",
+              "explain": "Creates a char array just big enough for \"Priya\" plus the ending '\\0'."
+            },
+            {
+              "code": "    char city[20] = \"Pune\";",
+              "explain": "Creates a 20-byte array; \"Pune\" fills the start and the rest is zeros."
+            },
+            {
+              "code": "    int length = 0;",
+              "explain": "A counter for the number of characters."
+            },
+            {
+              "code": "    while (name[length] != '\\0') {",
+              "explain": "Keeps going until it reaches the null character at the end of the string."
+            },
+            {
+              "code": "        length++;",
+              "explain": "Counts one more character."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the while loop."
+            },
+            {
+              "code": "    printf(\"Name: %s\\n\", name);",
+              "explain": "%s prints all characters up to the '\\0'."
+            },
+            {
+              "code": "    printf(\"City: %s\\n\", city);",
+              "explain": "Prints the city string."
+            },
+            {
+              "code": "    printf(\"First letter: %c\\n\", name[0]);",
+              "explain": "name[0] is the first character, printed with %c."
+            },
+            {
+              "code": "    printf(\"Length of name: %d\\n\", length);",
+              "explain": "Prints the counted length, 5."
+            },
+            {
+              "code": "    printf(\"Bytes used by name: %zu\\n\", sizeof(name));",
+              "explain": "sizeof counts the whole array including '\\0', so it is 6."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "length = 0"
+            },
+            {
+              "kind": "decision",
+              "text": "name[length] != '\\0'?",
+              "yes": "length++ and check again",
+              "no": "stop counting"
+            },
+            {
+              "kind": "output",
+              "text": "Print name, city, first letter and length"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "scanf(\"%s\", name) stops reading at the first space, so it reads only \"Priya\" from \"Priya Patil\". Use fgets to read a full line.",
+          "mcq": [
+            {
+              "q": "For  char s[] = \"Ravi\";  what is sizeof(s)?",
+              "options": [
+                "5",
+                "4",
+                "3",
+                "8"
+              ],
+              "answer": 0,
+              "why": "The array holds 4 letters plus the '\\0' that ends the string."
+            },
+            {
+              "q": "Which character marks the end of a string in C?",
+              "options": [
+                "'\\n'",
+                "' '",
+                "'\\0'",
+                "'0'"
+              ],
+              "answer": 2,
+              "why": "Every C string ends with the null character '\\0', whose value is 0."
+            },
+            {
+              "q": "What does this print?  char s[] = \"Delhi\"; printf(\"%c%c\", s[0], s[4]);",
+              "options": [
+                "De",
+                "Dh",
+                "Dl",
+                "Di"
+              ],
+              "answer": 3,
+              "why": "s[0] is 'D' and s[4] is 'i', the fifth character."
+            }
+          ]
+        },
+        {
+          "id": "c-functions",
+          "title": "Functions",
+          "intro": "A function is a named block of code that does one job and can be called again and again. Functions keep programs short, organised and easy to test.",
+          "points": [
+            "A function has a return type, a name, parameters and a body.",
+            "return sends a value back to the caller; void functions return nothing.",
+            "A prototype (declaration) before main lets you define the function after main.",
+            "Arguments are copied into parameters (call by value).",
+            "Give each function one clear job and a meaningful name."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint square(int n);\nfloat average(int a, int b, int c);\n\nint main(void) {\n    printf(\"Square of 9 = %d\\n\", square(9));\n    printf(\"Average = %.2f\\n\", average(70, 85, 90));\n    return 0;\n}\n\nint square(int n) {\n    return n * n;\n}\n\nfloat average(int a, int b, int c) {\n    return (a + b + c) / 3.0f;\n}",
+            "output": "Square of 9 = 81\nAverage = 81.67"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int square(int n);",
+              "explain": "Prototype: tells the compiler square takes an int and returns an int."
+            },
+            {
+              "code": "float average(int a, int b, int c);",
+              "explain": "Prototype for average, which takes three ints and returns a float."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    printf(\"Square of 9 = %d\\n\", square(9));",
+              "explain": "Calls square with 9 and prints the returned value, 81."
+            },
+            {
+              "code": "    printf(\"Average = %.2f\\n\", average(70, 85, 90));",
+              "explain": "Calls average with three marks and prints the result to 2 decimal places."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            },
+            {
+              "code": "int square(int n) {",
+              "explain": "Defines square. n receives a copy of the argument."
+            },
+            {
+              "code": "    return n * n;",
+              "explain": "Sends n times n back to the caller."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the square function."
+            },
+            {
+              "code": "float average(int a, int b, int c) {",
+              "explain": "Defines average with three int parameters."
+            },
+            {
+              "code": "    return (a + b + c) / 3.0f;",
+              "explain": "Adds the marks and divides by 3.0f so the result keeps its decimal part."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the average function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "main starts"
+            },
+            {
+              "kind": "step",
+              "text": "Call square(9)"
+            },
+            {
+              "kind": "step",
+              "text": "square returns 9 * 9 = 81"
+            },
+            {
+              "kind": "output",
+              "text": "Print the square"
+            },
+            {
+              "kind": "step",
+              "text": "Call average(70, 85, 90), returns 81.67"
+            },
+            {
+              "kind": "output",
+              "text": "Print the average"
+            },
+            {
+              "kind": "end",
+              "text": "main returns 0"
+            }
+          ],
+          "tip": "If you call a function before it is declared, gcc reports an implicit declaration error. Put a prototype above main or define the function before main.",
+          "mcq": [
+            {
+              "q": "What return type do you use for a function that returns no value?",
+              "options": [
+                "int",
+                "null",
+                "void",
+                "empty"
+              ],
+              "answer": 2,
+              "why": "void means the function does not send back any value."
+            },
+            {
+              "q": "What does this print?  int add(int a, int b) { return a + b; }  ...  printf(\"%d\", add(2, add(3, 4)));",
+              "options": [
+                "7",
+                "9",
+                "5",
+                "234"
+              ],
+              "answer": 1,
+              "why": "The inner call add(3, 4) gives 7, then add(2, 7) gives 9."
+            },
+            {
+              "q": "What is a function prototype?",
+              "options": [
+                "A declaration of the function's name, return type and parameters, without the body",
+                "The first line inside main",
+                "A function that has no parameters",
+                "A copy of the function made at run time"
+              ],
+              "answer": 0,
+              "why": "A prototype tells the compiler how to call a function that is defined later."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is C, and why is it still widely used?",
+          "answer": "C is a general-purpose, compiled programming language created by Dennis Ritchie at Bell Labs in the early 1970s. It is fast, close to the hardware and needs very little runtime support. That is why operating systems like Linux, device drivers and embedded systems are still written in C."
+        },
+        {
+          "q": "What are the basic data types in C?",
+          "answer": "The basic types are int for whole numbers, float and double for decimal numbers, and char for single characters. Modifiers like short, long and unsigned change their size or range. The exact size depends on the system, but int is usually 4 bytes and char is 1 byte."
+        },
+        {
+          "q": "What is the difference between = and == in C?",
+          "answer": "= is the assignment operator; it stores a value in a variable. == is the equality operator; it compares two values and gives 1 if they are equal and 0 if not. Writing if (x = 5) instead of if (x == 5) is a common bug because the assignment is always true."
+        },
+        {
+          "q": "What is the difference between a compiler and an interpreter?",
+          "answer": "A compiler translates the whole program into machine code before it runs, producing an executable file. An interpreter reads and runs the program line by line each time. C uses a compiler such as gcc, which is one reason C programs run fast."
+        },
+        {
+          "q": "What is the difference between while and do-while loops?",
+          "answer": "A while loop checks its condition before each round, so its body may not run at all. A do-while loop checks the condition after the body, so the body always runs at least once. do-while is useful for menus that must be shown at least once."
+        },
+        {
+          "q": "What is the difference between break and continue?",
+          "answer": "break exits the loop (or switch) immediately and continues with the code after it. continue skips only the rest of the current round and moves on to the next round of the loop. Both affect only the innermost loop."
+        },
+        {
+          "q": "What is an array, and what are its limitations in C?",
+          "answer": "An array is a collection of elements of the same type stored next to each other in memory and reached by index from 0. Its size is fixed when it is declared and cannot grow later. C also does not check array bounds, so reading past the end is a silent bug."
+        },
+        {
+          "q": "How is a string stored in C?",
+          "answer": "A string is stored as an array of char that ends with the null character '\\0'. The '\\0' tells functions like printf and strlen where the text stops. So \"Ravi\" needs 5 bytes: four letters and the '\\0'."
+        },
+        {
+          "q": "What is the difference between a local and a global variable?",
+          "answer": "A local variable is declared inside a function or block and can be used only there; it is destroyed when the block ends. A global variable is declared outside all functions, can be used by every function in the file and lives for the whole program. Globals are automatically set to 0, while uninitialised locals hold garbage."
+        },
+        {
+          "q": "What is a function prototype, and why is it needed?",
+          "answer": "A prototype is a declaration that gives a function's return type, name and parameter types without its body, like int square(int n);. It lets the compiler check calls to a function that is defined later in the file. Without it, calling the function before its definition causes a compile error in modern C."
+        }
+      ]
+    },
+    "medium": {
+      "title": "Medium",
+      "topics": [
+        {
+          "id": "c-scope-storage",
+          "title": "Scope and Storage Classes",
+          "intro": "Scope decides where a variable can be used, and storage class decides how long it lives. Knowing this explains why some values are kept between function calls and others are not.",
+          "points": [
+            "A local variable lives inside its block and is created fresh on every call.",
+            "A global variable is declared outside all functions and can be used by any of them.",
+            "A static local variable keeps its value between calls and is initialised only once.",
+            "Global and static variables start at 0 if you do not initialise them.",
+            "Prefer locals; too many globals make programs hard to follow."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint visitors = 0;\n\nvoid countVisit(void) {\n    static int calls = 0;\n    int local = 0;\n    calls++;\n    local++;\n    visitors++;\n    printf(\"calls = %d, local = %d\\n\", calls, local);\n}\n\nint main(void) {\n    countVisit();\n    countVisit();\n    countVisit();\n    printf(\"Total visitors = %d\\n\", visitors);\n    return 0;\n}",
+            "output": "calls = 1, local = 1\ncalls = 2, local = 1\ncalls = 3, local = 1\nTotal visitors = 3"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int visitors = 0;",
+              "explain": "A global variable: every function in this file can read and change it."
+            },
+            {
+              "code": "void countVisit(void) {",
+              "explain": "Defines a function that records one visit to the library."
+            },
+            {
+              "code": "    static int calls = 0;",
+              "explain": "A static local is created once and keeps its value between calls."
+            },
+            {
+              "code": "    int local = 0;",
+              "explain": "An ordinary local is created again, starting at 0, on every call."
+            },
+            {
+              "code": "    calls++;",
+              "explain": "Increases the static counter: 1, then 2, then 3."
+            },
+            {
+              "code": "    local++;",
+              "explain": "Increases the local counter, which is always 1 because it restarts each time."
+            },
+            {
+              "code": "    visitors++;",
+              "explain": "Increases the global counter."
+            },
+            {
+              "code": "    printf(\"calls = %d, local = %d\\n\", calls, local);",
+              "explain": "Shows the difference between the static and the ordinary local."
+            },
+            {
+              "code": "}",
+              "explain": "Closes countVisit; local is destroyed here but calls is kept."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    countVisit();",
+              "explain": "First call: calls becomes 1."
+            },
+            {
+              "code": "    countVisit();",
+              "explain": "Second call: calls becomes 2."
+            },
+            {
+              "code": "    countVisit();",
+              "explain": "Third call: calls becomes 3."
+            },
+            {
+              "code": "    printf(\"Total visitors = %d\\n\", visitors);",
+              "explain": "main can read the global variable directly."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start: visitors = 0"
+            },
+            {
+              "kind": "step",
+              "text": "Call countVisit()"
+            },
+            {
+              "kind": "step",
+              "text": "calls++ (kept), local = 1 (fresh), visitors++"
+            },
+            {
+              "kind": "output",
+              "text": "Print calls and local"
+            },
+            {
+              "kind": "decision",
+              "text": "Called 3 times?",
+              "yes": "print total visitors",
+              "no": "call countVisit() again"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "A static local is a good way to count calls inside one function without making the counter global.",
+          "mcq": [
+            {
+              "q": "What does the static keyword do to a local variable?",
+              "options": [
+                "It makes the variable visible to all files",
+                "It makes the variable read-only",
+                "It keeps the variable's value between function calls",
+                "It deletes the variable after every call"
+              ],
+              "answer": 2,
+              "why": "A static local is created once and lives for the whole program, so its value survives between calls."
+            },
+            {
+              "q": "A function next() contains static int n = 0; n += 5; return n;. What do two consecutive calls return?",
+              "options": [
+                "5 10",
+                "5 5",
+                "0 5",
+                "10 10"
+              ],
+              "answer": 0,
+              "why": "n is initialised only once; the first call makes it 5 and the second makes it 10."
+            },
+            {
+              "q": "What value does an uninitialised global int have?",
+              "options": [
+                "A garbage value",
+                "1",
+                "-1",
+                "0"
+              ],
+              "answer": 3,
+              "why": "Global and static variables are automatically set to 0 when the program starts."
+            }
+          ]
+        },
+        {
+          "id": "c-recursion",
+          "title": "Recursion",
+          "intro": "Recursion is when a function calls itself to solve a smaller copy of the same problem. It gives short, natural solutions for factorials, Fibonacci numbers and tree-like problems.",
+          "points": [
+            "Every recursive function needs a base case that stops the calls.",
+            "Each call must move closer to the base case.",
+            "Each call gets its own copy of the parameters on the call stack.",
+            "Without a base case, calls never stop and the program crashes with a stack overflow.",
+            "Simple recursion like fib() can be slow because it repeats work."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nlong factorial(int n) {\n    if (n <= 1) {\n        return 1;\n    }\n    return n * factorial(n - 1);\n}\n\nint fib(int n) {\n    if (n < 2) {\n        return n;\n    }\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main(void) {\n    printf(\"5! = %ld\\n\", factorial(5));\n    printf(\"Fibonacci: \");\n    for (int i = 0; i < 8; i++) {\n        printf(\"%d \", fib(i));\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+            "output": "5! = 120\nFibonacci: 0 1 1 2 3 5 8 13"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "long factorial(int n) {",
+              "explain": "Defines factorial, which returns n! as a long."
+            },
+            {
+              "code": "    if (n <= 1) {",
+              "explain": "Base case: 0! and 1! are both 1."
+            },
+            {
+              "code": "        return 1;",
+              "explain": "Stops the recursion and returns 1."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the base-case block."
+            },
+            {
+              "code": "    return n * factorial(n - 1);",
+              "explain": "Recursive case: n! = n × (n - 1)!, so the function calls itself with a smaller n."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the factorial function."
+            },
+            {
+              "code": "int fib(int n) {",
+              "explain": "Defines fib, which returns the nth Fibonacci number."
+            },
+            {
+              "code": "    if (n < 2) {",
+              "explain": "Base case: fib(0) is 0 and fib(1) is 1."
+            },
+            {
+              "code": "        return n;",
+              "explain": "Returns n itself for 0 and 1."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the base-case block."
+            },
+            {
+              "code": "    return fib(n - 1) + fib(n - 2);",
+              "explain": "Each Fibonacci number is the sum of the two before it."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the fib function."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    printf(\"5! = %ld\\n\", factorial(5));",
+              "explain": "Prints 5 × 4 × 3 × 2 × 1 = 120. %ld is the specifier for long."
+            },
+            {
+              "code": "    printf(\"Fibonacci: \");",
+              "explain": "Prints a label without a new line."
+            },
+            {
+              "code": "    for (int i = 0; i < 8; i++) {",
+              "explain": "Loops over the first 8 positions."
+            },
+            {
+              "code": "        printf(\"%d \", fib(i));",
+              "explain": "Prints each Fibonacci number followed by a space."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the for loop."
+            },
+            {
+              "code": "    printf(\"\\n\");",
+              "explain": "Ends the line."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Call factorial(n)"
+            },
+            {
+              "kind": "decision",
+              "text": "n <= 1?",
+              "yes": "return 1",
+              "no": "call factorial(n - 1)"
+            },
+            {
+              "kind": "step",
+              "text": "Multiply n by the returned value"
+            },
+            {
+              "kind": "output",
+              "text": "Return the product to the caller"
+            },
+            {
+              "kind": "end",
+              "text": "Caller receives n!"
+            }
+          ],
+          "tip": "Trace small inputs on paper: factorial(3) = 3 × factorial(2) = 3 × 2 × factorial(1) = 3 × 2 × 1 = 6.",
+          "mcq": [
+            {
+              "q": "What is the purpose of the base case in a recursive function?",
+              "options": [
+                "It makes the function run faster",
+                "It stops the recursion",
+                "It is the first call made from main",
+                "It stores the result in a global variable"
+              ],
+              "answer": 1,
+              "why": "Without a base case the function would call itself forever."
+            },
+            {
+              "q": "What happens if a recursive function has no base case?",
+              "options": [
+                "The compiler adds a base case automatically",
+                "It keeps calling itself until the stack overflows and the program crashes",
+                "It returns 0 after 100 calls",
+                "It runs once and then stops"
+              ],
+              "answer": 1,
+              "why": "Each call uses stack memory, and endless calls eventually use it all up."
+            },
+            {
+              "q": "What does f(472) return?  int f(int n) { if (n == 0) return 0; return n % 10 + f(n / 10); }",
+              "options": [
+                "472",
+                "274",
+                "7",
+                "13"
+              ],
+              "answer": 3,
+              "why": "It adds the digits: 2 + 7 + 4 = 13."
+            }
+          ]
+        },
+        {
+          "id": "c-pointers",
+          "title": "Pointers",
+          "intro": "A pointer is a variable that stores the memory address of another variable. Pointers let functions change your variables, work with arrays and manage memory directly.",
+          "points": [
+            "&x gives the address of x.",
+            "int *p; declares p as a pointer to an int.",
+            "*p (dereference) reads or changes the value at the address p holds.",
+            "NULL means the pointer points to nothing; check it before using *p.",
+            "A pointer's type must match the type of the variable it points to."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint main(void) {\n    int marks = 85;\n    int *p = &marks;\n    printf(\"marks = %d\\n\", marks);\n    printf(\"*p = %d\\n\", *p);\n    *p = 90;\n    printf(\"marks after *p = 90: %d\\n\", marks);\n    printf(\"p points to marks: %s\\n\", p == &marks ? \"yes\" : \"no\");\n    int *empty = NULL;\n    if (empty == NULL) {\n        printf(\"empty points to nothing\\n\");\n    }\n    return 0;\n}",
+            "output": "marks = 85\n*p = 85\nmarks after *p = 90: 90\np points to marks: yes\nempty points to nothing"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    int marks = 85;",
+              "explain": "An ordinary int variable."
+            },
+            {
+              "code": "    int *p = &marks;",
+              "explain": "p is a pointer to int and stores the address of marks."
+            },
+            {
+              "code": "    printf(\"marks = %d\\n\", marks);",
+              "explain": "Prints marks directly."
+            },
+            {
+              "code": "    printf(\"*p = %d\\n\", *p);",
+              "explain": "*p follows the address and reads the same value, 85."
+            },
+            {
+              "code": "    *p = 90;",
+              "explain": "Writes 90 at the address p holds, which changes marks itself."
+            },
+            {
+              "code": "    printf(\"marks after *p = 90: %d\\n\", marks);",
+              "explain": "Shows that marks really changed to 90."
+            },
+            {
+              "code": "    printf(\"p points to marks: %s\\n\", p == &marks ? \"yes\" : \"no\");",
+              "explain": "Compares the stored address with the address of marks; they are equal."
+            },
+            {
+              "code": "    int *empty = NULL;",
+              "explain": "A pointer set to NULL does not point to any variable."
+            },
+            {
+              "code": "    if (empty == NULL) {",
+              "explain": "Checks for NULL before using the pointer."
+            },
+            {
+              "code": "        printf(\"empty points to nothing\\n\");",
+              "explain": "Runs because empty is NULL."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the if block."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "marks = 85, p = &marks"
+            },
+            {
+              "kind": "output",
+              "text": "Print marks and *p"
+            },
+            {
+              "kind": "step",
+              "text": "*p = 90 changes marks"
+            },
+            {
+              "kind": "decision",
+              "text": "empty == NULL?",
+              "yes": "print \"points to nothing\"",
+              "no": "safe to use *empty"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Never dereference an uninitialised or NULL pointer. Set pointers to NULL when you declare them if you have no address yet.",
+          "mcq": [
+            {
+              "q": "What does the & operator give when written before a variable, as in &x?",
+              "options": [
+                "The memory address of x",
+                "The value stored in x",
+                "The size of x in bytes",
+                "A copy of x"
+              ],
+              "answer": 0,
+              "why": "& is the address-of operator."
+            },
+            {
+              "q": "What does this print?  int x = 10; int *q = &x; *q += 5; printf(\"%d\", x);",
+              "options": [
+                "10",
+                "5",
+                "15",
+                "The address of x"
+              ],
+              "answer": 2,
+              "why": "q points to x, so *q += 5 adds 5 to x itself."
+            },
+            {
+              "q": "What is a NULL pointer?",
+              "options": [
+                "A pointer that points to the value 0",
+                "A pointer to a char",
+                "A pointer that has not been declared",
+                "A pointer that does not point to any valid object"
+              ],
+              "answer": 3,
+              "why": "NULL is a special value meaning \"no address\"; dereferencing it is an error."
+            }
+          ]
+        },
+        {
+          "id": "c-pointers-arrays",
+          "title": "Pointers and Arrays",
+          "intro": "An array name acts like a pointer to its first element, so pointers and arrays work closely together. Pointer arithmetic lets you move from one element to the next.",
+          "points": [
+            "runs is the same as &runs[0], the address of the first element.",
+            "*(p + i) is the same as p[i] and runs[i].",
+            "p + 1 moves to the next element, not the next byte.",
+            "Subtracting two pointers into the same array gives the number of elements between them.",
+            "Stay inside the array; moving past its end is undefined behaviour."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint main(void) {\n    int runs[5] = {45, 12, 78, 30, 99};\n    int *p = runs;\n    printf(\"First: %d\\n\", *p);\n    printf(\"Third: %d\\n\", *(p + 2));\n    p++;\n    printf(\"After p++: %d\\n\", *p);\n    int total = 0;\n    for (int *q = runs; q < runs + 5; q++) {\n        total += *q;\n    }\n    printf(\"Total runs: %d\\n\", total);\n    printf(\"Elements between: %d\\n\", (int)(&runs[4] - &runs[0]));\n    return 0;\n}",
+            "output": "First: 45\nThird: 78\nAfter p++: 12\nTotal runs: 264\nElements between: 4"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    int runs[5] = {45, 12, 78, 30, 99};",
+              "explain": "Runs scored by a batter in five matches."
+            },
+            {
+              "code": "    int *p = runs;",
+              "explain": "The array name gives the address of runs[0], so p points to 45."
+            },
+            {
+              "code": "    printf(\"First: %d\\n\", *p);",
+              "explain": "Reads the element p points to: 45."
+            },
+            {
+              "code": "    printf(\"Third: %d\\n\", *(p + 2));",
+              "explain": "p + 2 points two elements ahead, to runs[2], which is 78."
+            },
+            {
+              "code": "    p++;",
+              "explain": "Moves p forward by one element, to runs[1]."
+            },
+            {
+              "code": "    printf(\"After p++: %d\\n\", *p);",
+              "explain": "Now *p is 12."
+            },
+            {
+              "code": "    int total = 0;",
+              "explain": "Starts the total at 0."
+            },
+            {
+              "code": "    for (int *q = runs; q < runs + 5; q++) {",
+              "explain": "Walks a pointer q from the first element up to, but not past, the last one."
+            },
+            {
+              "code": "        total += *q;",
+              "explain": "Adds the element q currently points to."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the for loop."
+            },
+            {
+              "code": "    printf(\"Total runs: %d\\n\", total);",
+              "explain": "Prints the sum, 264."
+            },
+            {
+              "code": "    printf(\"Elements between: %d\\n\", (int)(&runs[4] - &runs[0]));",
+              "explain": "Pointer subtraction counts elements, so the answer is 4. The cast turns the result into an int for %d."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start: p = runs"
+            },
+            {
+              "kind": "output",
+              "text": "Print *p and *(p + 2)"
+            },
+            {
+              "kind": "step",
+              "text": "p++ moves to the next element"
+            },
+            {
+              "kind": "step",
+              "text": "q = runs, total = 0"
+            },
+            {
+              "kind": "decision",
+              "text": "q < runs + 5?",
+              "yes": "total += *q, then q++",
+              "no": "print the total"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "sizeof(runs) gives the whole array size inside main, but inside a function that receives the array it gives only the pointer size. Pass the length as a separate parameter.",
+          "mcq": [
+            {
+              "q": "For an array a, which expression is the same as a[i]?",
+              "options": [
+                "*a + i",
+                "&a + i",
+                "*(a + i)",
+                "a + *i"
+              ],
+              "answer": 2,
+              "why": "Array indexing is defined as pointer arithmetic: a[i] means *(a + i)."
+            },
+            {
+              "q": "What does this print?  int a[] = {2, 4, 6, 8}; int *p = a + 1; printf(\"%d\", *(p + 2));",
+              "options": [
+                "6",
+                "8",
+                "4",
+                "5"
+              ],
+              "answer": 1,
+              "why": "p points to a[1], so p + 2 points to a[3], which is 8."
+            },
+            {
+              "q": "If p is an int pointer, how far does p + 1 move?",
+              "options": [
+                "To the next int, which is sizeof(int) bytes ahead",
+                "Exactly 1 byte ahead",
+                "To the end of the array",
+                "It adds 1 to the value p points to"
+              ],
+              "answer": 0,
+              "why": "Pointer arithmetic is scaled by the size of the pointed-to type."
+            }
+          ]
+        },
+        {
+          "id": "c-call-by-reference",
+          "title": "Call by Value and Call by Reference",
+          "intro": "By default C passes a copy of each argument to a function, so the function cannot change the caller's variable. Passing the variable's address lets the function change the original.",
+          "points": [
+            "Call by value: the parameter is a copy; changes stay inside the function.",
+            "Call by reference in C: pass &x and receive an int *.",
+            "Inside the function, *ptr reads and writes the caller's variable.",
+            "This is why scanf needs &marks: it must store into your variable.",
+            "Arrays are passed as a pointer to their first element, so functions can change them."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nvoid tryChange(int x) {\n    x = 100;\n}\n\nvoid swap(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint main(void) {\n    int m = 5, n = 9;\n    tryChange(m);\n    printf(\"After tryChange: m = %d\\n\", m);\n    swap(&m, &n);\n    printf(\"After swap: m = %d, n = %d\\n\", m, n);\n    return 0;\n}",
+            "output": "After tryChange: m = 5\nAfter swap: m = 9, n = 5"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "void tryChange(int x) {",
+              "explain": "x receives a copy of the caller's value."
+            },
+            {
+              "code": "    x = 100;",
+              "explain": "Changes only the copy; the caller's variable is untouched."
+            },
+            {
+              "code": "}",
+              "explain": "Closes tryChange; the copy x disappears here."
+            },
+            {
+              "code": "void swap(int *a, int *b) {",
+              "explain": "Receives two addresses, so it can change the caller's variables."
+            },
+            {
+              "code": "    int temp = *a;",
+              "explain": "Saves the value at address a."
+            },
+            {
+              "code": "    *a = *b;",
+              "explain": "Copies the value at b into the variable at a."
+            },
+            {
+              "code": "    *b = temp;",
+              "explain": "Puts the saved value into the variable at b."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the swap function."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    int m = 5, n = 9;",
+              "explain": "Two variables to work with."
+            },
+            {
+              "code": "    tryChange(m);",
+              "explain": "Passes a copy of m, so m stays 5."
+            },
+            {
+              "code": "    printf(\"After tryChange: m = %d\\n\", m);",
+              "explain": "Proves m did not change."
+            },
+            {
+              "code": "    swap(&m, &n);",
+              "explain": "Passes the addresses of m and n so swap can change them."
+            },
+            {
+              "code": "    printf(\"After swap: m = %d, n = %d\\n\", m, n);",
+              "explain": "m and n have exchanged values."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start: m = 5, n = 9"
+            },
+            {
+              "kind": "step",
+              "text": "tryChange(m) changes only a copy"
+            },
+            {
+              "kind": "output",
+              "text": "Print m (still 5)"
+            },
+            {
+              "kind": "step",
+              "text": "swap(&m, &n) changes the originals through pointers"
+            },
+            {
+              "kind": "output",
+              "text": "Print m = 9, n = 5"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "If a function must give back more than one result, pass pointers to the variables that should receive them.",
+          "mcq": [
+            {
+              "q": "What does this print?  void inc(int *p) { (*p)++; }  ...  int a = 3; inc(&a); inc(&a); printf(\"%d\", a);",
+              "options": [
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              "answer": 2,
+              "why": "Each call adds 1 to a through its address, so 3 becomes 5."
+            },
+            {
+              "q": "What does \"call by value\" mean?",
+              "options": [
+                "The function receives a copy of the argument",
+                "The function receives the variable's address",
+                "The function can only return values, not take them",
+                "The argument must be a constant"
+              ],
+              "answer": 0,
+              "why": "With call by value, changes to the parameter do not affect the caller's variable."
+            },
+            {
+              "q": "Why do we write scanf(\"%d\", &marks) with an &?",
+              "options": [
+                "& converts the input to an integer",
+                "& prints the value after reading it",
+                "It is optional and only a style choice",
+                "scanf needs the address of marks so it can store the value in it"
+              ],
+              "answer": 3,
+              "why": "scanf writes into your variable, so it must know where that variable lives in memory."
+            }
+          ]
+        },
+        {
+          "id": "c-2d-arrays",
+          "title": "Two-Dimensional Arrays",
+          "intro": "A two-dimensional array is a table of rows and columns, like a marks sheet with one row per student and one column per subject. It is reached with two indexes.",
+          "points": [
+            "Declare with type name[rows][cols]; for example int marks[3][3];",
+            "marks[r][c] is the value in row r and column c, both starting at 0.",
+            "Use nested loops: the outer loop for rows, the inner loop for columns.",
+            "The data is stored row after row in memory.",
+            "When passing to a function, the column count must be given: int a[][3]."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint main(void) {\n    int marks[3][3] = {\n        {80, 75, 90},\n        {60, 85, 70},\n        {95, 88, 92}\n    };\n    for (int s = 0; s < 3; s++) {\n        int total = 0;\n        for (int sub = 0; sub < 3; sub++) {\n            total += marks[s][sub];\n        }\n        printf(\"Student %d total: %d\\n\", s + 1, total);\n    }\n    printf(\"Student 2, subject 3: %d\\n\", marks[1][2]);\n    return 0;\n}",
+            "output": "Student 1 total: 245\nStudent 2 total: 215\nStudent 3 total: 275\nStudent 2, subject 3: 70"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    int marks[3][3] = {",
+              "explain": "Starts a table with 3 students (rows) and 3 subjects (columns)."
+            },
+            {
+              "code": "        {80, 75, 90},",
+              "explain": "Row 0: marks of student 1."
+            },
+            {
+              "code": "        {60, 85, 70},",
+              "explain": "Row 1: marks of student 2."
+            },
+            {
+              "code": "        {95, 88, 92}",
+              "explain": "Row 2: marks of student 3."
+            },
+            {
+              "code": "    };",
+              "explain": "Ends the array initialiser."
+            },
+            {
+              "code": "    for (int s = 0; s < 3; s++) {",
+              "explain": "Outer loop: one round per student (row)."
+            },
+            {
+              "code": "        int total = 0;",
+              "explain": "Resets the total for each student."
+            },
+            {
+              "code": "        for (int sub = 0; sub < 3; sub++) {",
+              "explain": "Inner loop: one round per subject (column)."
+            },
+            {
+              "code": "            total += marks[s][sub];",
+              "explain": "Adds the mark in row s, column sub."
+            },
+            {
+              "code": "        }",
+              "explain": "Closes the inner loop."
+            },
+            {
+              "code": "        printf(\"Student %d total: %d\\n\", s + 1, total);",
+              "explain": "Prints the student's total; s + 1 turns index 0 into student 1."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the outer loop."
+            },
+            {
+              "code": "    printf(\"Student 2, subject 3: %d\\n\", marks[1][2]);",
+              "explain": "Row 1, column 2 is the second student's third subject: 70."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start with s = 0"
+            },
+            {
+              "kind": "decision",
+              "text": "s < 3?",
+              "yes": "set total = 0 for this student",
+              "no": "print one cell and stop"
+            },
+            {
+              "kind": "step",
+              "text": "Inner loop adds marks[s][0..2]"
+            },
+            {
+              "kind": "output",
+              "text": "Print the student total"
+            },
+            {
+              "kind": "step",
+              "text": "s++ and check again"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Keep the index order consistent: marks[row][column]. Swapping them gives wrong results without any error.",
+          "mcq": [
+            {
+              "q": "How many elements does  int a[2][3];  hold?",
+              "options": [
+                "5",
+                "6",
+                "3",
+                "2"
+              ],
+              "answer": 1,
+              "why": "2 rows × 3 columns = 6 elements."
+            },
+            {
+              "q": "For  int a[2][3] = {{1, 2, 3}, {4, 5, 6}};  what is a[1][0]?",
+              "options": [
+                "2",
+                "4",
+                "1",
+                "5"
+              ],
+              "answer": 1,
+              "why": "Row 1 is {4, 5, 6} and column 0 of it is 4."
+            },
+            {
+              "q": "When a function takes a 2D array parameter, which size must be written?",
+              "options": [
+                "The number of rows, as in int a[2][]",
+                "Both sizes are always optional",
+                "Neither; write int a[][]",
+                "The number of columns, as in int a[][3]"
+              ],
+              "answer": 3,
+              "why": "The compiler needs the column count to work out where each row starts."
+            }
+          ]
+        },
+        {
+          "id": "c-string-functions",
+          "title": "String Functions",
+          "intro": "The header string.h gives ready-made functions to measure, copy, join and compare strings. Using them saves time and avoids writing the same loops again.",
+          "points": [
+            "strlen(s) returns the number of characters before '\\0'.",
+            "strcpy(dest, src) copies src into dest.",
+            "strcat(dest, src) adds src to the end of dest.",
+            "strcmp(a, b) returns 0 when equal, a negative value if a comes first, positive if b comes first.",
+            "dest must have enough room, or the copy overflows the array."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char first[30] = \"Rahul\";\n    char last[] = \"Sharma\";\n    char copy[30];\n    printf(\"Length of first: %zu\\n\", strlen(first));\n    strcat(first, \" \");\n    strcat(first, last);\n    printf(\"Full name: %s\\n\", first);\n    strcpy(copy, first);\n    printf(\"Copy: %s\\n\", copy);\n    if (strcmp(\"apple\", \"mango\") < 0) {\n        printf(\"apple comes before mango\\n\");\n    }\n    printf(\"strcmp of equal strings: %d\\n\", strcmp(\"Delhi\", \"Delhi\"));\n    return 0;\n}",
+            "output": "Length of first: 5\nFull name: Rahul Sharma\nCopy: Rahul Sharma\napple comes before mango\nstrcmp of equal strings: 0"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "#include <string.h>",
+              "explain": "Includes the string header, which declares strlen, strcpy, strcat and strcmp."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    char first[30] = \"Rahul\";",
+              "explain": "A 30-byte array, big enough to hold the full name later."
+            },
+            {
+              "code": "    char last[] = \"Sharma\";",
+              "explain": "The surname."
+            },
+            {
+              "code": "    char copy[30];",
+              "explain": "An empty array that will receive a copy."
+            },
+            {
+              "code": "    printf(\"Length of first: %zu\\n\", strlen(first));",
+              "explain": "strlen counts the 5 letters of Rahul, not the '\\0'."
+            },
+            {
+              "code": "    strcat(first, \" \");",
+              "explain": "Adds a space to the end of first."
+            },
+            {
+              "code": "    strcat(first, last);",
+              "explain": "Adds Sharma, so first becomes \"Rahul Sharma\"."
+            },
+            {
+              "code": "    printf(\"Full name: %s\\n\", first);",
+              "explain": "Prints the joined string."
+            },
+            {
+              "code": "    strcpy(copy, first);",
+              "explain": "Copies the full name into copy."
+            },
+            {
+              "code": "    printf(\"Copy: %s\\n\", copy);",
+              "explain": "Prints the copied string."
+            },
+            {
+              "code": "    if (strcmp(\"apple\", \"mango\") < 0) {",
+              "explain": "strcmp gives a negative value because \"apple\" comes before \"mango\" alphabetically."
+            },
+            {
+              "code": "        printf(\"apple comes before mango\\n\");",
+              "explain": "Runs because the comparison was negative."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the if block."
+            },
+            {
+              "code": "    printf(\"strcmp of equal strings: %d\\n\", strcmp(\"Delhi\", \"Delhi\"));",
+              "explain": "Equal strings give 0."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "output",
+              "text": "Print strlen(first)"
+            },
+            {
+              "kind": "step",
+              "text": "strcat a space and the surname"
+            },
+            {
+              "kind": "step",
+              "text": "strcpy the full name into copy"
+            },
+            {
+              "kind": "decision",
+              "text": "strcmp(\"apple\", \"mango\") < 0?",
+              "yes": "print \"apple comes before mango\"",
+              "no": "skip the message"
+            },
+            {
+              "kind": "output",
+              "text": "Print strcmp of two equal strings"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Never compare strings with ==. That compares addresses, not text. Use strcmp(a, b) == 0.",
+          "mcq": [
+            {
+              "q": "Which is the correct way to check whether two C strings a and b have the same text?",
+              "options": [
+                "strcmp(a, b) == 0",
+                "a == b",
+                "strcmp(a, b) == 1",
+                "strlen(a) == strlen(b)"
+              ],
+              "answer": 0,
+              "why": "strcmp returns 0 for equal strings; == only compares the addresses."
+            },
+            {
+              "q": "What does strlen(\"Hello\") return?",
+              "options": [
+                "6",
+                "4",
+                "5",
+                "0"
+              ],
+              "answer": 2,
+              "why": "strlen counts the characters before '\\0', which is 5 here."
+            },
+            {
+              "q": "What is the risk in  char small[4]; strcpy(small, \"Bangalore\");?",
+              "options": [
+                "strcpy stops after 4 characters automatically",
+                "It is a compile error because the sizes differ",
+                "small becomes \"Bang\" with no problems",
+                "It writes past the end of small (buffer overflow)"
+              ],
+              "answer": 3,
+              "why": "strcpy does not check sizes; it keeps writing beyond the array, which is undefined behaviour."
+            }
+          ]
+        },
+        {
+          "id": "c-structures",
+          "title": "Structures",
+          "intro": "A structure groups related values of different types under one name, such as a student's name, roll number and marks. It lets you model real records in your program.",
+          "points": [
+            "struct Student { ... }; defines a new type with named members.",
+            "Use the dot operator to reach a member: s.marks.",
+            "Use the arrow operator through a pointer: p->marks is the same as (*p).marks.",
+            "typedef gives the struct a shorter name.",
+            "You can make arrays of structures, like a whole class list."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nstruct Student {\n    char name[20];\n    int roll;\n    float marks;\n};\n\ntypedef struct Student Student;\n\nvoid show(Student s) {\n    printf(\"%d %s %.1f\\n\", s.roll, s.name, s.marks);\n}\n\nint main(void) {\n    Student list[3] = {\n        {\"Asha\", 1, 91.5f},\n        {\"Vikram\", 2, 78.0f},\n        {\"Neha\", 3, 85.0f}\n    };\n    Student *top = &list[0];\n    for (int i = 0; i < 3; i++) {\n        show(list[i]);\n    }\n    printf(\"Topper: %s\\n\", top->name);\n    return 0;\n}",
+            "output": "1 Asha 91.5\n2 Vikram 78.0\n3 Neha 85.0\nTopper: Asha"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "struct Student {",
+              "explain": "Starts the definition of a structure type named struct Student."
+            },
+            {
+              "code": "    char name[20];",
+              "explain": "Member to hold the student's name."
+            },
+            {
+              "code": "    int roll;",
+              "explain": "Member to hold the roll number."
+            },
+            {
+              "code": "    float marks;",
+              "explain": "Member to hold the marks."
+            },
+            {
+              "code": "};",
+              "explain": "Ends the structure definition. The semicolon is required."
+            },
+            {
+              "code": "typedef struct Student Student;",
+              "explain": "Lets us write Student instead of struct Student."
+            },
+            {
+              "code": "void show(Student s) {",
+              "explain": "A function that receives a copy of one Student."
+            },
+            {
+              "code": "    printf(\"%d %s %.1f\\n\", s.roll, s.name, s.marks);",
+              "explain": "Prints the members using the dot operator."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the show function."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    Student list[3] = {",
+              "explain": "An array of three Student records."
+            },
+            {
+              "code": "        {\"Asha\", 1, 91.5f},",
+              "explain": "First record: name, roll and marks in member order."
+            },
+            {
+              "code": "        {\"Vikram\", 2, 78.0f},",
+              "explain": "Second record."
+            },
+            {
+              "code": "        {\"Neha\", 3, 85.0f}",
+              "explain": "Third record."
+            },
+            {
+              "code": "    };",
+              "explain": "Ends the array initialiser."
+            },
+            {
+              "code": "    Student *top = &list[0];",
+              "explain": "A pointer to the first record."
+            },
+            {
+              "code": "    for (int i = 0; i < 3; i++) {",
+              "explain": "Visits each record."
+            },
+            {
+              "code": "        show(list[i]);",
+              "explain": "Prints one record."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the for loop."
+            },
+            {
+              "code": "    printf(\"Topper: %s\\n\", top->name);",
+              "explain": "The arrow operator reads a member through a pointer."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Create three Student records"
+            },
+            {
+              "kind": "decision",
+              "text": "i < 3?",
+              "yes": "show(list[i]) and i++",
+              "no": "leave the loop"
+            },
+            {
+              "kind": "output",
+              "text": "Print the topper using top->name"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Passing a large structure by value copies all of it. For big records, pass a pointer (const Student *s) instead.",
+          "mcq": [
+            {
+              "q": "If p is a pointer to a structure, how do you read its member marks?",
+              "options": [
+                "p.marks",
+                "*p.marks",
+                "p->marks",
+                "&p.marks"
+              ],
+              "answer": 2,
+              "why": "The arrow operator follows the pointer and then selects the member; (*p).marks also works."
+            },
+            {
+              "q": "What does this print?  struct P { int x; int y; };  struct P a = {3, 4}; struct P b = a; b.x = 10; printf(\"%d\", a.x);",
+              "options": [
+                "10",
+                "3",
+                "4",
+                "13"
+              ],
+              "answer": 1,
+              "why": "b = a copies the whole structure, so changing b does not change a."
+            },
+            {
+              "q": "What does typedef do in  typedef struct Student Student;?",
+              "options": [
+                "It creates the shorter name Student for struct Student",
+                "It creates a new Student variable",
+                "It allocates memory for the structure",
+                "It makes all members public"
+              ],
+              "answer": 0,
+              "why": "typedef only creates a new name for an existing type."
+            }
+          ]
+        },
+        {
+          "id": "c-dynamic-memory",
+          "title": "Dynamic Memory Allocation",
+          "intro": "Dynamic memory lets a program ask for memory while it runs, when the size is not known in advance. You get it with malloc and must give it back with free.",
+          "points": [
+            "malloc(bytes) returns a pointer to a new block, or NULL if it fails.",
+            "Use n * sizeof(type) to ask for room for n items.",
+            "calloc(n, size) also allocates, and sets every byte to zero.",
+            "free(ptr) returns the block; forgetting it causes a memory leak.",
+            "After free, set the pointer to NULL so it is not used by mistake."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n = 4;\n    int *fees = malloc(n * sizeof(int));\n    if (fees == NULL) {\n        printf(\"Out of memory\\n\");\n        return 1;\n    }\n    for (int i = 0; i < n; i++) {\n        fees[i] = (i + 1) * 1500;\n    }\n    int total = 0;\n    for (int i = 0; i < n; i++) {\n        total += fees[i];\n    }\n    printf(\"Total fees: Rs %d\\n\", total);\n    free(fees);\n    fees = NULL;\n    printf(\"Memory released\\n\");\n    return 0;\n}",
+            "output": "Total fees: Rs 15000\nMemory released"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "#include <stdlib.h>",
+              "explain": "Includes the standard library header, which declares malloc and free."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    int n = 4;",
+              "explain": "The number of fee instalments, known only at run time in a real program."
+            },
+            {
+              "code": "    int *fees = malloc(n * sizeof(int));",
+              "explain": "Asks for room for 4 ints on the heap and stores the address in fees."
+            },
+            {
+              "code": "    if (fees == NULL) {",
+              "explain": "malloc returns NULL when there is not enough memory."
+            },
+            {
+              "code": "        printf(\"Out of memory\\n\");",
+              "explain": "Shows a clear message instead of crashing."
+            },
+            {
+              "code": "        return 1;",
+              "explain": "Ends the program with an error code."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the NULL check."
+            },
+            {
+              "code": "    for (int i = 0; i < n; i++) {",
+              "explain": "Fills each instalment."
+            },
+            {
+              "code": "        fees[i] = (i + 1) * 1500;",
+              "explain": "Instalments are 1500, 3000, 4500 and 6000. The block is used like an array."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the filling loop."
+            },
+            {
+              "code": "    int total = 0;",
+              "explain": "Starts the total."
+            },
+            {
+              "code": "    for (int i = 0; i < n; i++) {",
+              "explain": "Visits each instalment again."
+            },
+            {
+              "code": "        total += fees[i];",
+              "explain": "Adds it to the total."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the adding loop."
+            },
+            {
+              "code": "    printf(\"Total fees: Rs %d\\n\", total);",
+              "explain": "Prints the total, 15000."
+            },
+            {
+              "code": "    free(fees);",
+              "explain": "Returns the memory to the system."
+            },
+            {
+              "code": "    fees = NULL;",
+              "explain": "Clears the pointer so it cannot be used after free by mistake."
+            },
+            {
+              "code": "    printf(\"Memory released\\n\");",
+              "explain": "Confirms the clean-up."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "fees = malloc(n * sizeof(int))"
+            },
+            {
+              "kind": "decision",
+              "text": "fees == NULL?",
+              "yes": "print \"Out of memory\" and stop",
+              "no": "fill and add the fees"
+            },
+            {
+              "kind": "output",
+              "text": "Print the total fees"
+            },
+            {
+              "kind": "step",
+              "text": "free(fees) and set it to NULL"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Every malloc needs exactly one matching free. Freeing the same block twice, or using it after free, is a serious bug.",
+          "mcq": [
+            {
+              "q": "What is the difference between malloc and calloc?",
+              "options": [
+                "malloc sets memory to zero; calloc does not",
+                "calloc allocates on the stack, malloc on the heap",
+                "calloc sets the allocated memory to zero; malloc leaves it uninitialised",
+                "calloc memory never needs to be freed"
+              ],
+              "answer": 2,
+              "why": "calloc(n, size) allocates n × size bytes and zeroes them."
+            },
+            {
+              "q": "What happens if a program keeps calling malloc but never calls free?",
+              "options": [
+                "A memory leak: the program keeps using more memory",
+                "The compiler frees the memory automatically",
+                "malloc starts returning memory that was never allocated",
+                "Nothing; memory is freed at the end of each function"
+              ],
+              "answer": 0,
+              "why": "Heap memory stays reserved until free is called or the program ends."
+            },
+            {
+              "q": "What does malloc return when it cannot allocate memory?",
+              "options": [
+                "0 bytes of memory",
+                "-1",
+                "A pointer to the stack",
+                "NULL"
+              ],
+              "answer": 3,
+              "why": "A NULL return means the request failed, so always check it."
+            }
+          ]
+        },
+        {
+          "id": "c-file-handling",
+          "title": "File Handling",
+          "intro": "File handling lets a program save data to a file and read it back later, so the data is not lost when the program ends. Report cards and attendance logs are typical uses.",
+          "points": [
+            "FILE *fp = fopen(name, mode); opens a file; it returns NULL on failure.",
+            "Modes: \"r\" read, \"w\" write (creates or empties), \"a\" append.",
+            "fprintf writes formatted text; fscanf reads it back.",
+            "fclose(fp) saves pending data and releases the file.",
+            "remove(name) deletes a file."
+          ],
+          "example": {
+            "language": "c",
+            "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *fp = fopen(\"marks.txt\", \"w\");\n    if (fp == NULL) {\n        printf(\"Could not create file\\n\");\n        return 1;\n    }\n    fprintf(fp, \"Asha 91\\nRavi 76\\nMeena 84\\n\");\n    fclose(fp);\n    fp = fopen(\"marks.txt\", \"r\");\n    if (fp == NULL) {\n        printf(\"Could not open file\\n\");\n        return 1;\n    }\n    char name[20];\n    int marks;\n    while (fscanf(fp, \"%19s %d\", name, &marks) == 2) {\n        printf(\"%s scored %d\\n\", name, marks);\n    }\n    fclose(fp);\n    remove(\"marks.txt\");\n    return 0;\n}",
+            "output": "Asha scored 91\nRavi scored 76\nMeena scored 84"
+          },
+          "lines": [
+            {
+              "code": "#include <stdio.h>",
+              "explain": "Includes the standard input/output header so we can use printf."
+            },
+            {
+              "code": "int main(void) {",
+              "explain": "Starts main, the function where every C program begins running."
+            },
+            {
+              "code": "    FILE *fp = fopen(\"marks.txt\", \"w\");",
+              "explain": "Opens marks.txt for writing, creating it if needed."
+            },
+            {
+              "code": "    if (fp == NULL) {",
+              "explain": "fopen returns NULL if the file cannot be opened."
+            },
+            {
+              "code": "        printf(\"Could not create file\\n\");",
+              "explain": "Shows a clear message."
+            },
+            {
+              "code": "        return 1;",
+              "explain": "Stops with an error code."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the error check."
+            },
+            {
+              "code": "    fprintf(fp, \"Asha 91\\nRavi 76\\nMeena 84\\n\");",
+              "explain": "Writes three lines into the file, just like printf writes to the screen."
+            },
+            {
+              "code": "    fclose(fp);",
+              "explain": "Closes the file so the data is saved."
+            },
+            {
+              "code": "    fp = fopen(\"marks.txt\", \"r\");",
+              "explain": "Opens the same file again, this time for reading."
+            },
+            {
+              "code": "    if (fp == NULL) {",
+              "explain": "Checks that opening for reading worked."
+            },
+            {
+              "code": "        printf(\"Could not open file\\n\");",
+              "explain": "Shows a clear message."
+            },
+            {
+              "code": "        return 1;",
+              "explain": "Stops with an error code."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the error check."
+            },
+            {
+              "code": "    char name[20];",
+              "explain": "Space to read one name."
+            },
+            {
+              "code": "    int marks;",
+              "explain": "Space to read one mark."
+            },
+            {
+              "code": "    while (fscanf(fp, \"%19s %d\", name, &marks) == 2) {",
+              "explain": "Reads a name and a number each round. fscanf returns 2 when both were read, and stops at the end of the file."
+            },
+            {
+              "code": "        printf(\"%s scored %d\\n\", name, marks);",
+              "explain": "Prints the record that was read."
+            },
+            {
+              "code": "    }",
+              "explain": "Closes the reading loop."
+            },
+            {
+              "code": "    fclose(fp);",
+              "explain": "Closes the file after reading."
+            },
+            {
+              "code": "    remove(\"marks.txt\");",
+              "explain": "Deletes the sample file so nothing is left behind."
+            },
+            {
+              "code": "    return 0;",
+              "explain": "Ends main and tells the operating system that the program finished successfully."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the main function."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "decision",
+              "text": "File opened for writing?",
+              "yes": "write three records",
+              "no": "print error and stop"
+            },
+            {
+              "kind": "step",
+              "text": "Close, then open the file for reading"
+            },
+            {
+              "kind": "decision",
+              "text": "fscanf read a name and mark?",
+              "yes": "print the record",
+              "no": "leave the loop"
+            },
+            {
+              "kind": "step",
+              "text": "Close and delete the file"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Opening a file with \"w\" erases what was in it. Use \"a\" when you want to add new lines to an existing file.",
+          "mcq": [
+            {
+              "q": "Which fopen mode adds new data to the end of an existing file without erasing it?",
+              "options": [
+                "\"w\"",
+                "\"a\"",
+                "\"r\"",
+                "\"x\""
+              ],
+              "answer": 1,
+              "why": "\"a\" means append: writing starts at the end of the file."
+            },
+            {
+              "q": "What does fopen return if the file cannot be opened?",
+              "options": [
+                "0 bytes",
+                "NULL",
+                "An empty file",
+                "-1"
+              ],
+              "answer": 1,
+              "why": "A NULL return means opening failed, so always check it before using the file."
+            },
+            {
+              "q": "Why should you call fclose after writing a file?",
+              "options": [
+                "It deletes the file",
+                "It is only needed for read mode",
+                "It converts the file to text format",
+                "It saves any buffered data and releases the file"
+              ],
+              "answer": 3,
+              "why": "Output is often buffered in memory; fclose writes it out and frees the file handle."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is a pointer, and why is it useful?",
+          "answer": "A pointer is a variable that stores the memory address of another variable. Pointers let functions change the caller's variables, allow efficient work with arrays and strings, and are needed for dynamic memory with malloc. They are also used to build data structures like linked lists."
+        },
+        {
+          "q": "What is the difference between call by value and call by reference?",
+          "answer": "In call by value the function receives a copy of the argument, so changes inside the function do not affect the original. In call by reference the function receives the address, so it can change the original variable. C always passes by value, and we simulate call by reference by passing pointers."
+        },
+        {
+          "q": "What is the difference between malloc and calloc?",
+          "answer": "Both allocate memory on the heap and return a pointer, or NULL on failure. malloc(size) takes one argument and leaves the memory uninitialised. calloc(n, size) takes a count and an element size and sets all the bytes to zero."
+        },
+        {
+          "q": "What is a memory leak?",
+          "answer": "A memory leak happens when a program allocates heap memory and never frees it, even after it no longer needs it. The program's memory use keeps growing, which can slow down or crash long-running programs. Calling free once for every malloc prevents it."
+        },
+        {
+          "q": "What is a dangling pointer?",
+          "answer": "A dangling pointer points to memory that is no longer valid, for example after free has been called or after a function returns the address of its local variable. Using it gives undefined behaviour and random crashes. Setting the pointer to NULL after free is a simple safeguard."
+        },
+        {
+          "q": "What is the difference between a structure and a union?",
+          "answer": "In a structure every member has its own memory, so all members can hold values at the same time and the size is at least the sum of the members. In a union all members share the same memory, so only one member holds a valid value at a time and the size equals the largest member. Unions save memory when only one of several values is needed."
+        },
+        {
+          "q": "What does the static keyword do in C?",
+          "answer": "On a local variable, static makes it keep its value between function calls and initialises it only once. On a global variable or a function, static limits its visibility to the current file. Static variables are set to 0 by default."
+        },
+        {
+          "q": "What is recursion? Give an example.",
+          "answer": "Recursion is when a function calls itself to solve a smaller version of the same problem. A classic example is factorial: factorial(n) returns 1 when n is 1 or less, and n * factorial(n - 1) otherwise. Every recursive function needs a base case, or it will overflow the stack."
+        },
+        {
+          "q": "What is a segmentation fault?",
+          "answer": "A segmentation fault is a crash that happens when a program touches memory it is not allowed to use. Common causes are dereferencing a NULL or uninitialised pointer, writing past the end of an array and using memory after free. Checking pointers and array bounds prevents most of them."
+        },
+        {
+          "q": "What is the relationship between arrays and pointers in C?",
+          "answer": "In most expressions an array name turns into a pointer to its first element, so a[i] is the same as *(a + i). When an array is passed to a function, only this pointer is passed, which is why the function cannot find the array size with sizeof. But an array is not a pointer variable: you cannot assign a new address to an array name."
+        }
+      ]
+    }
+  }
+}

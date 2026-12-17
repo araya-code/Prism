@@ -19,3 +19,8 @@ wait-timeout = "0.2"
 percent-encoding = "2"
 scraper = "0.24"
 getrandom = "0.3"
+
+[target.'cfg(windows)'.dependencies]
+win32job = "2"
+windows = { version = "0.62.2", features = ["Data_Xml_Dom", "Foundation", "UI_Notifications"] }
+winreg = "0.56"

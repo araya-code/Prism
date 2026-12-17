@@ -1,42 +1,57 @@
 # Prism
 
-Prism is a Tauri 2 desktop workspace for 30 offline file and text tools, an approval-based command bar, PDF and photo study, AI writing, a document editor, and a daily planner. The college demo target is **Windows 10/11 x64**.
+**Prism** is an offline-first desktop workspace built for **Windows 10/11 (64-bit)** for computer science students. It combines **51 file, PDF, image, media, and data tools**, an **approval-based command bar**, a **10-course interactive coding curriculum**, an **offline Study tutor** backed by local AI and Kiwix libraries, an **AI writing assistant**, a **rich-text document editor**, a **daily planner with Windows reminders**, and a **focus timer** — all working with Wi-Fi turned off.
 
-## Resume on Windows
+## Key Features
 
-Open the cloned `prism` folder in T3 Code. Install Node.js 22, Rust with the MSVC toolchain, Microsoft C++ Build Tools with Desktop development with C++, and WebView2 for development. [Tauri Windows prerequisites](https://v2.tauri.app/start/prerequisites/#windows)
+- **51 Offline Tools (Tools Hub):** Split across PDF (13), Image (13), Media (9), and File & Data (16). Every tool shows an in-app preview before you save.
+- **Command Bar:** Type plain-English requests (for example, *"Resize images to 800px and convert to WebP"*) to generate a multi-step plan (up to 3 steps) that you review and approve before execution.
+- **Learn to Code:** 10 original courses (**HTML, CSS, JavaScript, Python, Java, C, C++, React, SQL & MySQL, Excel**) with **516 small lessons** (Basic and Medium levels), interactive HTML/CSS live previews, flowcharts, quizzes, level interviews, a daily interview with streak tracking, and an offline **Ask AI** button.
+- **Study Tutor:** Import PDFs, photos (via OCR), or pasted notes, and search **22 offline Kiwix ZIM libraries** (CS, Math, Physics, DevDocs, Wikipedia, freeCodeCamp) with a local AI model (**Qwen2.5** via `llama.cpp`) that cites page numbers and sources.
+- **AI Writing:** 20 presets grouped into *Improve your draft*, *Write from a topic*, and *Explain*, with undo support for draft rewrites.
+- **Document Editor:** Rich-text editor with font and size selection, local persistence, and export to **DOCX** and **PDF**.
+- **Daily Planner & Focus Timer:** Task list with due-date Windows toast reminders, plus a Pomodoro-style timer (25/5/15 min defaults) that persists across screens and reloads.
+- **Accessibility & Appearance:** Frosted "liquid glass" **Dark** (default) and **Light** themes, **Eco mode** (disables blur for low-end PCs), and whole-app zoom (`Ctrl + +` / `Ctrl + -`).
 
-In PowerShell at the repository root:
+## Quick Install (Windows 10/11 x64)
+
+Prism is distributed as a self-contained installer folder (`Prism-Setup`) containing `Prism-Setup.exe` and a `payload\` folder (~17.1 GB total, including the AI models and offline libraries):
+
+1. Copy the entire `Prism-Setup` folder from your USB drive to your PC (or run directly from the USB drive).
+2. Double-click `Prism-Setup.exe`.
+3. Click **Yes** when Windows asks for administrator permission (or decline to install just for your user account in `%LOCALAPPDATA%\Programs\Prism`).
+4. Wait for the copy and engine check to finish, then click **Open Prism**.
+
+For a full walkthrough, SmartScreen tips, and a feature-by-feature test checklist, see [docs/TESTING-ON-ANOTHER-PC.md](docs/TESTING-ON-ANOTHER-PC.md).
+
+## Documentation
+
+- **[Project Report](docs/PROJECT-REPORT.md):** Full technical and non-technical overview for reviewers — problem statement, complete tool and course inventory, architecture, bundled open-source engines and licences, custom installer design, build instructions, test results, owner decisions, security/privacy model, and known limitations.
+- **[Testing on Another PC](docs/TESTING-ON-ANOTHER-PC.md):** Step-by-step installation, SmartScreen handling, feature checklist, uninstallation, and bug reporting guide.
+
+## Building from Source (Developers)
+
+**Prerequisites (Windows 10/11 x64):** Node.js 22+, Rust (MSVC toolchain), Microsoft C++ Build Tools (Desktop development with C++), and WebView2.
 
 ```powershell
+# 1. Install JavaScript dependencies
 npm ci
-npm test
-npm run build
+
+# 2. Run unit tests, TypeScript check, and production web build
+npm run check
+
+# 3. Run Rust checks and tests
+cd src-tauri
+cargo check
+cargo test
+cd ..
+
+# 4. Run in development mode (point PRISM_ENGINE_DIR to your staged engines folder)
+$env:PRISM_ENGINE_DIR = "C:\path\to\prism-engines"
 npm run tauri dev
+
+# 5. Build the release desktop executable
+npm run tauri build -- --no-bundle
 ```
 
-Build a local installer with `npm run tauri build -- --bundles nsis`. Find it in `src-tauri\target\release\bundle\nsis`. The Windows config embeds the WebView2 offline installer. The manual **Release builds** workflow can also build the installer on a native GitHub Windows runner. It additionally defines macOS and Linux builds. [Tauri installer documentation](https://v2.tauri.app/distribute/windows-installer/)
-
-## Optional offline engines
-
-The utilities that operate directly in the webview work with the app alone. To enable the full demo, put the engine executables and required DLLs in a `prism-engines` directory alongside `prism.exe`. Set `PRISM_ENGINE_DIR` to that directory when running a development build. Prism also searches `PATH`. Select **Settings → Check engines** after setup.
-
-| Feature | Download |
-| --- | --- |
-| Built-in local AI | [llama.cpp CPU x64 build b13373](https://github.com/ggml-org/llama.cpp/releases/download/b13373/llama-b13373-bin-win-cpu-x64.zip). Keep its DLLs alongside `llama-server.exe`. |
-| Model | [Qwen2.5-0.5B-Instruct GGUF Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf). Save as `prism-engines\models\prism-qwen.gguf`. SHA-256 `74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db`. |
-| Media | [FFmpeg Windows builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/latest). Use an x64 GPL build with `libx264`, `libmp3lame`, and `libvorbis`. |
-| PDF compression and encryption | [qpdf 12.4.3 MSVC x64 ZIP](https://github.com/qpdf/qpdf/releases/download/v12.4.3/qpdf-12.4.3-msvc64.zip). Keep its runtime DLLs. |
-| English photo OCR | [Tesseract Windows installation options](https://tesseract-ocr.github.io/tessdoc/Installation.html). Install with English training data and make `tesseract.exe` available on `PATH`. |
-| Encyclopedia | [Kiwix Tools x64](https://download.kiwix.org/release/kiwix-tools/kiwix-tools_win-x86_64-3.8.1.zip) and [official Wikipedia archives](https://download.kiwix.org/zim/wikipedia/). Choose a downloaded ZIM in the Study Tutor. |
-
-The repository includes the source, both lockfiles, icons, tests, and build workflow. Third-party runtimes, the model, encyclopedia archives, and generated installers are distribution files. Fetch them separately and stage them before disconnecting the demo computer. The default `prism-local` model uses llama.cpp on demand. An installed local Ollama model tag is also accepted in Settings.
-
-## Handoff status
-
-- The TypeScript production build, Linux Rust typecheck, and 17 command-router tests passed.
-- The Linux-to-Windows build was stopped during Windows SDK setup for the dual-boot handoff. There is no verified Windows installer yet. Build and test on Windows before the college presentation.
-- Smoke-test Windows launch and saving through the native dialog. Test merge PDF, images to PDF, resize to WebP through the command bar, photo OCR, encrypted PDFs, MP4 to MP3, and a study question with page excerpts with Wi-Fi off.
-- Review follow-ups include verifying the engine downloads on Windows, improving summary coverage and source references, making the study file inputs keyboard-accessible, persisting the editor title, improving rich PDF export and planner reminders, and staging and verifying the USB/DVD distribution. OS notifications and the optional voice pack are pending.
-
-[Original project plan](docs/Original-Master-Plan.md)
+To build the custom one-click installer (`Prism-Setup.exe`), run `installer\build.ps1` and stage the release payload with `scripts\package-release.ps1`.

@@ -1,0 +1,3413 @@
+{
+  "id": "react",
+  "title": "React",
+  "blurb": "Build interactive web pages from small, reusable components. Learn JSX, props, state, events, lists and forms, then effects, refs, context, reducers, custom hooks and performance.",
+  "levels": {
+    "basic": {
+      "title": "Basic",
+      "topics": [
+        {
+          "id": "introduction",
+          "title": "What is React?",
+          "intro": "React is a JavaScript library for building user interfaces out of small pieces called components. When data changes, React updates only the parts of the page that need to change.",
+          "points": [
+            "A component is a JavaScript function that returns what should appear on screen.",
+            "Component names must start with a capital letter, like App.",
+            "The returned markup is written in JSX, which looks like HTML inside JavaScript.",
+            "export default makes the component available to the rest of the app.",
+            "A React project is usually created with a build tool such as Vite."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "export default function App() {\n  const course = \"React\";\n  return (\n    <div>\n      <h1>Hello, {course}!</h1>\n      <p>This page is made by a React component.</p>\n    </div>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "export default function App() {",
+              "explain": "Declares the App component and exports it so React can show it."
+            },
+            {
+              "code": "  const course = \"React\";",
+              "explain": "A normal JavaScript variable inside the component."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning the JSX that describes the screen."
+            },
+            {
+              "code": "    <div>",
+              "explain": "Opens a wrapper div; a component returns one parent element."
+            },
+            {
+              "code": "      <h1>Hello, {course}!</h1>",
+              "explain": "Shows a heading; {course} puts the variable's value into it."
+            },
+            {
+              "code": "      <p>This page is made by a React component.</p>",
+              "explain": "Shows a paragraph of plain text."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the wrapper div."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the App function."
+            }
+          ],
+          "tip": "Renders a large heading \"Hello, React!\" with the line \"This page is made by a React component.\" below it. Remember: a component named app (small a) would be treated as an HTML tag, not a component.",
+          "mcq": [
+            {
+              "q": "What is React?",
+              "options": [
+                "A database for web apps",
+                "A JavaScript library for building user interfaces",
+                "A CSS framework",
+                "A server-side programming language"
+              ],
+              "answer": 1,
+              "why": "React is a JavaScript library focused on building UIs from components."
+            },
+            {
+              "q": "What does this component show? function App() { const n = 5; return <p>{n + 1}</p>; }",
+              "options": [
+                "n + 1",
+                "5",
+                "6",
+                "{n + 1}"
+              ],
+              "answer": 2,
+              "why": "Code inside { } is run as JavaScript, so 5 + 1 shows as 6."
+            },
+            {
+              "q": "How must a React component name start?",
+              "options": [
+                "With a small letter",
+                "With an underscore",
+                "With the word use",
+                "With a capital letter"
+              ],
+              "answer": 3,
+              "why": "React treats lowercase tags as HTML elements and capitalised names as components."
+            }
+          ]
+        },
+        {
+          "id": "jsx",
+          "title": "JSX rules",
+          "intro": "JSX lets you write HTML-like markup inside JavaScript. It has a few rules that differ from HTML, and knowing them avoids most beginner errors.",
+          "points": [
+            "Put any JavaScript expression inside { }, such as a variable or a calculation.",
+            "Use className instead of class, because class is a JavaScript keyword.",
+            "Every tag must be closed; empty tags close themselves, like <hr />.",
+            "A component returns one parent; <> </> (a fragment) groups items without adding a div.",
+            "Attributes use camelCase, such as onClick and tabIndex."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "export default function App() {\n  const name = \"Asha\";\n  const marks = 87;\n  const isTopper = marks > 85;\n  return (\n    <>\n      <h2 className=\"title\">Report card</h2>\n      <p>Student: {name.toUpperCase()}</p>\n      <p>Marks: {marks} / 100</p>\n      <p>Topper: {isTopper ? \"Yes\" : \"No\"}</p>\n      <hr />\n    </>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "export default function App() {",
+              "explain": "Declares and exports the App component."
+            },
+            {
+              "code": "  const name = \"Asha\";",
+              "explain": "Stores the student's name."
+            },
+            {
+              "code": "  const marks = 87;",
+              "explain": "Stores the marks."
+            },
+            {
+              "code": "  const isTopper = marks > 85;",
+              "explain": "A boolean that is true when marks are above 85."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning the JSX."
+            },
+            {
+              "code": "    <>",
+              "explain": "Opens a fragment, which groups elements without adding an extra tag."
+            },
+            {
+              "code": "      <h2 className=\"title\">Report card</h2>",
+              "explain": "A heading with a CSS class; JSX uses className, not class."
+            },
+            {
+              "code": "      <p>Student: {name.toUpperCase()}</p>",
+              "explain": "Calls a string method inside { } and shows ASHA."
+            },
+            {
+              "code": "      <p>Marks: {marks} / 100</p>",
+              "explain": "Shows the marks number inside the text."
+            },
+            {
+              "code": "      <p>Topper: {isTopper ? \"Yes\" : \"No\"}</p>",
+              "explain": "A ternary inside { } shows Yes or No."
+            },
+            {
+              "code": "      <hr />",
+              "explain": "A self-closing horizontal line; in JSX it must end with />."
+            },
+            {
+              "code": "    </>",
+              "explain": "Closes the fragment."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the component."
+            }
+          ],
+          "tip": "Renders the heading \"Report card\", then \"Student: ASHA\", \"Marks: 87 / 100\", \"Topper: Yes\" and a horizontal line. if statements cannot go inside { }; use a ternary or && instead.",
+          "mcq": [
+            {
+              "q": "Which attribute sets a CSS class in JSX?",
+              "options": [
+                "class",
+                "className",
+                "cssClass",
+                "styleClass"
+              ],
+              "answer": 1,
+              "why": "class is a reserved word in JavaScript, so JSX uses className."
+            },
+            {
+              "q": "How do you show the value of a variable called city in JSX?",
+              "options": [
+                "<p>city</p>",
+                "<p>$city</p>",
+                "<p>{{city}}</p>",
+                "<p>{city}</p>"
+              ],
+              "answer": 3,
+              "why": "Single curly braces run a JavaScript expression and show its value."
+            },
+            {
+              "q": "Why does a component often return <> ... </>?",
+              "options": [
+                "To add a div around the content",
+                "To make the text bold",
+                "To group several elements without adding an extra tag",
+                "To comment out code"
+              ],
+              "answer": 2,
+              "why": "A fragment lets a component return many elements under one parent with no extra DOM node."
+            }
+          ]
+        },
+        {
+          "id": "components",
+          "title": "Components and composition",
+          "intro": "Big pages are made by combining small components, just like building with blocks. Each component handles one part, so the code is easier to read, test and reuse.",
+          "points": [
+            "Define a component once and use it many times as a tag, like <Notice />.",
+            "A parent component can contain many child components.",
+            "Each component should do one clear job.",
+            "Keep components in separate functions, not inside other components."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "function Header() {\n  return <h1>Prism College</h1>;\n}\n\nfunction Notice() {\n  return <p>Exams start on Monday.</p>;\n}\n\nfunction Footer() {\n  return <small>Library open 9 to 5</small>;\n}\n\nexport default function App() {\n  return (\n    <div>\n      <Header />\n      <Notice />\n      <Notice />\n      <Footer />\n    </div>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "function Header() {",
+              "explain": "Declares a small component for the page header."
+            },
+            {
+              "code": "  return <h1>Prism College</h1>;",
+              "explain": "Returns a heading with the college name."
+            },
+            {
+              "code": "}",
+              "explain": "Closes Header."
+            },
+            {
+              "code": "function Notice() {",
+              "explain": "Declares a component for a notice."
+            },
+            {
+              "code": "  return <p>Exams start on Monday.</p>;",
+              "explain": "Returns one notice paragraph."
+            },
+            {
+              "code": "}",
+              "explain": "Closes Notice."
+            },
+            {
+              "code": "function Footer() {",
+              "explain": "Declares a footer component."
+            },
+            {
+              "code": "  return <small>Library open 9 to 5</small>;",
+              "explain": "Returns small text with library timings."
+            },
+            {
+              "code": "}",
+              "explain": "Closes Footer."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "The main component that puts the pieces together."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div>",
+              "explain": "One wrapper div holds all the children."
+            },
+            {
+              "code": "      <Header />",
+              "explain": "Uses the Header component like an HTML tag."
+            },
+            {
+              "code": "      <Notice />",
+              "explain": "Shows the Notice once."
+            },
+            {
+              "code": "      <Notice />",
+              "explain": "Reuses the same Notice again; it renders a second copy."
+            },
+            {
+              "code": "      <Footer />",
+              "explain": "Shows the Footer."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the wrapper div."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "tip": "Renders \"Prism College\" as a heading, the notice \"Exams start on Monday.\" twice, and the small footer text. Never define a component inside another component; it gets recreated on every render and loses its state.",
+          "mcq": [
+            {
+              "q": "How do you use a component named Card inside another component?",
+              "options": [
+                "Card()",
+                "<div data-component=\"Card\" />",
+                "<Card />",
+                "{Card}"
+              ],
+              "answer": 2,
+              "why": "Components are used like tags, with a capital first letter."
+            },
+            {
+              "q": "In the example, how many paragraphs does App show?",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 1,
+              "why": "Notice returns one paragraph and it is used twice; the footer uses <small>, not <p>."
+            },
+            {
+              "q": "What is the main benefit of splitting a page into components?",
+              "options": [
+                "Each part can be reused and understood on its own",
+                "The page loads without JavaScript",
+                "CSS is no longer needed",
+                "The browser runs the code faster in every case"
+              ],
+              "answer": 0,
+              "why": "Components keep code organised and reusable; speed is not guaranteed by splitting alone."
+            }
+          ]
+        },
+        {
+          "id": "props",
+          "title": "Props",
+          "intro": "Props are the inputs of a component, passed like HTML attributes. They let one component show different data, for example one card design for many students.",
+          "points": [
+            "Pass props as attributes: <StudentCard name=\"Rohan\" />.",
+            "Text can be in quotes; numbers and other values go in { }.",
+            "The component receives all props as one object, usually destructured.",
+            "Props are read-only; a component must not change its own props.",
+            "Data flows down from parent to child through props."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "function StudentCard({ name, branch, cgpa }) {\n  return (\n    <div className=\"card\">\n      <h3>{name}</h3>\n      <p>{branch} | CGPA {cgpa}</p>\n    </div>\n  );\n}\n\nexport default function App() {\n  return (\n    <div>\n      <StudentCard name=\"Rohan\" branch=\"CSE\" cgpa={8.6} />\n      <StudentCard name=\"Meena\" branch=\"ECE\" cgpa={9.1} />\n    </div>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "function StudentCard({ name, branch, cgpa }) {",
+              "explain": "Declares a component and destructures the props name, branch and cgpa."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div className=\"card\">",
+              "explain": "A wrapper div for one card."
+            },
+            {
+              "code": "      <h3>{name}</h3>",
+              "explain": "Shows the name prop as a heading."
+            },
+            {
+              "code": "      <p>{branch} | CGPA {cgpa}</p>",
+              "explain": "Shows the branch and CGPA props."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the card div."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes StudentCard."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "The parent component."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div>",
+              "explain": "Wrapper for both cards."
+            },
+            {
+              "code": "      <StudentCard name=\"Rohan\" branch=\"CSE\" cgpa={8.6} />",
+              "explain": "First card; the number 8.6 is passed in { }."
+            },
+            {
+              "code": "      <StudentCard name=\"Meena\" branch=\"ECE\" cgpa={9.1} />",
+              "explain": "Second card with different data, using the same component."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the wrapper."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "tip": "Renders two cards: \"Rohan\" with \"CSE | CGPA 8.6\" and \"Meena\" with \"ECE | CGPA 9.1\". Writing cgpa=\"8.6\" would pass text, not a number.",
+          "mcq": [
+            {
+              "q": "What does this show? function Greet(props) { return <p>Hi {props.name}</p>; } ... <Greet name=\"Ravi\" />",
+              "options": [
+                "Hi props.name",
+                "Hi name",
+                "Hi Ravi",
+                "Hi"
+              ],
+              "answer": 2,
+              "why": "props.name holds the value \"Ravi\" passed by the parent."
+            },
+            {
+              "q": "Can a child component change the props it receives?",
+              "options": [
+                "Yes, by assigning a new value to them",
+                "Yes, but only numbers",
+                "Only inside useEffect",
+                "No, props are read-only"
+              ],
+              "answer": 3,
+              "why": "Props belong to the parent; a child should treat them as read-only."
+            },
+            {
+              "q": "In which direction do props pass data?",
+              "options": [
+                "From parent to child",
+                "From child to parent",
+                "Between sibling components directly",
+                "From the browser to the server"
+              ],
+              "answer": 0,
+              "why": "Props always flow down from a parent to its children."
+            }
+          ]
+        },
+        {
+          "id": "use-state",
+          "title": "State with useState",
+          "intro": "State is data that a component remembers and that can change, like a counter. When state changes, React re-renders the component so the screen shows the new value.",
+          "points": [
+            "const [value, setValue] = useState(start) creates one state variable.",
+            "Call setValue(newValue) to change state; never assign to value directly.",
+            "Changing state makes React re-render the component.",
+            "Each component instance has its own separate state.",
+            "Hooks like useState must be called at the top level of the component."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "import { useState } from \"react\";\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n  return (\n    <div>\n      <p>Students present: {count}</p>\n      <button onClick={() => setCount(count + 1)}>Add one</button>\n      <button onClick={() => setCount(0)}>Reset</button>\n    </div>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "import { useState } from \"react\";",
+              "explain": "Imports the useState hook from React."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "Declares the App component."
+            },
+            {
+              "code": "  const [count, setCount] = useState(0);",
+              "explain": "Creates state count starting at 0, and setCount to change it."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div>",
+              "explain": "Wrapper div."
+            },
+            {
+              "code": "      <p>Students present: {count}</p>",
+              "explain": "Shows the current value of count."
+            },
+            {
+              "code": "      <button onClick={() => setCount(count + 1)}>Add one</button>",
+              "explain": "On click, sets count to one more; React re-renders with the new number."
+            },
+            {
+              "code": "      <button onClick={() => setCount(0)}>Reset</button>",
+              "explain": "On click, sets count back to 0."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the wrapper."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "count = 0, show \"Students present: 0\""
+            },
+            {
+              "kind": "decision",
+              "text": "Add one clicked?",
+              "yes": "setCount(count + 1)",
+              "no": "wait"
+            },
+            {
+              "kind": "step",
+              "text": "React re-renders with the new count"
+            },
+            {
+              "kind": "decision",
+              "text": "Reset clicked?",
+              "yes": "setCount(0)",
+              "no": "keep showing count"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Renders \"Students present: 0\" with two buttons. Each click on \"Add one\" increases the number; \"Reset\" sets it to 0. Writing count = count + 1 would not update the screen.",
+          "mcq": [
+            {
+              "q": "Which line correctly creates a state variable for marks starting at 0?",
+              "options": [
+                "const marks = useState(0);",
+                "const [marks, setMarks] = useState(0);",
+                "let marks = state(0);",
+                "const {marks, setMarks} = useState(0);"
+              ],
+              "answer": 1,
+              "why": "useState returns an array of the value and its setter, so array destructuring is used."
+            },
+            {
+              "q": "What happens when you call a state setter like setCount(5)?",
+              "options": [
+                "Nothing until the page is refreshed",
+                "The browser reloads the page",
+                "React re-renders the component with the new value",
+                "Only the console shows 5"
+              ],
+              "answer": 2,
+              "why": "Updating state tells React to render the component again with the new state."
+            },
+            {
+              "q": "A button runs setCount(count + 1) and count is 3. What number shows after one click?",
+              "options": [
+                "3",
+                "4",
+                "1",
+                "31"
+              ],
+              "answer": 1,
+              "why": "The new state is 3 + 1 = 4, and the component re-renders to show it."
+            }
+          ]
+        },
+        {
+          "id": "events",
+          "title": "Handling events",
+          "intro": "Events let your app respond to the user, such as clicks, typing or mouse movement. In React you pass a function to an event prop like onClick.",
+          "points": [
+            "Event props use camelCase: onClick, onChange, onMouseEnter.",
+            "Pass the function itself: onClick={handleClick}, not handleClick().",
+            "Use an arrow function when you need to pass arguments.",
+            "The handler receives an event object with details such as event.target."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "import { useState } from \"react\";\n\nexport default function App() {\n  const [message, setMessage] = useState(\"Nothing clicked yet\");\n  function handleClick() {\n    setMessage(\"Fees paid. Thank you!\");\n  }\n  function handleHover(event) {\n    console.log(\"Mouse over:\", event.target.textContent);\n  }\n  return (\n    <div>\n      <button onClick={handleClick} onMouseEnter={handleHover}>\n        Pay fees\n      </button>\n      <p>{message}</p>\n    </div>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "import { useState } from \"react\";",
+              "explain": "Imports useState."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "Declares App."
+            },
+            {
+              "code": "  const [message, setMessage] = useState(\"Nothing clicked yet\");",
+              "explain": "State for the message shown below the button."
+            },
+            {
+              "code": "  function handleClick() {",
+              "explain": "A handler function for the click event."
+            },
+            {
+              "code": "    setMessage(\"Fees paid. Thank you!\");",
+              "explain": "Changes the message, which re-renders the component."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes handleClick."
+            },
+            {
+              "code": "  function handleHover(event) {",
+              "explain": "A handler that receives the event object."
+            },
+            {
+              "code": "    console.log(\"Mouse over:\", event.target.textContent);",
+              "explain": "Logs the text of the element the mouse moved over."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes handleHover."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div>",
+              "explain": "Wrapper div."
+            },
+            {
+              "code": "      <button onClick={handleClick} onMouseEnter={handleHover}>",
+              "explain": "Connects both handlers; React calls them when the events happen."
+            },
+            {
+              "code": "        Pay fees",
+              "explain": "The button's label."
+            },
+            {
+              "code": "      </button>",
+              "explain": "Closes the button."
+            },
+            {
+              "code": "      <p>{message}</p>",
+              "explain": "Shows the current message."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the wrapper."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "output",
+              "text": "Show button and \"Nothing clicked yet\""
+            },
+            {
+              "kind": "decision",
+              "text": "Mouse enters button?",
+              "yes": "log \"Mouse over: Pay fees\"",
+              "no": "no log"
+            },
+            {
+              "kind": "decision",
+              "text": "Button clicked?",
+              "yes": "run handleClick",
+              "no": "message unchanged"
+            },
+            {
+              "kind": "output",
+              "text": "Show \"Fees paid. Thank you!\""
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Renders a \"Pay fees\" button with \"Nothing clicked yet\" below it; clicking changes the text to \"Fees paid. Thank you!\". Writing onClick={handleClick()} calls the function during render instead of on click.",
+          "mcq": [
+            {
+              "q": "Which is the correct way to attach a click handler?",
+              "options": [
+                "onclick=\"handleClick()\"",
+                "onClick={handleClick()}",
+                "onClick={handleClick}",
+                "onClick=\"handleClick\""
+              ],
+              "answer": 2,
+              "why": "You pass the function itself; adding () would call it immediately during render."
+            },
+            {
+              "q": "How do you pass the value 5 to a handler named add when a button is clicked?",
+              "options": [
+                "onClick={() => add(5)}",
+                "onClick={add(5)}",
+                "onClick={add, 5}",
+                "onClick=\"add(5)\""
+              ],
+              "answer": 0,
+              "why": "Wrapping the call in an arrow function delays it until the click happens."
+            },
+            {
+              "q": "What does event.target refer to inside a handler?",
+              "options": [
+                "The React component",
+                "The whole page",
+                "The event name as text",
+                "The element on which the event happened"
+              ],
+              "answer": 3,
+              "why": "event.target is the DOM element that triggered the event."
+            }
+          ]
+        },
+        {
+          "id": "conditional-rendering",
+          "title": "Conditional rendering",
+          "intro": "Conditional rendering shows different things depending on the data, such as a login message or a warning. You use normal JavaScript conditions like the ternary operator and && inside JSX.",
+          "points": [
+            "condition ? <A /> : <B /> shows one of two things.",
+            "condition && <A /> shows A only when the condition is true.",
+            "Returning null from a component shows nothing.",
+            "Be careful: {0 && <A />} shows the number 0 on screen."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "import { useState } from \"react\";\n\nexport default function App() {\n  const [loggedIn, setLoggedIn] = useState(false);\n  const unread = 3;\n  return (\n    <div>\n      {loggedIn ? <h2>Welcome back, Kavya</h2> : <h2>Please log in</h2>}\n      {loggedIn && unread > 0 && <p>You have {unread} new notices</p>}\n      <button onClick={() => setLoggedIn(!loggedIn)}>\n        {loggedIn ? \"Log out\" : \"Log in\"}\n      </button>\n    </div>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "import { useState } from \"react\";",
+              "explain": "Imports useState."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "Declares App."
+            },
+            {
+              "code": "  const [loggedIn, setLoggedIn] = useState(false);",
+              "explain": "State that remembers whether the user is logged in; it starts as false."
+            },
+            {
+              "code": "  const unread = 3;",
+              "explain": "A fixed number of unread notices."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div>",
+              "explain": "Wrapper div."
+            },
+            {
+              "code": "      {loggedIn ? <h2>Welcome back, Kavya</h2> : <h2>Please log in</h2>}",
+              "explain": "A ternary chooses which heading to show."
+            },
+            {
+              "code": "      {loggedIn && unread > 0 && <p>You have {unread} new notices</p>}",
+              "explain": "Shows the notice line only when logged in and there are unread notices."
+            },
+            {
+              "code": "      <button onClick={() => setLoggedIn(!loggedIn)}>",
+              "explain": "Clicking flips loggedIn between true and false."
+            },
+            {
+              "code": "        {loggedIn ? \"Log out\" : \"Log in\"}",
+              "explain": "The button label also depends on loggedIn."
+            },
+            {
+              "code": "      </button>",
+              "explain": "Closes the button."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the wrapper."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "decision",
+              "text": "loggedIn?",
+              "yes": "show \"Welcome back, Kavya\"",
+              "no": "show \"Please log in\""
+            },
+            {
+              "kind": "decision",
+              "text": "loggedIn and unread > 0?",
+              "yes": "show \"You have 3 new notices\"",
+              "no": "show nothing"
+            },
+            {
+              "kind": "decision",
+              "text": "Button clicked?",
+              "yes": "flip loggedIn and re-render",
+              "no": "no change"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "First renders \"Please log in\" with a \"Log in\" button. After a click it shows \"Welcome back, Kavya\", \"You have 3 new notices\" and a \"Log out\" button.",
+          "mcq": [
+            {
+              "q": "What appears on screen for {count && <p>New</p>} when count is 0?",
+              "options": [
+                "Nothing",
+                "New",
+                "0",
+                "false"
+              ],
+              "answer": 2,
+              "why": "0 is falsy, so && returns 0 itself, and React renders numbers."
+            },
+            {
+              "q": "What does {isAdmin ? <Admin /> : <User />} show when isAdmin is false?",
+              "options": [
+                "<User />",
+                "<Admin />",
+                "Both components",
+                "Nothing"
+              ],
+              "answer": 0,
+              "why": "A false condition makes the ternary choose the part after the colon."
+            },
+            {
+              "q": "What should a component return to show nothing at all?",
+              "options": [
+                "undefined only",
+                "An empty string only",
+                "false only",
+                "null"
+              ],
+              "answer": 3,
+              "why": "Returning null is the standard way for a component to render nothing."
+            }
+          ]
+        },
+        {
+          "id": "lists-keys",
+          "title": "Lists and keys",
+          "intro": "Most apps show lists, like a class list or a list of trains. In React you turn an array of data into elements with map(), giving each one a unique key.",
+          "points": [
+            "Use array.map() to turn each item into JSX.",
+            "Give each list item a key prop that is unique among its siblings.",
+            "Use a stable id from the data as the key, not a random number.",
+            "Keys help React update, add and remove items correctly."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "const students = [\n  { id: 101, name: \"Asha\", marks: 91 },\n  { id: 102, name: \"Rohan\", marks: 78 },\n  { id: 103, name: \"Imran\", marks: 85 },\n];\n\nexport default function App() {\n  return (\n    <ul>\n      {students.map((s) => (\n        <li key={s.id}>\n          {s.name}: {s.marks}\n        </li>\n      ))}\n    </ul>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "const students = [",
+              "explain": "An array of student objects, defined outside the component."
+            },
+            {
+              "code": "  { id: 101, name: \"Asha\", marks: 91 },",
+              "explain": "First student with a unique id."
+            },
+            {
+              "code": "  { id: 102, name: \"Rohan\", marks: 78 },",
+              "explain": "Second student."
+            },
+            {
+              "code": "  { id: 103, name: \"Imran\", marks: 85 },",
+              "explain": "Third student."
+            },
+            {
+              "code": "];",
+              "explain": "Closes the array."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "Declares App."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <ul>",
+              "explain": "Opens an unordered list."
+            },
+            {
+              "code": "      {students.map((s) => (",
+              "explain": "map() runs for each student and returns one <li> per student."
+            },
+            {
+              "code": "        <li key={s.id}>",
+              "explain": "The key uses the student's unique id."
+            },
+            {
+              "code": "          {s.name}: {s.marks}",
+              "explain": "Shows the name and marks."
+            },
+            {
+              "code": "        </li>",
+              "explain": "Closes the list item."
+            },
+            {
+              "code": "      ))}",
+              "explain": "Closes the arrow function and the map call."
+            },
+            {
+              "code": "    </ul>",
+              "explain": "Closes the list."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Take next student from the array"
+            },
+            {
+              "kind": "output",
+              "text": "Make <li key={id}>name: marks</li>"
+            },
+            {
+              "kind": "decision",
+              "text": "More students?",
+              "yes": "take the next one",
+              "no": "finish the list"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Renders a bulleted list: \"Asha: 91\", \"Rohan: 78\" and \"Imran: 85\". Using the array index as a key can cause wrong items to update when the list is reordered or items are deleted.",
+          "mcq": [
+            {
+              "q": "Which method is normally used to render a list in React?",
+              "options": [
+                "forEach()",
+                "map()",
+                "filter()",
+                "reduce()"
+              ],
+              "answer": 1,
+              "why": "map() returns a new array of JSX elements, which React can render."
+            },
+            {
+              "q": "What is the best value for a list item's key?",
+              "options": [
+                "Math.random()",
+                "The text \"key\"",
+                "A unique id from the data",
+                "The same number for every item"
+              ],
+              "answer": 2,
+              "why": "A stable, unique id lets React match each item correctly between renders."
+            },
+            {
+              "q": "How many <li> elements does {[1, 2, 3, 4].map(n => <li key={n}>{n}</li>)} render?",
+              "options": [
+                "1",
+                "3",
+                "0",
+                "4"
+              ],
+              "answer": 3,
+              "why": "map creates one <li> for each of the four numbers."
+            }
+          ]
+        },
+        {
+          "id": "forms",
+          "title": "Forms and controlled inputs",
+          "intro": "Forms collect information from the user, like a registration form. In React, a controlled input keeps its value in state, so your code always knows what the user typed.",
+          "points": [
+            "Set value={state} and update it in onChange to make a controlled input.",
+            "e.target.value holds the current text of the input.",
+            "Handle onSubmit on the <form> and call e.preventDefault() to stop the page reload.",
+            "Clear the input by setting its state back to \"\"."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "import { useState } from \"react\";\n\nexport default function App() {\n  const [name, setName] = useState(\"\");\n  const [saved, setSaved] = useState(\"\");\n  function handleSubmit(event) {\n    event.preventDefault();\n    setSaved(name.trim());\n    setName(\"\");\n  }\n  return (\n    <form onSubmit={handleSubmit}>\n      <input\n        value={name}\n        onChange={(e) => setName(e.target.value)}\n        placeholder=\"Your name\"\n      />\n      <button type=\"submit\">Register</button>\n      {saved && <p>Registered: {saved}</p>}\n    </form>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "import { useState } from \"react\";",
+              "explain": "Imports useState."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "Declares App."
+            },
+            {
+              "code": "  const [name, setName] = useState(\"\");",
+              "explain": "State for what is typed in the box."
+            },
+            {
+              "code": "  const [saved, setSaved] = useState(\"\");",
+              "explain": "State for the last name that was submitted."
+            },
+            {
+              "code": "  function handleSubmit(event) {",
+              "explain": "Runs when the form is submitted."
+            },
+            {
+              "code": "    event.preventDefault();",
+              "explain": "Stops the browser from reloading the page."
+            },
+            {
+              "code": "    setSaved(name.trim());",
+              "explain": "Saves the typed name without extra spaces."
+            },
+            {
+              "code": "    setName(\"\");",
+              "explain": "Empties the input box."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes handleSubmit."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <form onSubmit={handleSubmit}>",
+              "explain": "A form that calls handleSubmit on submit."
+            },
+            {
+              "code": "      <input",
+              "explain": "Opens the input element."
+            },
+            {
+              "code": "        value={name}",
+              "explain": "The input always shows the name state."
+            },
+            {
+              "code": "        onChange={(e) => setName(e.target.value)}",
+              "explain": "Every key press updates name with the new text."
+            },
+            {
+              "code": "        placeholder=\"Your name\"",
+              "explain": "Grey hint text shown when the box is empty."
+            },
+            {
+              "code": "      />",
+              "explain": "Closes the input tag."
+            },
+            {
+              "code": "      <button type=\"submit\">Register</button>",
+              "explain": "A submit button; clicking it or pressing Enter submits the form."
+            },
+            {
+              "code": "      {saved && <p>Registered: {saved}</p>}",
+              "explain": "Shows the saved name only after something was submitted."
+            },
+            {
+              "code": "    </form>",
+              "explain": "Closes the form."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "User types a name"
+            },
+            {
+              "kind": "step",
+              "text": "onChange: setName(e.target.value)"
+            },
+            {
+              "kind": "decision",
+              "text": "Form submitted?",
+              "yes": "preventDefault, save name",
+              "no": "keep typing"
+            },
+            {
+              "kind": "output",
+              "text": "Show \"Registered: name\""
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Renders an empty \"Your name\" box and a \"Register\" button. After typing \"Neha\" and submitting, the box clears and \"Registered: Neha\" appears. Forgetting preventDefault() reloads the page and loses the state.",
+          "mcq": [
+            {
+              "q": "What makes an input \"controlled\" in React?",
+              "options": [
+                "It has an id attribute",
+                "Its value comes from state and is updated in onChange",
+                "It is inside a form tag",
+                "It uses the required attribute"
+              ],
+              "answer": 1,
+              "why": "A controlled input reads its value from state and changes state on every edit."
+            },
+            {
+              "q": "Why is event.preventDefault() called in a submit handler?",
+              "options": [
+                "To clear the input",
+                "To validate the email",
+                "To stop the browser from reloading the page",
+                "To send the form to the server"
+              ],
+              "answer": 2,
+              "why": "A form submit normally reloads the page; preventDefault stops that."
+            },
+            {
+              "q": "What happens if you set value={name} but give no onChange?",
+              "options": [
+                "The input becomes read-only and typing does nothing",
+                "The input works normally",
+                "React crashes the app",
+                "The value is saved to the server"
+              ],
+              "answer": 0,
+              "why": "React keeps forcing the value to name, and nothing updates name, so typing has no effect."
+            }
+          ]
+        },
+        {
+          "id": "styling",
+          "title": "Styling components",
+          "intro": "You can style React components with normal CSS classes or with inline style objects. Choosing styles based on data, like red for fail, makes the screen easy to understand.",
+          "points": [
+            "Use className=\"name\" with a CSS file for most styling.",
+            "The style prop takes an object: style={{ color: \"red\" }}.",
+            "CSS property names become camelCase: backgroundColor, fontSize.",
+            "A number like fontSize: 18 is treated as 18px.",
+            "You can choose a class or style value with a ternary."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "export default function App() {\n  const marks = 34;\n  const passed = marks >= 40;\n  const boxStyle = {\n    padding: \"12px\",\n    borderRadius: \"8px\",\n    backgroundColor: passed ? \"#d1fae5\" : \"#fee2e2\",\n  };\n  return (\n    <div style={boxStyle}>\n      <p className={passed ? \"pass\" : \"fail\"}>Marks: {marks}</p>\n      <p style={{ fontWeight: \"bold\", fontSize: 18 }}>\n        {passed ? \"Pass\" : \"Needs improvement\"}\n      </p>\n    </div>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "export default function App() {",
+              "explain": "Declares App."
+            },
+            {
+              "code": "  const marks = 34;",
+              "explain": "The marks to show."
+            },
+            {
+              "code": "  const passed = marks >= 40;",
+              "explain": "true if marks are 40 or more; here it is false."
+            },
+            {
+              "code": "  const boxStyle = {",
+              "explain": "Starts a style object."
+            },
+            {
+              "code": "    padding: \"12px\",",
+              "explain": "Inner spacing of 12 pixels."
+            },
+            {
+              "code": "    borderRadius: \"8px\",",
+              "explain": "Rounded corners."
+            },
+            {
+              "code": "    backgroundColor: passed ? \"#d1fae5\" : \"#fee2e2\",",
+              "explain": "Light green background for pass, light red for fail."
+            },
+            {
+              "code": "  };",
+              "explain": "Closes the style object."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div style={boxStyle}>",
+              "explain": "Applies the style object to the div."
+            },
+            {
+              "code": "      <p className={passed ? \"pass\" : \"fail\"}>Marks: {marks}</p>",
+              "explain": "Chooses the CSS class \"fail\" here because passed is false."
+            },
+            {
+              "code": "      <p style={{ fontWeight: \"bold\", fontSize: 18 }}>",
+              "explain": "An inline style; the outer braces are JSX, the inner braces are the object."
+            },
+            {
+              "code": "        {passed ? \"Pass\" : \"Needs improvement\"}",
+              "explain": "Shows \"Needs improvement\" because the student did not pass."
+            },
+            {
+              "code": "      </p>",
+              "explain": "Closes the paragraph."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the div."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "tip": "Renders a light red, rounded box with \"Marks: 34\" and a bold line \"Needs improvement\". Change marks to 75 and the box turns light green with \"Pass\".",
+          "mcq": [
+            {
+              "q": "How is the CSS property background-color written in a React style object?",
+              "options": [
+                "background-color",
+                "backgroundColor",
+                "background_colour",
+                "background_color"
+              ],
+              "answer": 1,
+              "why": "Style object keys use camelCase versions of CSS property names."
+            },
+            {
+              "q": "Why does style={{ color: \"red\" }} have two pairs of braces?",
+              "options": [
+                "It is a typing mistake that React allows",
+                "The second pair makes the style important",
+                "The outer pair is JSX, the inner pair is a JavaScript object",
+                "Both pairs are needed for every prop"
+              ],
+              "answer": 2,
+              "why": "The outer braces start a JavaScript expression and the inner braces create the style object."
+            },
+            {
+              "q": "In a style object, what does fontSize: 18 mean?",
+              "options": [
+                "18px",
+                "18em",
+                "18%",
+                "It is ignored because it has no unit"
+              ],
+              "answer": 0,
+              "why": "React adds px to plain numbers for size properties like fontSize."
+            }
+          ]
+        },
+        {
+          "id": "use-effect",
+          "title": "Side effects with useEffect",
+          "intro": "useEffect runs code after React has drawn the screen, for work outside rendering such as changing the page title, timers or loading data. The dependency array controls when it runs again.",
+          "points": [
+            "useEffect(fn, [a, b]) runs fn after the first render and whenever a or b changes.",
+            "An empty array [] means \"run once after the first render\".",
+            "With no array at all, the effect runs after every render.",
+            "Do not use effects for values you can simply calculate during render."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "import { useEffect, useState } from \"react\";\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n  useEffect(() => {\n    document.title = `Clicked ${count} times`;\n  }, [count]);\n  useEffect(() => {\n    console.log(\"App appeared on screen\");\n  }, []);\n  return (\n    <button onClick={() => setCount(count + 1)}>\n      Clicked {count} times\n    </button>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "import { useEffect, useState } from \"react\";",
+              "explain": "Imports the useEffect and useState hooks."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "Declares App."
+            },
+            {
+              "code": "  const [count, setCount] = useState(0);",
+              "explain": "State for the number of clicks."
+            },
+            {
+              "code": "  useEffect(() => {",
+              "explain": "Starts an effect."
+            },
+            {
+              "code": "    document.title = `Clicked ${count} times`;",
+              "explain": "Updates the browser tab's title with the current count."
+            },
+            {
+              "code": "  }, [count]);",
+              "explain": "Re-runs this effect only when count changes."
+            },
+            {
+              "code": "  useEffect(() => {",
+              "explain": "Starts a second effect."
+            },
+            {
+              "code": "    console.log(\"App appeared on screen\");",
+              "explain": "Logs a message once the component is on screen."
+            },
+            {
+              "code": "  }, []);",
+              "explain": "The empty array means this runs only after the first render."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <button onClick={() => setCount(count + 1)}>",
+              "explain": "Each click adds 1 to count."
+            },
+            {
+              "code": "      Clicked {count} times",
+              "explain": "The button shows the current count."
+            },
+            {
+              "code": "    </button>",
+              "explain": "Closes the button."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the parenthesized JSX return value."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the App component."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "First render: show \"Clicked 0 times\""
+            },
+            {
+              "kind": "step",
+              "text": "Run both effects: set title, log message"
+            },
+            {
+              "kind": "decision",
+              "text": "Button clicked?",
+              "yes": "count + 1, re-render",
+              "no": "wait"
+            },
+            {
+              "kind": "decision",
+              "text": "count changed?",
+              "yes": "run title effect again",
+              "no": "skip effect"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Renders a button \"Clicked 0 times\" and the tab title follows the count. In development with StrictMode, React runs effects twice on first load to help find bugs, so the log may appear twice.",
+          "mcq": [
+            {
+              "q": "When does useEffect(fn, []) run fn?",
+              "options": [
+                "Before every render",
+                "After every render",
+                "Once, after the first render",
+                "Never"
+              ],
+              "answer": 2,
+              "why": "An empty dependency array means the effect has nothing to watch, so it runs only once after mounting."
+            },
+            {
+              "q": "useEffect(fn, [city]) — when does fn run again?",
+              "options": [
+                "After every render",
+                "When the value of city changes",
+                "Only when the page reloads",
+                "Every second"
+              ],
+              "answer": 1,
+              "why": "The effect re-runs only when a value in its dependency array changes."
+            },
+            {
+              "q": "Which task is a good use of useEffect?",
+              "options": [
+                "Adding two props to show their total",
+                "Choosing a CSS class from a boolean",
+                "Formatting a name in uppercase",
+                "Updating document.title when state changes"
+              ],
+              "answer": 3,
+              "why": "Changing the page title touches something outside React, which is a side effect."
+            }
+          ]
+        },
+        {
+          "id": "lifting-state",
+          "title": "Lifting state up",
+          "intro": "When two components need the same data, you move (lift) the state to their closest common parent. The parent passes the value and a function to change it down as props.",
+          "points": [
+            "Keep shared state in the nearest common parent.",
+            "Pass the value down as a prop.",
+            "Pass a function down so the child can ask the parent to change the state.",
+            "This gives a single source of truth for the data."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "import { useState } from \"react\";\n\nfunction Counter({ label, value, onAdd }) {\n  return (\n    <p>\n      {label}: {value} <button onClick={onAdd}>+1</button>\n    </p>\n  );\n}\n\nexport default function App() {\n  const [boys, setBoys] = useState(0);\n  const [girls, setGirls] = useState(0);\n  return (\n    <div>\n      <Counter label=\"Boys\" value={boys} onAdd={() => setBoys(boys + 1)} />\n      <Counter label=\"Girls\" value={girls} onAdd={() => setGirls(girls + 1)} />\n      <h3>Total present: {boys + girls}</h3>\n    </div>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "import { useState } from \"react\";",
+              "explain": "Imports useState."
+            },
+            {
+              "code": "function Counter({ label, value, onAdd }) {",
+              "explain": "A child component that receives a label, a value and a function."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <p>",
+              "explain": "Opens a paragraph."
+            },
+            {
+              "code": "      {label}: {value} <button onClick={onAdd}>+1</button>",
+              "explain": "Shows the label and value; clicking +1 calls the function from the parent."
+            },
+            {
+              "code": "    </p>",
+              "explain": "Closes the paragraph."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes Counter."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "The parent component that owns the state."
+            },
+            {
+              "code": "  const [boys, setBoys] = useState(0);",
+              "explain": "State for the number of boys present."
+            },
+            {
+              "code": "  const [girls, setGirls] = useState(0);",
+              "explain": "State for the number of girls present."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div>",
+              "explain": "Wrapper div."
+            },
+            {
+              "code": "      <Counter label=\"Boys\" value={boys} onAdd={() => setBoys(boys + 1)} />",
+              "explain": "Passes the boys value and a function that increases it."
+            },
+            {
+              "code": "      <Counter label=\"Girls\" value={girls} onAdd={() => setGirls(girls + 1)} />",
+              "explain": "Passes the girls value and its own function."
+            },
+            {
+              "code": "      <h3>Total present: {boys + girls}</h3>",
+              "explain": "The parent can show the total because it owns both values."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the wrapper."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "App holds boys = 0 and girls = 0"
+            },
+            {
+              "kind": "step",
+              "text": "Pass value and onAdd to each Counter"
+            },
+            {
+              "kind": "decision",
+              "text": "A +1 button clicked?",
+              "yes": "Counter calls onAdd from App",
+              "no": "wait"
+            },
+            {
+              "kind": "step",
+              "text": "App updates state and re-renders"
+            },
+            {
+              "kind": "output",
+              "text": "Show new counts and total"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Renders \"Boys: 0 +1\", \"Girls: 0 +1\" and \"Total present: 0\". Clicking a +1 updates that line and the total together, because both come from App's state.",
+          "mcq": [
+            {
+              "q": "Where should state live when two sibling components need it?",
+              "options": [
+                "In both siblings separately",
+                "In a global variable",
+                "In their closest common parent",
+                "In the first sibling only"
+              ],
+              "answer": 2,
+              "why": "Lifting state to the common parent lets both children share one source of truth."
+            },
+            {
+              "q": "How does a child ask the parent to change state?",
+              "options": [
+                "By changing its props directly",
+                "By calling a function the parent passed as a prop",
+                "By calling the parent's useState again",
+                "By reloading the page"
+              ],
+              "answer": 1,
+              "why": "The parent passes a callback such as onAdd, and the child calls it."
+            },
+            {
+              "q": "In the example, after clicking \"Boys +1\" twice and \"Girls +1\" once, what is the total?",
+              "options": [
+                "3",
+                "2",
+                "1",
+                "0"
+              ],
+              "answer": 0,
+              "why": "boys becomes 2 and girls becomes 1, so the total is 3."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is React and why is it popular?",
+          "answer": "React is an open-source JavaScript library for building user interfaces from reusable components. It updates the page efficiently by comparing a virtual description of the UI and changing only what is needed. It is popular because components are easy to reuse, the ecosystem is large, and the same ideas work for web and mobile with React Native."
+        },
+        {
+          "q": "What is JSX?",
+          "answer": "JSX is a syntax extension that lets you write HTML-like markup inside JavaScript. A build tool converts JSX into normal JavaScript function calls that create React elements. It is not required, but it makes components much easier to read."
+        },
+        {
+          "q": "What is the difference between props and state?",
+          "answer": "Props are inputs passed to a component by its parent and are read-only inside that component. State is data that a component owns and can change with a setter like setCount. Changing either props or state causes the component to re-render."
+        },
+        {
+          "q": "What is the virtual DOM?",
+          "answer": "The virtual DOM is a lightweight JavaScript copy of what the UI should look like. When state changes, React builds a new copy, compares it with the old one (this is called reconciliation) and applies only the differences to the real DOM. This avoids slow, unnecessary updates to the page."
+        },
+        {
+          "q": "Why are keys needed in lists?",
+          "answer": "Keys give each list item a stable identity so React can tell which items were added, removed or moved. Without good keys React may re-use the wrong element, which can mix up input values or cause extra work. A unique id from the data is the best key; the array index should be avoided when the list can change order."
+        },
+        {
+          "q": "What are hooks?",
+          "answer": "Hooks are special functions, whose names start with use, that let function components use React features like state and effects. Common ones are useState, useEffect, useRef and useContext. They must be called at the top level of a component, not inside loops, conditions or nested functions."
+        },
+        {
+          "q": "What is a controlled component?",
+          "answer": "A controlled component is a form input whose value is stored in React state. The input shows value={state} and every change calls a setter in onChange. This makes React the single source of truth, so validation and resetting the form are easy."
+        },
+        {
+          "q": "What does the dependency array in useEffect do?",
+          "answer": "The dependency array lists the values the effect uses. React runs the effect after the first render and again only when one of those values changes. An empty array runs it once, and leaving the array out runs it after every render."
+        },
+        {
+          "q": "What is lifting state up?",
+          "answer": "Lifting state up means moving state from a child to the closest common parent when several components need the same data. The parent passes the value down as props and passes functions so children can request changes. This keeps one source of truth and keeps the components in sync."
+        },
+        {
+          "q": "What is a fragment and why use it?",
+          "answer": "A fragment, written <> </> or <React.Fragment>, groups several elements without adding an extra node to the page. A component must return a single parent, and a fragment meets that rule without an unnecessary div. This keeps the HTML clean and avoids breaking layouts such as tables or flexbox."
+        }
+      ]
+    },
+    "medium": {
+      "title": "Medium",
+      "topics": [
+        {
+          "id": "effect-cleanup",
+          "title": "Effect cleanup and timers",
+          "intro": "Some effects start things that keep running, such as timers or event listeners. Returning a cleanup function from useEffect stops them when the component leaves the screen, which prevents bugs and memory leaks.",
+          "points": [
+            "Return a function from the effect to clean up.",
+            "React runs the cleanup when the component unmounts, and before re-running the effect.",
+            "Use clearInterval or removeEventListener in the cleanup.",
+            "Use the updater form setSeconds((s) => s + 1) when the new state depends on the old one."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "import { useEffect, useState } from \"react\";\n\nfunction Stopwatch() {\n  const [seconds, setSeconds] = useState(0);\n  useEffect(() => {\n    const id = setInterval(() => {\n      setSeconds((s) => s + 1);\n    }, 1000);\n    return () => clearInterval(id);\n  }, []);\n  return <p>Exam time: {seconds} s</p>;\n}\n\nexport default function App() {\n  const [show, setShow] = useState(true);\n  return (\n    <div>\n      <button onClick={() => setShow(!show)}>{show ? \"Stop\" : \"Start\"}</button>\n      {show && <Stopwatch />}\n    </div>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "import { useEffect, useState } from \"react\";",
+              "explain": "Imports useEffect and useState."
+            },
+            {
+              "code": "function Stopwatch() {",
+              "explain": "A component that counts seconds."
+            },
+            {
+              "code": "  const [seconds, setSeconds] = useState(0);",
+              "explain": "State for the number of seconds."
+            },
+            {
+              "code": "  useEffect(() => {",
+              "explain": "An effect that starts the timer."
+            },
+            {
+              "code": "    const id = setInterval(() => {",
+              "explain": "setInterval runs a function again and again; its id is saved."
+            },
+            {
+              "code": "      setSeconds((s) => s + 1);",
+              "explain": "The updater form always adds 1 to the latest value."
+            },
+            {
+              "code": "    }, 1000);",
+              "explain": "Runs every 1000 milliseconds (one second)."
+            },
+            {
+              "code": "    return () => clearInterval(id);",
+              "explain": "The cleanup function stops the timer."
+            },
+            {
+              "code": "  }, []);",
+              "explain": "The empty array starts the timer only once, when the component appears."
+            },
+            {
+              "code": "  return <p>Exam time: {seconds} s</p>;",
+              "explain": "Shows the elapsed seconds."
+            },
+            {
+              "code": "}",
+              "explain": "Closes Stopwatch."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "The parent component."
+            },
+            {
+              "code": "  const [show, setShow] = useState(true);",
+              "explain": "State that decides whether the stopwatch is shown."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div>",
+              "explain": "Wrapper div."
+            },
+            {
+              "code": "      <button onClick={() => setShow(!show)}>{show ? \"Stop\" : \"Start\"}</button>",
+              "explain": "Toggles the stopwatch on and off."
+            },
+            {
+              "code": "      {show && <Stopwatch />}",
+              "explain": "Renders Stopwatch only when show is true; hiding it runs the cleanup."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the wrapper."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "Stopwatch appears: start setInterval"
+            },
+            {
+              "kind": "step",
+              "text": "Every second: seconds + 1"
+            },
+            {
+              "kind": "decision",
+              "text": "Stop clicked?",
+              "yes": "unmount, run cleanup: clearInterval",
+              "no": "keep counting"
+            },
+            {
+              "kind": "decision",
+              "text": "Start clicked?",
+              "yes": "new Stopwatch from 0",
+              "no": "stay stopped"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Renders a \"Stop\" button and \"Exam time: 0 s\", which goes up by one each second. Clicking Stop removes the timer; Start shows a new stopwatch from 0. Without cleanup the old interval would keep running in the background.",
+          "mcq": [
+            {
+              "q": "When does React run an effect's cleanup function?",
+              "options": [
+                "Only when the page reloads",
+                "Before the first render",
+                "When the component unmounts and before the effect runs again",
+                "Never, unless you call it yourself"
+              ],
+              "answer": 2,
+              "why": "React calls cleanup on unmount and before re-running an effect whose dependencies changed."
+            },
+            {
+              "q": "Why use setSeconds((s) => s + 1) inside the interval instead of setSeconds(seconds + 1)?",
+              "options": [
+                "It is faster to type",
+                "The effect ran once, so seconds would always be the old value 0",
+                "setSeconds does not accept numbers",
+                "It stops the timer automatically"
+              ],
+              "answer": 1,
+              "why": "The interval callback captured seconds from the first render; the updater form always gets the latest value."
+            },
+            {
+              "q": "What should the cleanup return for a timer started with setInterval?",
+              "options": [
+                "() => clearInterval(id)",
+                "() => setInterval(id)",
+                "clearInterval",
+                "null"
+              ],
+              "answer": 0,
+              "why": "The cleanup must be a function that stops this specific interval using its id."
+            }
+          ]
+        },
+        {
+          "id": "use-ref",
+          "title": "useRef",
+          "intro": "useRef gives you a box whose value survives re-renders without causing one. It is used to point at a DOM element, such as an input to focus, or to store values that do not need to appear on screen.",
+          "points": [
+            "const ref = useRef(initial) creates an object with a .current property.",
+            "Changing ref.current does not re-render the component.",
+            "Pass ref={myRef} to an element to get that DOM element in myRef.current.",
+            "Read and write refs in event handlers or effects, not while rendering."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "import { useRef, useState } from \"react\";\n\nexport default function App() {\n  const inputRef = useRef(null);\n  const saves = useRef(0);\n  const [text, setText] = useState(\"\");\n  function handleSave() {\n    saves.current += 1;\n    console.log(\"Saved\", saves.current, \"times:\", text);\n  }\n  return (\n    <div>\n      <input ref={inputRef} value={text} onChange={(e) => setText(e.target.value)} />\n      <button onClick={() => inputRef.current.focus()}>Focus box</button>\n      <button onClick={handleSave}>Save</button>\n    </div>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "import { useRef, useState } from \"react\";",
+              "explain": "Imports useRef and useState."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "Declares App."
+            },
+            {
+              "code": "  const inputRef = useRef(null);",
+              "explain": "A ref that will point to the input element."
+            },
+            {
+              "code": "  const saves = useRef(0);",
+              "explain": "A ref that counts saves without re-rendering."
+            },
+            {
+              "code": "  const [text, setText] = useState(\"\");",
+              "explain": "State for the text in the box."
+            },
+            {
+              "code": "  function handleSave() {",
+              "explain": "Runs when Save is clicked."
+            },
+            {
+              "code": "    saves.current += 1;",
+              "explain": "Increases the counter stored in the ref."
+            },
+            {
+              "code": "    console.log(\"Saved\", saves.current, \"times:\", text);",
+              "explain": "Logs the save count and the current text."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes handleSave."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div>",
+              "explain": "Wrapper div."
+            },
+            {
+              "code": "      <input ref={inputRef} value={text} onChange={(e) => setText(e.target.value)} />",
+              "explain": "ref={inputRef} connects the ref to this input element."
+            },
+            {
+              "code": "      <button onClick={() => inputRef.current.focus()}>Focus box</button>",
+              "explain": "Uses the DOM element in inputRef.current to move the cursor into the box."
+            },
+            {
+              "code": "      <button onClick={handleSave}>Save</button>",
+              "explain": "Calls handleSave on click."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the wrapper."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "inputRef = null, saves = 0"
+            },
+            {
+              "kind": "step",
+              "text": "React fills inputRef.current with the input"
+            },
+            {
+              "kind": "decision",
+              "text": "Focus box clicked?",
+              "yes": "inputRef.current.focus()",
+              "no": "nothing"
+            },
+            {
+              "kind": "decision",
+              "text": "Save clicked?",
+              "yes": "saves.current + 1, log it",
+              "no": "nothing"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Renders a text box with \"Focus box\" and \"Save\" buttons. \"Focus box\" puts the cursor in the box; each Save logs a growing count, but the screen does not re-render because only a ref changed.",
+          "mcq": [
+            {
+              "q": "What happens when you change ref.current?",
+              "options": [
+                "The component re-renders",
+                "React shows a warning",
+                "The value is stored but no re-render happens",
+                "The page reloads"
+              ],
+              "answer": 2,
+              "why": "Refs are mutable boxes that React does not watch for rendering."
+            },
+            {
+              "q": "How do you get access to an input element's DOM node?",
+              "options": [
+                "Create a ref and pass it as ref={myRef}",
+                "Use document.write",
+                "Read it from props.input",
+                "Call useState(input)"
+              ],
+              "answer": 0,
+              "why": "React puts the DOM element into myRef.current after rendering."
+            },
+            {
+              "q": "When should you use state instead of a ref?",
+              "options": [
+                "When the value is a DOM element",
+                "When the value must survive re-renders",
+                "When the value is a number",
+                "When changing the value should update the screen"
+              ],
+              "answer": 3,
+              "why": "Only state updates trigger a re-render; refs do not."
+            }
+          ]
+        },
+        {
+          "id": "custom-hooks",
+          "title": "Custom hooks",
+          "intro": "A custom hook is your own function, starting with use, that bundles hooks into reusable logic. It lets many components share behaviour, like a toggle, without repeating code.",
+          "points": [
+            "A custom hook name must start with use, like useToggle.",
+            "It can call other hooks such as useState and useEffect.",
+            "Each component that calls the hook gets its own separate state.",
+            "It can return anything: a value, an array or an object."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "import { useState } from \"react\";\n\nfunction useToggle(initial = false) {\n  const [on, setOn] = useState(initial);\n  const toggle = () => setOn((v) => !v);\n  return [on, toggle];\n}\n\nexport default function App() {\n  const [darkMode, toggleDark] = useToggle(false);\n  const [showMarks, toggleMarks] = useToggle(true);\n  const theme = darkMode ? { background: \"#222\", color: \"#fff\" } : { background: \"#fff\", color: \"#222\" };\n  return (\n    <div style={theme}>\n      <button onClick={toggleDark}>Dark mode: {darkMode ? \"On\" : \"Off\"}</button>\n      <button onClick={toggleMarks}>{showMarks ? \"Hide\" : \"Show\"} marks</button>\n      {showMarks && <p>Maths 92, Physics 85</p>}\n    </div>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "import { useState } from \"react\";",
+              "explain": "Imports useState."
+            },
+            {
+              "code": "function useToggle(initial = false) {",
+              "explain": "A custom hook; its name starts with use."
+            },
+            {
+              "code": "  const [on, setOn] = useState(initial);",
+              "explain": "Uses useState inside the hook."
+            },
+            {
+              "code": "  const toggle = () => setOn((v) => !v);",
+              "explain": "A function that flips the value between true and false."
+            },
+            {
+              "code": "  return [on, toggle];",
+              "explain": "Returns the value and the toggle function as an array."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the hook."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "Declares App."
+            },
+            {
+              "code": "  const [darkMode, toggleDark] = useToggle(false);",
+              "explain": "First use of the hook: dark mode starts off."
+            },
+            {
+              "code": "  const [showMarks, toggleMarks] = useToggle(true);",
+              "explain": "Second use: a separate state that starts on."
+            },
+            {
+              "code": "  const theme = darkMode ? { background: \"#222\", color: \"#fff\" } : { background: \"#fff\", color: \"#222\" };",
+              "explain": "Chooses dark or light colours."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div style={theme}>",
+              "explain": "Applies the chosen colours."
+            },
+            {
+              "code": "      <button onClick={toggleDark}>Dark mode: {darkMode ? \"On\" : \"Off\"}</button>",
+              "explain": "Clicking flips dark mode; the label shows On or Off."
+            },
+            {
+              "code": "      <button onClick={toggleMarks}>{showMarks ? \"Hide\" : \"Show\"} marks</button>",
+              "explain": "Clicking hides or shows the marks."
+            },
+            {
+              "code": "      {showMarks && <p>Maths 92, Physics 85</p>}",
+              "explain": "Shows the marks only when showMarks is true."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the div."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "useToggle(false) and useToggle(true) give two states"
+            },
+            {
+              "kind": "decision",
+              "text": "Dark mode clicked?",
+              "yes": "flip darkMode, re-render",
+              "no": "keep theme"
+            },
+            {
+              "kind": "decision",
+              "text": "Hide/Show clicked?",
+              "yes": "flip showMarks, re-render",
+              "no": "keep marks"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Renders a white box with \"Dark mode: Off\", \"Hide marks\" and \"Maths 92, Physics 85\". The two toggles work independently, even though they use the same hook.",
+          "mcq": [
+            {
+              "q": "What must a custom hook's name start with?",
+              "options": [
+                "hook",
+                "use",
+                "get",
+                "on"
+              ],
+              "answer": 1,
+              "why": "React relies on the use prefix to apply the rules of hooks."
+            },
+            {
+              "q": "Two components call useToggle(). Do they share the same state?",
+              "options": [
+                "Yes, always",
+                "Only if they are siblings",
+                "No, each call gets its own state",
+                "Only on the first render"
+              ],
+              "answer": 2,
+              "why": "A custom hook shares logic, not state; each call creates its own useState."
+            },
+            {
+              "q": "Which statement about custom hooks is true?",
+              "options": [
+                "They must return JSX",
+                "They can only be used once per app",
+                "They cannot use useEffect",
+                "They can call other hooks like useState"
+              ],
+              "answer": 3,
+              "why": "A custom hook is a function that calls other hooks to build reusable logic."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "title": "Sharing data with Context",
+          "intro": "Context lets a parent share data with any component below it without passing props through every level. It is used for app-wide settings such as language, theme or the logged-in user.",
+          "points": [
+            "createContext(defaultValue) creates a context object.",
+            "<MyContext.Provider value={...}> supplies the value to everything inside it.",
+            "useContext(MyContext) reads the nearest provider's value.",
+            "Components that read the context re-render when its value changes.",
+            "Use context for truly shared data; use props for normal parent-child data."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "import { createContext, useContext, useState } from \"react\";\n\nconst LanguageContext = createContext(\"English\");\n\nfunction Greeting() {\n  const language = useContext(LanguageContext);\n  return <p>{language === \"Hindi\" ? \"Namaste!\" : \"Hello!\"}</p>;\n}\n\nfunction Panel() {\n  return <div><Greeting /></div>;\n}\n\nexport default function App() {\n  const [language, setLanguage] = useState(\"English\");\n  const next = language === \"English\" ? \"Hindi\" : \"English\";\n  return (\n    <LanguageContext.Provider value={language}>\n      <Panel />\n      <button onClick={() => setLanguage(next)}>Switch to {next}</button>\n    </LanguageContext.Provider>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "import { createContext, useContext, useState } from \"react\";",
+              "explain": "Imports the three hooks and functions we need."
+            },
+            {
+              "code": "const LanguageContext = createContext(\"English\");",
+              "explain": "Creates a context with \"English\" as its default value."
+            },
+            {
+              "code": "function Greeting() {",
+              "explain": "A component deep inside the tree."
+            },
+            {
+              "code": "  const language = useContext(LanguageContext);",
+              "explain": "Reads the current language from the nearest provider."
+            },
+            {
+              "code": "  return <p>{language === \"Hindi\" ? \"Namaste!\" : \"Hello!\"}</p>;",
+              "explain": "Shows a greeting in the chosen language."
+            },
+            {
+              "code": "}",
+              "explain": "Closes Greeting."
+            },
+            {
+              "code": "function Panel() {",
+              "explain": "A middle component; it does not need any language prop."
+            },
+            {
+              "code": "  return <div><Greeting /></div>;",
+              "explain": "Just renders Greeting inside a div."
+            },
+            {
+              "code": "}",
+              "explain": "Closes Panel."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "The top component that owns the language."
+            },
+            {
+              "code": "  const [language, setLanguage] = useState(\"English\");",
+              "explain": "State for the current language."
+            },
+            {
+              "code": "  const next = language === \"English\" ? \"Hindi\" : \"English\";",
+              "explain": "Works out the other language for the button."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <LanguageContext.Provider value={language}>",
+              "explain": "Provides the language to every component inside."
+            },
+            {
+              "code": "      <Panel />",
+              "explain": "Panel, and Greeting inside it, can now read the language."
+            },
+            {
+              "code": "      <button onClick={() => setLanguage(next)}>Switch to {next}</button>",
+              "explain": "Switches the language, which updates every reader of the context."
+            },
+            {
+              "code": "    </LanguageContext.Provider>",
+              "explain": "Closes the provider."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "App provides language = \"English\""
+            },
+            {
+              "kind": "step",
+              "text": "Greeting reads it with useContext"
+            },
+            {
+              "kind": "decision",
+              "text": "language is Hindi?",
+              "yes": "show Namaste!",
+              "no": "show Hello!"
+            },
+            {
+              "kind": "decision",
+              "text": "Switch clicked?",
+              "yes": "setLanguage(next), readers re-render",
+              "no": "no change"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Renders \"Hello!\" and a \"Switch to Hindi\" button. Clicking it shows \"Namaste!\" and the button becomes \"Switch to English\". Panel never received a prop for this.",
+          "mcq": [
+            {
+              "q": "Which hook reads a value from context?",
+              "options": [
+                "useState",
+                "useEffect",
+                "useRef",
+                "useContext"
+              ],
+              "answer": 3,
+              "why": "useContext(SomeContext) returns the value from the nearest matching provider."
+            },
+            {
+              "q": "What problem does context solve?",
+              "options": [
+                "It makes components render faster",
+                "It avoids passing props through many levels that do not need them",
+                "It stores data on the server",
+                "It replaces all state in the app"
+              ],
+              "answer": 1,
+              "why": "Context delivers data straight to deep components, avoiding \"prop drilling\"."
+            },
+            {
+              "q": "A component uses useContext(ThemeContext) but there is no provider above it. What value does it get?",
+              "options": [
+                "undefined, always",
+                "The default value given to createContext",
+                "An error is thrown",
+                "An empty object"
+              ],
+              "answer": 1,
+              "why": "Without a provider, useContext returns the default value passed to createContext."
+            }
+          ]
+        },
+        {
+          "id": "use-reducer",
+          "title": "useReducer",
+          "intro": "useReducer manages state with a reducer function that decides how state changes for each action. It keeps complex update logic in one place, which is easier to read and test than many setState calls.",
+          "points": [
+            "const [state, dispatch] = useReducer(reducer, initialState).",
+            "dispatch({ type: \"add\" }) sends an action to the reducer.",
+            "The reducer gets (state, action) and returns the new state.",
+            "Reducers must not change the old state; they return a new object.",
+            "Use useReducer when one state has many kinds of updates."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "import { useReducer } from \"react\";\n\nfunction ticketReducer(state, action) {\n  switch (action.type) {\n    case \"add\":\n      return { ...state, tickets: state.tickets + 1 };\n    case \"remove\":\n      return { ...state, tickets: Math.max(0, state.tickets - 1) };\n    case \"reset\":\n      return { ...state, tickets: 0 };\n    default:\n      return state;\n  }\n}\n\nexport default function App() {\n  const [state, dispatch] = useReducer(ticketReducer, { tickets: 0, price: 450 });\n  return (\n    <div>\n      <p>Tickets: {state.tickets} | Total: Rs {state.tickets * state.price}</p>\n      <button onClick={() => dispatch({ type: \"add\" })}>Add</button>\n      <button onClick={() => dispatch({ type: \"remove\" })}>Remove</button>\n      <button onClick={() => dispatch({ type: \"reset\" })}>Reset</button>\n    </div>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "import { useReducer } from \"react\";",
+              "explain": "Imports the useReducer hook."
+            },
+            {
+              "code": "function ticketReducer(state, action) {",
+              "explain": "The reducer receives the current state and an action."
+            },
+            {
+              "code": "  switch (action.type) {",
+              "explain": "Chooses what to do based on the action type."
+            },
+            {
+              "code": "    case \"add\":",
+              "explain": "Handles the \"add\" action."
+            },
+            {
+              "code": "      return { ...state, tickets: state.tickets + 1 };",
+              "explain": "Returns a new object with one more ticket."
+            },
+            {
+              "code": "    case \"remove\":",
+              "explain": "Handles the \"remove\" action."
+            },
+            {
+              "code": "      return { ...state, tickets: Math.max(0, state.tickets - 1) };",
+              "explain": "Returns one fewer ticket, but never below 0."
+            },
+            {
+              "code": "    case \"reset\":",
+              "explain": "Handles the \"reset\" action."
+            },
+            {
+              "code": "      return { ...state, tickets: 0 };",
+              "explain": "Returns the state with tickets set to 0."
+            },
+            {
+              "code": "    default:",
+              "explain": "Handles any unknown action."
+            },
+            {
+              "code": "      return state;",
+              "explain": "Returns the state unchanged."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes the switch."
+            },
+            {
+              "code": "}",
+              "explain": "Closes the reducer."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "Declares App."
+            },
+            {
+              "code": "  const [state, dispatch] = useReducer(ticketReducer, { tickets: 0, price: 450 });",
+              "explain": "Creates state from the reducer, starting with 0 tickets at Rs 450 each."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div>",
+              "explain": "Wrapper div."
+            },
+            {
+              "code": "      <p>Tickets: {state.tickets} | Total: Rs {state.tickets * state.price}</p>",
+              "explain": "Shows the ticket count and total price."
+            },
+            {
+              "code": "      <button onClick={() => dispatch({ type: \"add\" })}>Add</button>",
+              "explain": "Sends the \"add\" action."
+            },
+            {
+              "code": "      <button onClick={() => dispatch({ type: \"remove\" })}>Remove</button>",
+              "explain": "Sends the \"remove\" action."
+            },
+            {
+              "code": "      <button onClick={() => dispatch({ type: \"reset\" })}>Reset</button>",
+              "explain": "Sends the \"reset\" action."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the wrapper."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "User clicks a button"
+            },
+            {
+              "kind": "step",
+              "text": "dispatch({ type })"
+            },
+            {
+              "kind": "decision",
+              "text": "type is \"add\"?",
+              "yes": "return tickets + 1",
+              "no": "check other types"
+            },
+            {
+              "kind": "decision",
+              "text": "type is \"remove\"?",
+              "yes": "return max(0, tickets - 1)",
+              "no": "reset or unchanged"
+            },
+            {
+              "kind": "output",
+              "text": "Re-render with new tickets and total"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Renders \"Tickets: 0 | Total: Rs 0\" with Add, Remove and Reset buttons. Two clicks on Add show \"Tickets: 2 | Total: Rs 900\".",
+          "mcq": [
+            {
+              "q": "What does a reducer function return?",
+              "options": [
+                "Nothing",
+                "An action object",
+                "The new state",
+                "JSX"
+              ],
+              "answer": 2,
+              "why": "A reducer takes the current state and an action and returns the next state."
+            },
+            {
+              "q": "Using the example reducer, the state has tickets: 0. What is tickets after dispatch({ type: \"remove\" })?",
+              "options": [
+                "-1",
+                "0",
+                "1",
+                "undefined"
+              ],
+              "answer": 1,
+              "why": "Math.max(0, 0 - 1) is 0, so tickets never goes below zero."
+            },
+            {
+              "q": "How do you trigger a state change with useReducer?",
+              "options": [
+                "Call dispatch with an action object",
+                "Call the reducer function directly",
+                "Assign to state.tickets",
+                "Call setState"
+              ],
+              "answer": 0,
+              "why": "dispatch sends an action, and React calls the reducer to get the new state."
+            }
+          ]
+        },
+        {
+          "id": "immutable-updates",
+          "title": "Updating arrays and objects in state",
+          "intro": "React notices a change only when state gets a new object or array. So to add, edit or delete items you create updated copies with spread, map and filter instead of changing the old ones.",
+          "points": [
+            "Add: setList([...list, newItem]).",
+            "Edit: setList(list.map(item => item.id === id ? { ...item, done: true } : item)).",
+            "Delete: setList(list.filter(item => item.id !== id)).",
+            "Never use push, splice or direct assignment on state."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "import { useRef, useState } from \"react\";\n\nexport default function App() {\n  const nextId = useRef(3);\n  const [tasks, setTasks] = useState([\n    { id: 1, text: \"Submit lab record\", done: false },\n    { id: 2, text: \"Pay hostel fees\", done: true },\n  ]);\n  function addTask() {\n    setTasks([...tasks, { id: nextId.current++, text: \"Revise DBMS\", done: false }]);\n  }\n  function toggle(id) {\n    setTasks(tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));\n  }\n  function remove(id) {\n    setTasks(tasks.filter((t) => t.id !== id));\n  }\n  return (\n    <div>\n      {tasks.map((t) => (\n        <p key={t.id}>\n          <span onClick={() => toggle(t.id)}>{t.done ? \"[done] \" : \"\"}{t.text}</span>\n          <button onClick={() => remove(t.id)}>Delete</button>\n        </p>\n      ))}\n      <button onClick={addTask}>Add task</button>\n    </div>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "import { useRef, useState } from \"react\";",
+              "explain": "Imports useRef and useState."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "Declares App."
+            },
+            {
+              "code": "  const nextId = useRef(3);",
+              "explain": "A ref that holds the next id; it does not need to cause re-renders."
+            },
+            {
+              "code": "  const [tasks, setTasks] = useState([",
+              "explain": "State holding an array of task objects."
+            },
+            {
+              "code": "    { id: 1, text: \"Submit lab record\", done: false },",
+              "explain": "The first task."
+            },
+            {
+              "code": "    { id: 2, text: \"Pay hostel fees\", done: true },",
+              "explain": "The second task, already done."
+            },
+            {
+              "code": "  ]);",
+              "explain": "Closes the initial array and the useState call."
+            },
+            {
+              "code": "  function addTask() {",
+              "explain": "Adds a new task."
+            },
+            {
+              "code": "    setTasks([...tasks, { id: nextId.current++, text: \"Revise DBMS\", done: false }]);",
+              "explain": "Copies the old tasks into a new array and adds one task with a fresh id."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes addTask."
+            },
+            {
+              "code": "  function toggle(id) {",
+              "explain": "Flips done for the task with this id."
+            },
+            {
+              "code": "    setTasks(tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));",
+              "explain": "map returns a new array; only the matching task is replaced by an updated copy."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes toggle."
+            },
+            {
+              "code": "  function remove(id) {",
+              "explain": "Removes the task with this id."
+            },
+            {
+              "code": "    setTasks(tasks.filter((t) => t.id !== id));",
+              "explain": "filter returns a new array without that task."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes remove."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div>",
+              "explain": "Wrapper div."
+            },
+            {
+              "code": "      {tasks.map((t) => (",
+              "explain": "Shows each task."
+            },
+            {
+              "code": "        <p key={t.id}>",
+              "explain": "One paragraph per task, keyed by its id."
+            },
+            {
+              "code": "          <span onClick={() => toggle(t.id)}>{t.done ? \"[done] \" : \"\"}{t.text}</span>",
+              "explain": "Clicking the text toggles it; done tasks start with \"[done]\"."
+            },
+            {
+              "code": "          <button onClick={() => remove(t.id)}>Delete</button>",
+              "explain": "Deletes this task."
+            },
+            {
+              "code": "        </p>",
+              "explain": "Closes the paragraph."
+            },
+            {
+              "code": "      ))}",
+              "explain": "Closes the arrow function and the map call."
+            },
+            {
+              "code": "      <button onClick={addTask}>Add task</button>",
+              "explain": "Adds a new task."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the wrapper."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "User clicks text, Delete or Add task"
+            },
+            {
+              "kind": "decision",
+              "text": "Delete clicked?",
+              "yes": "filter out that task",
+              "no": "check other actions"
+            },
+            {
+              "kind": "decision",
+              "text": "Text clicked?",
+              "yes": "map: copy task with done flipped",
+              "no": "add new task copy"
+            },
+            {
+              "kind": "step",
+              "text": "setTasks(new array)"
+            },
+            {
+              "kind": "output",
+              "text": "Re-render the list"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Renders \"Submit lab record\" and \"[done] Pay hostel fees\", each with a Delete button, plus \"Add task\". Calling tasks.push(...) and then setTasks(tasks) would not update the screen, because the array is the same object.",
+          "mcq": [
+            {
+              "q": "Which is the correct way to add an item to an array in state?",
+              "options": [
+                "list.push(item); setList(list);",
+                "setList([...list, item]);",
+                "list[list.length] = item;",
+                "setList(list.push(item));"
+              ],
+              "answer": 1,
+              "why": "React needs a new array; spread copies the old items and adds the new one."
+            },
+            {
+              "q": "Which method creates a new array without the item whose id is 5?",
+              "options": [
+                "list.splice(5, 1)",
+                "list.map(t => t.id !== 5)",
+                "list.filter(t => t.id !== 5)",
+                "delete list[5]"
+              ],
+              "answer": 2,
+              "why": "filter keeps every item except the one with id 5 and returns a new array."
+            },
+            {
+              "q": "Why does setTasks(tasks) after tasks.push(x) not update the screen?",
+              "options": [
+                "push is not allowed in JavaScript",
+                "setTasks only accepts objects",
+                "The screen updates only on page reload",
+                "The array is the same object, so React sees no change"
+              ],
+              "answer": 3,
+              "why": "React compares the old and new values by reference; a mutated array is still the same reference."
+            }
+          ]
+        },
+        {
+          "id": "form-validation",
+          "title": "Forms with many fields and validation",
+          "intro": "Real forms have many fields and must check the data before sending it. Keeping all fields in one state object and an errors object makes this simple and lets you show clear messages next to each field.",
+          "points": [
+            "Store the whole form in one object: { name: \"\", email: \"\", age: \"\" }.",
+            "Use the input's name attribute to update the right field: [e.target.name].",
+            "Validate on submit and collect messages in an errors object.",
+            "Show each error next to its field and submit only when there are none."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "import { useState } from \"react\";\n\nexport default function App() {\n  const [form, setForm] = useState({ name: \"\", email: \"\", age: \"\" });\n  const [errors, setErrors] = useState({});\n  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });\n  function validate() {\n    const found = {};\n    if (!form.name.trim()) found.name = \"Name is required\";\n    if (!form.email.includes(\"@\")) found.email = \"Enter a valid email\";\n    if (!(Number(form.age) >= 17)) found.age = \"Age must be 17 or more\";\n    return found;\n  }\n  function handleSubmit(e) {\n    e.preventDefault();\n    const found = validate();\n    setErrors(found);\n    if (Object.keys(found).length === 0) console.log(\"Admission form sent:\", form);\n  }\n  return (\n    <form onSubmit={handleSubmit}>\n      {[\"name\", \"email\", \"age\"].map((field) => (\n        <div key={field}>\n          <input name={field} placeholder={field} value={form[field]} onChange={handleChange} />\n          {errors[field] && <small style={{ color: \"red\" }}>{errors[field]}</small>}\n        </div>\n      ))}\n      <button type=\"submit\">Apply</button>\n    </form>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "import { useState } from \"react\";",
+              "explain": "Imports useState."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "Declares App."
+            },
+            {
+              "code": "  const [form, setForm] = useState({ name: \"\", email: \"\", age: \"\" });",
+              "explain": "One state object holds all three fields."
+            },
+            {
+              "code": "  const [errors, setErrors] = useState({});",
+              "explain": "A second object holds an error message for each bad field."
+            },
+            {
+              "code": "  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });",
+              "explain": "Copies the form and updates only the field that changed."
+            },
+            {
+              "code": "  function validate() {",
+              "explain": "Checks the data and returns the errors it finds."
+            },
+            {
+              "code": "    const found = {};",
+              "explain": "Starts with no errors."
+            },
+            {
+              "code": "    if (!form.name.trim()) found.name = \"Name is required\";",
+              "explain": "An empty or blank name is an error."
+            },
+            {
+              "code": "    if (!form.email.includes(\"@\")) found.email = \"Enter a valid email\";",
+              "explain": "An email without @ is an error."
+            },
+            {
+              "code": "    if (!(Number(form.age) >= 17)) found.age = \"Age must be 17 or more\";",
+              "explain": "An age that is not a number of 17 or more is an error."
+            },
+            {
+              "code": "    return found;",
+              "explain": "Returns the collected errors."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes validate."
+            },
+            {
+              "code": "  function handleSubmit(e) {",
+              "explain": "Runs when the form is submitted."
+            },
+            {
+              "code": "    e.preventDefault();",
+              "explain": "Stops the page from reloading."
+            },
+            {
+              "code": "    const found = validate();",
+              "explain": "Runs the checks."
+            },
+            {
+              "code": "    setErrors(found);",
+              "explain": "Saves the errors so they appear on screen."
+            },
+            {
+              "code": "    if (Object.keys(found).length === 0) console.log(\"Admission form sent:\", form);",
+              "explain": "Sends the form only if there are no errors."
+            },
+            {
+              "code": "  }",
+              "explain": "Closes handleSubmit."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <form onSubmit={handleSubmit}>",
+              "explain": "The form calls handleSubmit."
+            },
+            {
+              "code": "      {[\"name\", \"email\", \"age\"].map((field) => (",
+              "explain": "Builds one input for each field name."
+            },
+            {
+              "code": "        <div key={field}>",
+              "explain": "A wrapper for one field, keyed by its name."
+            },
+            {
+              "code": "          <input name={field} placeholder={field} value={form[field]} onChange={handleChange} />",
+              "explain": "A controlled input whose name tells handleChange which field to update."
+            },
+            {
+              "code": "          {errors[field] && <small style={{ color: \"red\" }}>{errors[field]}</small>}",
+              "explain": "Shows the red error message for this field, if any."
+            },
+            {
+              "code": "        </div>",
+              "explain": "Closes the wrapper."
+            },
+            {
+              "code": "      ))}",
+              "explain": "Closes the map."
+            },
+            {
+              "code": "      <button type=\"submit\">Apply</button>",
+              "explain": "The submit button."
+            },
+            {
+              "code": "    </form>",
+              "explain": "Closes the form."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "input",
+              "text": "User fills name, email and age"
+            },
+            {
+              "kind": "step",
+              "text": "Submit: run validate()"
+            },
+            {
+              "kind": "decision",
+              "text": "Any errors found?",
+              "yes": "show red messages",
+              "no": "log \"Admission form sent\""
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Renders three boxes (name, email, age) and an \"Apply\" button. Submitting an empty form shows three red messages; valid data clears them and logs the form. Always validate again on the server too.",
+          "mcq": [
+            {
+              "q": "What does [e.target.name]: e.target.value do inside an object?",
+              "options": [
+                "Creates a key literally called \"e.target.name\"",
+                "Uses the input's name as the key to update",
+                "Deletes the field",
+                "Adds a new array"
+              ],
+              "answer": 1,
+              "why": "Square brackets make a computed key, so the input's name chooses which field changes."
+            },
+            {
+              "q": "In the example, the user types age \"15\". What happens on submit?",
+              "options": [
+                "The form is sent",
+                "An error \"Age must be 17 or more\" appears",
+                "The page reloads",
+                "The age box is cleared"
+              ],
+              "answer": 1,
+              "why": "Number(\"15\") >= 17 is false, so validate adds an age error."
+            },
+            {
+              "q": "Why is setForm({ ...form, ... }) used instead of setForm({ [name]: value })?",
+              "options": [
+                "It is faster",
+                "React requires spread in every setter",
+                "Without spread the other fields would be lost",
+                "It validates the form"
+              ],
+              "answer": 2,
+              "why": "The setter replaces the whole state object, so the other fields must be copied in."
+            }
+          ]
+        },
+        {
+          "id": "children-composition",
+          "title": "Children and layout composition",
+          "intro": "The special children prop lets a component wrap whatever you put between its tags, like a card or a page layout. This makes flexible, reusable building blocks without many props.",
+          "points": [
+            "Anything between <Card> and </Card> arrives as props.children.",
+            "A component can place children wherever it wants in its JSX.",
+            "You can also pass JSX in normal props, such as sidebar={<Menu />}.",
+            "Composition is preferred over copying similar components."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "function Card({ title, children }) {\n  return (\n    <section style={{ border: \"1px solid #ccc\", padding: 12, marginBottom: 8 }}>\n      <h3>{title}</h3>\n      {children}\n    </section>\n  );\n}\n\nfunction Layout({ sidebar, children }) {\n  return (\n    <div style={{ display: \"flex\", gap: 16 }}>\n      <aside>{sidebar}</aside>\n      <main>{children}</main>\n    </div>\n  );\n}\n\nexport default function App() {\n  return (\n    <Layout sidebar={<p>Menu: Home | Results</p>}>\n      <Card title=\"Semester 3 results\">\n        <p>SGPA: 8.9</p>\n      </Card>\n      <Card title=\"Notice\">\n        <p>Fees due on 15 July.</p>\n      </Card>\n    </Layout>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "function Card({ title, children }) {",
+              "explain": "A Card receives a title and whatever is placed inside it."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <section style={{ border: \"1px solid #ccc\", padding: 12, marginBottom: 8 }}>",
+              "explain": "A bordered box with padding."
+            },
+            {
+              "code": "      <h3>{title}</h3>",
+              "explain": "Shows the card title."
+            },
+            {
+              "code": "      {children}",
+              "explain": "Shows the content placed between the Card tags."
+            },
+            {
+              "code": "    </section>",
+              "explain": "Closes the section."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes Card."
+            },
+            {
+              "code": "function Layout({ sidebar, children }) {",
+              "explain": "A page layout with a sidebar slot and a main slot."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div style={{ display: \"flex\", gap: 16 }}>",
+              "explain": "A flex row with a gap between the columns."
+            },
+            {
+              "code": "      <aside>{sidebar}</aside>",
+              "explain": "Puts the sidebar JSX on the left."
+            },
+            {
+              "code": "      <main>{children}</main>",
+              "explain": "Puts the children in the main area."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the row."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes Layout."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "Declares App."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <Layout sidebar={<p>Menu: Home | Results</p>}>",
+              "explain": "Passes a paragraph as the sidebar prop."
+            },
+            {
+              "code": "      <Card title=\"Semester 3 results\">",
+              "explain": "The first card with its title."
+            },
+            {
+              "code": "        <p>SGPA: 8.9</p>",
+              "explain": "This paragraph becomes the card's children."
+            },
+            {
+              "code": "      </Card>",
+              "explain": "Closes the first card."
+            },
+            {
+              "code": "      <Card title=\"Notice\">",
+              "explain": "A second card."
+            },
+            {
+              "code": "        <p>Fees due on 15 July.</p>",
+              "explain": "Its children."
+            },
+            {
+              "code": "      </Card>",
+              "explain": "Closes the second card."
+            },
+            {
+              "code": "    </Layout>",
+              "explain": "Closes the layout."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "tip": "Renders a two-column page: \"Menu: Home | Results\" on the left, and on the right two bordered cards, \"Semester 3 results\" with \"SGPA: 8.9\" and \"Notice\" with \"Fees due on 15 July.\".",
+          "mcq": [
+            {
+              "q": "How does a component read the content placed between its opening and closing tags?",
+              "options": [
+                "props.content",
+                "props.inner",
+                "props.children",
+                "this.body"
+              ],
+              "answer": 2,
+              "why": "React passes nested JSX to the component as the children prop."
+            },
+            {
+              "q": "What does <Box><b>Hi</b></Box> show if function Box({ children }) { return <div>{children}</div>; }?",
+              "options": [
+                "Nothing",
+                "The text \"children\"",
+                "A div containing bold \"Hi\"",
+                "An error, because Box has no title prop"
+              ],
+              "answer": 2,
+              "why": "The bold element is passed as children and rendered inside the div."
+            },
+            {
+              "q": "Which is a valid way to pass JSX to a component through a normal prop?",
+              "options": [
+                "<Layout sidebar={<Menu />} />",
+                "<Layout sidebar=\"<Menu />\" />",
+                "<Layout <Menu /> />",
+                "<Layout sidebar=Menu />"
+              ],
+              "answer": 0,
+              "why": "Any JSX can be passed as a prop value inside { }."
+            }
+          ]
+        },
+        {
+          "id": "react-memo",
+          "title": "Skipping re-renders with memo",
+          "intro": "When a parent re-renders, its children re-render too, even if their props did not change. Wrapping a component in memo tells React to skip it when its props are the same, which helps with slow components.",
+          "points": [
+            "const Fast = memo(function Fast(props) { ... }) makes a memoised component.",
+            "React skips re-rendering it if every prop is equal to last time.",
+            "Props are compared shallowly, with Object.is.",
+            "New objects or functions created on each render count as changed props.",
+            "Use memo only where re-rendering is actually slow; it is not needed everywhere."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "import { memo, useState } from \"react\";\n\nconst ScoreBoard = memo(function ScoreBoard({ runs }) {\n  console.log(\"ScoreBoard rendered\");\n  return <h2>India: {runs} runs</h2>;\n});\n\nexport default function App() {\n  const [runs, setRuns] = useState(0);\n  const [comment, setComment] = useState(\"\");\n  return (\n    <div>\n      <ScoreBoard runs={runs} />\n      <button onClick={() => setRuns(runs + 4)}>Four!</button>\n      <input value={comment} onChange={(e) => setComment(e.target.value)} placeholder=\"Comment\" />\n      <p>{comment}</p>\n    </div>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "import { memo, useState } from \"react\";",
+              "explain": "Imports memo and useState."
+            },
+            {
+              "code": "const ScoreBoard = memo(function ScoreBoard({ runs }) {",
+              "explain": "Wraps ScoreBoard in memo so it re-renders only when its props change."
+            },
+            {
+              "code": "  console.log(\"ScoreBoard rendered\");",
+              "explain": "Logs every time ScoreBoard actually renders."
+            },
+            {
+              "code": "  return <h2>India: {runs} runs</h2>;",
+              "explain": "Shows the score."
+            },
+            {
+              "code": "});",
+              "explain": "Closes the component and the memo call."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "Declares App."
+            },
+            {
+              "code": "  const [runs, setRuns] = useState(0);",
+              "explain": "State for the runs."
+            },
+            {
+              "code": "  const [comment, setComment] = useState(\"\");",
+              "explain": "State for the comment text."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div>",
+              "explain": "Wrapper div."
+            },
+            {
+              "code": "      <ScoreBoard runs={runs} />",
+              "explain": "Passes only runs to ScoreBoard."
+            },
+            {
+              "code": "      <button onClick={() => setRuns(runs + 4)}>Four!</button>",
+              "explain": "Adds 4 runs, which changes the runs prop."
+            },
+            {
+              "code": "      <input value={comment} onChange={(e) => setComment(e.target.value)} placeholder=\"Comment\" />",
+              "explain": "Typing changes comment, which re-renders App but not ScoreBoard."
+            },
+            {
+              "code": "      <p>{comment}</p>",
+              "explain": "Shows the comment."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the wrapper."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "App re-renders (state changed)"
+            },
+            {
+              "kind": "decision",
+              "text": "runs prop changed?",
+              "yes": "re-render ScoreBoard, log it",
+              "no": "skip ScoreBoard"
+            },
+            {
+              "kind": "output",
+              "text": "Updated screen"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Renders \"India: 0 runs\", a \"Four!\" button and a comment box. Clicking Four! logs \"ScoreBoard rendered\" and adds 4 runs; typing a comment does not log anything because ScoreBoard is skipped.",
+          "mcq": [
+            {
+              "q": "In the example, what is logged when the user types a comment?",
+              "options": [
+                "Nothing from ScoreBoard, because its props did not change",
+                "\"ScoreBoard rendered\" once for every key press",
+                "\"ScoreBoard rendered\" once only",
+                "An error, because comment is not passed"
+              ],
+              "answer": 0,
+              "why": "memo skips ScoreBoard because runs stayed the same."
+            },
+            {
+              "q": "What does memo compare to decide whether to skip a render?",
+              "options": [
+                "The component's state",
+                "The page URL",
+                "The old and new props",
+                "The CSS styles"
+              ],
+              "answer": 2,
+              "why": "memo shallowly compares the previous and next props."
+            },
+            {
+              "q": "Why might a memo component still re-render on every parent render?",
+              "options": [
+                "memo works only on class components",
+                "The parent passes a new object or function as a prop each time",
+                "memo needs a key prop",
+                "The child uses JSX"
+              ],
+              "answer": 1,
+              "why": "A new object or function is a different reference, so the props look changed."
+            }
+          ]
+        },
+        {
+          "id": "use-memo-callback",
+          "title": "useMemo and useCallback",
+          "intro": "useMemo remembers the result of a calculation, and useCallback remembers a function, until their dependencies change. They avoid repeated slow work and keep props stable for memo components.",
+          "points": [
+            "useMemo(() => compute(), [deps]) recalculates only when deps change.",
+            "useCallback(fn, [deps]) returns the same function between renders.",
+            "Stable functions let memo children skip re-rendering.",
+            "Both are optimisations; the code must work correctly without them."
+          ],
+          "example": {
+            "language": "jsx",
+            "code": "import { memo, useCallback, useMemo, useState } from \"react\";\n\nconst names = [\"Aarav\", \"Bhavna\", \"Chirag\", \"Deepa\", \"Esha\", \"Farhan\"];\n\nconst ClearButton = memo(function ClearButton({ onClear }) {\n  console.log(\"ClearButton rendered\");\n  return <button onClick={onClear}>Clear</button>;\n});\n\nexport default function App() {\n  const [query, setQuery] = useState(\"\");\n  const [clicks, setClicks] = useState(0);\n  const matches = useMemo(() => {\n    console.log(\"Filtering names\");\n    return names.filter((n) => n.toLowerCase().includes(query.toLowerCase()));\n  }, [query]);\n  const clear = useCallback(() => setQuery(\"\"), []);\n  return (\n    <div>\n      <input value={query} onChange={(e) => setQuery(e.target.value)} />\n      <ClearButton onClear={clear} />\n      <button onClick={() => setClicks(clicks + 1)}>Clicks: {clicks}</button>\n      <p>{matches.join(\", \")}</p>\n    </div>\n  );\n}",
+            "output": ""
+          },
+          "lines": [
+            {
+              "code": "import { memo, useCallback, useMemo, useState } from \"react\";",
+              "explain": "Imports the hooks and memo."
+            },
+            {
+              "code": "const names = [\"Aarav\", \"Bhavna\", \"Chirag\", \"Deepa\", \"Esha\", \"Farhan\"];",
+              "explain": "A fixed list of student names."
+            },
+            {
+              "code": "const ClearButton = memo(function ClearButton({ onClear }) {",
+              "explain": "A memoised button component that takes an onClear function."
+            },
+            {
+              "code": "  console.log(\"ClearButton rendered\");",
+              "explain": "Logs when the button really renders."
+            },
+            {
+              "code": "  return <button onClick={onClear}>Clear</button>;",
+              "explain": "Shows the button and calls onClear on click."
+            },
+            {
+              "code": "});",
+              "explain": "Closes the component and the memo call."
+            },
+            {
+              "code": "export default function App() {",
+              "explain": "Declares App."
+            },
+            {
+              "code": "  const [query, setQuery] = useState(\"\");",
+              "explain": "State for the search text."
+            },
+            {
+              "code": "  const [clicks, setClicks] = useState(0);",
+              "explain": "State for an unrelated click counter."
+            },
+            {
+              "code": "  const matches = useMemo(() => {",
+              "explain": "useMemo runs the filter only when query changes."
+            },
+            {
+              "code": "    console.log(\"Filtering names\");",
+              "explain": "Logs whenever the filtering actually runs."
+            },
+            {
+              "code": "    return names.filter((n) => n.toLowerCase().includes(query.toLowerCase()));",
+              "explain": "Returns the names that contain the search text, ignoring case."
+            },
+            {
+              "code": "  }, [query]);",
+              "explain": "The dependency array: recalculate only when query changes."
+            },
+            {
+              "code": "  const clear = useCallback(() => setQuery(\"\"), []);",
+              "explain": "useCallback keeps the same clear function on every render."
+            },
+            {
+              "code": "  return (",
+              "explain": "Starts returning JSX."
+            },
+            {
+              "code": "    <div>",
+              "explain": "Wrapper div."
+            },
+            {
+              "code": "      <input value={query} onChange={(e) => setQuery(e.target.value)} />",
+              "explain": "The search box, controlled by query."
+            },
+            {
+              "code": "      <ClearButton onClear={clear} />",
+              "explain": "Receives the same clear function each time, so memo can skip it."
+            },
+            {
+              "code": "      <button onClick={() => setClicks(clicks + 1)}>Clicks: {clicks}</button>",
+              "explain": "Changes only clicks; matches and clear are reused."
+            },
+            {
+              "code": "      <p>{matches.join(\", \")}</p>",
+              "explain": "Shows the matching names."
+            },
+            {
+              "code": "    </div>",
+              "explain": "Closes the wrapper."
+            },
+            {
+              "code": "  );",
+              "explain": "Closes the return statement."
+            },
+            {
+              "code": "}",
+              "explain": "Closes App."
+            }
+          ],
+          "flow": [
+            {
+              "kind": "start",
+              "text": "Start"
+            },
+            {
+              "kind": "step",
+              "text": "App renders"
+            },
+            {
+              "kind": "decision",
+              "text": "query changed?",
+              "yes": "run filter again",
+              "no": "reuse saved matches"
+            },
+            {
+              "kind": "decision",
+              "text": "clear function changed?",
+              "yes": "re-render ClearButton",
+              "no": "skip ClearButton"
+            },
+            {
+              "kind": "output",
+              "text": "Show matching names"
+            },
+            {
+              "kind": "end",
+              "text": "End"
+            }
+          ],
+          "tip": "Renders a search box, \"Clear\", \"Clicks: 0\" and all six names. Typing \"sh\" shows \"Esha\"; clicking \"Clicks\" does not log \"Filtering names\" or \"ClearButton rendered\", because both were reused.",
+          "mcq": [
+            {
+              "q": "What does useMemo return?",
+              "options": [
+                "A memoised function",
+                "A remembered result of the calculation",
+                "A ref object",
+                "A new component"
+              ],
+              "answer": 1,
+              "why": "useMemo calls the function and caches its return value until dependencies change."
+            },
+            {
+              "q": "What is the difference between useMemo and useCallback?",
+              "options": [
+                "There is no difference",
+                "useCallback is for class components only",
+                "useMemo works only with arrays",
+                "useMemo caches a value; useCallback caches a function"
+              ],
+              "answer": 3,
+              "why": "useCallback(fn, deps) is the same as useMemo(() => fn, deps)."
+            },
+            {
+              "q": "In the example, the user clicks \"Clicks\" three times. How many times is \"Filtering names\" logged by those clicks?",
+              "options": [
+                "0",
+                "1",
+                "3",
+                "6"
+              ],
+              "answer": 0,
+              "why": "query did not change, so useMemo reuses the saved result and does not run the filter."
+            }
+          ]
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the purpose of the cleanup function in useEffect?",
+          "answer": "The cleanup function undoes what the effect started, such as stopping a timer, removing an event listener or cancelling a subscription. React runs it before the component unmounts and before running the effect again with new dependencies. Without cleanup, old timers and listeners keep running and cause memory leaks or bugs."
+        },
+        {
+          "q": "What is the difference between useRef and useState?",
+          "answer": "Both keep a value between renders. Changing state with its setter re-renders the component, while changing ref.current does not. Use state for data shown on screen, and refs for DOM elements or values like timer ids that the UI does not display."
+        },
+        {
+          "q": "What is prop drilling and how can you avoid it?",
+          "answer": "Prop drilling is passing data through many layers of components that do not use it, only so a deep child can reach it. It makes code harder to change. You can avoid it with Context, by restructuring with children, or with a state library for large apps."
+        },
+        {
+          "q": "When would you use useReducer instead of useState?",
+          "answer": "useReducer is better when one piece of state has many different kinds of updates, or the next state depends on the previous one in complex ways. All update logic lives in one reducer function, which is easy to test. For simple values like a boolean or a counter, useState is enough."
+        },
+        {
+          "q": "What are the rules of hooks?",
+          "answer": "Hooks must be called only at the top level of a function component or a custom hook, never inside loops, conditions or nested functions. They must be called only from React functions, not normal JavaScript functions. These rules keep the order of hook calls the same on every render, which React relies on to match state to hooks."
+        },
+        {
+          "q": "Why must state be updated immutably?",
+          "answer": "React decides whether something changed by comparing references. If you mutate an array or object and pass the same reference back, React may not re-render, and memo components will miss the change. Creating new copies with spread, map or filter makes changes visible and predictable."
+        },
+        {
+          "q": "What is a custom hook?",
+          "answer": "A custom hook is a function whose name starts with use and that calls other hooks to package reusable logic. For example, useToggle or useWindowWidth can be shared by many components. Each component that calls a custom hook gets its own independent state."
+        },
+        {
+          "q": "What is the difference between React.memo, useMemo and useCallback?",
+          "answer": "React.memo wraps a component and skips its re-render when its props have not changed. useMemo caches the result of a calculation between renders, and useCallback caches a function so its reference stays the same. They are often used together, for example passing a useCallback function to a memo child."
+        },
+        {
+          "q": "What is the difference between controlled and uncontrolled components?",
+          "answer": "In a controlled component the input's value is stored in React state and updated in onChange, so React always knows the value. In an uncontrolled component the DOM keeps the value and you read it when needed, usually with a ref. Controlled inputs make validation and instant feedback easier."
+        },
+        {
+          "q": "What is reconciliation in React?",
+          "answer": "Reconciliation is the process React uses to update the screen after state or props change. React compares the new tree of elements with the previous one and works out the smallest set of changes to apply to the real DOM. Element types and keys guide this comparison, which is why stable keys matter in lists."
+        }
+      ]
+    }
+  }
+}

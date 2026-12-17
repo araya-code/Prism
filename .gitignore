@@ -5,5 +5,9 @@ src-tauri/target/
 release/
 src-tauri/gen/
 prism-engines/
+installer/out/
+shots-*/
 *.gguf
 *.zim
+*.log
+prism_demo*.txt
