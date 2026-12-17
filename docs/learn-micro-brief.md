@@ -11,7 +11,7 @@ Rebuild the course into **format 2**: many short lessons, each teaching ONE idea
 
 1. Add `"format": 2` at the top level of the course (next to `id`, `title`, `blurb`).
 2. Split every old topic into 2 to 4 smaller lessons. Example: the old Java topic "if, else if and else" becomes four lessons: "The if statement", "if...else", "else if: more than two choices", "&& and ||: joining conditions". Reuse and trim the old text, examples, line explanations, flowcharts and quiz questions wherever they fit; write new ones where needed.
-3. Targets: **basic 24 to 40 lessons, medium 16 to 30 lessons** (hard limits: basic 20 to 45, medium 14 to 35). Keep the same Basic and Medium scope as the old course (no Advanced).
+3. Targets: **basic 24 to 40 lessons, intermediate 16 to 30 lessons** (hard limits: basic 20 to 45, intermediate 14 to 35). Keep the same Basic and Intermediate scope as the old course (no Advanced).
 4. Every lesson has a `group`: a chapter heading such as "Making decisions". Lessons of the same chapter are consecutive. 3 to 8 lessons per chapter.
 5. Keep the `interview` arrays of both levels exactly as they are (10 questions each).
 6. Keep the id of the old first topic for the new first lesson (so old progress and tests still match). New ids are unique, lowercase, kebab-case, and unique across both levels.

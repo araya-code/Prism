@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { DEFAULT_CSS_SAMPLE, LESSON_IMAGES, previewCss } from '../src/learn/preview'
+import { DEFAULT_CSS_SAMPLE, LESSON_IMAGES, previewCss, previewPage } from '../src/learn/preview'
 import { LEVELS, type Track } from '../src/learn/types'
 
 test('every picture used in an HTML or CSS lesson exists in the offline preview', () => {
@@ -30,4 +30,16 @@ test('previewCss uses custom previewHtml and resolves offline lesson images', ()
   const doc = previewCss(bgTopic.example.code, bgTopic.example.previewHtml)
   assert.ok(doc.includes('<style>') && doc.includes('data:image/svg+xml'), 'resolves campus.jpg url() into inline SVG')
   assert.ok(doc.includes('class="hero"'), 'includes the lesson previewHtml element')
+})
+
+test('previewPage keeps CSS and HTML separate: CSS-only edits never show CSS text, HTML-only edits work', () => {
+  const css = 'h1 { color: red; }'
+  const withCss = previewPage(DEFAULT_CSS_SAMPLE, css)
+  assert.ok(withCss.includes(`<style>${css}</style>`) && withCss.includes(`<body>${DEFAULT_CSS_SAMPLE}</body>`))
+  assert.ok(!withCss.split('<body>')[1].includes('color: red'), 'CSS source is not in the page body')
+  const htmlOnly = previewPage('<h1>Hi</h1>', '')
+  assert.ok(htmlOnly.includes('<body><h1>Hi</h1></body>') && !htmlOnly.includes('<style>h1'))
+  const full = previewPage('<!DOCTYPE html><html><head><title>t</title></head><body><p>x</p></body></html>', 'p{color:blue}')
+  assert.ok(full.includes('<style>p{color:blue}</style></head>'), 'CSS is injected into the head of a full page')
+  assert.ok(!previewPage('<p>x</p>', 'a{}</style><script>alert(1)</script>').includes('</style><script>'), 'CSS cannot break out of its style tag')
 })

@@ -1,9 +1,31 @@
 import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUp, Bell, BookOpen, CalendarDays, Check, ChevronRight, CircleHelp, Command, FileText, GraduationCap, LayoutGrid, Leaf, Moon, Search, Settings, Sparkles, Sun, Timer, Upload, X } from 'lucide-react'
+import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUp, Bell, BookOpen, CalendarDays, Check, ChevronRight, CircleHelp, Command, FileText, GraduationCap, Layers, LayoutGrid, Leaf, Moon, Search, Settings, Sparkles, Sun, Timer, Upload, X } from 'lucide-react'
 import { categories, defaults, tools, type Tool } from './catalog'
 import type { Output } from './engines'
 import { checkEngines, desktop, errorMessage, listModels, pickNativeMediaFiles, releaseOutputTokens, saveFile, type EngineStatus, type ModelTier } from './platform'
+import { bundledManifest, type ContentManifest, type ProfileGoalId, type StartLanguageId } from './contentManifest'
+import {
+  cancelContentDownload,
+  getContentManifest,
+  getContentState,
+  getSavedDefaultLanguage,
+  getSavedProfileGoals,
+  listenDownloadProgress,
+  refreshContentManifest,
+  removeContentItem,
+  saveDefaultLanguage,
+  saveProfileGoals,
+  setContentPreferences,
+  startContentDownload,
+  type ContentState,
+  type DownloadProgressEvent,
+  type DownloadTarget,
+} from './contentClient'
+import { SetupWizard } from './SetupWizard'
+import { ContentSettings } from './ContentSettings'
+import { AboutUpdates } from './AboutUpdates'
+import { useUpdates } from './useUpdates'
 import { resetToolStateForFiles } from './toolHelpers'
 import type { Plan } from './router'
 import { engineNames, executePlan } from './jobs'
@@ -29,6 +51,7 @@ const navigation = [
   { id: 'tools', label: 'Tools hub', icon: LayoutGrid },
   { id: 'learn', label: 'Learn to code', icon: GraduationCap },
   { id: 'study', label: 'Study tutor', icon: BookOpen },
+  { id: 'capabilities', label: 'Capabilities', icon: Layers },
   { id: 'write', label: 'AI writing', icon: Sparkles },
   { id: 'editor', label: 'Document editor', icon: FileText },
   { id: 'planner', label: 'Daily planner', icon: CalendarDays },
@@ -265,29 +288,6 @@ function CommandPalette({ close, busy, status, model, onActivity }: {
   </dialog>
 }
 
-function ModelPicker({ model, setModel, models, error }: {
-  model: string; setModel: (model: string) => void; models: ModelTier[] | undefined; error: string
-}) {
-  const builtin = builtinModels.includes(model)
-  // A tier that was chosen earlier stays listed, marked, if its file has since gone.
-  const tiers = (models ?? []).filter(tier => tier.installed || tier.id === model)
-  return <>
-    <fieldset className="model-list"><legend className="sr-only">Built-in AI model</legend>
-      {[{ id: 'prism-local', label: 'Automatic (recommended)', installed: true }, ...tiers].map(tier => <label key={tier.id} className="model-option">
-        <input type="radio" name="prism-model" value={tier.id} checked={model === tier.id} onChange={() => setModel(tier.id)} />
-        <span>{tier.label}</span>{!tier.installed && <small>Not installed</small>}
-      </label>)}
-    </fieldset>
-    <p className="muted">Automatic uses Balanced (Qwen2.5 1.5B); Quality is smarter but slower on i3 PCs.</p>
-    {error ? <p role="alert" className="error">Could not list the models: {error}</p> : !desktop ? <p className="muted">Open the Prism desktop app to see the installed models.</p> :
-      models && !models.some(tier => tier.installed) && <p className="muted">No built-in models found. Add the models folder to the engine pack.</p>}
-    <details className="ollama-model" open={!builtin || undefined}>
-      <summary>Use an Ollama model</summary>
-      <label className="field"><span>Installed Ollama model tag</span><input value={builtin ? '' : model} onChange={event => setModel(event.target.value || 'prism-local')} aria-label="prism-local" placeholder="prism-local" spellCheck={false} autoComplete="off" /></label>
-    </details>
-  </>
-}
-
 /** Timer and planner reminders, shown on whichever screen is open. */
 function Notices() {
   const notices = useSyncExternalStore(subscribeReminders, getNotices)
@@ -313,20 +313,65 @@ function App() {
   // theme-init.js has already put the saved theme on <html>.
   const [theme, setTheme] = useState<Theme>(() => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
   const [models, setModels] = useState<ModelTier[]>()
-  const [modelError, setModelError] = useState('')
   const [scrolled, setScrolled] = useState(false)
   const [model, setModel] = useState(() => localStorage.getItem('prism.model') || 'prism-local')
   const [engineError, setEngineError] = useState('')
+  const [manifest, setManifest] = useState<ContentManifest>(bundledManifest)
+  const [contentState, setContentState] = useState<ContentState>()
+  const [defaultLanguage, setDefaultLanguage] = useState<StartLanguageId>(() => getSavedDefaultLanguage() as StartLanguageId)
+  const [profileGoals, setProfileGoals] = useState<ProfileGoalId[]>(() => getSavedProfileGoals() as ProfileGoalId[])
+  const [downloadProgress, setDownloadProgress] = useState<DownloadProgressEvent | null>(null)
+  const [contentError, setContentError] = useState('')
+  const [contentVersion, setContentVersion] = useState(0)
   const [zoom, setZoom] = useState(savedZoom)
   const [zoomShown, setZoomShown] = useState(false)
+  const updates = useUpdates()
+  const refreshContent = () => {
+    getContentManifest().then(setManifest).catch(() => {})
+    getContentState()
+      .then(next => {
+        setContentState(next)
+        if (next.needsSetup) setView('capabilities')
+      })
+      .catch(() => {})
+  }
   const refresh = () => {
     setEngineError('')
     checkEngines().then(setStatus).catch(error => setEngineError(errorText(error)))
-    setModelError('')
-    listModels().then(setModels).catch(error => setModelError(errorText(error)))
+    listModels().then(setModels).catch(() => {})
+    refreshContent()
   }
   const [opened, setOpened] = useState({ study: false, write: false, learn: false })
   useEffect(refresh, [])
+  useEffect(() => {
+    let unlisten: (() => void) | undefined
+    void listenDownloadProgress(event => {
+      setDownloadProgress(event)
+      if (event.state === 'error') {
+        if (event.error) setContentError(event.error)
+        getContentState().then(setContentState).catch(() => {})
+      } else if (event.state === 'completed' || event.state === 'paused' || event.state === 'cancelled') {
+        if (event.state === 'completed') {
+          setContentVersion(v => v + 1)
+          checkEngines().then(setStatus).catch(() => {})
+          listModels().then(setModels).catch(() => {})
+        }
+        getContentState()
+          .then(next => {
+            setContentState(next)
+            if (event.state === 'completed' && next.selectedModelId && next.installedModels.some(m => m.id === next.selectedModelId)) {
+              setModel(next.selectedModelId)
+            }
+          })
+          .catch(() => {})
+      }
+    }).then(fn => {
+      unlisten = fn
+    })
+    return () => {
+      unlisten?.()
+    }
+  }, [])
   useEffect(startReminders, [])
   useEffect(() => { applyZoom(zoom).catch(() => undefined) }, [zoom])
   useEffect(() => {
@@ -379,9 +424,120 @@ function App() {
   }
   function navigate(next: View) {
     if (busy) return
+    if (next !== view) window.scrollTo(0, 0) // a new screen always opens at its top
     setView(next)
     select(undefined)
   }
+  const installedModelIds = new Set([
+    ...(models?.filter(item => item.installed).map(item => item.id) ?? []),
+    ...(contentState?.installedModels.map(item => item.id) ?? []),
+  ])
+  const contentLoaded = models !== undefined || contentState !== undefined
+  const hasModel = !builtinModels.includes(model) || !contentLoaded || installedModelIds.size > 0
+  const effectiveModel = !builtinModels.includes(model)
+    ? model
+    : model !== 'prism-local' && installedModelIds.has(model)
+      ? model
+      : 'prism-local'
+
+  const handleSelectModel = (next: string) => {
+    setModel(next)
+    if (builtinModels.includes(next)) {
+      void setContentPreferences({ selectedModelId: next === 'prism-local' ? null : next })
+        .then(setContentState)
+        .catch(() => {})
+    }
+  }
+
+  const handleChangeDefaultLanguage = (lang: StartLanguageId) => {
+    setDefaultLanguage(lang)
+    saveDefaultLanguage(lang)
+  }
+
+  const handleChangeGoals = (next: ProfileGoalId[]) => {
+    setProfileGoals(next)
+    saveProfileGoals(next)
+  }
+
+  const [lastDownloadTargets, setLastDownloadTargets] = useState<DownloadTarget[]>([])
+  const handleStartDownload = async (
+    targets: DownloadTarget[],
+    prefs?: { selectedModelId: string | null; selectedFieldIds: string[]; wizardCompleted?: boolean },
+  ) => {
+    setContentError('')
+    setDownloadProgress(null)
+    setLastDownloadTargets(targets)
+    try {
+      if (prefs) {
+        const nextState = await setContentPreferences(prefs)
+        setContentState(nextState)
+      }
+      await startContentDownload(targets)
+      getContentState().then(setContentState).catch(() => {})
+    } catch (error) {
+      setContentError(errorText(error))
+    }
+  }
+
+  const handlePauseDownload = async () => {
+    setContentError('')
+    try {
+      await cancelContentDownload(false)
+    } catch (error) {
+      setContentError(errorText(error))
+    }
+  }
+
+  const handleCancelDownload = async () => {
+    setContentError('')
+    try {
+      await cancelContentDownload(true)
+      setDownloadProgress(null)
+      getContentState().then(setContentState).catch(() => {})
+    } catch (error) {
+      setContentError(errorText(error))
+    }
+  }
+
+  const handleSkipWizard = async () => {
+    setContentError('')
+    try {
+      const next = await setContentPreferences({ wizardCompleted: true })
+      setContentState(next)
+    } catch {
+      // allow leaving setup even if prefs write fails
+    }
+    setView('tools')
+  }
+
+  const handleCheckUpdates = async () => {
+    setContentError('')
+    try {
+      const nextManifest = await refreshContentManifest()
+      setManifest(nextManifest)
+      const nextState = await getContentState()
+      setContentState(nextState)
+    } catch (error) {
+      const msg = errorText(error)
+      setContentError(msg)
+      throw error
+    }
+  }
+
+  const handleRemoveContent = async (kind: 'model' | 'pack', id: string) => {
+    setContentError('')
+    try {
+      const next = await removeContentItem(kind, id)
+      setContentState(next)
+      setContentVersion(v => v + 1)
+      checkEngines().then(setStatus).catch(() => {})
+      listModels().then(setModels).catch(() => {})
+      if (kind === 'model' && model === id) setModel('prism-local')
+    } catch (error) {
+      setContentError(errorText(error))
+    }
+  }
+
   const filtered = tools.filter(tool => (category === 'All tools' || tool.category === category) &&
     `${tool.name} ${tool.description}`.toLowerCase().includes(query.trim().toLowerCase()))
 
@@ -392,7 +548,7 @@ function App() {
         <button type="button" key={id} className={view === id ? 'active' : ''} aria-current={view === id ? 'page' : undefined} onClick={() => navigate(id)}><Icon size={18} /><span>{label}</span></button>
       )}</nav>
       <div className="sidebar-bottom">
-        <button type="button" className={view === 'settings' ? 'active' : ''} onClick={() => navigate('settings')}><Settings size={18} /><span>Settings</span></button>
+        <button type="button" className={view === 'settings' ? 'active' : ''} onClick={() => navigate('settings')}><Settings size={18} /><span>Settings</span>{updates.check?.available && <i className="nav-dot" title="Update available" aria-label="Update available" />}</button>
         <div className="local-state"><i /><span>On-device processing</span></div>
       </div>
     </aside>
@@ -423,13 +579,32 @@ function App() {
       </>)}
       <Suspense fallback={<p className="muted">Opening workspace…</p>}>
         {/* Keep Study and AI writing mounted once opened so sources, answers and drafts survive navigation. */}
-        {opened.study && <div hidden={view !== 'study'}><Study mode="study" model={model} onActivity={setBusy} /></div>}
-        {opened.write && <div hidden={view !== 'write'}><Study mode="write" model={model} onActivity={setBusy} /></div>}
-        {opened.learn && <div hidden={view !== 'learn'}><Learn model={model} onActivity={setBusy} /></div>}
+        {opened.study && <div hidden={view !== 'study'}><Study mode="study" model={effectiveModel} hasModel={hasModel} contentVersion={contentVersion} onOpenSettings={() => navigate('settings')} onActivity={setBusy} /></div>}
+        {opened.write && <div hidden={view !== 'write'}><Study mode="write" model={effectiveModel} hasModel={hasModel} contentVersion={contentVersion} onOpenSettings={() => navigate('settings')} onActivity={setBusy} /></div>}
+        {opened.learn && <div hidden={view !== 'learn'}><Learn model={effectiveModel} hasModel={hasModel} defaultLanguage={defaultLanguage} onOpenSettings={() => navigate('settings')} onActivity={setBusy} /></div>}
+        {view === 'capabilities' && contentState && (
+          <SetupWizard
+            manifest={manifest}
+            state={contentState}
+            defaultLanguage={defaultLanguage}
+            onChangeDefaultLanguage={handleChangeDefaultLanguage}
+            goals={profileGoals}
+            onChangeGoals={handleChangeGoals}
+            progress={downloadProgress}
+            error={contentError}
+            onClearError={() => setContentError('')}
+            onSkip={handleSkipWizard}
+            onStartDownload={handleStartDownload}
+            onPause={handlePauseDownload}
+            onCancel={handleCancelDownload}
+            onRemove={handleRemoveContent}
+            onGoToTools={() => navigate('tools')}
+          />
+        )}
         {(view === 'editor' || view === 'planner') && <Workspace tab={view} />}
         {view === 'timer' && <FocusTimer />}
       </Suspense>
-      {view === 'settings' && <section className="workspace stack"><div className="page-heading"><div className="tool-icon violet"><Settings size={24} /></div><div><h1>Settings</h1><p>Control display and local processing engines.</p></div></div>
+      {view === 'settings' && <section className="workspace stack"><div className="page-heading"><div className="tool-icon violet"><Settings size={24} /></div><div><h1>Settings</h1><p>Control display, downloaded content, and local engines.</p></div></div>
         <div className="panel stack"><h2>Display</h2>
           <div className="setting-row"><span id="theme-label">Theme</span>
             <div className="segmented" role="group" aria-labelledby="theme-label">{(['dark', 'light'] as const).map(name => <button type="button" key={name} className={theme === name ? 'selected' : ''} aria-pressed={theme === name} onClick={() => chooseTheme(name)}>{name === 'dark' ? <><Moon size={14} /> Dark</> : <><Sun size={14} /> Light</>}</button>)}</div>
@@ -443,8 +618,31 @@ function App() {
           </div>
           <label className="check-line"><input type="checkbox" checked={eco} onChange={event => setEco(event.target.checked)} /> Eco mode</label>
           <p className="muted">Reduce animations and effects. Prism also does this while a job runs.</p></div>
-        <div className="panel stack"><h2>AI runtime</h2><ModelPicker model={model} setModel={setModel} models={models} error={modelError} /></div>
-        <div className="panel stack"><h2>Local engines</h2><p className="muted engine-help"><CircleHelp size={15} /> {desktop ? 'Prism looks for engines in a prism-engines folder beside the app, then in %LOCALAPPDATA%\\Prism\\prism-engines, then on your system path. Run scripts\\install-engines.ps1 to set them up.' : 'Open the Prism desktop app to connect local engines.'}</p>
+        <AboutUpdates updates={updates} />
+        {contentState && (
+          <ContentSettings
+            manifest={manifest}
+            state={contentState}
+            model={model}
+            setModel={handleSelectModel}
+            defaultLanguage={defaultLanguage}
+            onChangeDefaultLanguage={handleChangeDefaultLanguage}
+            progress={downloadProgress}
+            error={contentError}
+            onClearError={() => setContentError('')}
+            onCheckUpdates={handleCheckUpdates}
+            onStartDownload={targets => handleStartDownload(targets)}
+            resumeTargets={lastDownloadTargets}
+            onPause={handlePauseDownload}
+            onCancel={handleCancelDownload}
+            onRemove={handleRemoveContent}
+            onOpenWizard={() => {
+              setContentError('')
+              navigate('capabilities')
+            }}
+          />
+        )}
+        <div className="panel stack"><h2>Local engines</h2><p className="muted engine-help"><CircleHelp size={15} /> {desktop ? 'Prism looks for engines in a prism-engines folder beside the app, then in %LOCALAPPDATA%\\Prism\\prism-engines, then on your system path.' : 'Open the Prism desktop app to connect local engines.'}</p>
           <ul className="engine-list">{Object.entries(engineNames).map(([key, label]) => <li key={key}><span>{label}</span><strong className={status?.[key as keyof EngineStatus] ? 'available' : 'muted'}>{status ? status[key as keyof EngineStatus] ? 'Available' : 'Unavailable' : 'Checking…'}</strong></li>)}</ul>
           <button className="secondary" onClick={refresh}>Check engines</button>{engineError && <p role="alert" className="error">{engineError}</p>}</div>
       </section>}
@@ -452,7 +650,7 @@ function App() {
     </main>
     <Notices />
     {zoomShown && <div className="zoom-toast" role="status">Zoom {Math.round(zoom * 100)}%</div>}
-    {palette && <CommandPalette close={() => setPalette(false)} busy={busy} model={model} status={status} onActivity={setBusy} />}
+    {palette && <CommandPalette close={() => setPalette(false)} busy={busy} model={effectiveModel} status={status} onActivity={setBusy} />}
   </div>
 }
 

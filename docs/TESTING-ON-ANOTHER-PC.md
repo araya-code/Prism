@@ -7,31 +7,32 @@ This guide explains how to install and test **Prism** from a USB stick on a **Wi
 ## 1. Before You Start
 
 - **Operating System:** Windows 10 or Windows 11 (64-bit / x64).
-- **Free Disk Space:** At least **19 GB** free on `C:` (or another internal fixed drive — Setup will automatically pick another drive with enough space if `C:` is nearly full).
-- **What is on the USB stick:** A folder named `Prism-Setup` (~17.1 GB) containing:
-  - `Prism-Setup.exe`
-  - `payload\` (contains `app\prism.exe`, `app\prism-engines\`, `app\Examples\`, and `webview2\`)
-  - `READ-ME.txt`
+- **Which installer?** Prism 0.2.0 comes in two forms. Both install the same app:
+  - **Full offline (USB stick / disc):** a folder named `Prism-Setup` (~17.1 GB) with `Prism-Setup.exe`, `payload\` (`app\prism.exe`, `app\prism-engines\`, `app\Examples\`, `webview2\`) and `READ-ME.txt`. Needs about **19 GB** free on `C:` (Setup picks another drive if `C:` is nearly full). **No internet needed, ever.**
+  - **Lite (small):** `Prism-Setup-Lite.zip` (~0.4 GB, from the GitHub Release `app-v0.2.0`, or on the USB stick). Extract the whole zip, then run `Prism-Setup-Lite.exe` from the extracted folder (it needs the `payload\` folder beside it). Needs about 1 GB free, plus room for what you choose to download. Internet is needed **once**, only if you want study libraries or an AI model; all 51 tools, Learn to code, the editor, planner and timer work without any download.
 
-> **Tip:** You can run `Prism-Setup.exe` directly from the USB stick, or copy the **entire** `Prism-Setup` folder to your Desktop first for faster copying. Never copy `Prism-Setup.exe` by itself without the `payload\` folder.
+> **Tip:** Run the installer from the USB stick or copy the **entire** folder to your Desktop first. Never copy `Prism-Setup.exe` / `Prism-Setup-Lite.exe` by itself without the `payload\` folder.
 
 ---
 
 ## 2. Step-by-Step Installation
 
-1. Open the `Prism-Setup` folder.
-2. Double-click **`Prism-Setup.exe`**.
+1. Open the `Prism-Setup` (full) or extracted `Prism-Setup-Lite` (Lite) folder.
+2. Double-click **`Prism-Setup.exe`** (or **`Prism-Setup-Lite.exe`**).
 3. If **Windows SmartScreen** appears (*"Windows protected your PC"*), see **Section 3** below.
 4. When Windows asks *"Do you want to allow this app to make changes to your device?"*:
    - Click **Yes** to install for all users (`C:\Program Files\Prism`).
    - If you do not have an administrator password and click **No**, Setup will offer to **install just for you** (`%LOCALAPPDATA%\Programs\Prism`), which needs no admin rights.
 5. Wait while Setup:
    - Installs **Microsoft Edge WebView2** silently (only if your PC does not already have it).
-   - Copies Prism, the AI models, and the 22 offline study libraries (this takes a few minutes depending on USB/drive speed).
+   - Copies Prism and its engines (Full also copies the AI models and offline libraries, a few minutes; Lite takes under a minute).
    - Verifies every copied file and runs a quick startup check on all 5 engines.
 6. When Setup says **"Prism is ready"**, click **Open Prism**.
+7. **Lite only:** on first start, Prism opens **Capabilities**. Choose your study field(s) and an AI size (Small 0.46 GB / Balanced 1.04 GB / High 1.96 GB), then press **Set up Prism for my needs**. You can pause, resume or cancel; interrupted downloads continue where they stopped and every file is checked with SHA-256. Or press **Skip for now** and add things later in Settings > Content & models.
 
-*(If Setup is interrupted, simply run `Prism-Setup.exe` again — it skips files that were already copied and resumes where it stopped.)*
+*(If Setup is interrupted, simply run it again — it skips files that were already copied and resumes where it stopped.)*
+
+*Silent install (for IT/testing, all of it optional):* `Prism-Setup.exe /user /silent /nolaunch /dir=C:\Temp\Prism /log=C:\Temp\setup.log`, and `Uninstall.exe /uninstall /silent` inside the install folder to remove it.
 
 ---
 
@@ -53,7 +54,7 @@ Because `Prism-Setup.exe` and `prism.exe` are college-project builds without a p
 Turn **Wi-Fi / Ethernet OFF** before testing so you can verify everything works completely offline.
 
 1. Open **Settings** (bottom of the left sidebar) and click **Check engines**.
-   - Verify all 5 items show as available: **PDF (qpdf)**, **Media (FFmpeg)**, **OCR (Tesseract)**, **Offline libraries (Kiwix)**, and **Local AI**.
+   - Verify all 5 items show as available: **PDF (qpdf)**, **Media (FFmpeg)**, **OCR (Tesseract)**, **Offline libraries (Kiwix)**, and **Local AI**. (On a **Lite** install, *Local AI* shows as unavailable until an AI model has been downloaded in Capabilities — that is expected.)
 2. Try **Dark** and **Light** theme switches in the top bar / Settings.
 3. If testing on a 4-core / 8 GB RAM laptop, toggle **Eco mode** in Settings (turns off translucent blur for smoother scrolling).
 4. Press **`Ctrl + +`** and **`Ctrl + -`** to test whole-app zoom (note: `Ctrl + 0` is intentionally not bound).
@@ -84,6 +85,11 @@ Example files for testing are installed in the `Examples\` folder inside Prism's
 - [ ] Ask a question about the PDF and verify the reply ends with a **`References:`** line citing the file and page number.
 - [ ] Expand the **Offline library** lookup panel, search a computer science term (e.g. `binary search`), and add a result as a source.
 
+### Capabilities, Content Downloads & Updates (Lite installer, needs internet once)
+- [ ] Open **Capabilities**, choose *Computer Science* and the *Small* AI, press **Set up Prism for my needs**, pause and resume once, and wait for "Finished". Then turn Wi-Fi off and use **Study tutor** with the downloaded library and model.
+- [ ] In **Settings > Content & models** press **Check for updates** (online: lists changes; offline: a friendly "could not reach the download server" message).
+- [ ] In **Settings > About & updates** check the version shows **0.2.0** and press **Check for app updates**.
+
 ### AI Writing, Document Editor, Planner & Focus Timer
 - [ ] **AI writing:** Paste a short paragraph, run **Fix grammar**, then click **Undo rewrite**.
 - [ ] **Document editor:** Type a heading and paragraph, change font/size, and export to both **DOCX** and **PDF**.
@@ -92,7 +98,17 @@ Example files for testing are installed in the `Examples\` folder inside Prism's
 
 ---
 
-## 6. How to Uninstall
+## 6. How to Update Prism
+
+- **Automatic check:** Prism looks for a newer version about once a day when the PC is online (Settings > **About & updates** > *Check for updates automatically*, on by default; silent when offline). It never installs by itself.
+- **Manual:** open **Settings > About & updates** and press **Check for app updates**. If a newer version exists, read what is new and press **Update to X**, then **Restart to finish update**. Your files, settings and downloads are kept.
+- Updates are signed and verified; if the new version does not start, Prism puts the old version back and says so. An update takes about 10 seconds.
+- If Prism was installed for all users in `Program Files` and your account cannot write there, it says so and offers **Open download page** — download and run the new installer instead (your data is kept).
+- Without internet, nothing changes: Prism keeps working as it is.
+
+---
+
+## 7. How to Uninstall
 
 1. Open **Windows Settings → Apps → Installed apps**.
 2. Search for **Prism**, click the **`...`** menu, and choose **Uninstall**.
@@ -100,7 +116,7 @@ Example files for testing are installed in the `Examples\` folder inside Prism's
 
 ---
 
-## 7. How to Report a Bug
+## 8. How to Report a Bug
 
 If something fails or behaves unexpectedly, please send the project owner:
 

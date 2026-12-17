@@ -313,9 +313,12 @@ export function localChat(model: string, messages: Message[]) {
 
 export type ModelTier = { id: 'prism-quality' | 'prism-balanced' | 'prism-lite'; label: string; installed: boolean }
 
-/** Built-in AI tiers and whether each model file is present. Empty outside the desktop app. */
+/** Built-in AI tiers and whether each model file is present. */
 export async function listModels() {
-  if (!desktop) return [] as ModelTier[]
+  if (!desktop) {
+    const { getMockInstalledModels } = await import('./contentClient')
+    return getMockInstalledModels()
+  }
   return invoke<ModelTier[]>('list_models')
 }
 
@@ -324,7 +327,10 @@ export type Library = { path: string; title: string; subject: string; size_mb: n
 
 /** ZIM course libraries found in the engine pack's zim folder. */
 export async function listLibraries() {
-  if (!desktop) return [] as Library[]
+  if (!desktop) {
+    const { getMockInstalledLibraries } = await import('./contentClient')
+    return getMockInstalledLibraries()
+  }
   return invoke<Library[]>('list_libraries')
 }
 

@@ -11,3 +11,9 @@ shots-*/
 *.zim
 *.log
 prism_demo*.txt
+
+Prism-secrets/
+*.key
+gh-token*.txt
+*.pem
+update-signing*

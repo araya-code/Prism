@@ -12,7 +12,7 @@ const track: Track = {
   id: 'javascript', title: 'JavaScript', blurb: 'Learn JS.',
   levels: {
     basic: { title: 'Basic', topics: ['a', 'b'].map(id => topic(id)), interview: [{ q: 'Q?', answer: 'A.' }] },
-    medium: { title: 'Medium', topics: ['c'].map(id => topic(id)), interview: [{ q: 'Q?', answer: 'A.' }] },
+    medium: { title: 'Intermediate', topics: ['c'].map(id => topic(id)), interview: [{ q: 'Q?', answer: 'A.' }] },
   },
 }
 const now = new Date(2026, 11, 17, 21, 0)

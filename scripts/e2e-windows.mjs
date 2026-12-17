@@ -2,6 +2,8 @@
 // Launches prism.exe with WebView2 remote debugging, then drives the actual IPC and UI.
 // Usage: node scripts/e2e-windows.mjs [path\to\prism.exe] [engineDir] [demoFilesDir]
 import { spawn, spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { createServer } from 'node:http'
 import { readFileSync, existsSync, readdirSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, statSync, openSync, readSync, closeSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
@@ -247,7 +249,10 @@ const storageKeys = ['prism.workspace.editorStyle.v1', 'prism.workspace.editorTi
 let savedStorage
 
 const results = []
+let inLitePhase = false
 async function check(name, fn, verify = () => true) {
+  if (process.env.PRISM_E2E_LITE_ONLY && !inLitePhase) return
+  if (process.env.PRISM_E2E_ONLY && !new RegExp(process.env.PRISM_E2E_ONLY, 'i').test(name)) return
   const start = Date.now()
   let result
   try {
@@ -311,7 +316,7 @@ try {
   // A failed UI check reloads the app so a stuck state cannot spill into the next one.
   async function uiCheck(name, fn, verify) {
     await check(name, fn, verify)
-    if (!results.at(-1).ok) await reload().catch(() => {})
+    if (results.at(-1) && !results.at(-1).ok) await reload().catch(() => {})
   }
   // verify returns an object of named conditions; the check passes only if all are true.
   const toolCheck = (label, tool, files, fields, verify) => uiCheck(label, async () => {
@@ -534,6 +539,33 @@ try {
       duration: Math.abs(info.seconds - 3.5) <= 0.5,
     }
   })
+  await check('Merge Videos: two clips over 100 MB each join by path (stream copy) and play back', async () => {
+    const bigA = join(extra, 'big-a.mp4'), bigB = join(extra, 'big-b.mp4')
+    for (const [file, src] of [[bigA, null], [bigB, 'negate']]) {
+      if (existsSync(file) && statSync(file).size > 100 * 1024 * 1024) continue
+      const made = ff('-y', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=size=1920x1080:rate=30:duration=62', '-f', 'lavfi', '-i', 'sine=frequency=330:sample_rate=44100:duration=62', ...(src ? ['-vf', src] : []), '-c:v', 'libx264', '-preset', 'ultrafast', '-b:v', '15M', '-minrate', '15M', '-maxrate', '15M', '-bufsize', '30M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', file)
+      if (made.status !== 0) throw new Error('could not generate the large clip: ' + made.stderr)
+    }
+    const sizes = [statSync(bigA).size, statSync(bigB).size]
+    if (sizes.some(n => n < 100 * 1024 * 1024)) throw new Error('large clips are smaller than 100 MB: ' + sizes)
+    const start = Date.now()
+    const res = await page(`
+      const paths = [${JSON.stringify(bigA)}, ${JSON.stringify(bigB)}];
+      const reg = await __invoke('register_media_paths', { paths });
+      const out = await __invoke('merge_video_paths', { paths });
+      const url = window.__TAURI_INTERNALS__.convertFileSrc(out.token, 'prismfile');
+      const v = document.createElement('video');
+      v.muted = true; v.preload = 'metadata'; v.src = url; document.body.appendChild(v);
+      let duration = 0;
+      try {
+        await new Promise((resolve, reject) => { v.onloadedmetadata = () => { duration = v.duration; resolve() }; v.onerror = () => reject(new Error('video failed to load')); setTimeout(() => reject(new Error('metadata timed out')), 15000) });
+      } finally { v.removeAttribute('src'); v.remove() }
+      await __invoke('release_media_tokens', { tokens: [...reg.map(r => r.token), out.token] });
+      return { reencoded: out.reencoded, size: out.size, duration };
+    `)
+    return { ...res, inputMB: Math.round((sizes[0] + sizes[1]) / 1048576), ms: Date.now() - start }
+  }, r => r.reencoded === false && Math.abs(r.duration - 124) <= 2 && r.size > 200 * 1024 * 1024)
+
   await check('Merge Videos: disk paths stream copy, prismfile video preview, and copy save', async () => {
     const copyOutPath = join(scratch, 'stream-copied.mp4')
     const start = Date.now()
@@ -925,10 +957,10 @@ try {
     const topics = await __wait(() => root.querySelector('nav[aria-label="Basic topics"]'), 15000);
     return { courses, title: root.querySelector('h1').textContent, topics: topics.querySelectorAll('li').length, overview: root.querySelector('.learn-overview h2')?.textContent };
   `), r => r.courses === 10 && r.title === 'HTML' && r.topics === htmlBasic.length && r.topics >= 1 && r.overview === 'HTML · Basic')
-  await check('Learn: Medium is locked', () => page(`
+  await check('Learn: Intermediate is locked', () => page(`
     ${learnRoot}
     const tabs = [...root.querySelectorAll('[role="tab"]')];
-    return { basic: tabs.find(t => t.textContent.trim() === 'Basic')?.getAttribute('aria-selected'), medium: tabs.find(t => t.textContent.trim() === 'Medium')?.disabled };
+    return { basic: tabs.find(t => t.textContent.trim() === 'Basic')?.getAttribute('aria-selected'), medium: tabs.find(t => t.textContent.trim() === 'Intermediate')?.disabled };
   `), r => r.basic === 'true' && r.medium === true)
   await check('Learn: pass the first HTML quiz', () => page(`
     ${learnRoot}
@@ -1021,7 +1053,7 @@ try {
       const tryIt = await __wait(() => example.querySelector('.learn-try'), 15000);
       await __press(tryIt, 'Run');
       const iframe = await __wait(() => tryIt.querySelector('iframe[title="Result of your code"]'), 15000);
-      return { sandboxed: iframe.getAttribute('sandbox') === '', code: tryIt.querySelector('textarea[aria-label="Edit the example code"]')?.value };
+      return { sandboxed: iframe.getAttribute('sandbox') === '', code: tryIt.querySelector('textarea[aria-label="HTML code"]')?.value };
     `)
     let frame, target
     for (let attempt = 0; attempt < 30 && !frame && !target; attempt++) {
@@ -1129,6 +1161,372 @@ try {
   }
   try { ws?.close() } catch {}
   app.kill()
+  await new Promise(resolve => app.once('exit', resolve))
+}
+
+// Phase 2: Lite mode (empty models/zim) against a local HTTP server (PRISM_CONTENT_URL).
+inLitePhase = true
+const litePort = 9334
+const liteEngines = join(scratch, 'lite-engines')
+const liteData = join(scratch, 'lite-data')
+mkdirSync(join(liteEngines, 'models'), { recursive: true })
+mkdirSync(join(liteEngines, 'zim'), { recursive: true })
+mkdirSync(liteData, { recursive: true })
+
+// Build a minimal valid ZIM buffer so Rust's zim_complete() accepts it after download.
+function makeValidZim(bodyText) {
+  const payload = Buffer.from(bodyText, 'utf8')
+  const header = Buffer.alloc(80 + payload.length + 16)
+  header.writeUInt32LE(0x044D495A, 0) // ZIM\x04 magic
+  header.writeBigUInt64LE(BigInt(80 + payload.length), 72) // checksum_pos = total - 16
+  payload.copy(header, 80)
+  return header
+}
+const sha256Hex = buf => createHash('sha256').update(buf).digest('hex')
+
+const goodZimBuf = makeValidZim('Prism test ZIM archive content for E2E verification.')
+const goodZimSha = sha256Hex(goodZimBuf)
+const corruptZimExpectedBuf = makeValidZim('Expected valid ZIM bytes.')
+const corruptZimWrongBuf = makeValidZim('Tampered bytes sent over network!')
+// 256 KB fake GGUF streamed slowly so Pause/Range-Resume can interrupt mid-transfer deterministically.
+const fakeModelBuf = Buffer.alloc(256 * 1024, 0x4d)
+const fakeModelSha = sha256Hex(fakeModelBuf)
+
+let rangeRequests = 0
+const contentRoutes = {
+  '/wikipedia_en_computer_e2e.zim': { buf: goodZimBuf, slow: false },
+  '/electrical_e2e.zim': { buf: goodZimBuf, slow: false },
+  '/corrupt.zim': { buf: corruptZimWrongBuf, slow: false },
+  '/prism-qwen.gguf': { buf: fakeModelBuf, slow: true },
+}
+const server = createServer((req, res) => {
+  const urlPath = (req.url || '/').split('?')[0]
+  if (urlPath === '/content-manifest.json') {
+    res.writeHead(200, { 'Content-Type': 'application/json' })
+    res.end(JSON.stringify(liteManifest))
+    return
+  }
+  const entry = contentRoutes[urlPath]
+  if (!entry) {
+    res.writeHead(404)
+    res.end()
+    return
+  }
+  const data = entry.buf
+  const rangeHeader = req.headers.range
+  let start = 0
+  let status = 200
+  const headers = { 'Accept-Ranges': 'bytes', 'Content-Type': 'application/octet-stream' }
+  if (rangeHeader && /^bytes=(\d+)-$/.test(rangeHeader)) {
+    rangeRequests++
+    start = Number(rangeHeader.match(/^bytes=(\d+)-$/)[1])
+    if (start >= data.length) {
+      res.writeHead(416, { 'Content-Range': `bytes */${data.length}` })
+      res.end()
+      return
+    }
+    status = 206
+    headers['Content-Range'] = `bytes ${start}-${data.length - 1}/${data.length}`
+  }
+  const slice = data.subarray(start)
+  headers['Content-Length'] = String(slice.length)
+  res.writeHead(status, headers)
+  if (!entry.slow) {
+    res.end(slice)
+    return
+  }
+  let offset = 0
+  const chunk = 4096
+  const timer = setInterval(() => {
+    if (res.destroyed || offset >= slice.length) {
+      clearInterval(timer)
+      if (!res.destroyed) res.end()
+      return
+    }
+    const end = Math.min(offset + chunk, slice.length)
+    res.write(slice.subarray(offset, end))
+    offset = end
+  }, 35)
+  req.on('close', () => clearInterval(timer))
+})
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+const srvPort = server.address().port
+const liteBaseUrl = `http://127.0.0.1:${srvPort}`
+
+const liteManifest = {
+  version: 'e2e-lite-1',
+  releaseBaseUrl: liteBaseUrl,
+  models: [
+    { id: 'prism-lite', label: 'Small (Qwen2.5 0.5B)', tier: 'small', file: 'prism-qwen.gguf', bytes: fakeModelBuf.length, sha256: fakeModelSha },
+    { id: 'prism-balanced', label: 'Balanced (Qwen2.5 1.5B)', tier: 'balanced', file: 'prism-qwen-1.5b.gguf', bytes: 1117320736, sha256: '6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e' },
+    { id: 'prism-quality', label: 'High (Qwen2.5 3B)', tier: 'high', file: 'prism-qwen-3b.gguf', bytes: 2104932768, sha256: '626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d' },
+  ],
+  fields: [
+    { id: 'cs', label: 'Computer Science', description: 'CS test library pack.', packIds: ['good-cs'] },
+    { id: 'electrical', label: 'Electrical / Electronics', description: 'Electrical test library pack.', packIds: ['good-electrical'] },
+    { id: 'general', label: 'General / Wikipedia', description: 'Corrupt checksum test pack.', packIds: ['corrupt-pack'] },
+  ],
+  packs: [
+    { id: 'good-cs', label: 'Computer Science Wikipedia', kind: 'zim', files: [{ name: 'wikipedia_en_computer_e2e.zim', bytes: goodZimBuf.length, sha256: goodZimSha }], license: 'CC BY-SA 4.0', attribution: 'Prism E2E' },
+    { id: 'good-electrical', label: 'Electrical Reference', kind: 'zim', files: [{ name: 'electrical_e2e.zim', bytes: goodZimBuf.length, sha256: goodZimSha }], license: 'CC BY-SA 4.0', attribution: 'Prism E2E' },
+    { id: 'corrupt-pack', label: 'Corrupt Test Pack', kind: 'zim', files: [{ name: 'corrupt.zim', bytes: corruptZimExpectedBuf.length, sha256: sha256Hex(corruptZimExpectedBuf) }], license: 'CC BY-SA 4.0', attribution: 'Prism E2E' },
+  ],
+}
+const liteManifestPath = join(scratch, 'lite-manifest.json')
+writeFileSync(liteManifestPath, JSON.stringify(liteManifest))
+
+const liteConsoleErrors = []
+const liteApp = spawn(exe, [], {
+  env: {
+    ...Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'PRISM_ENGINE_DIR')),
+    PRISM_ENGINE_DIR: liteEngines,
+    PRISM_CONTENT_DATA_DIR: liteData,
+    PRISM_CONTENT_URL: liteBaseUrl,
+    PRISM_MANIFEST_PATH: liteManifestPath,
+    WEBVIEW2_USER_DATA_FOLDER: join(scratch, 'webview-profile-lite'),
+    WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${litePort}`,
+  },
+  stdio: 'ignore',
+})
+
+try {
+  // Reconnect CDP helpers against the Lite instance on litePort.
+  ws = null
+  pending.clear()
+  for (let i = 0; i < 60; i++) {
+    try {
+      const pages = await (await fetch(`http://127.0.0.1:${litePort}/json`)).json()
+      const p = pages.find(item => item.type === 'page')
+      if (p) {
+        ws = new WebSocket(p.webSocketDebuggerUrl)
+        await new Promise((ok, fail) => { ws.onopen = ok; ws.onerror = fail })
+        ws.onmessage = ({ data }) => {
+          const msg = JSON.parse(data)
+          if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id) }
+          if (msg.method === 'Runtime.exceptionThrown') liteConsoleErrors.push(msg.params.exceptionDetails.exception?.description ?? msg.params.exceptionDetails.text)
+          if (msg.method === 'Runtime.consoleAPICalled' && msg.params.type === 'error') liteConsoleErrors.push(msg.params.args.map(a => a.value ?? a.description).join(' '))
+        }
+        break
+      }
+    } catch {}
+    await sleep(500)
+  }
+  if (!ws) throw new Error('Could not attach to Lite Prism webview.')
+  await send('Runtime.enable')
+  await evaluate(`new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r))`)
+  await sleep(1200)
+  await evaluate(helpers)
+
+  await check('Capabilities: nav item exists, first-run profile opens, Electrical & Upgrade AI update Your Prism panel', () => page(`
+    const navBtn = [...document.querySelectorAll('.sidebar nav button')].find(b => b.textContent.includes('Capabilities'));
+    const cap = await __wait(() => document.querySelector('section.capabilities-page'), 15000);
+    const initialPanel = cap.querySelector('.your-prism-panel')?.textContent ?? '';
+    const elecLabel = [...cap.querySelectorAll('label.wizard-card')].find(l => l.textContent.includes('Electrical / Electronics'));
+    elecLabel.click();
+    await __wait(() => (cap.querySelector('.your-prism-panel')?.textContent ?? '').includes('Electrical / Electronics'), 5000);
+    const afterElecPanel = cap.querySelector('.your-prism-panel')?.textContent ?? '';
+    const smallRadio = [...cap.querySelectorAll('label.wizard-model-option')].find(l => l.textContent.includes('Small (Qwen2.5 0.5B)'));
+    smallRadio.click();
+    await __wait(() => (cap.querySelector('.your-prism-panel')?.textContent ?? '').includes('Small (Qwen2.5 0.5B)'), 5000);
+    const upgradeBtn = [...cap.querySelectorAll('button.upgrade-option-btn')].find(b => b.textContent.includes('Balanced'));
+    upgradeBtn.click();
+    await __wait(() => (cap.querySelector('.your-prism-panel')?.textContent ?? '').includes('Balanced (Qwen2.5 1.5B)'), 5000);
+    const afterUpgradePanel = cap.querySelector('.your-prism-panel')?.textContent ?? '';
+    const hasComingSoon = cap.textContent.includes('runs code in Prism after a one-click download - coming soon');
+    return { hasNav: Boolean(navBtn), initialPanel, afterElecPanel, afterUpgradePanel, hasComingSoon };
+  `), r => r.hasNav && r.afterElecPanel.includes('Electrical / Electronics') && r.afterUpgradePanel.includes('Balanced (Qwen2.5 1.5B)') && r.hasComingSoon)
+
+  await check('Capabilities: skip for now works and shows friendly missing-model & add-library notices', () => page(`
+    const cap = document.querySelector('section.capabilities-page');
+    await __press(cap, 'Skip for now');
+    await __wait(() => !document.querySelector('section.capabilities-page'), 5000);
+    const study = await __pane('Study tutor', 'Study question');
+    const studyBanner = study.querySelector('.missing-banner')?.textContent ?? '';
+    const addLibBtn = Boolean(__button(study, 'Add libraries'));
+    __type(study.querySelector('[aria-label="Study question"]'), 'What is a stack?');
+    await __press(study, 'Ask');
+    const studyAlert = await __wait(() => __alert(study), 5000);
+    const write = await __pane('AI writing', 'Draft text');
+    const writeBanner = write.querySelector('.missing-banner')?.textContent ?? '';
+    await __view('Learn to code');
+    const card = await __wait(() => [...document.querySelectorAll('button.learn-card')].find(b => b.querySelector('strong')?.textContent === 'HTML'), 15000);
+    card.click();
+    await __wait(() => document.querySelector('.learn-overview'), 15000);
+    await __press(document.querySelector('.learn-overview'), 'Start with topic 1');
+    const askDetails = await __wait(() => document.querySelector('details.lesson-ask'), 15000);
+    askDetails.open = true;
+    const learnBanner = askDetails.querySelector('.missing-banner')?.textContent ?? '';
+    return { studyBanner, addLibBtn, studyAlert, writeBanner, learnBanner };
+  `), r => r.studyBanner.includes('Install an AI model in Settings') && r.addLibBtn && r.studyAlert.includes('Install an AI model in Settings') && r.writeBanner.includes('Install an AI model in Settings') && r.learnBanner.includes('Install an AI model in Settings'))
+
+  await check('Capabilities: bottom button starts local-server download and finishes cleanly', async () => {
+    const res = await page(`
+      await __view('Capabilities');
+      const cap = await __wait(() => document.querySelector('section.capabilities-page'), 10000);
+      await __press(cap, 'Start over');
+      const noModel = [...cap.querySelectorAll('label.wizard-model-option')].find(l => l.textContent.includes('No AI model for now'));
+      noModel.click();
+      const csCard = [...cap.querySelectorAll('label.wizard-card')].find(l => l.textContent.includes('Computer Science'));
+      if (!csCard.querySelector('input').checked) csCard.click();
+      const elecCard = [...cap.querySelectorAll('label.wizard-card')].find(l => l.textContent.includes('Electrical / Electronics'));
+      if (elecCard.querySelector('input').checked) elecCard.click();
+      await __press(cap, 'Set up Prism for my needs');
+      await __wait(() => cap.textContent.includes('Prism is set up and ready offline'), 20000);
+      return { installedText: cap.textContent };
+    `)
+    return res
+  }, r => r.installedText.includes('Computer Science Wikipedia') && existsSync(join(liteEngines, 'zim', 'wikipedia_en_computer_e2e.zim')))
+
+  await check('Content Remove: remove CS pack from Settings before corrupt-pack check', () => page(`
+    const settingsBtn = [...document.querySelectorAll('.sidebar-bottom button')].find(b => b.textContent.includes('Settings'));
+    settingsBtn.click();
+    const settings = await __wait(() => document.querySelector('[aria-label="Content and models"]'), 10000);
+    const packRow = [...settings.querySelectorAll('.content-row')].find(r => r.textContent.includes('Computer Science Wikipedia'));
+    await __press(packRow, 'Remove');
+    await __wait(() => settings.textContent.includes('No offline libraries installed yet'), 10000);
+    return { cleared: settings.textContent.includes('No offline libraries installed yet') };
+  `), r => r.cleared)
+
+  await check('Content Download: corrupted file rejected with checksum mismatch', () => page(`
+    await __view('Study tutor');
+    const study = await __pane('Study tutor', 'Study question');
+    const libDetails = study.querySelector('details.library-simple');
+    libDetails.open = true;
+    await __press(study, 'Add libraries');
+    const settings = await __wait(() => document.querySelector('[aria-label="Content and models"]'), 10000);
+    const browse = [...settings.querySelectorAll('details.library-other')].find(d => d.textContent.includes('Browse all individual packs'));
+    browse.open = true;
+    const corruptRow = [...browse.querySelectorAll('.content-row')].find(row => row.textContent.includes('Corrupt Test Pack'));
+    await __press(corruptRow, 'Install');
+    const alert = await __wait(() => settings.querySelector('[role="alert"]')?.textContent ?? '', 15000);
+    return { alert };
+  `), r => /checksum mismatch|integrity check/i.test(r.alert) && !existsSync(join(liteEngines, 'zim', 'corrupt.zim')))
+
+  await check('Content Download: valid pack downloads, verifies SHA-256, and appears in Study', async () => {
+    const res = await page(`
+      const settings = document.querySelector('[aria-label="Content and models"]');
+      const browse = [...settings.querySelectorAll('details.library-other')].find(d => d.textContent.includes('Browse all individual packs'));
+      browse.open = true;
+      const row = [...browse.querySelectorAll('.content-row')].find(r => r.textContent.includes('Computer Science Wikipedia'));
+      await __press(row, 'Install');
+      await __wait(() => row.textContent.includes('Installed'), 20000);
+      await __view('Study tutor');
+      const study = await __pane('Study tutor', 'Study question');
+      const libDetails = study.querySelector('details.library-simple');
+      libDetails.open = true;
+      await __wait(() => libDetails.textContent.includes('Computer Science'), 10000);
+      return { studyHasLib: libDetails.textContent.includes('Computer Science') };
+    `)
+    const destPath = join(liteEngines, 'zim', 'wikipedia_en_computer_e2e.zim')
+    return { ...res, exists: existsSync(destPath), shaMatch: existsSync(destPath) && sha256Hex(readFileSync(destPath)) === goodZimSha }
+  }, r => r.studyHasLib && r.exists && r.shaMatch)
+
+  await check('Content Download: pause and HTTP Range resume completes with checksum OK', async () => {
+    const paused = await page(`
+      const settingsBtn = [...document.querySelectorAll('.sidebar-bottom button')].find(b => b.textContent.includes('Settings'));
+      settingsBtn.click();
+      const settings = await __wait(() => document.querySelector('[aria-label="Content and models"]'), 10000);
+      const row = [...settings.querySelectorAll('.content-row')].find(r => r.textContent.includes('Small (Qwen2.5 0.5B)'));
+      await __press(row, 'Install');
+      const pauseBtn = await __wait(() => __button(settings, 'Pause'), 10000);
+      await __sleep(120);
+      pauseBtn.click();
+      await __wait(() => settings.textContent.includes('Paused'), 10000);
+      return { pausedText: settings.querySelector('.download-card')?.textContent ?? '' };
+    `)
+    const partExists = existsSync(join(liteEngines, '.downloads', 'prism-qwen.gguf.part'))
+    const resumed = await page(`
+      const settings = document.querySelector('[aria-label="Content and models"]');
+      await __press(settings, 'Resume');
+      const row = [...settings.querySelectorAll('.content-row')].find(r => r.textContent.includes('Small (Qwen2.5 0.5B)'));
+      await __wait(() => row.textContent.includes('Installed'), 20000);
+      return { installed: row.textContent.includes('Installed') };
+    `)
+    const modelPath = join(liteEngines, 'models', 'prism-qwen.gguf')
+    return { ...paused, partExists, ...resumed, rangeRequests, modelExists: existsSync(modelPath), shaMatch: existsSync(modelPath) && sha256Hex(readFileSync(modelPath)) === fakeModelSha }
+  }, r => r.partExists && r.installed && r.rangeRequests >= 1 && r.modelExists && r.shaMatch)
+
+  await check('Content Resume: Resume in Settings continues the WHOLE setup that was started and paused on Capabilities', async () => {
+    await page(`
+      const settingsBtn = [...document.querySelectorAll('.sidebar-bottom button')].find(b => b.textContent.includes('Settings'));
+      settingsBtn.click();
+      const settings = await __wait(() => document.querySelector('[aria-label="Content and models"]'), 10000);
+      const packRow = [...settings.querySelectorAll('.content-row')].find(r => r.textContent.includes('Computer Science Wikipedia'));
+      await __press(packRow, 'Remove');
+      await __wait(() => settings.textContent.includes('No offline libraries installed yet'), 10000);
+      const modelRow = [...settings.querySelectorAll('.content-row')].find(r => r.textContent.includes('Small (Qwen2.5 0.5B)'));
+      await __press(modelRow, 'Remove');
+      await __wait(() => settings.textContent.includes('No AI model is installed yet'), 10000);
+      await __view('Capabilities');
+      const cap = await __wait(() => document.querySelector('section.capabilities-page'), 10000);
+      const startOver = __button(cap, 'Start over');
+      if (startOver) startOver.click();
+      await __sleep(300);
+      const small = [...cap.querySelectorAll('label.wizard-model-option')].find(l => l.textContent.includes('Small (Qwen2.5 0.5B)'));
+      small.click();
+      const csCard = [...cap.querySelectorAll('label.wizard-card')].find(l => l.textContent.includes('Computer Science'));
+      if (!csCard.querySelector('input').checked) csCard.click();
+      for (const name of ['Electrical / Electronics', 'General / Wikipedia']) {
+        const card = [...cap.querySelectorAll('label.wizard-card')].find(l => l.textContent.includes(name));
+        if (card && card.querySelector('input').checked) card.click();
+      }
+      await __press(cap, 'Set up Prism for my needs');
+      const pauseBtn = await __wait(() => __button(cap, 'Pause'), 10000);
+      await __sleep(120);
+      pauseBtn.click();
+      await __wait(() => cap.textContent.includes('Paused'), 10000);
+      return true;
+    `)
+    const res = await page(`
+      const settingsBtn = [...document.querySelectorAll('.sidebar-bottom button')].find(b => b.textContent.includes('Settings'));
+      settingsBtn.click();
+      const settings = await __wait(() => document.querySelector('[aria-label="Content and models"]'), 10000);
+      await __press(settings, 'Resume');
+      return true;
+    `)
+    const modelPath = join(liteEngines, 'models', 'prism-qwen.gguf')
+    const zimPath = join(liteEngines, 'zim', 'wikipedia_en_computer_e2e.zim')
+    for (let i = 0; i < 80 && !(existsSync(modelPath) && existsSync(zimPath)); i++) await sleep(250)
+    return { res, model: existsSync(modelPath), zim: existsSync(zimPath), zimSha: existsSync(zimPath) && sha256Hex(readFileSync(zimPath)) === goodZimSha }
+  }, r => r.model && r.zim && r.zimSha)
+
+  await check('Content Remove: remove deletes files and removes library from Study', async () => {
+    const out = await page(`
+      const settings = document.querySelector('[aria-label="Content and models"]');
+      const packRow = [...settings.querySelectorAll('.content-row')].find(r => r.textContent.includes('Computer Science Wikipedia'));
+      await __press(packRow, 'Remove');
+      await __wait(() => settings.textContent.includes('No offline libraries installed yet'), 10000);
+      const modelRow = [...settings.querySelectorAll('.content-row')].find(r => r.textContent.includes('Small (Qwen2.5 0.5B)'));
+      await __press(modelRow, 'Remove');
+      await __wait(() => settings.textContent.includes('No AI model is installed yet'), 10000);
+      await __view('Study tutor');
+      const study = await __pane('Study tutor', 'Study question');
+      study.querySelector('details.library-simple').open = true;
+      await __wait(() => study.textContent.includes('No offline libraries installed yet'), 10000);
+      return { studyCleared: study.textContent.includes('No offline libraries installed yet') };
+    `)
+    return {
+      ...out,
+      zimDeleted: !existsSync(join(liteEngines, 'zim', 'wikipedia_en_computer_e2e.zim')),
+      modelDeleted: !existsSync(join(liteEngines, 'models', 'prism-qwen.gguf')),
+    }
+  }, r => r.studyCleared && r.zimDeleted && r.modelDeleted)
+
+  await new Promise(resolve => server.close(resolve))
+  await check('Content Offline: server down shows friendly message', () => page(`
+    const settingsBtn = [...document.querySelectorAll('.sidebar-bottom button')].find(b => b.textContent.includes('Settings'));
+    settingsBtn.click();
+    const settings = await __wait(() => document.querySelector('[aria-label="Content and models"]'), 10000);
+    await __press(settings, 'Check for updates');
+    const alert = await __wait(() => settings.querySelector('[role="alert"]')?.textContent ?? '', 15000);
+    return { alert };
+  `), r => /internet connection|reach the download server/i.test(r.alert) && !/at\s+\w+\.rs/i.test(r.alert))
+
+  await check('Lite instance: no uncaught page errors', async () => liteConsoleErrors.join(' || ') || 'none', v => v === 'none')
+} finally {
+  try { server?.close() } catch {}
+  try { ws?.close() } catch {}
+  liteApp.kill()
   try { rmSync(scratch, { recursive: true, force: true }) } catch {}
 }
 

@@ -662,7 +662,36 @@
   font-size: .8rem;
 }
 
+.learn .learn-try-editors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.learn .learn-try-editor {
+  display: grid;
+  gap: 4px;
+}
+
+.learn .learn-try-label {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: .75;
+}
+
+.learn .learn-try-css summary {
+  cursor: pointer;
+  font-size: .85rem;
+  font-weight: 600;
+  padding: 4px 0 8px;
+}
+
 .learn .learn-try textarea {
+  width: 100%;
+  box-sizing: border-box;
   font-family: "JetBrains Mono Variable", "Cascadia Code", Consolas, monospace;
   font-size: .82rem;
   line-height: 1.55;

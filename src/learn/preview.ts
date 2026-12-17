@@ -64,3 +64,28 @@ export function previewCss(source: string, sampleHtml?: string) {
 <body>${body}</body>
 </html>`
 }
+
+const BASE_STYLE = '<style>body{margin:16px;font-family:system-ui,-apple-system,sans-serif;color:#1e293b;line-height:1.5}</style>'
+const isFullDocument = (html: string) => /<!doctype|<html[\s>]/i.test(html)
+
+/**
+ * Builds the sandboxed preview for the two-pane Try-it editor. The learner's HTML and CSS stay separate: the CSS only ever
+ * goes inside a <style> element, so typing CSS alone can never show its source text in the page.
+ */
+export function previewPage(html: string, css: string) {
+  const styles = css.trim() ? `<style>${resolveCssImages(css).replace(/<\/style/gi, '<\\/style')}</style>` : ''
+  if (isFullDocument(html)) {
+    const page = typeof DOMParser !== 'undefined' ? previewHtml(html) : resolveHtmlImages(html)
+    if (!styles) return page
+    return /<\/head\s*>/i.test(page) ? page.replace(/<\/head\s*>/i, () => `${styles}</head>`) : `${styles}${page}`
+  }
+  return `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+${BASE_STYLE}
+${styles}
+</head>
+<body>${resolveHtmlImages(html)}</body>
+</html>`
+}

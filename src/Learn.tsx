@@ -6,7 +6,7 @@ import {
   recordDaily, recordInterview, recordTopic, streak, topicKey, topicPassed, type DailyQuestion, type Progress,
 } from './learn/progress'
 import { LEVELS, TRACK_IDS, type FlowNode, type LevelId, type Mcq, type Topic, type Track, type TrackId } from './learn/types'
-import { previewCss, previewHtml } from './learn/preview'
+import { DEFAULT_CSS_SAMPLE, previewPage } from './learn/preview'
 import './learn/learn.css'
 
 const STORE = 'prism.learn.v1'
@@ -26,7 +26,8 @@ const META: Record<TrackId, { title: string; badge: string; tint: string; blurb:
   sql: { title: 'SQL & MySQL', badge: 'SQL', tint: 'amber', blurb: 'Store, query and join data in databases.' },
   excel: { title: 'Excel', badge: 'XL', tint: 'emerald', blurb: 'Formulas, lookups, charts and pivot tables.' },
 }
-const LEVEL_NAME: Record<LevelId, string> = { basic: 'Basic', medium: 'Medium' }
+/** Saved ids stay 'basic' and 'medium' so progress and course files keep working; this is the only place the label lives. */
+const LEVEL_NAME: Record<LevelId, string> = { basic: 'Basic', medium: 'Intermediate' }
 
 const cache = new Map<string, Track>()
 async function loadTrack(id: string) {
@@ -45,9 +46,9 @@ type Screen =
   | { kind: 'interview'; id: string; level: LevelId }
   | { kind: 'daily' }
 
-type Props = { model: string; onActivity?: (busy: boolean) => void }
+type Props = { model: string; hasModel?: boolean; defaultLanguage?: string; onOpenSettings?: () => void; onActivity?: (busy: boolean) => void }
 
-export function Learn({ model, onActivity }: Props) {
+export function Learn({ model, hasModel = true, defaultLanguage = 'html', onOpenSettings, onActivity }: Props) {
   const [progress, setProgress] = useState<Progress>(() => parseProgress(localStorage.getItem(STORE)))
   const [screen, setScreen] = useState<Screen>({ kind: 'home' })
   const [track, setTrack] = useState<Track | null>(null)
@@ -73,11 +74,11 @@ export function Learn({ model, onActivity }: Props) {
   const ready = track && trackId === track.id ? track : null
   return <section className="learn" aria-label="Learn to code">
     {error && <p className="error" role="alert">{error}</p>}
-    {screen.kind === 'home' && <Home progress={progress} open={open} />}
-    {screen.kind === 'daily' && <Daily progress={progress} model={model} onActivity={onActivity} onBack={() => open({ kind: 'home' })} onFinish={(score, total) => setProgress(current => recordDaily(current, score, total, new Date()))} />}
-    {screen.kind === 'track' && (ready ? <TrackView track={ready} level={screen.level} topicId={screen.topic} progress={progress} model={model} onActivity={onActivity} open={open}
+    {screen.kind === 'home' && <Home progress={progress} defaultLanguage={defaultLanguage} open={open} />}
+    {screen.kind === 'daily' && <Daily progress={progress} model={model} hasModel={hasModel} onOpenSettings={onOpenSettings} onActivity={onActivity} onBack={() => open({ kind: 'home' })} onFinish={(score, total) => setProgress(current => recordDaily(current, score, total, new Date()))} />}
+    {screen.kind === 'track' && (ready ? <TrackView track={ready} level={screen.level} topicId={screen.topic} progress={progress} model={model} hasModel={hasModel} onOpenSettings={onOpenSettings} onActivity={onActivity} open={open}
       onQuiz={(key, score, total) => setProgress(current => recordTopic(current, key, score, total, new Date()))} /> : !error && <Loading />)}
-    {screen.kind === 'interview' && (ready ? <InterviewView track={ready} level={screen.level} model={model} onActivity={onActivity}
+    {screen.kind === 'interview' && (ready ? <InterviewView track={ready} level={screen.level} model={model} hasModel={hasModel} onOpenSettings={onOpenSettings} onActivity={onActivity}
       onBack={() => open({ kind: 'track', id: screen.id, level: screen.level, topic: null })}
       onFinish={(known, total) => setProgress(current => recordInterview(current, levelKey(screen.id, screen.level), known, total, new Date()))} /> : !error && <Loading />)}
   </section>
@@ -90,13 +91,13 @@ function countPassed(progress: Progress, id: string, level?: LevelId) {
   return Object.entries(progress.topics).filter(([key, record]) => key.startsWith(prefix) && record.score >= PASS_TOPIC).length
 }
 
-function Home({ progress, open }: { progress: Progress; open: (screen: Screen) => void }) {
+function Home({ progress, defaultLanguage, open }: { progress: Progress; defaultLanguage: string; open: (screen: Screen) => void }) {
   const now = new Date()
   const days = streak(progress, now)
   const todayDone = progress.daily.find(item => item.date === dayOf(now))
   const last = progress.last && loaderFor(progress.last.track) ? progress.last : undefined
   return <div className="learn-home stack">
-    <div className="page-heading"><div className="tool-icon violet"><GraduationCap size={24} /></div><div><h1>Learn to code</h1><p>Pick a language and learn it in small steps, from Basic to Medium. Every lesson is short: one idea, one example, and a quick question.</p></div></div>
+    <div className="page-heading"><div className="tool-icon violet"><GraduationCap size={24} /></div><div><h1>Learn to code</h1><p>Pick a language and learn it in small steps, from Basic to Intermediate. Every lesson is short: one idea, one example, and a quick question.</p></div></div>
     <div className="learn-summary">
       <div className="panel learn-daily">
         <div className="learn-daily-head"><Flame size={20} /><div><strong>Today's interview</strong><span>{todayDone ? `Done today: ${todayDone.score}/${todayDone.total}` : 'Up to six questions from the topics you studied.'}</span></div></div>
@@ -114,18 +115,18 @@ function Home({ progress, open }: { progress: Progress; open: (screen: Screen) =
         const basic = progress.interviews[levelKey(id, 'basic')]?.passed
         const medium = progress.interviews[levelKey(id, 'medium')]?.passed
         const passed = countPassed(progress, id)
-        return <button type="button" key={id} className="tool-card learn-card" onClick={() => open({ kind: 'track', id, level: basic && !medium ? 'medium' : 'basic', topic: null })}>
-          <div className="card-top"><span className={`learn-badge ${meta.tint}`}>{meta.badge}</span><ArrowRight size={16} className="card-arrow" /></div>
+        return <button type="button" key={id} className={`tool-card learn-card ${id === defaultLanguage ? 'highlighted' : ''}`} onClick={() => open({ kind: 'track', id, level: basic && !medium ? 'medium' : 'basic', topic: null })}>
+          <div className="card-top"><span className={`learn-badge ${meta.tint}`}>{meta.badge}</span><div className="button-row">{id === defaultLanguage && <span className="status-badge ok">Your start</span>}<ArrowRight size={16} className="card-arrow" /></div></div>
           <strong>{meta.title}</strong><span>{meta.blurb}</span>
-          <span className="learn-card-state">{medium ? <><Check size={13} /> Medium complete</> : basic ? <><Check size={13} /> Basic complete</> : passed ? `${passed} topic${passed === 1 ? '' : 's'} passed` : 'Not started'}</span>
+          <span className="learn-card-state">{medium ? <><Check size={13} /> Intermediate complete</> : basic ? <><Check size={13} /> Basic complete</> : passed ? `${passed} topic${passed === 1 ? '' : 's'} passed` : 'Not started'}</span>
         </button>
       })}
     </div>
   </div>
 }
 
-function TrackView({ track, level, topicId, progress, model, onActivity, open, onQuiz }: {
-  track: Track; level: LevelId; topicId: string | null; progress: Progress; model: string; onActivity?: (busy: boolean) => void
+function TrackView({ track, level, topicId, progress, model, hasModel, onOpenSettings, onActivity, open, onQuiz }: {
+  track: Track; level: LevelId; topicId: string | null; progress: Progress; model: string; hasModel: boolean; onOpenSettings?: () => void; onActivity?: (busy: boolean) => void
   open: (screen: Screen) => void; onQuiz: (key: string, score: number, total: number) => void
 }) {
   const [showTopics, setShowTopics] = useState(false)
@@ -145,7 +146,7 @@ function TrackView({ track, level, topicId, progress, model, onActivity, open, o
         {LEVELS.map(id => {
           const unlocked = levelUnlocked(track, id, progress)
           return <button type="button" role="tab" key={id} aria-selected={id === level} className={id === level ? 'selected' : ''} disabled={!unlocked}
-            title={unlocked ? undefined : 'Pass the Basic interview to unlock Medium'} onClick={() => go({ level: id, topic: null })}>
+            title={unlocked ? undefined : 'Pass the Basic interview to unlock Intermediate'} onClick={() => go({ level: id, topic: null })}>
             {!unlocked && <Lock size={13} />} {LEVEL_NAME[id]}</button>
         })}
       </div>
@@ -164,7 +165,7 @@ function TrackView({ track, level, topicId, progress, model, onActivity, open, o
         <button type="button" className={`learn-interview-link ${interviewReady(track, level, progress) ? 'ready' : ''}`} onClick={() => go({ topic: null })}><ListChecks size={15} /> {LEVEL_NAME[level]} interview</button>
       </nav>
       <div className="learn-main">
-        {topic ? <TopicView key={`${track.id}/${level}/${topic.id}`} track={track} topic={topic} model={model} onActivity={onActivity}
+        {topic ? <TopicView key={`${track.id}/${level}/${topic.id}`} track={track} topic={topic} model={model} hasModel={hasModel} onOpenSettings={onOpenSettings} onActivity={onActivity}
           passed={topicPassed(progress, topicKey(track.id, level, topic.id))}
           onQuiz={(score, total) => onQuiz(topicKey(track.id, level, topic.id), score, total)}
           prev={index > 0 ? () => go({ topic: topics[index - 1].id }) : undefined}
@@ -201,8 +202,8 @@ type TutorQuestion = { prompt: string; lessonNote?: string }
 type Step = 'learn' | 'example' | 'flow' | 'quiz'
 const STEP_LABEL: Record<Step, string> = { learn: 'Learn', example: 'Example', flow: 'Flow', quiz: 'Question' }
 
-function TopicView({ track, topic, model, onActivity, passed, onQuiz, prev, next, nextLabel }: {
-  track: Track; topic: Topic; model: string; onActivity?: (busy: boolean) => void; passed: boolean
+function TopicView({ track, topic, model, hasModel, onOpenSettings, onActivity, passed, onQuiz, prev, next, nextLabel }: {
+  track: Track; topic: Topic; model: string; hasModel: boolean; onOpenSettings?: () => void; onActivity?: (busy: boolean) => void; passed: boolean
   onQuiz: (score: number, total: number) => void; prev?: () => void; next: () => void; nextLabel: string
 }) {
   const [line, setLine] = useState<number | null>(null)
@@ -242,7 +243,7 @@ function TopicView({ track, topic, model, onActivity, passed, onQuiz, prev, next
         </li>)}
       </ol>
       {topic.example.output && <div className="learn-output"><span className="panel-title">Output</span><pre>{topic.example.output}</pre></div>}
-      {live && <TryIt code={topic.example.code} language={topic.example.language} sampleHtml={topic.example.previewHtml} />}
+      {live && <TryIt key={topic.id} code={topic.example.code} language={topic.example.language} sampleHtml={topic.example.previewHtml} />}
     </section>}
 
     {step === 'flow' && topic.flow && <section className="lesson-card" aria-label="Flowchart">
@@ -264,22 +265,37 @@ function TopicView({ track, topic, model, onActivity, passed, onQuiz, prev, next
     </div>}
 
     <details className="lesson-ask" open={ask ? true : undefined}><summary><Sparkles size={15} /> Stuck? Ask the AI about this lesson</summary>
-      <AskAi key={topic.id} context={`Course: ${track.title}. Topic: ${topic.title}.\nExample code:\n${topic.example.code.slice(0, 1500)}`} model={model} onActivity={onActivity} seed={ask} /></details>
+      <AskAi key={topic.id} context={`Course: ${track.title}. Topic: ${topic.title}.\nExample code:\n${topic.example.code.slice(0, 1500)}`} model={model} hasModel={hasModel} onOpenSettings={onOpenSettings} onActivity={onActivity} seed={ask} /></details>
   </article>
 }
 
 function TryIt({ code, language, sampleHtml }: { code: string; language: string; sampleHtml?: string }) {
-  const [source, setSource] = useState(code)
-  const [shown, setShown] = useState<string | null>(null)
-  const render = (text: string) => language === 'css' ? previewCss(text, sampleHtml) : previewHtml(text)
+  // A CSS lesson edits CSS against a page of HTML; an HTML lesson edits the page itself, with an optional CSS area.
+  const cssLesson = language === 'css' && !/^\s*</.test(code)
+  const startHtml = cssLesson ? (sampleHtml ?? DEFAULT_CSS_SAMPLE) : code
+  const startCss = cssLesson ? code : ''
+  const [html, setHtml] = useState(startHtml)
+  const [css, setCss] = useState(startCss)
+  const [shown, setShown] = useState(() => previewPage(startHtml, startCss))
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShown(previewPage(html, css)), 350)
+    return () => window.clearTimeout(timer)
+  }, [html, css])
+  const changed = html !== startHtml || css !== startCss
+  const reset = () => { setHtml(startHtml); setCss(startCss); setShown(previewPage(startHtml, startCss)) }
+  const editor = (label: string, value: string, set: (text: string) => void) => <label className="learn-try-editor"><span className="learn-try-label">{label}</span>
+    <textarea aria-label={`${label} code`} spellCheck={false} value={value} onChange={event => set(event.target.value)} rows={Math.min(14, Math.max(5, value.split('\n').length + 1))} /></label>
   return <div className="learn-try">
     <div className="panel-head"><span className="panel-title">Try it yourself</span>
-      <span className="learn-try-actions">{source !== code && <button type="button" className="text-button" onClick={() => setSource(code)}><RotateCcw size={13} /> Reset</button>}
-        <button type="button" className="secondary" onClick={() => setShown(render(source))}><Play size={14} /> Run</button></span></div>
-    <p className="muted learn-try-note">This preview runs HTML and CSS. Open the example in your browser to run scripts or use other local files.</p>
-    <textarea aria-label="Edit the example code" spellCheck={false} value={source} onChange={event => setSource(event.target.value)} rows={Math.min(16, source.split('\n').length + 1)} />
+      <span className="learn-try-actions">{changed && <button type="button" className="text-button" onClick={reset}><RotateCcw size={13} /> Reset</button>}
+        <button type="button" className="secondary" onClick={() => setShown(previewPage(html, css))}><Play size={14} /> Run</button></span></div>
+    <p className="muted learn-try-note">{cssLesson ? 'Edit the HTML page and the CSS, and the preview updates as you type.' : 'Edit the code and the preview updates as you type.'} Scripts and other local files do not run here.</p>
+    <div className="learn-try-editors">
+      {editor('HTML', html, setHtml)}
+      {cssLesson ? editor('CSS', css, setCss) : <details className="learn-try-css" open={css.trim() ? true : undefined}><summary>Add CSS (optional)</summary>{editor('CSS', css, setCss)}</details>}
+    </div>
     {/* No allow-scripts: the preview renders HTML and CSS only, isolated from the app. */}
-    {shown !== null && <iframe className="learn-preview" title="Result of your code" sandbox="" srcDoc={shown} />}
+    <iframe className="learn-preview" title="Result of your code" sandbox="" srcDoc={shown} />
   </div>
 }
 
@@ -342,13 +358,17 @@ function Quiz({ questions, onDone, doneLabel, onNext, onAsk }: { questions: (Mcq
 
 const TUTOR = 'You are the coding tutor inside Prism, an offline study app for Indian Computer Science students. Explain in simple English, step by step, in under 180 words. Use a tiny code snippet only if it helps. Be accurate; if you are not sure, say so.'
 
-function useTutor(model: string, onActivity?: (busy: boolean) => void) {
+function useTutor(model: string, hasModel: boolean, onActivity?: (busy: boolean) => void) {
   const [answer, setAnswer] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const clear = () => { setAnswer(''); setError('') }
   const run = async (system: string, user: string) => {
     clear()
+    if (!hasModel) {
+      setError('Install an AI model in Settings > Content & models.')
+      return
+    }
     setBusy(true); onActivity?.(true)
     try {
       const reply = (await localChat(model, [{ role: 'system', content: system }, { role: 'user', content: user }])).trim()
@@ -360,9 +380,9 @@ function useTutor(model: string, onActivity?: (busy: boolean) => void) {
   return { answer, busy, error, run, clear }
 }
 
-function AskAi({ context, model, onActivity, seed }: { context: string; model: string; onActivity?: (busy: boolean) => void; seed?: TutorQuestion }) {
+function AskAi({ context, model, hasModel, onOpenSettings, onActivity, seed }: { context: string; model: string; hasModel: boolean; onOpenSettings?: () => void; onActivity?: (busy: boolean) => void; seed?: TutorQuestion }) {
   const [question, setQuestion] = useState('')
-  const tutor = useTutor(model, onActivity)
+  const tutor = useTutor(model, hasModel, onActivity)
   useEffect(() => { if (seed) { setQuestion(seed.prompt); document.getElementById('learn-ask')?.focus() } }, [seed])
   const submit = () => {
     const q = question.trim()
@@ -373,6 +393,12 @@ function AskAi({ context, model, onActivity, seed }: { context: string; model: s
   }
   return <section className="panel stack learn-ask" aria-label="Ask AI">
     <div className="panel-head"><span className="panel-title"><Sparkles size={15} /> Ask AI</span><span className="muted">Runs on this PC</span></div>
+    {!hasModel && (
+      <div className="missing-banner" role="status">
+        <span>Install an AI model in Settings &gt; Content &amp; models.</span>
+        {onOpenSettings && <button type="button" className="secondary" onClick={onOpenSettings}>Open Settings</button>}
+      </div>
+    )}
     <div className="learn-ask-row">
       <input id="learn-ask" aria-label="Your question" placeholder="What would you like explained?" value={question}
         onChange={event => setQuestion(event.target.value)} onKeyDown={event => { if (event.key === 'Enter') submit() }} />
@@ -383,15 +409,15 @@ function AskAi({ context, model, onActivity, seed }: { context: string; model: s
   </section>
 }
 
-function InterviewView({ track, level, model, onActivity, onBack, onFinish }: {
-  track: Track; level: LevelId; model: string; onActivity?: (busy: boolean) => void; onBack: () => void; onFinish: (known: number, total: number) => void
+function InterviewView({ track, level, model, hasModel, onOpenSettings, onActivity, onBack, onFinish }: {
+  track: Track; level: LevelId; model: string; hasModel: boolean; onOpenSettings?: () => void; onActivity?: (busy: boolean) => void; onBack: () => void; onFinish: (known: number, total: number) => void
 }) {
   const questions = track.levels[level].interview
   const [index, setIndex] = useState(0)
   const [draft, setDraft] = useState('')
   const [revealed, setRevealed] = useState(false)
   const [marks, setMarks] = useState<boolean[]>([])
-  const tutor = useTutor(model, onActivity)
+  const tutor = useTutor(model, hasModel, onActivity)
   const finished = marks.length === questions.length
   const known = marks.filter(Boolean).length
   const passed = known / questions.length >= PASS_INTERVIEW
@@ -423,6 +449,12 @@ function InterviewView({ track, level, model, onActivity, onBack, onFinish }: {
               : `${prompt}\n\nExplain the model answer in simple terms and include a small example.`)
           }}>
             {tutor.busy ? <Loader2 size={15} className="spin" /> : <Sparkles size={15} />} {tutor.busy ? 'Thinking…' : draft.trim() ? 'Ask AI to check my answer' : 'Ask AI to explain'}</button>
+          {!hasModel && (
+            <div className="missing-banner" role="status">
+              <span>Install an AI model in Settings &gt; Content &amp; models.</span>
+              {onOpenSettings && <button type="button" className="secondary" onClick={onOpenSettings}>Open Settings</button>}
+            </div>
+          )}
           {tutor.error && <p className="error" role="alert">{tutor.error}</p>}
           {tutor.answer && <div className="learn-answer" role="status">{tutor.answer}</div>}
         </div>
@@ -432,14 +464,14 @@ function InterviewView({ track, level, model, onActivity, onBack, onFinish }: {
       </>}
     </div> : <div className={`panel stack learn-result ${passed ? 'ok' : 'bad'}`} role="status">
       <h2>{passed ? <><Trophy size={20} /> Interview passed</> : 'Not yet. Keep practising.'}</h2>
-      <p>You knew {known} of {questions.length}. {passed ? (LEVELS.indexOf(level) < LEVELS.length - 1 ? 'The Medium level is now unlocked.' : `You finished ${track.title}.`) : `You need ${Math.ceil(questions.length * PASS_INTERVIEW)} to pass. Revise these, then retake the interview:`}</p>
+      <p>You knew {known} of {questions.length}. {passed ? (LEVELS.indexOf(level) < LEVELS.length - 1 ? 'The Intermediate level is now unlocked.' : `You finished ${track.title}.`) : `You need ${Math.ceil(questions.length * PASS_INTERVIEW)} to pass. Revise these, then retake the interview:`}</p>
       {marks.some(value => !value) && <ul className="learn-revise">{questions.filter((_, i) => !marks[i]).map(question => <li key={question.q}>{question.q}</li>)}</ul>}
       <div className="learn-score-actions"><button type="button" className="secondary" onClick={restart}><RotateCcw size={14} /> Retake</button><button type="button" className="action" onClick={onBack}>Back to topics <ArrowRight size={15} /></button></div>
     </div>}
   </div>
 }
 
-function Daily({ progress, model, onActivity, onBack, onFinish }: { progress: Progress; model: string; onActivity?: (busy: boolean) => void; onBack: () => void; onFinish: (score: number, total: number) => void }) {
+function Daily({ progress, model, hasModel, onOpenSettings, onActivity, onBack, onFinish }: { progress: Progress; model: string; hasModel: boolean; onOpenSettings?: () => void; onActivity?: (busy: boolean) => void; onBack: () => void; onFinish: (score: number, total: number) => void }) {
   const [questions, setQuestions] = useState<DailyQuestion[] | null>(null)
   const [error, setError] = useState('')
   const [ask, setAsk] = useState<TutorQuestion>()
@@ -460,7 +492,7 @@ function Daily({ progress, model, onActivity, onBack, onFinish }: { progress: Pr
     {!questions && !error && <Loading />}
     {questions && questions.length === 0 && <p className="panel empty">Finish at least one topic quiz first. Your daily interview is built from what you studied.</p>}
     {questions && questions.length > 0 && <div className="panel"><Quiz questions={questions} onDone={onFinish} onAsk={question => setAsk({ prompt: quizPrompt(question), lessonNote: question.why })} /></div>}
-    {ask && <AskAi context="Today's interview" model={model} onActivity={onActivity} seed={ask} />}
+    {ask && <AskAi context="Today's interview" model={model} hasModel={hasModel} onOpenSettings={onOpenSettings} onActivity={onActivity} seed={ask} />}
     {history.length > 0 && <div className="panel stack"><span className="panel-title">Your last {history.length} day{history.length === 1 ? '' : 's'}</span>
       <ul className="learn-history">{history.map(item => <li key={item.date}><span>{item.date}</span><span className="learn-history-bar"><span style={{ width: `${(item.score / Math.max(1, item.total)) * 100}%` }} /></span><strong>{item.score}/{item.total}</strong></li>)}</ul></div>}
   </div>

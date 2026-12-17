@@ -392,7 +392,11 @@ namespace PrismSetup
             }
             Check();
 
-            Status = "Copying Prism, the AI models and the offline libraries...";
+            bool hasContent = Directory.Exists(Path.Combine(plan.PayloadApp, "prism-engines", "models"))
+                || Directory.Exists(Path.Combine(plan.PayloadApp, "prism-engines", "zim"));
+            Status = hasContent
+                ? "Copying Prism, the AI models and the offline libraries..."
+                : "Copying Prism and its local tools...";
             CopyFiles();
             Check();
 
@@ -748,8 +752,12 @@ namespace PrismSetup
             bar.SetBounds(40, 252, 560, 12);
             Controls.Add(bar);
             stats = MakeLabel("", new Font("Segoe UI", 9.5f), Muted, 40, 272, 560, 22);
-            note = MakeLabel("Installs the app, the AI assistant and the offline libraries, about " + Env.FormatSize(plan.Total) + " in all, to " + plan.InstallDir + ". Prism then works without internet.",
-                new Font("Segoe UI", 9f), Muted, 40, 312, 400, 60);
+            bool hasContent = Directory.Exists(Path.Combine(plan.PayloadApp, "prism-engines", "models"))
+                || Directory.Exists(Path.Combine(plan.PayloadApp, "prism-engines", "zim"));
+            string kindNote = hasContent
+                ? "Installs the app, the AI assistant and the offline libraries, about " + Env.FormatSize(plan.Total) + " in all, to " + plan.InstallDir + ". Prism then works without internet."
+                : "Installs Prism and its 51 local tools (about " + Env.FormatSize(plan.Total) + ") to " + plan.InstallDir + ". Choose AI models and study libraries inside the app.";
+            note = MakeLabel(kindNote, new Font("Segoe UI", 9f), Muted, 40, 312, 400, 60);
 
             primary = MakeButton("Open Prism", true);
             secondary = MakeButton("Cancel", false);

@@ -66,7 +66,7 @@ export function levelStats(track: Track, level: LevelId, progress: Progress) {
   return { done, total: topics.length, interview: progress.interviews[levelKey(track.id, level)] }
 }
 
-/** Basic is always open. Medium opens after the Basic interview is passed. */
+/** Basic is always open. Intermediate opens after the Basic interview is passed. */
 export function levelUnlocked(track: Track, level: LevelId, progress: Progress) {
   const index = LEVELS.indexOf(level)
   if (index <= 0) return true

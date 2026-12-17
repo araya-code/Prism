@@ -51,6 +51,66 @@ pub fn pack_dir() -> Option<PathBuf> {
         .or(beside_app)
 }
 
+/// All candidate directories that may hold downloaded models, libraries, or tessdata.
+pub fn content_search_dirs() -> Vec<PathBuf> {
+    if let Some(dir) = env::var_os("PRISM_ENGINE_DIR") {
+        return vec![PathBuf::from(dir)];
+    }
+    let mut dirs = Vec::new();
+    if let Some(beside_app) = env::current_exe()
+        .ok()
+        .and_then(|exe| Some(exe.parent()?.join("prism-engines")))
+    {
+        if beside_app.is_dir() {
+            dirs.push(beside_app);
+        }
+    }
+    if let Some(per_user) = env::var_os("LOCALAPPDATA")
+        .map(|dir| PathBuf::from(dir).join("Prism").join("prism-engines"))
+    {
+        if !dirs.contains(&per_user) {
+            dirs.push(per_user);
+        }
+    }
+    dirs
+}
+
+fn dir_writable(dir: &Path) -> bool {
+    if fs::create_dir_all(dir).is_err() {
+        return false;
+    }
+    let probe = dir.join(".prism-write-test");
+    if fs::OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(true)
+        .open(&probe)
+        .is_ok()
+    {
+        let _ = fs::remove_file(&probe);
+        true
+    } else {
+        false
+    }
+}
+
+/// Writable folder where downloaded models and libraries are saved.
+/// Uses `PRISM_ENGINE_DIR` if set, otherwise `prism-engines` beside the app when writable
+/// (portable/per-user install), falling back to `%LOCALAPPDATA%\Prism\prism-engines`.
+pub fn writable_content_dir() -> Option<PathBuf> {
+    if let Some(dir) = env::var_os("PRISM_ENGINE_DIR") {
+        return Some(PathBuf::from(dir));
+    }
+    let beside_app = env::current_exe()
+        .ok()
+        .and_then(|exe| Some(exe.parent()?.join("prism-engines")));
+    if let Some(dir) = beside_app.filter(|d| dir_writable(d)) {
+        return Some(dir);
+    }
+    env::var_os("LOCALAPPDATA")
+        .map(|dir| PathBuf::from(dir).join("Prism").join("prism-engines"))
+}
+
 pub fn binary(name: &str) -> Option<PathBuf> {
     #[cfg(windows)]
     let name = format!("{name}.exe");
@@ -89,9 +149,10 @@ pub fn command(name: &str) -> Result<Command, String> {
             cmd.env(env_key, value);
         }
     }
-    if let Some(tessdata) = pack_dir()
+    if let Some(tessdata) = content_search_dirs()
+        .into_iter()
         .map(|pack| pack.join("tessdata"))
-        .filter(|dir| dir.join("eng.traineddata").is_file())
+        .find(|dir| dir.join("eng.traineddata").is_file())
     {
         cmd.env("TESSDATA_PREFIX", tessdata);
     }

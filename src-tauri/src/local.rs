@@ -1,4 +1,4 @@
-use crate::engines::{binary, command, pack_dir};
+use crate::engines::{binary, command, content_search_dirs};
 use reqwest::{
     blocking::{Client, Response},
     redirect::Policy,
@@ -62,7 +62,10 @@ pub const MODEL_TIERS: [(&str, &str, &str); 3] = [
 ];
 
 fn tier_path(file: &str) -> Option<PathBuf> {
-    Some(pack_dir()?.join("models").join(file)).filter(|path| path.is_file())
+    content_search_dirs()
+        .into_iter()
+        .map(|dir| dir.join("models").join(file))
+        .find(|path| path.is_file())
 }
 
 /// Resolves a built-in model id to its GGUF file. `prism-local` picks Balanced, then Lite,
@@ -95,7 +98,7 @@ fn start_builtin(model: &str) -> Result<String, String> {
         return warm_model(&gguf);
     }
     let mut last_error =
-        String::from("The Prism model pack is missing. Add the models folder to the engine pack.");
+        String::from("No AI model is installed yet. Install an AI model in Settings > Content & models.");
     for id in ["prism-balanced", "prism-lite", "prism-quality"] {
         let Some(gguf) = local_gguf(id) else { continue };
         match warm_model(&gguf) {
@@ -472,34 +475,47 @@ fn zim_complete(path: &Path) -> bool {
 
 /// Lists the ZIM libraries in the engine pack's zim folder.
 pub fn list_libraries() -> Vec<Library> {
-    let Some(dir) = pack_dir().map(|pack| pack.join("zim")) else {
-        return Vec::new();
-    };
-    let Ok(entries) = std::fs::read_dir(dir) else {
-        return Vec::new();
-    };
-    let mut libraries: Vec<Library> = entries
-        .flatten()
-        .map(|entry| entry.path())
-        .filter(|path| {
-            path.extension()
-                .and_then(|ext| ext.to_str())
-                .is_some_and(|ext| ext.eq_ignore_ascii_case("zim"))
-        })
-        .filter(|path| zim_complete(path))
-        .map(|path| {
+    let mut seen_names = std::collections::HashSet::new();
+    let mut libraries: Vec<Library> = Vec::new();
+    for dir in content_search_dirs()
+        .into_iter()
+        .map(|pack| pack.join("zim"))
+    {
+        let Ok(entries) = std::fs::read_dir(dir) else {
+            continue;
+        };
+        for path in entries
+            .flatten()
+            .map(|entry| entry.path())
+            .filter(|path| {
+                path.extension()
+                    .and_then(|ext| ext.to_str())
+                    .is_some_and(|ext| ext.eq_ignore_ascii_case("zim"))
+            })
+            .filter(|path| zim_complete(path))
+        {
+            let Some(name) = path
+                .file_name()
+                .and_then(|n| n.to_str())
+                .map(|n| n.to_ascii_lowercase())
+            else {
+                continue;
+            };
+            if !seen_names.insert(name) {
+                continue;
+            }
             let (title, subject) = library_title(&path);
             let size_mb = std::fs::metadata(&path)
                 .map(|meta| meta.len() / (1024 * 1024))
                 .unwrap_or(0);
-            Library {
+            libraries.push(Library {
                 path: path.to_string_lossy().into_owned(),
                 title,
                 subject,
                 size_mb,
-            }
-        })
-        .collect();
+            });
+        }
+    }
     libraries.sort_by(|a, b| (&a.subject, &a.title).cmp(&(&b.subject, &b.title)));
     libraries
 }

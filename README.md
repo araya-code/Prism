@@ -6,28 +6,35 @@
 
 - **51 Offline Tools (Tools Hub):** Split across PDF (13), Image (13), Media (9), and File & Data (16). Every tool shows an in-app preview before you save.
 - **Command Bar:** Type plain-English requests (for example, *"Resize images to 800px and convert to WebP"*) to generate a multi-step plan (up to 3 steps) that you review and approve before execution.
-- **Learn to Code:** 10 original courses (**HTML, CSS, JavaScript, Python, Java, C, C++, React, SQL & MySQL, Excel**) with **516 small lessons** (Basic and Medium levels), interactive HTML/CSS live previews, flowcharts, quizzes, level interviews, a daily interview with streak tracking, and an offline **Ask AI** button.
-- **Study Tutor:** Import PDFs, photos (via OCR), or pasted notes, and search **22 offline Kiwix ZIM libraries** (CS, Math, Physics, DevDocs, Wikipedia, freeCodeCamp) with a local AI model (**Qwen2.5** via `llama.cpp`) that cites page numbers and sources.
+- **Learn to Code:** 10 original courses (**HTML, CSS, JavaScript, Python, Java, C, C++, React, SQL & MySQL, Excel**) with **526 small lessons** (Basic and Intermediate levels), interactive HTML/CSS live previews, flowcharts, quizzes, level interviews, a daily interview with streak tracking, and an offline **Ask AI** button.
+- **Study Tutor:** Import PDFs, photos (via OCR), or pasted notes, and search the **offline Kiwix libraries** you choose (CS, Electrical, Civil, Mechanical, Biotech, Chemistry, Maths & Physics, General: DevDocs, Wikipedia, Stack Exchange, freeCodeCamp and more) with a local AI model (**Qwen2.5** via `llama.cpp`) that cites page numbers and sources.
 - **AI Writing:** 20 presets grouped into *Improve your draft*, *Write from a topic*, and *Explain*, with undo support for draft rewrites.
 - **Document Editor:** Rich-text editor with font and size selection, local persistence, and export to **DOCX** and **PDF**.
 - **Daily Planner & Focus Timer:** Task list with due-date Windows toast reminders, plus a Pomodoro-style timer (25/5/15 min defaults) that persists across screens and reloads.
+- **Choose what to download (Capabilities):** The installer is small. On first start Prism asks for your study field(s), goals and an AI model size (Small 0.46 GB / Balanced 1.04 GB / High 1.96 GB) and downloads only that from GitHub Releases, with pause/resume and SHA-256 checks. Skip it and all 51 tools, Learn, the editor, planner and timer still work. After a download everything is offline again.
+- **Updates itself, safely (Settings > About & updates):** Prism checks once a day when online (can be switched off), shows what is new, and installs only when you press **Update**. Updates are signed (ed25519) and verified; if a new version does not start, Prism goes back to the old one by itself. Version **0.2.0**.
 - **Accessibility & Appearance:** Frosted "liquid glass" **Dark** (default) and **Light** themes, **Eco mode** (disables blur for low-end PCs), and whole-app zoom (`Ctrl + +` / `Ctrl + -`).
 
 ## Quick Install (Windows 10/11 x64)
 
-Prism is distributed as a self-contained installer folder (`Prism-Setup`) containing `Prism-Setup.exe` and a `payload\` folder (~17.1 GB total, including the AI models and offline libraries):
+Two ways to get Prism. Both install the same app.
 
-1. Copy the entire `Prism-Setup` folder from your USB drive to your PC (or run directly from the USB drive).
-2. Double-click `Prism-Setup.exe`.
-3. Click **Yes** when Windows asks for administrator permission (or decline to install just for your user account in `%LOCALAPPDATA%\Programs\Prism`).
-4. Wait for the copy and engine check to finish, then click **Open Prism**.
+**A. Lite installer (small, about 0.4 GB download):**
 
-For a full walkthrough, SmartScreen tips, and a feature-by-feature test checklist, see [docs/TESTING-ON-ANOTHER-PC.md](docs/TESTING-ON-ANOTHER-PC.md).
+1. Download `Prism-Setup-Lite.zip` from the [Releases page](https://github.com/arjunsinghmehrsort-cell/Prism/releases/tag/app-v0.2.0) and extract the **whole** folder.
+2. Double-click `Prism-Setup-Lite.exe` and click **Yes** when Windows asks for permission (decline to install just for your user account in `%LOCALAPPDATA%\Programs\Prism`).
+3. Click **Open Prism**. On first start, pick your study fields and AI size to download (needs internet once), or skip for tools only.
+
+**B. Full offline installer (about 17 GB, for a USB stick or disc):** copy the entire `Prism-Setup` folder (`Prism-Setup.exe` + `payload\`, with the AI models and offline libraries included) and double-click `Prism-Setup.exe`. No internet needed at all.
+
+Windows may show a SmartScreen "unknown publisher" notice because the installers are not code-signed: choose **More info > Run anyway**. For a full walkthrough, how to update, and a feature-by-feature test checklist, see [docs/TESTING-ON-ANOTHER-PC.md](docs/TESTING-ON-ANOTHER-PC.md).
 
 ## Documentation
 
 - **[Project Report](docs/PROJECT-REPORT.md):** Full technical and non-technical overview for reviewers — problem statement, complete tool and course inventory, architecture, bundled open-source engines and licences, custom installer design, build instructions, test results, owner decisions, security/privacy model, and known limitations.
-- **[Testing on Another PC](docs/TESTING-ON-ANOTHER-PC.md):** Step-by-step installation, SmartScreen handling, feature checklist, uninstallation, and bug reporting guide.
+- **[Testing on Another PC](docs/TESTING-ON-ANOTHER-PC.md):** Step-by-step installation (Lite and Full), SmartScreen handling, how to update, feature checklist, uninstallation, and bug reporting guide.
+- **[Handoff](docs/HANDOFF.md)** (current state, test results, what is not verified), **[Decisions](docs/DECISIONS.md)**, **[Night log](docs/NIGHT-LOG.md)**, **[Morning report](docs/MORNING-REPORT.md)**.
+- Plans: [Auto-update](docs/AUTO-UPDATE-PLAN.md) (built), [Field packs](docs/FIELD-PACKS.md), [Code Lab](docs/CODE-LAB-PLAN.md) (planned only, not built).
 
 ## Building from Source (Developers)
 
@@ -42,7 +49,7 @@ npm run check
 
 # 3. Run Rust checks and tests
 cd src-tauri
-cargo check
+cargo clippy --all-targets -- -D warnings
 cargo test
 cd ..
 
@@ -50,8 +57,11 @@ cd ..
 $env:PRISM_ENGINE_DIR = "C:\path\to\prism-engines"
 npm run tauri dev
 
-# 5. Build the release desktop executable
-npm run tauri build -- --no-bundle
+# 5. Build the release desktop executable (must be this command: it embeds the UI)
+npx tauri build --no-bundle
+
+# 6. Real-app end-to-end test (131 checks)
+node scripts\e2e-windows.mjs
 ```
 
-To build the custom one-click installer (`Prism-Setup.exe`), run `installer\build.ps1` and stage the release payload with `scripts\package-release.ps1`.
+To build the installers, run `scripts\package-release.ps1` (full offline) or `scripts\package-release.ps1 -Lite` (small, with downloadable content). To publish an app update, see `scripts\make-update-release.ps1` and `docs\HANDOFF.md`. The update-signing private key is kept outside the repository and is never committed.

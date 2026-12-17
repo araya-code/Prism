@@ -1,0 +1,487 @@
+{
+  "version": "1.0.0-seed",
+  "releaseBaseUrl": "https://github.com/arjunsinghmehrsort-cell/Prism/releases/download/content-v1",
+  "models": [
+    {
+      "id": "prism-lite",
+      "label": "Small (Qwen2.5 0.5B)",
+      "tier": "small",
+      "file": "prism-qwen.gguf",
+      "bytes": 491400032,
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+    },
+    {
+      "id": "prism-balanced",
+      "label": "Balanced (Qwen2.5 1.5B)",
+      "tier": "balanced",
+      "file": "prism-qwen-1.5b.gguf",
+      "bytes": 1117320736,
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+    },
+    {
+      "id": "prism-quality",
+      "label": "High (Qwen2.5 3B)",
+      "tier": "high",
+      "file": "prism-qwen-3b.gguf",
+      "bytes": 2104932768,
+      "sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d"
+    }
+  ],
+  "fields": [
+    {
+      "id": "cs",
+      "label": "Computer Science",
+      "description": "Computer Science Wikipedia, CS Q&A, freeCodeCamp, and 14 DevDocs programming references.",
+      "packIds": [
+        "wikipedia-en-computer",
+        "cs-stackexchange",
+        "freecodecamp",
+        "devdocs-c",
+        "devdocs-cpp",
+        "devdocs-python",
+        "devdocs-openjdk",
+        "devdocs-javascript",
+        "devdocs-html",
+        "devdocs-css",
+        "devdocs-react",
+        "devdocs-postgresql",
+        "devdocs-sqlite",
+        "devdocs-git",
+        "devdocs-bash",
+        "devdocs-numpy",
+        "devdocs-pandas"
+      ]
+    },
+    {
+      "id": "electrical",
+      "label": "Electrical / Electronics",
+      "description": "Physics, mathematics, C, and Python references for circuits, signals, and embedded systems.",
+      "packIds": [
+        "wikipedia-en-physics",
+        "wikipedia-en-mathematics",
+        "devdocs-c",
+        "devdocs-python"
+      ]
+    },
+    {
+      "id": "civil",
+      "label": "Civil Engineering",
+      "description": "Physics, mathematics, and general textbooks for mechanics, structures, and materials.",
+      "packIds": [
+        "wikipedia-en-physics",
+        "wikipedia-en-mathematics",
+        "wikibooks-en"
+      ]
+    },
+    {
+      "id": "mechanical",
+      "label": "Mechanical Engineering",
+      "description": "Physics, mathematics, and open textbooks for thermodynamics, fluid mechanics, and design.",
+      "packIds": [
+        "wikipedia-en-physics",
+        "wikipedia-en-mathematics",
+        "wikibooks-en"
+      ]
+    },
+    {
+      "id": "biotech",
+      "label": "Biotech / Biology",
+      "description": "Simple English Wikipedia, open textbooks, and scientific data tools (Python, NumPy, pandas).",
+      "packIds": [
+        "wikipedia-en-simple",
+        "wikibooks-en",
+        "devdocs-python",
+        "devdocs-numpy",
+        "devdocs-pandas"
+      ]
+    },
+    {
+      "id": "chemistry",
+      "label": "Chemistry",
+      "description": "Physics, mathematics, Simple English Wikipedia, and open textbooks for chemistry foundations.",
+      "packIds": [
+        "wikipedia-en-physics",
+        "wikipedia-en-mathematics",
+        "wikipedia-en-simple",
+        "wikibooks-en"
+      ]
+    },
+    {
+      "id": "math-physics",
+      "label": "Mathematics & Physics",
+      "description": "Mathematics Wikipedia, Physics Wikipedia, and Mathematics Q&A.",
+      "packIds": [
+        "wikipedia-en-mathematics",
+        "wikipedia-en-physics",
+        "math-stackexchange"
+      ]
+    },
+    {
+      "id": "general",
+      "label": "General / Wikipedia",
+      "description": "Simple English Wikipedia and Wikibooks textbooks for everyday study and general reference.",
+      "packIds": [
+        "wikipedia-en-simple",
+        "wikibooks-en"
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "id": "wikipedia-en-computer",
+      "label": "Computer Science Wikipedia",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "wikipedia_en_computer_maxi_2026-09.zim",
+          "bytes": 910009884,
+          "sha256": "fbaade6136c2e1d3d49b6fc74bedf1bd669ccaa344bd38aa10a9da505e523653"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "cs-stackexchange",
+      "label": "Computer Science Q&A",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "cs.stackexchange.com_en_all_2026-10.zim",
+          "bytes": 276947968,
+          "sha256": "da38ae0389fe56d229382da09654b2a7e14ba1a133e628e34e501c2693dc0f9b"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Stack Exchange contributors, packaged by Kiwix"
+    },
+    {
+      "id": "freecodecamp",
+      "label": "freeCodeCamp",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "freecodecamp_en_all_2026-11.zim",
+          "bytes": 11701519,
+          "sha256": "664b8a99416e3375c75e05ea106b9bd307eefdaa0a3aef7657717dd01a951ae3"
+        }
+      ],
+      "license": "BSD-3-Clause / CC BY-SA 4.0",
+      "attribution": "freeCodeCamp.org, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-mathematics",
+      "label": "Mathematics Wikipedia",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "wikipedia_en_mathematics_nopic_2026-09.zim",
+          "bytes": 366084957,
+          "sha256": "d7dddf8f5f0f6f6f6681a6347ba2ac7782f6e32bad1a57747131ebbf99aac3b5"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "math-stackexchange",
+      "label": "Mathematics Q&A",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "math.stackexchange.com_en_all_2026-08.zim",
+          "bytes": 7417271999,
+          "sha256": "9b06975bba543aa5fd4a0ff82497349c061aacde394a0d2120c6898271063238",
+          "parts": [
+            {
+              "name": "math.stackexchange.com_en_all_2026-08.zim.part001",
+              "bytes": 1900000000,
+              "sha256": "fc0613d5b9a424a77b0f1d9c6abfeb55641a50ef7f20536b588be8169af5b99e"
+            },
+            {
+              "name": "math.stackexchange.com_en_all_2026-08.zim.part002",
+              "bytes": 1900000000,
+              "sha256": "a6b018837ebfb14faaaaa4c1126e9f8b0256c6e1b5d7d917295dee7b9cff742f"
+            },
+            {
+              "name": "math.stackexchange.com_en_all_2026-08.zim.part003",
+              "bytes": 1900000000,
+              "sha256": "1b81e6f8aa031b9e4efe734176617c3f87654709130d4b209fde7157dfaa4b45"
+            },
+            {
+              "name": "math.stackexchange.com_en_all_2026-08.zim.part004",
+              "bytes": 1717271999,
+              "sha256": "c3ee2681e12b89cd40cd882718dd5fa5729468ed8dc2448e28ff94630493d678"
+            }
+          ]
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Stack Exchange contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-physics",
+      "label": "Physics Wikipedia",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "wikipedia_en_physics_nopic_2026-10.zim",
+          "bytes": 320915194,
+          "sha256": "d08a2e1c7d8c368649972b82ea70e9b40d41f8fee1bf2731ced3a5672a79890e"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikibooks-en",
+      "label": "Wikibooks (textbooks)",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "wikibooks_en_all_nopic_2026-10.zim",
+          "bytes": 3544612812,
+          "sha256": "bda3410005656daeb523c81774e151b750cd5a8828f081ded0848cd7fdccba7c",
+          "parts": [
+            {
+              "name": "wikibooks_en_all_nopic_2026-10.zim.part001",
+              "bytes": 1900000000,
+              "sha256": "4ad913a66e7f7ba1585432c339c55b70533a7d81100198dd0348d20597650f23"
+            },
+            {
+              "name": "wikibooks_en_all_nopic_2026-10.zim.part002",
+              "bytes": 1644612812,
+              "sha256": "5d9154ddc01aeb5f12a7296d714e3091ba044bcb1816b7e2993d377386169818"
+            }
+          ]
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikibooks contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-simple",
+      "label": "Simple English Wikipedia",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "wikipedia_en-simple_all_nopic_2026-09.zim",
+          "bytes": 1094936257,
+          "sha256": "ee93790aa7907c41570b0861fa15c3645bbcf6da208fd2a426a62459231a66f4"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "devdocs-c",
+      "label": "C reference",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "devdocs_en_c_2026-10.zim",
+          "bytes": 1356873,
+          "sha256": "5b5c00cd83c0cbfc7e89220721afbbc15ce82210d62229ac3639a169a3352431"
+        }
+      ],
+      "license": "CC BY-SA / MPL-2.0",
+      "attribution": "DevDocs & cppreference contributors, packaged by Kiwix"
+    },
+    {
+      "id": "devdocs-cpp",
+      "label": "C++ reference",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "devdocs_en_cpp_2026-10.zim",
+          "bytes": 8048596,
+          "sha256": "ee485e3551b3b8fcd7690126ddfd8d96a63b8c85b7bd81c6cb34a89a1a0a0179"
+        }
+      ],
+      "license": "CC BY-SA / MPL-2.0",
+      "attribution": "DevDocs & cppreference contributors, packaged by Kiwix"
+    },
+    {
+      "id": "devdocs-python",
+      "label": "Python reference",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "devdocs_en_python_2026-10.zim",
+          "bytes": 4775641,
+          "sha256": "f9ac72bb99c0b29f57ddff1c686e83b63b35568d35dc58b63bdd7ef554a83009"
+        }
+      ],
+      "license": "PSF License / MPL-2.0",
+      "attribution": "Python Software Foundation & DevDocs, packaged by Kiwix"
+    },
+    {
+      "id": "devdocs-openjdk",
+      "label": "Java reference",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "devdocs_en_openjdk_2026-08.zim",
+          "bytes": 15126842,
+          "sha256": "48b059131fe9f8aa88dc664392c5cc6ac5844262d1407b0c33391a285c9cbf8f"
+        }
+      ],
+      "license": "GPL-2.0-with-classpath-exception / MPL-2.0",
+      "attribution": "OpenJDK & DevDocs, packaged by Kiwix"
+    },
+    {
+      "id": "devdocs-javascript",
+      "label": "JavaScript reference",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "devdocs_en_javascript_2026-10.zim",
+          "bytes": 2641021,
+          "sha256": "a4a70cffdc68d2c70d40ff6bd55bf42c70d2e18c2445e5b481b22d6b9495f344"
+        }
+      ],
+      "license": "CC BY-SA 2.5 / MPL-2.0",
+      "attribution": "MDN Web Docs & DevDocs, packaged by Kiwix"
+    },
+    {
+      "id": "devdocs-html",
+      "label": "HTML reference",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "devdocs_en_html_2026-10.zim",
+          "bytes": 1721660,
+          "sha256": "c0e1f40b73fd9831b48cda124e167c0847a779972afc406a27cd842edc909516"
+        }
+      ],
+      "license": "CC BY-SA 2.5 / MPL-2.0",
+      "attribution": "MDN Web Docs & DevDocs, packaged by Kiwix"
+    },
+    {
+      "id": "devdocs-css",
+      "label": "CSS reference",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "devdocs_en_css_2026-10.zim",
+          "bytes": 2732639,
+          "sha256": "3f286000670d80d013d0385c580ef13b9307a2065bd3be0cf7d6cf792c00bab2"
+        }
+      ],
+      "license": "CC BY-SA 2.5 / MPL-2.0",
+      "attribution": "MDN Web Docs & DevDocs, packaged by Kiwix"
+    },
+    {
+      "id": "devdocs-react",
+      "label": "React reference",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "devdocs_en_react_2026-11.zim",
+          "bytes": 2700271,
+          "sha256": "955ca0b52b2fda01af8807971313836bb4d45e85d0165206b3f06e14465b5be1"
+        }
+      ],
+      "license": "CC BY 4.0 / MPL-2.0",
+      "attribution": "Meta Open Source & DevDocs, packaged by Kiwix"
+    },
+    {
+      "id": "devdocs-postgresql",
+      "label": "PostgreSQL reference",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "devdocs_en_postgresql_2026-10.zim",
+          "bytes": 2629644,
+          "sha256": "f1f76e413eba0572caf65b7642e1827e0e3592bd3f0b6d9b8fb44cae4350753e"
+        }
+      ],
+      "license": "PostgreSQL License / MPL-2.0",
+      "attribution": "PostgreSQL Global Development Group & DevDocs, packaged by Kiwix"
+    },
+    {
+      "id": "devdocs-sqlite",
+      "label": "SQLite reference",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "devdocs_en_sqlite_2026-10.zim",
+          "bytes": 3487091,
+          "sha256": "d83fda4ba97a83a68d8c369cf1b2f3185a1d2683e5acdeca79be365df690f538"
+        }
+      ],
+      "license": "Public Domain / MPL-2.0",
+      "attribution": "SQLite & DevDocs, packaged by Kiwix"
+    },
+    {
+      "id": "devdocs-git",
+      "label": "Git reference",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "devdocs_en_git_2026-10.zim",
+          "bytes": 1588644,
+          "sha256": "9f458df135af723d54279b0a55cffe8428b4f6453adeeef830635a01f63f5a6a"
+        }
+      ],
+      "license": "GPL-2.0 / MPL-2.0",
+      "attribution": "Git contributors & DevDocs, packaged by Kiwix"
+    },
+    {
+      "id": "devdocs-bash",
+      "label": "Bash reference",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "devdocs_en_bash_2026-10.zim",
+          "bytes": 572117,
+          "sha256": "ea4afb04ddf90f31363829ef9fa2485405dc05bd1fc62b4626245fe70c24735d"
+        }
+      ],
+      "license": "GFDL / MPL-2.0",
+      "attribution": "GNU Bash & DevDocs, packaged by Kiwix"
+    },
+    {
+      "id": "devdocs-numpy",
+      "label": "NumPy reference",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "devdocs_en_numpy_2026-10.zim",
+          "bytes": 5248281,
+          "sha256": "bf52870e6e93dfadb1339f7da91bbce9f1d013c6a9ee20955213457b20c865b0"
+        }
+      ],
+      "license": "BSD-3-Clause / MPL-2.0",
+      "attribution": "NumPy Developers & DevDocs, packaged by Kiwix"
+    },
+    {
+      "id": "devdocs-pandas",
+      "label": "pandas reference",
+      "kind": "zim",
+      "files": [
+        {
+          "name": "devdocs_en_pandas_2026-10.zim",
+          "bytes": 4962130,
+          "sha256": "3beb528b31e80add10d80daf8f94c5b72db5a13744e52dc3d1df18399686fbb6"
+        }
+      ],
+      "license": "BSD-3-Clause / MPL-2.0",
+      "attribution": "pandas development team & DevDocs, packaged by Kiwix"
+    },
+    {
+      "id": "tessdata-eng",
+      "label": "English OCR data",
+      "kind": "tessdata",
+      "files": [
+        {
+          "name": "eng.traineddata",
+          "bytes": 4113088,
+          "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+        }
+      ],
+      "license": "Apache-2.0",
+      "attribution": "Tesseract OCR"
+    }
+  ]
+}

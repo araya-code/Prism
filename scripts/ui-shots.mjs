@@ -1,7 +1,8 @@
 // Opens the real Prism app, walks through a few screens and saves screenshots, so the design can be checked by eye.
-// Usage: node scripts/ui-shots.mjs <outDir> [scenario ...]   (scenarios: tools merge learn css-tryit study zoom)
+// Usage: node scripts/ui-shots.mjs <outDir> [scenario ...]   (scenarios: tools merge learn css-tryit study zoom settings wizard)
 import { spawn, spawnSync } from 'node:child_process'
-import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs'
+import { readFileSync, mkdirSync, writeFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join, resolve, basename } from 'node:path'
 
 const out = resolve(process.argv[2] ?? 'shots')
@@ -127,4 +128,60 @@ try {
     await sleep(800)
     console.log('back: innerWidth', await ev('innerWidth'))
   }
+  if (on('settings')) {
+    await ev(`(async () => { document.querySelector('.sidebar-bottom button').click(); await __wait(() => document.querySelector('[aria-label="Content and models"]'), 10000) })()`); await shot('settings-content')
+  }
 } finally { try { ws?.close() } catch {} app.kill() }
+
+if (!want.length || want.includes('wizard')) {
+  const wizScratch = mkdtempSync(join(tmpdir(), 'prism-wiz-shot-'))
+  const wizEngines = join(wizScratch, 'engines')
+  const wizData = join(wizScratch, 'data')
+  mkdirSync(join(wizEngines, 'models'), { recursive: true })
+  mkdirSync(join(wizEngines, 'zim'), { recursive: true })
+  mkdirSync(wizData, { recursive: true })
+  const wizPort = 9445
+  const wizApp = spawn(exe, [], {
+    env: {
+      ...Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'PRISM_ENGINE_DIR')),
+      PRISM_ENGINE_DIR: wizEngines,
+      PRISM_CONTENT_DATA_DIR: wizData,
+      WEBVIEW2_USER_DATA_FOLDER: join(wizScratch, 'webview-profile'),
+      WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${wizPort}`,
+    },
+    stdio: 'ignore',
+  })
+  try {
+    ws = null
+    pending.clear()
+    for (let i = 0; i < 60; i++) {
+      try {
+        const pages = await (await fetch(`http://127.0.0.1:${wizPort}/json`)).json()
+        const page = pages.find(p => p.type === 'page')
+        if (page) {
+          ws = new WebSocket(page.webSocketDebuggerUrl)
+          await new Promise((ok, fail) => { ws.onopen = ok; ws.onerror = fail })
+          ws.onmessage = ({ data }) => { const m = JSON.parse(data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id) } }
+          break
+        }
+      } catch {}
+      await sleep(500)
+    }
+    await send('Runtime.enable'); await send('Page.enable')
+    await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: Number(process.env.SHOT_HEIGHT ?? 900), deviceScaleFactor: 1, mobile: false })
+    await sleep(2000)
+    await ev(helpers)
+    await ev(`__wait(() => document.querySelector('section.capabilities-page'), 15000)`)
+    await shot('capabilities-dark')
+    await ev(`document.querySelector('.theme-button').click()`)
+    await sleep(300)
+    await shot('capabilities-light')
+    await send('Emulation.setDeviceMetricsOverride', { width: 760, height: 580, deviceScaleFactor: 1, mobile: false })
+    await sleep(300)
+    await shot('capabilities-narrow')
+  } finally {
+    try { ws?.close() } catch {}
+    wizApp.kill()
+    try { rmSync(wizScratch, { recursive: true, force: true }) } catch {}
+  }
+}

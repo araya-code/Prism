@@ -1,9 +1,11 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod content;
 mod engines;
 mod local;
 #[cfg(windows)]
 mod notify;
+mod update;
 
 use serde::Serialize;
 use std::{
@@ -654,6 +656,8 @@ fn kill_children_on_exit() {
     if let Ok(job) = win32job::Job::create() {
         if let Ok(mut info) = job.query_extended_limit_info() {
             info.limit_kill_on_job_close();
+            // Lets the update helper break away so it survives Prism exiting.
+            info.limit_breakaway_ok();
             if job.set_extended_limit_info(&info).is_ok() && job.assign_current_process().is_ok() {
                 std::mem::forget(job); // Keep the handle open for the life of the process.
             }
@@ -662,6 +666,10 @@ fn kill_children_on_exit() {
 }
 
 fn main() {
+    // `prism.exe --apply-update ...` is the windowless update helper (see update.rs).
+    if update::maybe_run_helper() {
+        return;
+    }
     #[cfg(windows)]
     kill_children_on_exit();
     tauri::Builder::default()
@@ -688,7 +696,20 @@ fn main() {
             list_libraries,
             list_models,
             search_libraries,
-            show_notification
+            show_notification,
+            content::get_content_manifest,
+            content::refresh_content_manifest,
+            content::get_content_state,
+            content::set_content_preferences,
+            content::start_content_download,
+            content::cancel_content_download,
+            content::remove_content_item,
+            update::update_status,
+            update::check_for_update,
+            update::download_update,
+            update::apply_update,
+            update::dismiss_update_result,
+            update::open_releases_page
         ])
         .build(tauri::generate_context!())
         .expect("Prism desktop failed to start")
@@ -717,5 +738,40 @@ mod tests {
         assert_eq!(parse_byte_range("bytes=-200", 1000), Some((800, 999)));
         assert_eq!(parse_byte_range("bytes=1000-", 1000), None);
         assert_eq!(parse_byte_range("bytes=200-100", 1000), None);
+    }
+
+    fn get(path: &str) -> HttpResponse<Vec<u8>> {
+        let request = HttpRequest::builder()
+            .method(Method::GET)
+            .uri(format!("http://prismfile.localhost/{path}"))
+            .body(Vec::new())
+            .unwrap();
+        serve_allowed_file(&request)
+    }
+
+    #[test]
+    fn prismfile_serves_only_registered_tokens() {
+        let dir = tempfile::tempdir().unwrap();
+        let secret = dir.path().join("secret.txt");
+        fs::write(&secret, b"top secret").unwrap();
+        let token = register_allowed_path(secret.clone()).unwrap();
+        // The registered token works.
+        let ok = get(&token);
+        assert_eq!(ok.status(), StatusCode::OK);
+        assert_eq!(ok.body().as_slice(), b"top secret");
+        // Everything else is refused: guessed tokens, the real path, absolute paths, traversal.
+        let real_path = secret.to_string_lossy().replace('\\', "%5C");
+        for bad in [
+            "00000000000000000000000000000000",
+            "C:\\Windows\\win.ini",
+            "..\\..\\Windows\\win.ini",
+            "../../Windows/win.ini",
+            real_path.as_str(),
+            "",
+        ] {
+            let response = get(bad);
+            assert_eq!(response.status(), StatusCode::NOT_FOUND, "{bad} must not be served");
+            assert!(response.body().is_empty());
+        }
     }
 }

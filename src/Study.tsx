@@ -86,7 +86,21 @@ function extractiveWrite({ label: action, replaces }: WritingPreset, input: stri
   return { text: `The local model did not reply, so the original text is kept ${action === 'Shorten' ? 'shortened' : 'unchanged'}. Connect a local model in the desktop app for ${action.toLowerCase()}.\n\n${trimmed}${hits.length ? `\n\n${refsLine(hits)}` : ''}`, refs: hits }
 }
 
-export function Study({ mode, model, onActivity }: { mode: 'study' | 'write'; model: string; onActivity: (busy: boolean) => void }) {
+export function Study({
+  mode,
+  model,
+  hasModel = true,
+  contentVersion = 0,
+  onOpenSettings,
+  onActivity,
+}: {
+  mode: 'study' | 'write'
+  model: string
+  hasModel?: boolean
+  contentVersion?: number
+  onOpenSettings?: () => void
+  onActivity: (busy: boolean) => void
+}) {
   const [sources, setSources] = useState<Source[]>([])
   const [question, setQuestion] = useState('')
   const [draft, setDraft] = useState('')
@@ -104,8 +118,19 @@ export function Study({ mode, model, onActivity }: { mode: 'study' | 'write'; mo
   const [libraries, setLibraries] = useState<Library[]>([])
   const [chosen, setChosen] = useState<Set<string>>(new Set())
   useEffect(() => {
-    listLibraries().then(found => { setLibraries(found); setChosen(new Set(found.map(lib => lib.path))) }).catch(() => setLibraries([]))
-  }, [])
+    listLibraries()
+      .then(found => {
+        setLibraries(found)
+        setChosen(prev => {
+          const valid = new Set(found.map(lib => lib.path))
+          if (prev.size === 0) return valid
+          const next = new Set([...prev].filter(p => valid.has(p)))
+          for (const lib of found) next.add(lib.path)
+          return next
+        })
+      })
+      .catch(() => setLibraries([]))
+  }, [contentVersion])
   const fileRef = useRef<HTMLInputElement>(null)
   const photoRef = useRef<HTMLInputElement>(null)
 
@@ -168,7 +193,13 @@ export function Study({ mode, model, onActivity }: { mode: 'study' | 'write'; mo
     setError(null)
   }
 
+  const MISSING_MODEL_MSG = 'Install an AI model in Settings > Content & models.'
+
   const askModel = async (system: string, user: string) => {
+    if (!hasModel) {
+      setError(MISSING_MODEL_MSG)
+      return null
+    }
     try {
       return await localChat(model, [{ role: 'system', content: system }, { role: 'user', content: user }])
     } catch (e) {
@@ -324,6 +355,12 @@ ${refsLine(hits)}`, refs: hits } : extractiveSummary(hits, scopeLabel)
           <button type="button" className="secondary" onClick={() => void onSummary('all')} disabled={active || !chunks.length}>Summarize all sources</button>
           {busy && <span className="muted busy-pill"><Loader2 size={14} className="spin" /> {busy}…</span>}
         </div>
+        {!hasModel && (
+          <div className="missing-banner" role="status">
+            <span>Install an AI model in Settings &gt; Content &amp; models to enable AI answers.</span>
+            {onOpenSettings && <button type="button" className="secondary" onClick={onOpenSettings}>Open Settings</button>}
+          </div>
+        )}
         {error && <div className="error" role="alert">{error}</div>}
         <div className="study-add">
           <span className="muted">Want better answers? Add your own material:</span>
@@ -347,7 +384,7 @@ ${refsLine(hits)}`, refs: hits } : extractiveSummary(hits, scopeLabel)
 
       <details className="panel library-panel library-simple" open={zimHits.length > 0 || undefined}>
         <summary><BookOpen size={16} /> Look something up in the offline library</summary>
-        <p className="muted">Computer Science books, encyclopedias, Q&A and programming references. Everything is on this PC.</p>
+        <p className="muted">Offline books, encyclopedias, Q&amp;A and programming references. Everything is on this PC.</p>
         <div className="library-search">
           <input className="field" value={zimQuery} onChange={e => setZimQuery(e.target.value)} placeholder="Look up a topic, e.g. binary search tree or deadlock" aria-label="Kiwix query" onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void onZimSearch() } }} />
           <button type="button" className="secondary" onClick={() => void onZimSearch()} disabled={active || !zimQuery.trim()}><Search size={14} /> Look up</button>
@@ -379,8 +416,15 @@ ${refsLine(hits)}`, refs: hits } : extractiveSummary(hits, scopeLabel)
                 ))}
               </div>
             ))}
-          </div></details>}
-        {libraries.length === 0 && <p className="muted">{desktop ? 'No course libraries found. Put .zim files in the prism-engines\\zim folder.' : 'Course libraries need the Prism desktop app.'}</p>}
+          </div>
+          {onOpenSettings && <div className="library-add-row"><button type="button" className="secondary" onClick={onOpenSettings}>Add libraries</button></div>}
+        </details>}
+        {libraries.length === 0 && (
+          <div className="missing-banner">
+            <span>{desktop ? 'No offline libraries installed yet. Add a study field or library in Settings.' : 'Course libraries need the Prism desktop app or browser preview downloads.'}</span>
+            {onOpenSettings && <button type="button" className="secondary" onClick={onOpenSettings}>Add libraries</button>}
+          </div>
+        )}
       </details>
     </div>
   )
@@ -400,6 +444,12 @@ ${refsLine(hits)}`, refs: hits } : extractiveSummary(hits, scopeLabel)
         {busy && <span className="muted busy-pill"><Loader2 size={14} className="spin" /> {busy}…</span>}
       </div>
 
+      {!hasModel && (
+        <div className="missing-banner" role="status">
+          <span>Install an AI model in Settings &gt; Content &amp; models to use AI writing actions.</span>
+          {onOpenSettings && <button type="button" className="secondary" onClick={onOpenSettings}>Open Settings</button>}
+        </div>
+      )}
       {error && <div className="panel error" role="alert">{error}</div>}
 
       {mode === 'write' && (
@@ -447,21 +497,29 @@ ${refsLine(hits)}`, refs: hits } : extractiveSummary(hits, scopeLabel)
         <strong className="library-heading"><BookOpen size={16} /> Course library</strong>
         <p className="muted">Search offline Computer Science textbooks, encyclopedias, Q&A and programming references, then add an article as a source.</p>
         {libraries.length > 0 ? (
-          <div className="library-list" role="group" aria-label="Course libraries">
-            {[...new Set(libraries.map(lib => lib.subject))].map(subject => (
-              <div key={subject} className="library-group">
-                <span className="library-subject">{subject}</span>
-                {libraries.filter(lib => lib.subject === subject).map(lib => (
-                  <label key={lib.path} className="library-item">
-                    <input type="checkbox" checked={chosen.has(lib.path)} disabled={active} onChange={e => setChosen(prev => { const next = new Set(prev); if (e.target.checked) next.add(lib.path); else next.delete(lib.path); return next })} />
-                    <span>{lib.title}</span>
-                    <small className="muted">{lib.size_mb >= 1024 ? `${(lib.size_mb / 1024).toFixed(1)} GB` : `${lib.size_mb} MB`}</small>
-                  </label>
-                ))}
-              </div>
-            ))}
+          <>
+            <div className="library-list" role="group" aria-label="Course libraries">
+              {[...new Set(libraries.map(lib => lib.subject))].map(subject => (
+                <div key={subject} className="library-group">
+                  <span className="library-subject">{subject}</span>
+                  {libraries.filter(lib => lib.subject === subject).map(lib => (
+                    <label key={lib.path} className="library-item">
+                      <input type="checkbox" checked={chosen.has(lib.path)} disabled={active} onChange={e => setChosen(prev => { const next = new Set(prev); if (e.target.checked) next.add(lib.path); else next.delete(lib.path); return next })} />
+                      <span>{lib.title}</span>
+                      <small className="muted">{lib.size_mb >= 1024 ? `${(lib.size_mb / 1024).toFixed(1)} GB` : `${lib.size_mb} MB`}</small>
+                    </label>
+                  ))}
+                </div>
+              ))}
+            </div>
+            {onOpenSettings && <div className="library-add-row"><button type="button" className="secondary" onClick={onOpenSettings}>Add libraries</button></div>}
+          </>
+        ) : (
+          <div className="missing-banner">
+            <span>{desktop ? 'No offline libraries installed yet. Add libraries in Settings > Content & models.' : 'Course libraries need the Prism desktop app or browser preview downloads.'}</span>
+            {onOpenSettings && <button type="button" className="secondary" onClick={onOpenSettings}>Add libraries</button>}
           </div>
-        ) : <p className="muted">{desktop ? 'No course libraries found. Put .zim files in the prism-engines\\zim folder.' : 'Course libraries need the Prism desktop app.'}</p>}
+        )}
         <div className="library-search">
           <input className="field" value={zimQuery} onChange={e => setZimQuery(e.target.value)} placeholder="Look up a topic, e.g. binary search tree or deadlock" aria-label="Kiwix query" onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void onZimSearch() } }} />
           <button type="button" className="secondary" onClick={() => void onZimSearch()} disabled={active || !zimQuery.trim()}><Search size={14} /> Look up</button>
