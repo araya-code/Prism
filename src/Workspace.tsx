@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { desktop, errorMessage, saveFile } from './platform';
+import { desktop, errorMessage, saveFile, type SavedInfo } from './platform';
+import { SavedNotice } from './SaveSettings';
 import { getTasks, isDue, newId, subscribeTasks, updateTasks as setTasks, type PlannerTask } from './plannerStore';
 import { checkReminders, getNotificationError, remind, subscribeReminders } from './reminders';
 
@@ -144,7 +145,7 @@ function formatDue(dueAt: string): string {
   });
 }
 
-function downloadBlob(name: string, blob: Blob): Promise<boolean> {
+function downloadBlob(name: string, blob: Blob): Promise<SavedInfo | null> {
   return saveFile(name, blob);
 }
 
@@ -162,6 +163,7 @@ function EditorView(): JSX.Element {
   const [title, setTitle] = useState(() => loadString(TITLE_KEY) || 'Prism note');
   const [docStyle, setDocStyle] = useState(loadStyle);
   const [status, setStatus] = useState<string>('');
+  const [savedInfo, setSavedInfo] = useState<SavedInfo | null>(null);
   const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
 
   // Initialize editor content once.
@@ -215,11 +217,13 @@ function EditorView(): JSX.Element {
 
   const onExportDocx = async () => {
     setStatus('');
+    setSavedInfo(null);
     try {
       const { exportDocx } = await import('./exportDocx');
       const blob = await exportDocx(html, title, docStyle);
       const name = `${(title.trim() || 'note').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 60)}.docx`;
       const saved = await downloadBlob(name, blob);
+      setSavedInfo(saved);
       setStatus(saved ? 'DOCX exported.' : 'Export cancelled.');
     } catch (err) {
       setStatus(errorMessage(err, 'Export failed.'));
@@ -228,6 +232,7 @@ function EditorView(): JSX.Element {
 
   const onExportPdf = async () => {
     setStatus('');
+    setSavedInfo(null);
     try {
       const root = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html').body.firstElementChild;
       const blocks = root ? extractStyledBlocks(root) : [];
@@ -280,6 +285,7 @@ function EditorView(): JSX.Element {
       const blob = doc.output('blob');
       const name = `${(title.trim() || 'note').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 60)}.pdf`;
       const saved = await downloadBlob(name, blob);
+      setSavedInfo(saved);
       setStatus(saved ? 'PDF exported.' : 'Export cancelled.');
     } catch (err) {
       setStatus(errorMessage(err, 'Export failed.'));
@@ -372,6 +378,7 @@ function EditorView(): JSX.Element {
         </div>
 
         {status ? <p className="muted" role="status">{status}</p> : null}
+        <SavedNotice info={savedInfo} />
       </div>
     </section>
   );

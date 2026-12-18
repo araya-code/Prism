@@ -68,3 +68,13 @@ The installed `prism.exe` is the exact same file as the one tested (SHA-256 `1A7
 ## Where to read more
 
 `docs/HANDOFF.md` (current state), `docs/NIGHT-LOG.md` (every step with times), `docs/DECISIONS.md` (D35 and D36 are new), `docs/PROJECT-REPORT.md` and the Word copy in `C:\Users\Arjun\Prism-Report`.
+
+---
+
+## Update 0.2.1 (morning of 18 December 2026)
+
+- **Fixed: files ended up in C:\Windows\System32.** The Save window opened where Windows was started from. Now Prism saves to **Downloads\Prism** (or the folder you pick in **Settings > Save files to**), tells you the full path and has a **Show in folder** button. It never replaces a file (it adds " (2)").
+- **Fixed: two Prism entries.** Setup now offers **Replace the old version** (default) and keeps your files and downloads. If the old all-users copy needs administrator rights, Setup says how to remove it (Settings > Apps).
+- No more Windows error pop-ups if an engine file is damaged; Prism shows a plain message instead.
+- Installer folder for the demo: **C:\Users\Arjun\Downloads\Prism-Setup-0.2.1**. Version 0.2.1 is not published on GitHub (no token); installed copies still see 0.2.0 as the newest.
+- Tests: 152 unit, 36 Rust, 139 real-app checks, 17 installer-replace checks, installed full copy 7/7 smoke + 9/9 save checks. Details: docs/HANDOFF.md.

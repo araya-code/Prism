@@ -216,6 +216,10 @@ Type a plain-English request such as *"Resize images to 800px and convert to Web
 - **Zoom (`src/zoom.ts`):** `Ctrl + +` and `Ctrl + -` adjust whole-app zoom (saved in `localStorage` under `prism.zoom`), plus a Settings control. `Ctrl + 0` is intentionally unbound (D30).
 - **Themes & Eco Mode:** Midnight Aurora **Dark** glass theme (default, D22) and Liquid Glass **Light** theme (D21), plus **Eco mode** (auto-enabled on low-thread PCs or toggled manually) to disable backdrop blur.
 
+### 6.6b Save Files To (0.2.1) `[BUILT AND VERIFIED]`
+
+Settings > **Save files to**: results are saved automatically to `Downloads\Prism` (Windows Known Folder API), with a **Change folder** button (native folder picker), **Save automatically / Ask every time**, the full saved path and **Show in folder**, never-overwrite naming (`name (2).ext`) and a plain-words fallback when a folder is unusable. No code path writes relative to the working directory (fixed owner bug: files saved into `C:\Windows\System32`). Tests: 7 Rust unit tests and 9 end-to-end checks with the app started from System32.
+
 ### 6.7 In-App Result Previews (`src/previews.tsx`) `[BUILT AND VERIFIED]`
 
 - **Crop Image:** Interactive drag-and-resize rectangle directly on the image.
@@ -530,6 +534,7 @@ Instead of building a slow web browser wrapper like Electron (which ships a full
 - **WebView2 Handling:** Checks for Microsoft Edge WebView2 Runtime; if missing, runs the bundled Microsoft-signed Evergreen Standalone x64 installer (`1.3.327.23`, cached in `payload\webview2\`) `[BUILT BUT NOT VERIFIED]` (WebView2 was already installed on the dev PC).
 - **Resumable Copy & Space Protection:** Skips files already copied, writes partial copies as `.prism-part`, selects another drive if space is low, and shows clear messages for missing payload or full disk `[BUILT AND VERIFIED]`.
 - **Engine Smoke Test & Clean Uninstall:** Starts every bundled engine once after copying to confirm it works, creates Start Menu and Desktop shortcuts, registers an Apps & Features entry, and installs `Uninstall.exe` `[BUILT AND VERIFIED]`.
+- **One Entry Only (0.2.1):** detects older installs in HKCU/HKLM and both default folders and offers **Replace the old version** (default) or **Keep both**; silent mode replaces (`/keepold` opts out); downloaded content is kept; an all-users copy that needs administrator rights gets a plain removal message `[BUILT AND VERIFIED]` (per-user paths; the UAC path is not verified).
 - **Automation Switches:** Supports `/user`, `/silent`, `/nolaunch`, `/dir=PATH`, `/payload=PATH`, `/purge`, `/log=FILE` (default `%TEMP%\Prism-Setup.log`), and `/uninstall` `[BUILT AND VERIFIED]`.
 
 ---

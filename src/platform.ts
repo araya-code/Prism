@@ -119,22 +119,55 @@ export function errorMessage(error: unknown, fallback = 'Something went wrong. T
   return fallback
 }
 
-/** Saves a file. Resolves to false when the user cancels the save dialog. */
-export async function saveFile(name: string, blob: Blob, token?: string): Promise<boolean> {
+export type SaveSettings = {
+  /** Folder chosen by the user, or null for the default Downloads\\Prism. */
+  folder: string | null
+  /** 'auto' saves straight into the folder, 'ask' shows the Save dialog every time. */
+  mode: 'auto' | 'ask'
+  /** The folder that is really used right now (after any fallback). */
+  effectiveFolder: string
+  defaultFolder: string
+  /** Plain-words explanation when the chosen folder could not be used. */
+  notice: string | null
+}
+
+export type SavedInfo = { path: string; folder: string; notice?: string | null; browser?: boolean }
+
+export const getSaveSettings = () => invoke<SaveSettings>('get_save_settings')
+export const setSaveSettings = (folder: string | null, mode: 'auto' | 'ask') => invoke<SaveSettings>('set_save_settings', { folder, mode })
+export const showInFolder = (path: string) => invoke<void>('show_in_folder', { path })
+
+/** Opens the native folder picker. Resolves to null when the user cancels. */
+export async function chooseSaveFolder(startIn?: string): Promise<string | null> {
+  const picked = await open({ directory: true, multiple: false, defaultPath: startIn || undefined, title: 'Choose where Prism saves files' })
+  return typeof picked === 'string' ? picked : null
+}
+
+function joinPath(folder: string, name: string) {
+  return folder.replace(/[\\/]+$/, '') + '\\' + name.replace(/[\\/:*?"<>|]+/g, '-')
+}
+
+/**
+ * Saves a file and says where it went. Resolves to null when the user cancels the Save dialog.
+ * Desktop: never uses a relative location. "Save automatically" writes into the Save folder
+ * (Settings); "Ask every time" opens the Save dialog starting inside that folder.
+ */
+export async function saveFile(name: string, blob: Blob, token?: string): Promise<SavedInfo | null> {
   if (desktop) {
-    const extension = name.match(/\.([A-Za-z0-9]{1,8})$/)?.[1]
-    const path = await save({
-      defaultPath: name,
-      filters: extension ? [{ name: extension.toUpperCase(), extensions: [extension] }] : undefined,
-    })
-    if (!path) return false
-    if (token) {
-      await invoke<void>('copy_allowed_file', { token, destination: path })
-      return true
+    const settings = await getSaveSettings()
+    if (settings.mode === 'ask') {
+      const extension = name.match(/\.([A-Za-z0-9]{1,8})$/)?.[1]
+      const path = await save({
+        defaultPath: joinPath(settings.effectiveFolder, name),
+        filters: extension ? [{ name: extension.toUpperCase(), extensions: [extension] }] : undefined,
+      })
+      if (!path) return null
+      if (token) await invoke<void>('copy_allowed_file', { token, destination: path })
+      else await writeFile(path, new Uint8Array(await blob.arrayBuffer())) // the dialog grants scope to exactly this path
+      return { path, folder: path.replace(/[\\/][^\\/]*$/, ''), notice: settings.notice }
     }
-    // Write exactly the chosen path: the dialog grants filesystem scope to that path only.
-    await writeFile(path, new Uint8Array(await blob.arrayBuffer()))
-    return true
+    if (token) return invoke<SavedInfo>('save_output_token', { name, token })
+    return invoke<SavedInfo>('save_output_bytes', new Uint8Array(await blob.arrayBuffer()), { headers: { 'x-prism-name': encodeURIComponent(name) } })
   }
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
@@ -142,7 +175,7 @@ export async function saveFile(name: string, blob: Blob, token?: string): Promis
   a.download = name
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
-  return true
+  return { path: name, folder: '', browser: true }
 }
 
 export type EngineStatus = { qpdf: boolean; ffmpeg: boolean; tesseract: boolean; kiwix: boolean; ollama: boolean }

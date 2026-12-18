@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUp, Bell, BookOpen, CalendarDays, Check, ChevronRight, CircleHelp, Command, FileText, GraduationCap, Layers, LayoutGrid, Leaf, Moon, Search, Settings, Sparkles, Sun, Timer, Upload, X } from 'lucide-react'
 import { categories, defaults, tools, type Tool } from './catalog'
 import type { Output } from './engines'
-import { checkEngines, desktop, errorMessage, listModels, pickNativeMediaFiles, releaseOutputTokens, saveFile, type EngineStatus, type ModelTier } from './platform'
+import { checkEngines, desktop, errorMessage, listModels, pickNativeMediaFiles, releaseOutputTokens, saveFile, type EngineStatus, type ModelTier, type SavedInfo } from './platform'
 import { bundledManifest, type ContentManifest, type ProfileGoalId, type StartLanguageId } from './contentManifest'
 import {
   cancelContentDownload,
@@ -25,6 +25,7 @@ import {
 import { SetupWizard } from './SetupWizard'
 import { ContentSettings } from './ContentSettings'
 import { AboutUpdates } from './AboutUpdates'
+import { SaveSettingsPanel, SavedNotice } from './SaveSettings'
 import { useUpdates } from './useUpdates'
 import { resetToolStateForFiles } from './toolHelpers'
 import type { Plan } from './router'
@@ -67,7 +68,7 @@ const initialCommand = 'Resize images to 800px and convert to WebP'
 function Artifact({ output, inputs }: { output: Output; inputs?: File[] }) {
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
-  const [saved, setSaved] = useState('')
+  const [saved, setSaved] = useState<SavedInfo | null>(null)
   return <div className="result stack">
     <div className="result-title"><Check size={17} /> Ready</div>
     {output.note && <p role="status" className="muted">{output.note}</p>}
@@ -97,10 +98,10 @@ function Artifact({ output, inputs }: { output: Output; inputs?: File[] }) {
     {output.files && <OutputPreview files={output.files} inputs={inputs} />}
     {output.files?.map(({ name, blob, token }, index) => <button type="button" className="download" key={`${name}-${index}`} onClick={async () => {
       setError('')
-      setSaved('')
-      try { if (await saveFile(name, blob, token)) setSaved(`Saved ${name}.`) } catch (error) { setError(errorText(error)) }
+      setSaved(null)
+      try { setSaved(await saveFile(name, blob, token)) } catch (error) { setError(errorText(error)) }
     }}><FileText size={16} /><span>{name}</span><ArrowDownToLine size={16} /></button>)}
-    {saved && <p role="status" className="muted">{saved}</p>}
+    <SavedNotice info={saved} />
     {error && <p role="alert" className="error">{error}</p>}
   </div>
 }
@@ -604,7 +605,7 @@ function App() {
         {(view === 'editor' || view === 'planner') && <Workspace tab={view} />}
         {view === 'timer' && <FocusTimer />}
       </Suspense>
-      {view === 'settings' && <section className="workspace stack"><div className="page-heading"><div className="tool-icon violet"><Settings size={24} /></div><div><h1>Settings</h1><p>Control display, downloaded content, and local engines.</p></div></div>
+      {view === 'settings' && <section className="workspace stack"><div className="page-heading"><div className="tool-icon violet"><Settings size={24} /></div><div><h1>Settings</h1><p>Control display, where files are saved, downloaded content, and local engines.</p></div></div>
         <div className="panel stack"><h2>Display</h2>
           <div className="setting-row"><span id="theme-label">Theme</span>
             <div className="segmented" role="group" aria-labelledby="theme-label">{(['dark', 'light'] as const).map(name => <button type="button" key={name} className={theme === name ? 'selected' : ''} aria-pressed={theme === name} onClick={() => chooseTheme(name)}>{name === 'dark' ? <><Moon size={14} /> Dark</> : <><Sun size={14} /> Light</>}</button>)}</div>
@@ -618,6 +619,7 @@ function App() {
           </div>
           <label className="check-line"><input type="checkbox" checked={eco} onChange={event => setEco(event.target.checked)} /> Eco mode</label>
           <p className="muted">Reduce animations and effects. Prism also does this while a job runs.</p></div>
+        <SaveSettingsPanel />
         <AboutUpdates updates={updates} />
         {contentState && (
           <ContentSettings

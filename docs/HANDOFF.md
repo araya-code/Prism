@@ -1,12 +1,22 @@
 # Prism handoff
 
-Last updated: 2026-12-18, about 03:00 IST (Claude2 night lead). Version **0.2.0**. Rules: `CLAUDE.md`. Owner decisions: `docs/DECISIONS.md` (D1–D36). Night log with every result and time: `docs/NIGHT-LOG.md`. The long history of earlier sessions is kept in `docs/HANDOFF-history-2026-12-17.md`.
+Last updated: 2026-12-18, morning (Claude Opus lead). Version **0.2.1** (built, gate green, NOT published to GitHub: the app-feed still serves 0.2.0). Rules: `CLAUDE.md`. Owner decisions: `docs/DECISIONS.md` (D1–D36). Night log with every result and time: `docs/NIGHT-LOG.md`. The long history of earlier sessions is kept in `docs/HANDOFF-history-2026-12-17.md`.
 
 ## Goal
 
 A Windows 10/11 x64 app for the college demo and real daily use: 51 offline tools, command bar, 10-course Learn to code (526 small lessons), offline Study tutor (local AI + Kiwix), AI writing, document editor, planner, focus timer. Small installer; study fields and AI models are optional downloads from GitHub Releases; it updates itself safely. Everything works with Wi-Fi off once installed/downloaded.
 
-## State: all gates green on the final 0.2.0 build (verified 2026-12-18)
+## Update 0.2.1 (2026-12-18, morning)
+
+- **Bug fixed: files saved to `C:\Windows\System32`.** Root cause: the Save dialog was opened with only a bare file name (`defaultPath: "report.pdf"`), so Windows started it in the process working directory. When Prism is started from the Start menu, the installer's "Open Prism" or an elevated shell, that directory is `C:\Windows\System32`, and one click on Save wrote the file there. Fix: `src-tauri/src/savefiles.rs` + `src/SaveSettings.tsx` + `src/platform.ts`. Every save now targets an absolute folder Prism resolved itself (Known Folder `Downloads\Prism`, or the folder chosen in Settings > Save files to); the Save dialog (Ask every time) starts inside that folder; `copy_allowed_file` refuses relative paths; the process working directory is moved to Prism's data folder at start-up. Names never overwrite (`name (2).ext`). Unusable folder -> falls back to `Downloads\Prism` and says so.
+- **One entry only:** `installer/PrismSetup.cs` finds older installs in HKCU and HKLM and the two default folders, asks "Replace the old version" (default) or "Keep both"; `/silent` replaces, `/keepold` keeps. Downloaded models/libraries from the old folder are moved into the new one. An all-users copy needs administrator rights: Setup then shows how to remove it (Settings > Apps). Test: `scripts\installer-replace-test.ps1` (17/17).
+- **No Windows error pop-ups for broken engines:** `SetErrorMode` at start-up (app and Setup) and a PE-header/size check before any engine is started (`engines::looks_runnable`); a damaged engine gives a plain message.
+- Gate on the 0.2.1 build: `npm run check` 152/152; clippy `-D warnings` clean; `cargo test` 36/36 (7 new save tests); `node scripts\e2e-windows.mjs` **139/139** (9 new save-folder checks, app started with `C:\Windows\System32` as working directory); installed full copy: installed-smoke 7/7 and the 9 save checks 9/9. `e2e-update.mjs` now expects 0.2.1 -> 0.2.2 (build the test exe with `scripts\build-update-test-exe.ps1`); NOT re-run for 0.2.1.
+- Packages: full offline setup `C:\Users\Arjun\Downloads\Prism-Setup-0.2.1` (hard-linked payload, 3 AI models, all libraries); silent per-user install 31 s, 142 files, hash = repo build, 5/5 engine smokes, uninstall clean.
+- **To publish 0.2.1 later (needs a GitHub token; none was available):** 1) `npx tauri build --no-bundle` (already done, SHA-256 of `src-tauri\target\release\prism.exe` is in the package folder). 2) `scripts\make-update-release.ps1 -Version 0.2.1 -ExePath src-tauri\target\release\prism.exe -OutDir <dir> -NotesFile <notes.txt> -Upload -TokenFile <token file>` (updates `app-feed`). 3) Zip the Lite setup (`scripts\package-release.ps1 -Lite`) and upload it to a new release `app-v0.2.1`. 4) Push the commit. Until then installed copies keep seeing 0.2.0 as the latest.
+- Not verified: the native Windows Save/folder dialogs (e2e stubs them), removing an all-users copy through UAC (no administrator rights in the test session), Windows SmartScreen on other PCs, the Settings screenshots only if `shots-tour` shows a problem (see NIGHT-LOG).
+
+## State at the 0.2.0 release (verified 2026-12-18)
 
 Final `prism.exe`: built with `npx tauri build --no-bundle`, SHA-256 `1A7488194A401781C17D821F4F37925931B4C8718BA3515F81F779843D8D6CD3`, 17,297,408 bytes.
 

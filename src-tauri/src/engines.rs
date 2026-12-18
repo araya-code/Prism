@@ -111,7 +111,27 @@ pub fn writable_content_dir() -> Option<PathBuf> {
         .map(|dir| PathBuf::from(dir).join("Prism").join("prism-engines"))
 }
 
-pub fn binary(name: &str) -> Option<PathBuf> {
+/// True when the file can plausibly be started: on Windows it must be big enough to be a program and
+/// begin with the "MZ" header. Starting a damaged or fake .exe makes Windows pop up an error window
+/// ("Unsupported 16-Bit Application"), so such files are never launched.
+pub fn looks_runnable(path: &Path) -> bool {
+    #[cfg(windows)]
+    {
+        use std::io::Read;
+        let Ok(mut file) = fs::File::open(path) else {
+            return false;
+        };
+        let big_enough = file.metadata().map(|m| m.len() >= 4096).unwrap_or(false);
+        let mut head = [0u8; 2];
+        big_enough && file.read_exact(&mut head).is_ok() && &head == b"MZ"
+    }
+    #[cfg(not(windows))]
+    {
+        path.is_file()
+    }
+}
+
+fn binary_candidates(name: &str) -> Vec<PathBuf> {
     #[cfg(windows)]
     let name = format!("{name}.exe");
     let path = env::var_os("PATH").unwrap_or_default();
@@ -120,14 +140,27 @@ pub fn binary(name: &str) -> Option<PathBuf> {
         .flat_map(|dir| [dir.clone(), dir.join("bin")])
         .chain(env::split_paths(&path))
         .map(|dir| dir.join(&name))
-        .find(|candidate| candidate.is_file())
+        .filter(|candidate| candidate.is_file())
+        .collect()
+}
+
+pub fn binary(name: &str) -> Option<PathBuf> {
+    binary_candidates(name)
+        .into_iter()
+        .find(|candidate| looks_runnable(candidate))
 }
 
 pub fn command(name: &str) -> Result<Command, String> {
     let program = binary(name).ok_or_else(|| {
-        format!(
-            "{name} is unavailable. Install the local engine or place it in the Prism engine pack."
-        )
+        if binary_candidates(name).is_empty() {
+            format!(
+                "{name} is unavailable. Install the local engine or place it in the Prism engine pack."
+            )
+        } else {
+            format!(
+                "The {name} engine file on this PC is damaged or incomplete, so Prism did not start it. Reinstall Prism, or check Settings > Check engines."
+            )
+        }
     })?;
     let mut cmd = Command::new(&program);
     #[cfg(unix)]

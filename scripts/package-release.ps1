@@ -103,6 +103,8 @@ It needs about 19 GB of free disk space (it includes the AI models and the offli
 If your account can't give administrator permission, Setup offers to install just for you.
 To remove Prism: Windows Settings > Apps > Installed apps > Prism > Uninstall.
 Example files to try each tool are installed in the Examples folder inside the Prism folder.
+If an older Prism is already installed, Setup offers to replace it so Prism appears only once. Your settings and downloads are kept.
+Files you make with Prism are saved in your Downloads\Prism folder (change it in Settings > Save files to).
 "@ | Set-Content -Encoding utf8 (Join-Path $Out 'READ-ME.txt')
 
   $size = (Get-ChildItem $Out -Recurse -File | Measure-Object Length -Sum).Sum / 1GB

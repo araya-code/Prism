@@ -124,3 +124,10 @@ If something fails or behaves unexpectedly, please send the project owner:
 2. **Exact steps:** Which screen/tool you were using and what you clicked.
 3. **Exact error message or screenshot:** Copy the red alert text shown in Prism (do not paraphrase).
 4. **Installer log (if installation failed):** Attach `%TEMP%\Prism-Setup.log`.
+
+---
+
+## 8. Where saved files go, and what if Prism is already installed (0.2.1)
+
+- **Save folder:** every file a tool makes is saved to **Downloads\Prism** automatically, and Prism shows the full path with a **Show in folder** button. To change it: **Settings > Save files to > Change folder**. Choose **Ask every time** to see the Windows Save window instead. A file is never replaced: a second "report.pdf" becomes "report (2).pdf". If the chosen folder is missing or locked, Prism uses Downloads\Prism and says so. Check: run any tool, press the result button, then **Show in folder**; nothing should appear in C:\Windows\System32 or the Prism folder.
+- **One entry in Apps:** if an older Prism is on the PC, Setup asks **Replace the old version** (recommended) or **Keep both**. Your settings and downloaded content are kept. Silent: `Prism-Setup.exe /user /silent` replaces automatically; add `/keepold` to keep the old one. If an old all-users copy cannot be removed without administrator rights, Setup tells you to remove it in **Settings > Apps > Installed apps > Prism**.

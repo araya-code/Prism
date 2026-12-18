@@ -1,7 +1,7 @@
 // Prism Setup: one-click installer for Windows 10/11 x64.
 // Compiled with the C# compiler that ships with Windows (.NET Framework 4.x, C# 5), so it needs nothing installed.
 // Layout beside this exe:  payload\app\...  (prism.exe, prism-engines\, Examples\)  and  payload\webview2\...
-// Switches: /user (current user, no admin)  /silent  /dir=PATH  /payload=PATH  /nolaunch  /purge  /log=FILE  /uninstall
+// Switches: /keepold (do not replace an older Prism install)  /user (current user, no admin)  /silent  /dir=PATH  /payload=PATH  /nolaunch  /purge  /log=FILE  /uninstall
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -53,7 +53,7 @@ namespace PrismSetup
 
     class Options
     {
-        public bool Silent, User, Uninstall, NoLaunch, Purge;
+        public bool Silent, User, Uninstall, NoLaunch, Purge, KeepOld;
         public string Dir, Payload;
         public List<string> Raw = new List<string>();
 
@@ -69,6 +69,7 @@ namespace PrismSetup
                 else if (l == "/uninstall" || l == "/u") o.Uninstall = true;
                 else if (l == "/nolaunch") o.NoLaunch = true;
                 else if (l == "/purge") o.Purge = true;
+                else if (l == "/keepold" || l == "/keepboth") o.KeepOld = true;
                 else if (l.StartsWith("/dir=")) o.Dir = Clean(a.Substring(5));
                 else if (l.StartsWith("/payload=")) o.Payload = Clean(a.Substring(9));
                 else if (l.StartsWith("/log=")) Log.Path = Clean(a.Substring(5));
@@ -95,6 +96,23 @@ namespace PrismSetup
     {
         public const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Prism";
         public const string WebViewClient = "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}";
+
+        [DllImport("kernel32.dll")]
+        static extern uint SetErrorMode(uint mode);
+
+        // Windows must never show its own "cannot start" window for a damaged program; Setup reports it in plain words.
+        public static void QuietWindowsErrors() { SetErrorMode(0x0001 | 0x8000); } // FAILCRITICALERRORS | NOOPENFILEERRORBOX
+
+        // A program must be big enough and start with the "MZ" header, otherwise it is never launched.
+        public static bool LooksRunnable(string path)
+        {
+            try
+            {
+                using (FileStream f = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                    return f.Length >= 4096 && f.ReadByte() == 'M' && f.ReadByte() == 'Z';
+            }
+            catch { return false; }
+        }
 
         public static bool IsAdmin()
         {
@@ -207,9 +225,25 @@ namespace PrismSetup
         public long Length;
     }
 
+    // An older Prism install found on this PC (registry entry and/or default folder).
+    class OldInstall
+    {
+        public bool Machine;
+        public string Dir, Version;
+        public bool FolderExists;
+
+        public string Describe()
+        {
+            string where = Machine ? "installed for all users" : "installed for your account";
+            return "Prism " + (string.IsNullOrEmpty(Version) ? "" : Version + " ") + where + " in " + Dir;
+        }
+    }
+
     // Everything the installer needs to know before it starts copying.
     class Plan
     {
+        public List<OldInstall> Old = new List<OldInstall>();
+        public bool ReplaceOld = true;
         public bool Machine;
         public string PayloadApp, PayloadWebView, InstallDir, Notice;
         public List<FileItem> Files = new List<FileItem>();
@@ -246,7 +280,73 @@ namespace PrismSetup
                 dir = PickDriveWithSpace(dir, p);
             }
             p.InstallDir = Path.GetFullPath(dir);
+            p.ReplaceOld = !o.KeepOld;
+            p.Old = FindOld(p);
             return p;
+        }
+
+        static string Norm(string path)
+        {
+            try { return Path.GetFullPath(path).TrimEnd('\\'); } catch { return path.TrimEnd('\\'); }
+        }
+
+        static string DefaultDir(bool machine)
+        {
+            return machine
+                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Prism")
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Prism");
+        }
+
+        // Every other Prism install on this PC: both registry hives and both default folders.
+        // The folder Setup is about to install into is not "old": that is a normal in-place update.
+        static List<OldInstall> FindOld(Plan p)
+        {
+            List<OldInstall> found = new List<OldInstall>();
+            string target = Norm(p.InstallDir);
+            foreach (bool machine in new bool[] { true, false })
+            {
+                bool keyExists = false;
+                string registered = null, version = null;
+                try
+                {
+                    using (RegistryKey k = (machine ? Registry.LocalMachine : Registry.CurrentUser).OpenSubKey(Env.UninstallKey))
+                    {
+                        if (k != null)
+                        {
+                            keyExists = true;
+                            registered = k.GetValue("InstallLocation") as string;
+                            version = k.GetValue("DisplayVersion") as string;
+                        }
+                    }
+                }
+                catch (Exception ex) { Log.Write("Registry scan failed: " + ex.Message); }
+
+                List<string> dirs = new List<string>();
+                if (!string.IsNullOrEmpty(registered)) dirs.Add(Norm(registered));
+                string def = Norm(DefaultDir(machine));
+                if (File.Exists(Path.Combine(def, "prism.exe")) && !dirs.Exists(d => string.Equals(d, def, StringComparison.OrdinalIgnoreCase))) dirs.Add(def);
+
+                bool sameKind = machine == p.Machine; // the new install overwrites a registry entry of its own kind
+                bool listedKey = false;
+                foreach (string d in dirs)
+                {
+                    if (string.Equals(d, target, StringComparison.OrdinalIgnoreCase)) continue;
+                    bool exists = Directory.Exists(d);
+                    if (!exists && sameKind) continue;
+                    OldInstall o = new OldInstall();
+                    o.Machine = machine; o.Dir = d; o.Version = version; o.FolderExists = exists;
+                    found.Add(o);
+                    listedKey = true;
+                }
+                // A leftover entry of the other kind whose folder is already gone still shows up in Apps.
+                if (keyExists && !sameKind && !listedKey && !dirs.Exists(d => string.Equals(d, target, StringComparison.OrdinalIgnoreCase)))
+                {
+                    OldInstall o = new OldInstall();
+                    o.Machine = machine; o.Dir = string.IsNullOrEmpty(registered) ? DefaultDir(machine) : registered; o.Version = version; o.FolderExists = false;
+                    found.Add(o);
+                }
+            }
+            return found;
         }
 
         static string ExistingInstall(bool machine)
@@ -305,7 +405,7 @@ namespace PrismSetup
         public volatile string Status = "Getting ready...";
         public volatile string Current = "";
         public volatile bool Indeterminate, Cancel, Finished, Cancelled;
-        public volatile string Error, Warning;
+        public volatile string Error, Warning, OldNote;
         public int Code;
         public long Total, Done, CopiedNow;
         public Stopwatch Clock = new Stopwatch();
@@ -418,10 +518,97 @@ namespace PrismSetup
             Env.MakeShortcut(Env.DesktopLink(plan.Machine), exe, plan.InstallDir, "Prism - offline tools and study workspace");
             WriteRegistration(exe, uninstaller);
 
+            string oldNote = null;
+            if (plan.ReplaceOld && plan.Old.Count > 0) oldNote = RemoveOld();
+
             Status = "Checking the tools...";
-            Warning = SmokeTest();
+            Current = "";
+            string smoke = SmokeTest();
+            Warning = smoke;
+            OldNote = oldNote;
             if (Warning != null) Log.Write("WARNING " + Warning);
+            if (OldNote != null) Log.Write("NOTE " + OldNote);
             Log.Write("Install finished in " + Clock.Elapsed);
+        }
+
+        // Removes older Prism installs so only one entry is left in Apps and the Start menu. Runs after the new
+        // copy is in place, so a failure never leaves the PC without a working Prism. The user's data (AppData) is
+        // never touched. Returns a plain-words note when an old copy could not be removed, otherwise null.
+        string RemoveOld()
+        {
+            Status = "Removing the old version...";
+            List<string> notes = new List<string>();
+            foreach (OldInstall old in plan.Old)
+            {
+                Check();
+                Current = old.Dir;
+                Log.Write("Replacing old install: " + old.Describe());
+                try
+                {
+                    if (old.Machine && !Env.IsAdmin())
+                    {
+                        notes.Add("An older copy of Prism for all users (" + old.Dir + ") is still on this PC because removing it needs administrator permission, so Prism may appear twice in Apps and the Start menu. To remove it: open Settings > Apps > Installed apps, find the Prism entry that lists " + old.Dir + ", choose Uninstall and say Yes when Windows asks. Your files and settings are kept.");
+                        Log.Write("Old all-users install left in place (no administrator rights): " + old.Dir);
+                        continue;
+                    }
+                    if (old.FolderExists) { Env.StopProcesses(old.Dir); RescueContent(old.Dir); }
+                    if (old.Machine != plan.Machine)
+                    {
+                        // The other kind of install has its own registry entry and shortcuts; ours were written above.
+                        TryDelete(Env.StartMenuLink(old.Machine));
+                        TryDelete(Env.DesktopLink(old.Machine));
+                        (old.Machine ? Registry.LocalMachine : Registry.CurrentUser).DeleteSubKeyTree(Env.UninstallKey, false);
+                    }
+                    if (old.FolderExists) DeleteFolder(old.Dir);
+                    Log.Write("Removed old install " + old.Dir);
+                }
+                catch (Exception ex)
+                {
+                    Log.Write("Could not remove old install " + old.Dir + ": " + ex);
+                    notes.Add("An older copy of Prism could not be removed (" + old.Dir + "): " + ex.Message + " Close Prism if it is open, then remove it from Settings > Apps > Installed apps. Your files and settings are kept.");
+                }
+            }
+            return notes.Count == 0 ? null : string.Join("\n", notes.ToArray());
+        }
+
+        // Keeps what the person downloaded into the old folder (AI models, offline libraries) by moving it into the new install.
+        void RescueContent(string oldDir)
+        {
+            string oldEngines = Path.Combine(oldDir, "prism-engines");
+            if (!Directory.Exists(oldEngines)) return;
+            HashSet<string> shipped = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (FileItem f in plan.Files) shipped.Add(f.Relative);
+            string newEngines = Path.Combine(plan.InstallDir, "prism-engines");
+            foreach (string file in Directory.GetFiles(oldEngines, "*", SearchOption.AllDirectories))
+            {
+                string rel = file.Substring(oldDir.TrimEnd('\\').Length + 1);
+                if (shipped.Contains(rel)) continue;
+                string dest = Path.Combine(plan.InstallDir, rel);
+                try
+                {
+                    if (File.Exists(dest)) continue;
+                    Directory.CreateDirectory(Path.GetDirectoryName(dest));
+                    try { File.Move(file, dest); }
+                    catch (IOException) { File.Copy(file, dest); }
+                    Log.Write("Kept " + rel);
+                }
+                catch (Exception ex) { Log.Write("Could not keep " + rel + ": " + ex.Message); }
+            }
+        }
+
+        static void DeleteFolder(string dir)
+        {
+            for (int attempt = 0; ; attempt++)
+            {
+                try
+                {
+                    foreach (string f in Directory.GetFiles(dir, "*", SearchOption.AllDirectories)) { try { File.SetAttributes(f, FileAttributes.Normal); } catch { } }
+                    Directory.Delete(dir, true);
+                    return;
+                }
+                catch (DirectoryNotFoundException) { return; }
+                catch (IOException) { if (attempt >= 5) throw; Thread.Sleep(500); }
+            }
         }
 
         void CopyFiles()
@@ -508,7 +695,7 @@ namespace PrismSetup
             foreach (string[] c in checks)
             {
                 string path = Path.Combine(engines, c[0]);
-                if (!File.Exists(path)) { bad.Add(c[2]); continue; }
+                if (!File.Exists(path) || !Env.LooksRunnable(path)) { bad.Add(c[2]); continue; }
                 try
                 {
                     ProcessStartInfo psi = new ProcessStartInfo(path, c[1]);
@@ -544,6 +731,7 @@ namespace PrismSetup
         [STAThread]
         static int Main(string[] args)
         {
+            Env.QuietWindowsErrors();
             Options o = Options.Parse(args);
             Log.Write("---- Prism Setup started: " + string.Join(" ", args));
             Application.EnableVisualStyles();
@@ -724,7 +912,7 @@ namespace PrismSetup
         GlassBar bar;
         Button primary, secondary;
         Image logo;
-        bool finishedShown;
+        bool finishedShown, choosing;
         public int ExitCode = Exit.Failed;
 
         public SetupForm(Plan plan, Options opt, string self)
@@ -772,7 +960,7 @@ namespace PrismSetup
             timer.Interval = 120;
             timer.Tick += delegate { Tick(); };
             FormClosing += OnClosing;
-            Shown += delegate { StartJob(); };
+            Shown += delegate { if (plan.Old.Count > 0 && plan.ReplaceOld) ShowChoice(); else StartJob(); };
         }
 
         Label MakeLabel(string text, Font font, Color color, int x, int y, int w, int h)
@@ -829,8 +1017,30 @@ namespace PrismSetup
             base.OnPaint(e);
         }
 
+        // Another Prism is already on this PC: ask once. "Replace" is the default and leaves only one entry in Apps and Start.
+        void ShowChoice()
+        {
+            choosing = true;
+            status.Text = "Prism is already installed on this PC";
+            StringBuilder sb = new StringBuilder();
+            foreach (OldInstall o in plan.Old) sb.Append(o.Describe()).Append('\n');
+            detail.Text = sb.ToString().TrimEnd();
+            stats.Text = "Your files, settings and downloaded content are kept.";
+            note.Text = "Replace the old version: removes the older copy and installs this one, so Prism appears only once in Apps and the Start menu.\nKeep both: installs next to it (two entries).";
+            primary.Text = "Replace the old version";
+            primary.Width = 200;
+            primary.Visible = true;
+            secondary.Text = "Keep both";
+            secondary.Width = 130;
+            LayoutButtons();
+            primary.Focus();
+        }
+
         void StartJob()
         {
+            choosing = false;
+            primary.Width = 130;
+            LayoutButtons();
             finishedShown = false;
             job = new Job(plan, opt, self);
             primary.Visible = false;
@@ -913,10 +1123,12 @@ namespace PrismSetup
             secondary.Text = "Close";
             secondary.Enabled = true;
             ExitCode = Exit.Ok;
+            if (job.OldNote != null) MessageBox.Show(this, job.OldNote, "Prism Setup", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         void OnPrimary()
         {
+            if (choosing) { plan.ReplaceOld = true; StartJob(); return; }
             if (primary.Text == "Open Prism")
             {
                 Env.LaunchPrism(Path.Combine(plan.InstallDir, "prism.exe"));
@@ -927,6 +1139,7 @@ namespace PrismSetup
 
         void OnSecondary()
         {
+            if (choosing) { plan.ReplaceOld = false; Log.Write("Keeping the older install(s) next to the new one."); StartJob(); return; }
             if (job != null && !job.Finished)
             {
                 if (MessageBox.Show(this, "Stop installing Prism?\n\nYou can run Setup again later and it will continue where it stopped.", "Prism Setup", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
@@ -941,6 +1154,7 @@ namespace PrismSetup
 
         void OnClosing(object sender, FormClosingEventArgs e)
         {
+            if (choosing) { ExitCode = Exit.Cancelled; return; }
             if (job != null && !job.Finished)
             {
                 e.Cancel = true;

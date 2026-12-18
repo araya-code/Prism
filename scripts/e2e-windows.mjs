@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto'
 import { createServer } from 'node:http'
 import { readFileSync, existsSync, readdirSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, statSync, openSync, readSync, closeSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { basename, join, resolve } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 import { BlobReader, Uint8ArrayWriter, ZipWriter } from '@zip.js/zip.js'
 
 const exe = resolve(process.argv[2] ?? 'src-tauri/target/release/prism.exe')
@@ -64,9 +64,17 @@ const copyA = ff('-y', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=320x240
 const copyB = ff('-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=teal:size=320x240:rate=24:duration=2.0', '-f', 'lavfi', '-i', 'sine=frequency=660:sample_rate=44100:duration=2.0', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', join(extra, 'copy-b.mp4'))
 if (clipA.status !== 0 || clipB.status !== 0 || copyA.status !== 0 || copyB.status !== 0) throw new Error(`Could not create sample videos: ${clipA.stderr || clipB.stderr || copyA.stderr || copyB.stderr}`)
 
+// Windows can start Prism with C:\Windows\System32 as the working directory. Do exactly that, and
+// give the app a throw-away Downloads folder, so a leaked file would be caught below.
+const sysDir = join(process.env.SystemRoot ?? 'C:\\Windows', 'System32')
+const downloads = join(scratch, 'downloads')
+const customFolder = join(scratch, 'My Saved Files')
+const listDir = d => { try { return readdirSync(d) } catch { return [] } }
+const sysBefore = new Set(listDir(sysDir)), exeDirBefore = new Set(listDir(dirname(exe)))
 const app = spawn(exe, [], {
+  cwd: sysDir,
   // PRISM_E2E_DISCOVER=1 tests the app's own engine discovery instead of forcing PRISM_ENGINE_DIR.
-  env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'PRISM_ENGINE_DIR')), ...(process.env.PRISM_E2E_DISCOVER ? {} : { PRISM_ENGINE_DIR: engines }), WEBVIEW2_USER_DATA_FOLDER: join(scratch, 'webview-profile'), WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}${process.env.PRISM_E2E_OFFLINE ? ' --proxy-server=http://127.0.0.1:9 --proxy-bypass-list=127.0.0.1;localhost;*.localhost' : ''}` },
+  env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'PRISM_ENGINE_DIR')), ...(process.env.PRISM_E2E_DISCOVER ? {} : { PRISM_ENGINE_DIR: engines }), PRISM_DOWNLOADS_DIR: downloads, WEBVIEW2_USER_DATA_FOLDER: join(scratch, 'webview-profile'), WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}${process.env.PRISM_E2E_OFFLINE ? ' --proxy-server=http://127.0.0.1:9 --proxy-bypass-list=127.0.0.1;localhost;*.localhost' : ''}` },
   stdio: 'ignore',
 })
 const sleep = ms => new Promise(r => setTimeout(r, ms))
@@ -802,8 +810,9 @@ try {
     `)
   }, r => r.title && r.body)
   await check('Editor: exports preserve chosen font, size and inline formatting', async () => {
-    // Stands in for the Windows Save dialog, which would block this test, and keeps the exported bytes.
-    const files = await page(`
+    // Default setting = save automatically into <Downloads>\Prism, no dialog. Read the files from disk.
+    await page(`await __invoke('set_save_settings', { folder: null, mode: 'auto' })`)
+    const look = await page(`
       await __view('Document editor');
       const editor = document.querySelector('[contenteditable][aria-label="Document editor"]');
       __type(document.querySelector('[aria-label="Note title"]'), 'Export check');
@@ -812,21 +821,11 @@ try {
       const pick = (label, value) => { const el = [...document.querySelectorAll('.field')].find(l => l.querySelector(':scope > span')?.textContent === label).querySelector('select'); el.value = value; el.dispatchEvent(new Event('change', { bubbles: true })) };
       pick('Document font', 'Times New Roman'); pick('Text size', '14'); await __sleep();
       const shown = getComputedStyle(editor); const look = shown.fontFamily + ' ' + shown.fontSize;
-      const real = window.fetch, saved = {};
-      let path = '';
-      const ok = value => new Response(JSON.stringify(value), { headers: { 'Content-Type': 'application/json', 'Tauri-Response': 'ok' } });
-      window.fetch = async (url, options) => {
-        const command = decodeURIComponent(String(url));
-        if (command.endsWith('plugin:dialog|save')) return ok(path = JSON.parse(options.body).options.defaultPath);
-        if (command.endsWith('plugin:fs|write_file')) { let text = ''; for (const byte of new Uint8Array(await new Response(options.body).arrayBuffer())) text += String.fromCharCode(byte); saved[path] = btoa(text); return ok(null) }
-        return real(url, options);
-      };
-      try {
-        const root = document.querySelector('section[aria-label="Editor"]');
-        for (const type of ['DOCX', 'PDF']) { await __press(root, 'Export ' + type); await __wait(() => root.querySelector('p[role=status]')?.textContent === type + ' exported.', 20000) }
-      } finally { window.fetch = real }
-      return { look, saved };
+      const root = document.querySelector('section[aria-label="Editor"]');
+      for (const type of ['DOCX', 'PDF']) { await __press(root, 'Export ' + type); await __wait(() => root.querySelector('p[role=status]')?.textContent === type + ' exported.', 20000) }
+      return look;
     `)
+    const files = { look, saved: { 'Export check.docx': readFileSync(join(downloads, 'Prism', 'Export check.docx')).toString('base64'), 'Export check.pdf': readFileSync(join(downloads, 'Prism', 'Export check.pdf')).toString('base64') } }
     const { BlobReader: Reader, TextWriter, ZipReader } = await import('@zip.js/zip.js')
     const entries = await new ZipReader(new Reader(new Blob([Buffer.from(files.saved['Export check.docx'], 'base64')]))).getEntries()
     const part = name => entries.find(entry => entry.filename === name).getData(new TextWriter(), { useWebWorkers: false })
@@ -838,6 +837,108 @@ try {
     const underline = /\(UnderlinedRun\) Tj[\s\S]*?\n[\d.]+ [\d.]+ m\n[\d.]+ [\d.]+ l\nS/.test(pdf)
     return { look: files.look, docx: /Times New Roman/.test(styles) && /<w:sz w:val="28"\/>/.test(styles) && body.includes('Binary search halves the range.'), pdf: pdf.includes('Binary search halves the range.') && /\/F\d+ 14(\.0*)? Tf/.test(pdf) && pdf.includes('/Times-Roman'), bold, italic, underline }
   }, r => /Times New Roman/.test(r.look) && r.docx && r.pdf && r.bold && r.italic && r.underline)
+  // ---- Save files to (0.2.1): nothing may ever be written relative to the working directory ----
+  let originalSaveSettings
+  const settingsView = () => page(`return await __invoke('get_save_settings')`)
+  const openSettings = () => page(`[...document.querySelectorAll('.sidebar-bottom button')].find(b => b.textContent.includes('Settings')).click(); await __wait(() => document.querySelector('[aria-label="Save files to"]'), 20000); return true`)
+  const outputToken = () => page(`const out = await __invoke('process_media_path', { tool: 'mute-video', path: ${JSON.stringify(join(extra, 'copy-a.mp4'))}, params: {} }); return out.token`)
+  await check('Save files: default is Downloads\\Prism from the Windows known folder, automatic', async () => {
+    originalSaveSettings = await settingsView()
+    await page(`await __invoke('set_save_settings', { folder: null, mode: 'auto' })`)
+    const s = await settingsView()
+    return { ...s, expected: join(downloads, 'Prism') }
+  }, r => r.mode === 'auto' && r.folder === null && r.effectiveFolder === r.expected && r.defaultFolder === r.expected && !r.notice)
+  await check('Save files: Settings shows the folder, Change folder / Open folder and the automatic/ask choice', async () => {
+    await openSettings()
+    return page(`
+      const panel = document.querySelector('[aria-label="Save files to"]');
+      return { folder: panel.querySelector('[data-testid=save-folder]').textContent, buttons: [...panel.querySelectorAll('button')].map(b => b.textContent.trim()), pressed: [...panel.querySelectorAll('button[aria-pressed=true]')].map(b => b.textContent.trim()) };
+    `)
+  }, r => r.folder.startsWith(join(downloads, 'Prism')) && ['Change folder', 'Open folder', 'Save automatically', 'Ask every time'].every(t => r.buttons.includes(t)) && r.pressed.join() === 'Save automatically')
+  await check('Save files: second export of the same name gets " (2)", shows full path and Show in folder', async () => {
+    const out = await page(`
+      await __view('Document editor');
+      const root = document.querySelector('section[aria-label="Editor"]');
+      await __press(root, 'Export DOCX');
+      const notice = await __wait(() => root.querySelector('[data-testid=saved-notice]'), 20000);
+      return { text: notice.textContent, hasShow: [...notice.querySelectorAll('button')].some(b => b.textContent.includes('Show in folder')) };
+    `)
+    const first = join(downloads, 'Prism', 'Export check.docx'), second = join(downloads, 'Prism', 'Export check (2).docx')
+    return { ...out, second, same: existsSync(second) && statSync(second).size > 1000 && statSync(first).size > 1000 && readFileSync(first).toString('hex').slice(0, 8) === readFileSync(second).toString('hex').slice(0, 8) }
+  }, r => r.text.includes(r.second) && r.hasShow && r.same)
+  await check('Save files: tool output saved automatically (copy of a real FFmpeg result), never overwritten', async () => {
+    const t1 = await outputToken(), t2 = await outputToken()
+    const one = await page(`return await __invoke('save_output_token', { name: 'copy-a-mute-video.mp4', token: ${JSON.stringify(t1)} })`)
+    const two = await page(`return await __invoke('save_output_token', { name: 'copy-a-mute-video.mp4', token: ${JSON.stringify(t2)} })`)
+    return { one: one.path, two: two.path, sizes: [statSync(one.path).size, statSync(two.path).size] }
+  }, r => r.one === join(downloads, 'Prism', 'copy-a-mute-video.mp4') && r.two === join(downloads, 'Prism', 'copy-a-mute-video (2).mp4') && r.sizes[0] > 1000 && r.sizes[0] === r.sizes[1])
+  await check('Save files: Change folder (native picker stubbed) moves the next save, Use default restores it', async () => {
+    mkdirSync(customFolder, { recursive: true })
+    await openSettings()
+    const picked = await page(`
+      const real = window.fetch;
+      window.fetch = async (url, options) => { if (decodeURIComponent(String(url)).endsWith('plugin:dialog|open')) return new Response(JSON.stringify(${JSON.stringify(customFolder)}), { headers: { 'Content-Type': 'application/json', 'Tauri-Response': 'ok' } }); return real(url, options) };
+      try { const panel = document.querySelector('[aria-label="Save files to"]'); await __press(panel, 'Change folder'); await __wait(() => panel.querySelector('[data-testid=save-folder]').textContent.startsWith(${JSON.stringify(customFolder)}), 15000); return panel.querySelector('[data-testid=save-folder]').textContent } finally { window.fetch = real }
+    `)
+    const t = await outputToken()
+    const saved = await page(`return await __invoke('save_output_token', { name: 'to-custom.mp4', token: ${JSON.stringify(t)} })`)
+    const inCustom = existsSync(join(customFolder, 'to-custom.mp4')) && !existsSync(join(downloads, 'Prism', 'to-custom.mp4'))
+    await page(`await __press(document.querySelector('[aria-label="Save files to"]'), 'Use default'); await __wait(() => document.querySelector('[data-testid=save-folder]').textContent.startsWith(${JSON.stringify(join(downloads, 'Prism'))}), 15000)`)
+    return { picked, saved: saved.path, inCustom, afterReset: (await settingsView()).folder }
+  }, r => r.picked.startsWith(customFolder) && r.saved === join(customFolder, 'to-custom.mp4') && r.inCustom && r.afterReset === null)
+  await check('Save files: "Ask every time" opens the Save dialog inside the folder (absolute path), cancel is clean', async () => {
+    await openSettings()
+    await page(`await __press(document.querySelector('[aria-label="Save files to"]'), 'Ask every time'); await __wait(() => document.querySelector('[aria-label="Save files to"] button[aria-pressed=true]')?.textContent.trim() === 'Ask every time', 10000)`)
+    const out = await page(`
+      await __view('Document editor');
+      const root = document.querySelector('section[aria-label="Editor"]');
+      const real = window.fetch; let offered = '', written = '';
+      let answer = 'save';
+      const ok = value => new Response(JSON.stringify(value), { headers: { 'Content-Type': 'application/json', 'Tauri-Response': 'ok' } });
+      window.fetch = async (url, options) => {
+        const command = decodeURIComponent(String(url));
+        if (command.endsWith('plugin:dialog|save')) { offered = JSON.parse(options.body).options.defaultPath; return ok(answer === 'save' ? offered.replace('Export check', 'Chosen by user') : null) }
+        if (command.endsWith('plugin:fs|write_file')) { written = String((await new Response(options.body).arrayBuffer()).byteLength); return ok(null) }
+        return real(url, options);
+      };
+      try {
+        await __press(root, 'Export DOCX'); await __wait(() => root.querySelector('p[role=status]')?.textContent === 'DOCX exported.', 20000);
+        const notice = root.querySelector('[data-testid=saved-notice]')?.textContent ?? '';
+        answer = 'cancel';
+        await __press(root, 'Export DOCX'); await __wait(() => root.querySelector('p[role=status]')?.textContent === 'Export cancelled.', 20000);
+        return { offered, written, notice, noticeAfterCancel: !!root.querySelector('[data-testid=saved-notice]') };
+      } finally { window.fetch = real }
+    `)
+    // a token output copied to an absolute chosen path works; a relative one is refused
+    const t = await outputToken()
+    const refused = await page(`try { await __invoke('copy_allowed_file', { token: ${JSON.stringify(t)}, destination: 'relative-output.mp4' }); return 'accepted' } catch (e) { return String(e) }`)
+    const chosen = join(scratch, 'chosen-by-dialog.mp4')
+    await page(`await __invoke('copy_allowed_file', { token: ${JSON.stringify(t)}, destination: ${JSON.stringify(chosen)} })`)
+    const leaked = [join(sysDir, 'relative-output.mp4'), join(dirname(exe), 'relative-output.mp4')].filter(existsSync)
+    await page(`await __invoke('set_save_settings', { folder: null, mode: 'auto' })`)
+    return { ...out, refused, chosenSize: statSync(chosen).size, leaked }
+  }, r => r.offered.startsWith(join(downloads, 'Prism') + '\\') && r.offered.endsWith('Export check.docx') && Number(r.written) > 1000 && r.notice.includes('Chosen by user.docx') && !r.noticeAfterCancel && /full file location/i.test(r.refused) && r.chosenSize > 1000 && r.leaked.length === 0)
+  await check('Save files: unusable folder falls back to Downloads\\Prism with a plain-words message', async () => {
+    await page(`await __invoke('set_save_settings', { folder: null, mode: 'auto' })`)
+    const blocker = join(scratch, 'blocker.txt'); writeFileSync(blocker, 'a file, not a folder')
+    const refused = await page(`try { await __invoke('set_save_settings', { folder: ${JSON.stringify(join(blocker, 'inside'))}, mode: 'auto' }); return 'accepted' } catch (e) { return String(e) }`)
+    // The folder is valid when chosen, then disappears (replaced by a file): saves must still succeed.
+    const gone = join(scratch, 'vanishing'); mkdirSync(gone, { recursive: true })
+    await page(`await __invoke('set_save_settings', { folder: ${JSON.stringify(gone)}, mode: 'auto' })`)
+    rmSync(gone, { recursive: true, force: true }); writeFileSync(gone, 'now a file')
+    const t = await outputToken()
+    const saved = await page(`return await __invoke('save_output_token', { name: 'fallback.mp4', token: ${JSON.stringify(t)} })`)
+    const view = await settingsView()
+    await page(`await __invoke('set_save_settings', { folder: null, mode: 'auto' })`)
+    return { refused, saved: saved.path, notice: saved.notice, viewNotice: view.notice, exists: existsSync(saved.path) }
+  }, r => /cannot save into/i.test(r.refused) && r.saved === join(downloads, 'Prism', 'fallback.mp4') && /instead/.test(r.notice) && /instead/.test(r.viewNotice) && r.exists)
+  await check('Save files: nothing leaked into System32 or the install folder, app started from System32', async () => {
+    const pattern = /export check|chosen by user|copy-a|to-custom|fallback|relative-output|merged|prism/i
+    const sysNew = listDir(sysDir).filter(n => !sysBefore.has(n) && pattern.test(n))
+    const exeNew = listDir(dirname(exe)).filter(n => !exeDirBefore.has(n) && pattern.test(n))
+    await page(`await __invoke('set_save_settings', { folder: ${JSON.stringify(originalSaveSettings?.folder ?? null)}, mode: ${JSON.stringify(originalSaveSettings?.mode ?? 'auto')} })`)
+    return { sysNew, exeNew }
+  }, r => r.sysNew.length === 0 && r.exeNew.length === 0)
   await check('Planner: add, done, persist', async () => {
     const task = `E2E task ${stamp}`
     const box = `document.querySelector('[aria-label^="Mark ${task} "]')`

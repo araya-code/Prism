@@ -798,3 +798,7 @@ code, pre, textarea.code, .learn-code, .learn-try textarea, .diff-table td, .res
 .update-result button { padding: 4px 8px; }
 .sidebar-bottom button { position: relative; }
 .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-fill, #6366f1); margin-left: auto; flex: none; }
+
+/* Save files to (Settings) and the "Saved to" notice */
+.saved-path { overflow-wrap: anywhere; word-break: break-word; font-size: .86rem; }
+.saved-notice { gap: 8px; }

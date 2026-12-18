@@ -5,6 +5,7 @@ mod engines;
 mod local;
 #[cfg(windows)]
 mod notify;
+mod savefiles;
 mod update;
 
 use serde::Serialize;
@@ -28,6 +29,14 @@ const MAX_STREAM_CHUNK: u64 = 4 * 1024 * 1024;
 
 fn allowed_files() -> &'static Mutex<HashMap<String, PathBuf>> {
     ALLOWED_FILES.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+pub(crate) fn allowed_path(token: &str) -> Option<PathBuf> {
+    allowed_files()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .get(token)
+        .cloned()
 }
 
 fn output_dirs() -> &'static Mutex<HashMap<String, tempfile::TempDir>> {
@@ -477,6 +486,11 @@ async fn copy_allowed_file(token: String, destination: String) -> Result<(), Str
                 .cloned()
                 .ok_or("This output is no longer available. Run the tool again.")?
         };
+        // Only absolute paths (the Save dialog always returns one): never write relative to the
+        // process working directory.
+        if !Path::new(&destination).is_absolute() {
+            return Err("Prism needs a full file location to save to. Choose a folder and try again.".into());
+        }
         fs::copy(&src, &destination).map_err(|error| format!("Could not save file: {error}"))?;
         Ok(())
     })
@@ -666,6 +680,15 @@ fn kill_children_on_exit() {
 }
 
 fn main() {
+    // Never let Windows show its own error windows for a program that cannot start (fake or damaged
+    // engine files, missing drives). Prism reports those problems itself, in plain words.
+    #[cfg(windows)]
+    unsafe {
+        use windows::Win32::System::Diagnostics::Debug::{
+            SetErrorMode, SEM_FAILCRITICALERRORS, SEM_NOOPENFILEERRORBOX,
+        };
+        SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX);
+    }
     // `prism.exe --apply-update ...` is the windowless update helper (see update.rs).
     if update::maybe_run_helper() {
         return;
@@ -673,6 +696,10 @@ fn main() {
     #[cfg(windows)]
     kill_children_on_exit();
     tauri::Builder::default()
+        .setup(|app| {
+            savefiles::leave_system_directory(app.handle());
+            Ok(())
+        })
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
         .register_asynchronous_uri_scheme_protocol("prismfile", |_ctx, request, responder| {
@@ -688,6 +715,11 @@ fn main() {
             merge_video_paths,
             process_media_path,
             copy_allowed_file,
+            savefiles::get_save_settings,
+            savefiles::set_save_settings,
+            savefiles::save_output_token,
+            savefiles::save_output_bytes,
+            savefiles::show_in_folder,
             release_media_tokens,
             process_file,
             merge_videos,
