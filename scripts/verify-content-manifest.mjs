@@ -1,6 +1,9 @@
 #!/usr/bin/env node
-// Verify src/content-manifest.json against the GitHub release assets.
-// Usage: node scripts/verify-content-manifest.mjs
+// Verify src/content-manifest.json against the GitHub release assets, and every direct Kiwix
+// file (Wikipedia by topic) against Kiwix itself: HEAD with redirects followed (size, final host is
+// HTTPS) and <url>.sha256 (must equal the pinned SHA-256 and name the same file).
+// Usage: node scripts/verify-content-manifest.mjs            (GitHub + Kiwix)
+//        node scripts/verify-content-manifest.mjs --kiwix-only
 // Token sources (first present wins, never printed):
 //   1. process.env.GH_TOKEN
 //   2. file whose path is in process.env.GH_TOKEN_FILE
@@ -110,6 +113,45 @@ async function fetchAllAssets(release, token) {
   return assets
 }
 
+const KIWIX_PREFIX = 'https://download.kiwix.org/zim/'
+
+async function fetchWithRetry(url, init, tries = 3) {
+  let lastError
+  for (let i = 0; i < tries; i += 1) {
+    try {
+      const response = await fetch(url, { redirect: 'follow', ...init, headers: { 'User-Agent': 'prism-verify-content-manifest', ...(init?.headers ?? {}) } })
+      if (response.status >= 500 && i < tries - 1) throw new Error(`HTTP ${response.status}`)
+      return response
+    } catch (error) {
+      lastError = error
+      await new Promise((resolve) => setTimeout(resolve, 1500 * (i + 1)))
+    }
+  }
+  throw lastError
+}
+
+/** Live check of one Kiwix file. Returns an error string or null. */
+async function checkKiwixFile(file) {
+  const url = file.url
+  if (typeof url !== 'string' || !url.startsWith(KIWIX_PREFIX) || !url.endsWith(`/${file.name}`)) {
+    return `url ${JSON.stringify(url)} is not ${KIWIX_PREFIX}.../${file.name}`
+  }
+  if (file.parts !== undefined) return 'a Kiwix file cannot have parts'
+  const head = await fetchWithRetry(url, { method: 'HEAD' })
+  if (head.status !== 200) return `HEAD ${url} -> HTTP ${head.status}`
+  const finalUrl = new URL(head.url)
+  if (finalUrl.protocol !== 'https:') return `redirect ended on a non-HTTPS address ${head.url}`
+  if (!finalUrl.pathname.endsWith(`/${file.name}`)) return `redirect ended on another file ${head.url}`
+  const length = Number(head.headers.get('content-length'))
+  if (length !== file.bytes) return `size ${length} on ${finalUrl.host} !== manifest ${file.bytes}`
+  const shaResponse = await fetchWithRetry(`${url}.sha256`, {})
+  if (shaResponse.status !== 200) return `${url}.sha256 -> HTTP ${shaResponse.status}`
+  const [hash, name] = (await shaResponse.text()).trim().split(/\s+/)
+  if (hash?.toLowerCase() !== file.sha256) return `Kiwix SHA-256 ${hash} !== manifest ${file.sha256}`
+  if (name && name.replace(/^\*/, '') !== file.name) return `.sha256 names ${name}, expected ${file.name}`
+  return `OK via ${finalUrl.host}`
+}
+
 function main() {
   return (async () => {
     let failures = 0
@@ -130,6 +172,43 @@ function main() {
     if (!Array.isArray(manifest.models) || !Array.isArray(manifest.packs)) {
       console.error('FAIL manifest must contain models and packs arrays.')
       process.exitCode = 1
+      return
+    }
+
+    const kiwixFiles = []
+    for (const pack of manifest.packs) {
+      for (const file of pack?.files ?? []) {
+        if (file && file.url !== undefined) kiwixFiles.push({ pack, file })
+      }
+    }
+    console.log(`Kiwix files (direct downloads): ${kiwixFiles.length}`)
+    const kiwixResults = []
+    for (let i = 0; i < kiwixFiles.length; i += 6) {
+      const batch = kiwixFiles.slice(i, i + 6)
+      kiwixResults.push(...(await Promise.all(batch.map(async ({ pack, file }) => {
+        try {
+          return { pack, file, result: await checkKiwixFile(file) }
+        } catch (error) {
+          return { pack, file, result: `could not reach Kiwix: ${error?.message ?? error}` }
+        }
+      }))))
+    }
+    let kiwixBytes = 0
+    for (const { pack, file, result } of kiwixResults) {
+      if (result.startsWith('OK')) {
+        kiwixBytes += file.bytes
+        console.log(`  OK ${pack.id}: ${file.name} (${file.bytes} bytes, sha256 matches Kiwix, ${result.slice(3)})`)
+      } else {
+        fail(`pack ${pack.id}: ${file.name}: ${result}`)
+      }
+    }
+    console.log(`  Kiwix total: ${kiwixFiles.length} files, ${kiwixBytes} bytes verified`)
+    console.log('')
+    const kiwixNames = new Set(kiwixFiles.map(({ file }) => file.name))
+    if (process.argv.includes('--kiwix-only')) {
+      console.log(`Summary: kiwix files checked: ${kiwixFiles.length}, failures: ${failures}`)
+      console.log(failures > 0 ? 'Result: FAIL' : 'Result: PASS')
+      process.exitCode = failures > 0 ? 1 : 0
       return
     }
 
@@ -239,6 +318,7 @@ function main() {
           fail(`${packLabel}: file entry missing name`)
           continue
         }
+        if (file.url !== undefined) continue // checked against Kiwix above
         checkEntry(file, file.name, `${packLabel} file`)
       }
     }
@@ -249,6 +329,10 @@ function main() {
     for (const asset of assets) {
       if (!asset || typeof asset.name !== 'string') continue
       if (asset.name === 'content-manifest.json') continue
+      if (kiwixNames.has(asset.name)) {
+        console.log(`  note: "${asset.name}" is an older GitHub copy; Prism now downloads it from Kiwix`)
+        continue
+      }
       if (!referenced.has(asset.name)) {
         unexpected += 1
         fail(`unexpected release asset "${asset.name}" (${asset.size} bytes) is not referenced by the manifest`)

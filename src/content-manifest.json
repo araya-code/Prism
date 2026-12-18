@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-seed",
+  "version": "1.1.0",
   "releaseBaseUrl": "https://github.com/arjunsinghmehrsort-cell/Prism/releases/download/content-v1",
   "models": [
     {
@@ -50,6 +50,10 @@
         "devdocs-bash",
         "devdocs-numpy",
         "devdocs-pandas"
+      ],
+      "topicIds": [
+        "wikipedia-en-computer",
+        "wikipedia-en-mathematics"
       ]
     },
     {
@@ -61,6 +65,11 @@
         "wikipedia-en-mathematics",
         "devdocs-c",
         "devdocs-python"
+      ],
+      "topicIds": [
+        "wikipedia-en-physics",
+        "wikipedia-en-mathematics",
+        "wikipedia-en-computer"
       ]
     },
     {
@@ -71,6 +80,11 @@
         "wikipedia-en-physics",
         "wikipedia-en-mathematics",
         "wikibooks-en"
+      ],
+      "topicIds": [
+        "wikipedia-en-physics",
+        "wikipedia-en-mathematics",
+        "wikipedia-en-geography"
       ]
     },
     {
@@ -81,6 +95,10 @@
         "wikipedia-en-physics",
         "wikipedia-en-mathematics",
         "wikibooks-en"
+      ],
+      "topicIds": [
+        "wikipedia-en-physics",
+        "wikipedia-en-mathematics"
       ]
     },
     {
@@ -93,6 +111,11 @@
         "devdocs-python",
         "devdocs-numpy",
         "devdocs-pandas"
+      ],
+      "topicIds": [
+        "wikipedia-en-molcell",
+        "wikipedia-en-medicine",
+        "wikipedia-en-chemistry"
       ]
     },
     {
@@ -104,6 +127,11 @@
         "wikipedia-en-mathematics",
         "wikipedia-en-simple",
         "wikibooks-en"
+      ],
+      "topicIds": [
+        "wikipedia-en-chemistry",
+        "wikipedia-en-molcell",
+        "wikipedia-en-climate-change"
       ]
     },
     {
@@ -114,6 +142,11 @@
         "wikipedia-en-mathematics",
         "wikipedia-en-physics",
         "math-stackexchange"
+      ],
+      "topicIds": [
+        "wikipedia-en-mathematics",
+        "wikipedia-en-physics",
+        "wikipedia-en-astronomy"
       ]
     },
     {
@@ -123,6 +156,11 @@
       "packIds": [
         "wikipedia-en-simple",
         "wikibooks-en"
+      ],
+      "topicIds": [
+        "wikipedia-en-top",
+        "wikipedia-en-history",
+        "wikipedia-en-geography"
       ]
     }
   ],
@@ -131,11 +169,15 @@
       "id": "wikipedia-en-computer",
       "label": "Computer Science Wikipedia",
       "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "study",
+      "description": "Programming, algorithms, hardware and the internet, with pictures.",
       "files": [
         {
           "name": "wikipedia_en_computer_maxi_2026-09.zim",
           "bytes": 910009884,
-          "sha256": "fbaade6136c2e1d3d49b6fc74bedf1bd669ccaa344bd38aa10a9da505e523653"
+          "sha256": "fbaade6136c2e1d3d49b6fc74bedf1bd669ccaa344bd38aa10a9da505e523653",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_computer_maxi_2026-09.zim"
         }
       ],
       "license": "CC BY-SA 4.0",
@@ -173,11 +215,15 @@
       "id": "wikipedia-en-mathematics",
       "label": "Mathematics Wikipedia",
       "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "study",
+      "description": "Algebra, calculus, statistics and proofs (text only, smaller download).",
       "files": [
         {
           "name": "wikipedia_en_mathematics_nopic_2026-09.zim",
           "bytes": 366084957,
-          "sha256": "d7dddf8f5f0f6f6f6681a6347ba2ac7782f6e32bad1a57747131ebbf99aac3b5"
+          "sha256": "d7dddf8f5f0f6f6f6681a6347ba2ac7782f6e32bad1a57747131ebbf99aac3b5",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_mathematics_nopic_2026-09.zim"
         }
       ],
       "license": "CC BY-SA 4.0",
@@ -223,11 +269,15 @@
       "id": "wikipedia-en-physics",
       "label": "Physics Wikipedia",
       "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "study",
+      "description": "Mechanics, electricity, waves and modern physics (text only, smaller download).",
       "files": [
         {
           "name": "wikipedia_en_physics_nopic_2026-10.zim",
           "bytes": 320915194,
-          "sha256": "d08a2e1c7d8c368649972b82ea70e9b40d41f8fee1bf2731ced3a5672a79890e"
+          "sha256": "d08a2e1c7d8c368649972b82ea70e9b40d41f8fee1bf2731ced3a5672a79890e",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_physics_nopic_2026-10.zim"
         }
       ],
       "license": "CC BY-SA 4.0",
@@ -482,6 +532,420 @@
       ],
       "license": "Apache-2.0",
       "attribution": "Tesseract OCR"
+    },
+    {
+      "id": "wikipedia-en-astronomy",
+      "label": "Space & astronomy",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "study",
+      "description": "Planets, stars, galaxies and space missions, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_astronomy_maxi_2026-11.zim",
+          "bytes": 1295887319,
+          "sha256": "546e2429749f91c98cf6d1662b24531122ef0e64eccfc73f88d261692d5b7b13",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_astronomy_maxi_2026-11.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-chemistry",
+      "label": "Chemistry",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "study",
+      "description": "Elements, compounds, reactions and lab methods, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_chemistry_maxi_2026-10.zim",
+          "bytes": 383967742,
+          "sha256": "c197e6d3ce1bdf8838e8abbc63226bd6849a31ec81913bacb779d1d83bcc7d7b",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_chemistry_maxi_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-climate-change",
+      "label": "Climate change",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "study",
+      "description": "Climate science, causes, effects and solutions, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_climate-change_maxi_2026-10.zim",
+          "bytes": 190425044,
+          "sha256": "882bdbf4d3d1c71362b36022b9d178cf1e3dfd105b7e2882983bd1d1d674c17e",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_climate-change_maxi_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-molcell",
+      "label": "Molecular & cell biology",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "study",
+      "description": "Cells, DNA, proteins and genetics, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_molcell_maxi_2026-10.zim",
+          "bytes": 728293267,
+          "sha256": "01ed7e53c6d3bcdaaf9a3be728637337d8de452d04fb75c95af8aa58b996ade4",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_molcell_maxi_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-medicine",
+      "label": "Medicine & health",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "study",
+      "description": "Diseases, the human body, drugs and health care, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_medicine_maxi_2026-10.zim",
+          "bytes": 1864210320,
+          "sha256": "9a1570f2f346aa18694ee520e0483f19b7447f69e0970e2f727c53ccf0dcc7d6",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-geography",
+      "label": "Geography & countries",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "study",
+      "description": "Countries, cities, rivers, mountains and maps, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_geography_maxi_2026-10.zim",
+          "bytes": 1232518242,
+          "sha256": "9e662732aae7b025de940969b455d7139a96d172d74b47be149092919fdb4ef8",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_geography_maxi_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-history",
+      "label": "History",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "study",
+      "description": "World history, empires, wars and famous people (text only, smaller download).",
+      "files": [
+        {
+          "name": "wikipedia_en_history_nopic_2026-10.zim",
+          "bytes": 771760039,
+          "sha256": "4711b6d4c2d61886db10b7092a3bd88da5d963cc945eb7e7d1fa1e514c8595b8",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_history_nopic_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-sociology",
+      "label": "Sociology",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "study",
+      "description": "Society, culture, groups and social theory, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_sociology_maxi_2026-10.zim",
+          "bytes": 490358807,
+          "sha256": "ead5a34adcaec7bf7a129bb66f8aa8427bb7ec1a6848cb25951cb0e85f55dce3",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_sociology_maxi_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-top",
+      "label": "General knowledge (top articles)",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "general",
+      "description": "The most-read Wikipedia articles on every subject (text only).",
+      "files": [
+        {
+          "name": "wikipedia_en_top_nopic_2026-09.zim",
+          "bytes": 2745850723,
+          "sha256": "8369b95b6b2179051b56ebed0d43fd3646020d03367eb03d7fc34d84090c501b",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_nopic_2026-09.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikispecies-en",
+      "label": "Animals & plants (species catalogue)",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "general",
+      "description": "Wikispecies: names and classification of animals, plants and other living things (text only).",
+      "files": [
+        {
+          "name": "wikispecies_en_all_nopic_2026-10.zim",
+          "bytes": 1669551465,
+          "sha256": "abee60b6b87efbede32078cc1af696f75e9b015750e81a2dd4b88a920995bcad",
+          "url": "https://download.kiwix.org/zim/other/wikispecies_en_all_nopic_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikispecies contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-cricket",
+      "label": "Cricket",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "interests",
+      "description": "Players, teams, tournaments and rules, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_cricket_maxi_2026-10.zim",
+          "bytes": 373261330,
+          "sha256": "58b5c227e710fe037bef8a7c57310c1f68731a0b8b05a3c36af74d0e924ad96b",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_cricket_maxi_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-football",
+      "label": "Football (soccer)",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "interests",
+      "description": "Clubs, players, leagues and World Cups (text only; large download).",
+      "files": [
+        {
+          "name": "wikipedia_en_football_nopic_2026-10.zim",
+          "bytes": 2826482939,
+          "sha256": "847d660c0a7e986574619757aae32f60b2bd134020b3bc3d3f27e19277cad2fe",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_football_nopic_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-basketball",
+      "label": "Basketball",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "interests",
+      "description": "Players, teams, leagues and history, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_basketball_maxi_2026-09.zim",
+          "bytes": 509617622,
+          "sha256": "72c327a62548967525b5dd29522cd9cc06fa722e44aa96c63bbfadda47a54275",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_basketball_maxi_2026-09.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-baseball",
+      "label": "Baseball",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "interests",
+      "description": "Players, teams, leagues and history, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_baseball_maxi_2026-09.zim",
+          "bytes": 870372996,
+          "sha256": "fcf432a2623bbcebc9cf62971ecd0330eddbf2c9033f52116f6b8dde02878590",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_baseball_maxi_2026-09.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-tennis",
+      "label": "Tennis",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "interests",
+      "description": "Players, tournaments and Grand Slams, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_tennis_maxi_2026-10.zim",
+          "bytes": 475988523,
+          "sha256": "10bffe4f27ae37eabd42a7cb8bcf22aa0271bd59c9ce4056901449b9e2854aa7",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_tennis_maxi_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-golf",
+      "label": "Golf",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "interests",
+      "description": "Golfers, courses and major championships, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_golf_maxi_2026-10.zim",
+          "bytes": 139489872,
+          "sha256": "7da03b8795ffed9ede268bc71a9c1dad3c61cce47a99151e6ed18a50c352d5b6",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_golf_maxi_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-ice-hockey",
+      "label": "Ice hockey",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "interests",
+      "description": "Players, teams and leagues, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_ice-hockey_maxi_2026-10.zim",
+          "bytes": 579198672,
+          "sha256": "b14cec9208a4f0ff2c006d0944987dc4e0316becc4ef86532cdf25f53fb5e8df",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_ice-hockey_maxi_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-movies",
+      "label": "Movies & film",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "interests",
+      "description": "Films, actors, directors and awards (text only; large download).",
+      "files": [
+        {
+          "name": "wikipedia_en_movies_nopic_2026-10.zim",
+          "bytes": 2729933124,
+          "sha256": "86bd1899ef8f552ed1ea325106047bb956d1c92476dd8dd8fb4d80a729eb8722",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_movies_nopic_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-indian-cinema",
+      "label": "Indian cinema (Bollywood)",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "interests",
+      "description": "Indian films, actors and film industries, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_indian-cinema_maxi_2026-10.zim",
+          "bytes": 445209390,
+          "sha256": "6426d9afbc1896c8a25809930a278f8e0bda265457ca561cb2b6576b5ac4ad77",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_indian-cinema_maxi_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-nollywood",
+      "label": "Nollywood (Nigerian film)",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "interests",
+      "description": "Nigerian films, actors and directors, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_nollywood_maxi_2026-10.zim",
+          "bytes": 22470069,
+          "sha256": "faa53e0c8ef641206867ce21f0e107d4e2aa9012e3b2263f05fe9bddf4f72aa3",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_nollywood_maxi_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-comics",
+      "label": "Comics & graphic novels",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "interests",
+      "description": "Comic books, manga, characters and creators, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_comics_maxi_2026-10.zim",
+          "bytes": 618662073,
+          "sha256": "ad851a4727176dffd704188307dc730752075edb2bdca4b8536ca7db3efc1986",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_comics_maxi_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-ray-charles",
+      "label": "Ray Charles (music)",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "interests",
+      "description": "The life and music of Ray Charles, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_ray-charles_maxi_2026-10.zim",
+          "bytes": 29887083,
+          "sha256": "a0804b170cac5215edd673559fca430e07ef2ab4c4fe73a060fd37eab1b0b95e",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_ray-charles_maxi_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
+    },
+    {
+      "id": "wikipedia-en-knots",
+      "label": "Knots & rope tying",
+      "kind": "zim",
+      "group": "wikipedia-topics",
+      "category": "interests",
+      "description": "Knots, hitches and how to tie them, with pictures.",
+      "files": [
+        {
+          "name": "wikipedia_en_knots_maxi_2026-10.zim",
+          "bytes": 14093352,
+          "sha256": "29a3ffa52a725d0ef9dd5359d27b864ec8454c61430c0bfb15fd1929f4b73390",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_knots_maxi_2026-10.zim"
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wikipedia contributors, packaged by Kiwix"
     }
   ]
 }

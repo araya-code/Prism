@@ -3,6 +3,9 @@ import test from 'node:test'
 import {
   buildCapabilityPlan,
   bundledManifest,
+  getSuggestedTopics,
+  getTopicPacks,
+  isAllowedKiwixUrl,
   formatBytes,
   getFieldPacks,
   getFieldTotalBytes,
@@ -57,9 +60,9 @@ test('bundledManifest has 8 fields', () => {
   assert.equal(bundledManifest.fields.length, 8)
 })
 
-test('bundledManifest has 23 packs: 22 zim and 1 tessdata', () => {
-  assert.equal(bundledManifest.packs.length, 23)
-  assert.equal(bundledManifest.packs.filter((pack) => pack.kind === 'zim').length, 22)
+test('bundledManifest has 46 packs: 45 zim and 1 tessdata', () => {
+  assert.equal(bundledManifest.packs.length, 46)
+  assert.equal(bundledManifest.packs.filter((pack) => pack.kind === 'zim').length, 45)
   assert.equal(bundledManifest.packs.filter((pack) => pack.kind === 'tessdata').length, 1)
 })
 
@@ -222,7 +225,8 @@ test('valid manifest with parts summing to bytes passes validation', () => {
       { name: 'prism-qwen.gguf.part-1', bytes: 1000, sha256: HEX_A },
       { name: 'prism-qwen.gguf.part-2', bytes: total - 1000, sha256: HEX_B },
     ]
-    const file = m.packs[0].files[0]
+    // A GitHub-hosted pack (Kiwix files with a url cannot be split).
+    const file = m.packs.find((p: any) => !p.files[0].url).files[0]
     file.parts = [
       { name: 'pack.part-1', bytes: 12345, sha256: HEX_B },
       { name: 'pack.part-2', bytes: file.bytes - 12345, sha256: HEX_C },
@@ -553,4 +557,83 @@ test('START_LANGUAGES includes all 9 choices and marks Python/Java/C/C++ coming 
   assert.equal(START_LANGUAGES.length, 9)
   const tagged = START_LANGUAGES.filter((l) => Boolean(l.comingSoonTag)).map((l) => l.id)
   assert.deepEqual(tagged, ['python', 'java', 'c', 'cpp'])
+})
+
+// ---------------------------------------------------------------------------
+// Wikipedia by topic (direct Kiwix downloads)
+// ---------------------------------------------------------------------------
+
+test('bundled manifest has 26 Wikipedia topics, each a direct Kiwix ZIM with a description', () => {
+  const topics = getTopicPacks(bundledManifest)
+  assert.equal(topics.length, 26)
+  for (const topic of topics) {
+    assert.equal(topic.kind, 'zim')
+    assert.ok(topic.description && topic.description.length > 10, topic.id)
+    assert.ok(['study', 'general', 'interests'].includes(topic.category ?? ''), topic.id)
+    assert.equal(topic.files.length, 1)
+    const file = topic.files[0]
+    assert.ok(isAllowedKiwixUrl(file.url, file.name), `${topic.id}: ${file.url}`)
+    assert.equal(file.parts, undefined)
+  }
+  const ids = topics.map((t) => t.id)
+  for (const id of ['wikipedia-en-knots', 'wikipedia-en-nollywood', 'wikipedia-en-climate-change', 'wikispecies-en', 'wikipedia-en-top', 'wikipedia-en-history']) {
+    assert.ok(ids.includes(id), id)
+  }
+  assert.match(topics.find((t) => t.id === 'wikispecies-en')!.label, /Animals & plants/)
+  assert.match(topics.find((t) => t.id === 'wikipedia-en-history')!.files[0].name, /_nopic_/)
+  assert.ok(topics.every((t) => packTotalBytes(t) < 3_000_000_000), 'every topic is under 3 GB')
+})
+
+test('isAllowedKiwixUrl accepts only https://download.kiwix.org/zim/... ending with the file name', () => {
+  const name = 'wikipedia_en_knots_maxi_2026-10.zim'
+  assert.ok(isAllowedKiwixUrl(`https://download.kiwix.org/zim/wikipedia/${name}`, name))
+  for (const bad of [
+    `http://download.kiwix.org/zim/wikipedia/${name}`,
+    `https://mirrors.dotsrc.org/kiwix/zim/wikipedia/${name}`,
+    `https://download.kiwix.org:8443/zim/wikipedia/${name}`,
+    `https://download.kiwix.org/zim/wikipedia/${name}?a=1`,
+    `https://download.kiwix.org/files/${name}`,
+    'https://download.kiwix.org/zim/wikipedia/other.zim',
+    'not a url',
+  ]) {
+    assert.equal(isAllowedKiwixUrl(bad, name), false, bad)
+  }
+})
+
+test('validateContentManifest rejects unsafe or incomplete topic entries', () => {
+  const topicIndex = (m: any) => m.packs.findIndex((p: any) => p.group === 'wikipedia-topics')
+  assertSomeError(errorsAfter((m) => { m.packs[topicIndex(m)].files[0].url = 'https://evil.example/zim/a.zim' }), /url must be https:\/\/download\.kiwix\.org/)
+  assertSomeError(errorsAfter((m) => { delete m.packs[topicIndex(m)].files[0].url }), /url is required/)
+  assertSomeError(errorsAfter((m) => { m.packs[topicIndex(m)].category = 'games' }), /category must be one of/)
+  assertSomeError(errorsAfter((m) => { delete m.packs[topicIndex(m)].description }), /description must be a non-empty string/)
+  assertSomeError(errorsAfter((m) => { m.packs[topicIndex(m)].group = 'other' }), /group must be/)
+  assertSomeError(errorsAfter((m) => { m.packs[topicIndex(m)].files[0].parts = [{ name: 'a.part', bytes: m.packs[topicIndex(m)].files[0].bytes, sha256: HEX_A }] }), /both url and parts/)
+  assertSomeError(errorsAfter((m) => { m.packs.push({ ...m.packs[topicIndex(m)], id: 'copy' }) }), /used by another pack/)
+  assertSomeError(errorsAfter((m) => { m.fields[0].topicIds = ['nope'] }), /unknown Wikipedia topic "nope"/)
+  assertSomeError(errorsAfter((m) => { m.packs[0].description = 'x'; delete m.packs[0].group }), /only allowed on Wikipedia topic packs/)
+})
+
+test('study fields suggest matching topics, and every topic stays selectable on its own', () => {
+  const s = getSuggestedTopics(bundledManifest, ['biotech', 'math-physics'])
+  for (const id of ['wikipedia-en-molcell', 'wikipedia-en-medicine', 'wikipedia-en-chemistry', 'wikipedia-en-astronomy', 'wikipedia-en-mathematics']) {
+    assert.ok(s.has(id), id)
+  }
+  assert.deepEqual(s.get('wikipedia-en-mathematics'), ['Mathematics & Physics'])
+  assert.ok(getSuggestedTopics(bundledManifest, ['cs']).has('wikipedia-en-computer'))
+  assert.equal(getSuggestedTopics(bundledManifest, []).size, 0)
+
+  const knots = bundledManifest.packs.find((p) => p.id === 'wikipedia-en-knots')!
+  const plan = buildCapabilityPlan(bundledManifest, { fieldIds: [], modelId: null, topicIds: ['wikipedia-en-knots', 'wikipedia-en-knots', 'not-a-topic', 'devdocs-c'] })
+  assert.deepEqual(plan.targets, [{ kind: 'pack', id: 'wikipedia-en-knots' }])
+  assert.equal(plan.downloadBytes, packTotalBytes(knots))
+  assert.equal(plan.topicBytesToDownload, packTotalBytes(knots))
+
+  // A topic already inside a chosen field is not queued twice.
+  const cs = buildCapabilityPlan(bundledManifest, { fieldIds: ['cs'], modelId: null, topicIds: ['wikipedia-en-computer'] })
+  assert.equal(cs.targets.filter((t) => t.id === 'wikipedia-en-computer').length, 1)
+  assert.equal(cs.topicPacks.length, 0)
+
+  const installed = buildCapabilityPlan(bundledManifest, { fieldIds: [], modelId: null, topicIds: ['wikipedia-en-knots'], installedPackIds: new Set(['wikipedia-en-knots']) })
+  assert.equal(installed.targets.length, 0)
+  assert.equal(installed.downloadBytes, 0)
 })

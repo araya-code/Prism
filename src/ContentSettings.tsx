@@ -321,6 +321,13 @@ export function ContentSettings({
         </details>
       </div>
 
+      <div className="missing-banner topics-settings-link">
+        <span>Want Wikipedia on one subject only (space, history, cricket, films…)? Choose topics one by one.</span>
+        <button type="button" className="secondary" onClick={onOpenWizard} disabled={isDownloading}>
+          Wikipedia by topic
+        </button>
+      </div>
+
       <div className="stack">
         <strong>Offline libraries by field</strong>
         <div className="field-pack-grid">

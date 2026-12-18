@@ -288,6 +288,15 @@ try {
   if (!zim) throw new Error('No complete ZIM library in ' + join(engines, 'zim'))
 
   await check('Engine status: all available', () => evaluate(`__invoke('engine_status')`), s => s.qpdf && s.ffmpeg && s.tesseract && s.kiwix && s.ollama)
+  await check('Tour tip: a profile that already has content sees the one-time "New: take the tour" tip, not the tour; it can be hidden', () => page(`
+    const tip = await __wait(() => document.querySelector('.tour-hint'), 10000);
+    const text = tip.textContent;
+    const tour = Boolean(document.querySelector('.tour'));
+    const seen = localStorage.getItem('prism.tourHint.v1');
+    tip.querySelector('button[aria-label="Hide this tip"]').click();
+    await __sleep(200);
+    return { text, tour, seen, hidden: !document.querySelector('.tour-hint') };
+  `), r => r.text.includes('take a short tour') && !r.tour && r.seen === 'seen' && r.hidden)
   await check('MP4 to MP3 (FFmpeg)', () => evaluate(native('extract-audio', 'clip.mp4', 'video/mp4', {})), r => r.size > 50000)
   await check('Compress video (FFmpeg)', () => evaluate(native('compress-video', 'clip.mp4', 'video/mp4', { crf: '28' })), r => r.size > 1000)
   await check('Photo OCR (Tesseract)', () => evaluate(native('ocr-image', 'photo-notes.png', 'image/png', {})), r => /merge sort/i.test(r.head) && /pivot/i.test(r.head))
@@ -1289,6 +1298,9 @@ const goodZimBuf = makeValidZim('Prism test ZIM archive content for E2E verifica
 const goodZimSha = sha256Hex(goodZimBuf)
 const corruptZimExpectedBuf = makeValidZim('Expected valid ZIM bytes.')
 const corruptZimWrongBuf = makeValidZim('Tampered bytes sent over network!')
+const topicZimBuf = makeValidZim('Prism test Wikipedia topic: knots and rope tying.')
+const topicZimSha = sha256Hex(topicZimBuf)
+let topicRequests = 0
 // 256 KB fake GGUF streamed slowly so Pause/Range-Resume can interrupt mid-transfer deterministically.
 const fakeModelBuf = Buffer.alloc(256 * 1024, 0x4d)
 const fakeModelSha = sha256Hex(fakeModelBuf)
@@ -1298,6 +1310,7 @@ const contentRoutes = {
   '/wikipedia_en_computer_e2e.zim': { buf: goodZimBuf, slow: false },
   '/electrical_e2e.zim': { buf: goodZimBuf, slow: false },
   '/corrupt.zim': { buf: corruptZimWrongBuf, slow: false },
+  '/wikipedia_en_knots_e2e.zim': { buf: topicZimBuf, slow: false },
   '/prism-qwen.gguf': { buf: fakeModelBuf, slow: true },
 }
 const server = createServer((req, res) => {
@@ -1308,6 +1321,7 @@ const server = createServer((req, res) => {
     return
   }
   const entry = contentRoutes[urlPath]
+  if (urlPath === '/wikipedia_en_knots_e2e.zim') topicRequests++
   if (!entry) {
     res.writeHead(404)
     res.end()
@@ -1371,6 +1385,9 @@ const liteManifest = {
     { id: 'good-cs', label: 'Computer Science Wikipedia', kind: 'zim', files: [{ name: 'wikipedia_en_computer_e2e.zim', bytes: goodZimBuf.length, sha256: goodZimSha }], license: 'CC BY-SA 4.0', attribution: 'Prism E2E' },
     { id: 'good-electrical', label: 'Electrical Reference', kind: 'zim', files: [{ name: 'electrical_e2e.zim', bytes: goodZimBuf.length, sha256: goodZimSha }], license: 'CC BY-SA 4.0', attribution: 'Prism E2E' },
     { id: 'corrupt-pack', label: 'Corrupt Test Pack', kind: 'zim', files: [{ name: 'corrupt.zim', bytes: corruptZimExpectedBuf.length, sha256: sha256Hex(corruptZimExpectedBuf) }], license: 'CC BY-SA 4.0', attribution: 'Prism E2E' },
+    // A Wikipedia topic: in real use it downloads from download.kiwix.org; with PRISM_CONTENT_URL set the
+    // engine must use the local test server instead (tests never reach the internet).
+    { id: 'topic-knots-e2e', label: 'Knots & rope tying', kind: 'zim', group: 'wikipedia-topics', category: 'interests', description: 'Knots, hitches and how to tie them (E2E).', files: [{ name: 'wikipedia_en_knots_e2e.zim', bytes: topicZimBuf.length, sha256: topicZimSha, url: 'https://download.kiwix.org/zim/wikipedia/wikipedia_en_knots_e2e.zim' }], license: 'CC BY-SA 4.0', attribution: 'Prism E2E' },
   ],
 }
 const liteManifestPath = join(scratch, 'lite-manifest.json')
@@ -1418,65 +1435,157 @@ try {
   await sleep(1200)
   await evaluate(helpers)
 
-  await check('Capabilities: nav item exists, first-run profile opens, Electrical & Upgrade AI update Your Prism panel', () => page(`
-    const navBtn = [...document.querySelectorAll('.sidebar nav button')].find(b => b.textContent.includes('Capabilities'));
-    const cap = await __wait(() => document.querySelector('section.capabilities-page'), 15000);
-    const initialPanel = cap.querySelector('.your-prism-panel')?.textContent ?? '';
-    const elecLabel = [...cap.querySelectorAll('label.wizard-card')].find(l => l.textContent.includes('Electrical / Electronics'));
-    elecLabel.click();
-    await __wait(() => (cap.querySelector('.your-prism-panel')?.textContent ?? '').includes('Electrical / Electronics'), 5000);
-    const afterElecPanel = cap.querySelector('.your-prism-panel')?.textContent ?? '';
-    const smallRadio = [...cap.querySelectorAll('label.wizard-model-option')].find(l => l.textContent.includes('Small (Qwen2.5 0.5B)'));
-    smallRadio.click();
-    await __wait(() => (cap.querySelector('.your-prism-panel')?.textContent ?? '').includes('Small (Qwen2.5 0.5B)'), 5000);
-    const upgradeBtn = [...cap.querySelectorAll('button.upgrade-option-btn')].find(b => b.textContent.includes('Balanced'));
-    upgradeBtn.click();
-    await __wait(() => (cap.querySelector('.your-prism-panel')?.textContent ?? '').includes('Balanced (Qwen2.5 1.5B)'), 5000);
-    const afterUpgradePanel = cap.querySelector('.your-prism-panel')?.textContent ?? '';
-    const hasComingSoon = cap.textContent.includes('runs code in Prism after a one-click download - coming soon');
-    return { hasNav: Boolean(navBtn), initialPanel, afterElecPanel, afterUpgradePanel, hasComingSoon };
-  `), r => r.hasNav && r.afterElecPanel.includes('Electrical / Electronics') && r.afterUpgradePanel.includes('Balanced (Qwen2.5 1.5B)') && r.hasComingSoon)
+  // ---------- First-run tutorial (fresh, isolated profile) ----------
+  const tourHelpers = `
+window.__tour = () => document.querySelector('.tour');
+window.__tourH1 = () => document.querySelector('.tour h1')?.textContent ?? '';
+window.__tourBtn = text => [...document.querySelectorAll('.tour-footer button, .tour-header button')].find(b => b.textContent.trim().startsWith(text));
+window.__tourGo = async text => { const b = await __wait(() => { const el = __tourBtn(text); return el && !el.disabled && el }, 10000); b.click(); await __sleep(200) };
+window.__tourStep = () => document.querySelector('.tour-dots li[aria-current=step] span')?.textContent ?? '';
+window.__picked = id => document.querySelector('[data-pack-id="' + id + '"] input')?.checked;
+true`
+  await evaluate(tourHelpers)
+  const contentState = () => evaluate(`__invoke('get_content_state')`)
 
-  await check('Capabilities: skip for now works and shows friendly missing-model & add-library notices', () => page(`
-    const cap = document.querySelector('section.capabilities-page');
-    await __press(cap, 'Skip for now');
-    await __wait(() => !document.querySelector('section.capabilities-page'), 5000);
-    const study = await __pane('Study tutor', 'Study question');
-    const studyBanner = study.querySelector('.missing-banner')?.textContent ?? '';
-    const addLibBtn = Boolean(__button(study, 'Add libraries'));
-    __type(study.querySelector('[aria-label="Study question"]'), 'What is a stack?');
-    await __press(study, 'Ask');
-    const studyAlert = await __wait(() => __alert(study), 5000);
-    const write = await __pane('AI writing', 'Draft text');
-    const writeBanner = write.querySelector('.missing-banner')?.textContent ?? '';
-    await __view('Learn to code');
-    const card = await __wait(() => [...document.querySelectorAll('button.learn-card')].find(b => b.querySelector('strong')?.textContent === 'HTML'), 15000);
-    card.click();
-    await __wait(() => document.querySelector('.learn-overview'), 15000);
-    await __press(document.querySelector('.learn-overview'), 'Start with topic 1');
-    const askDetails = await __wait(() => document.querySelector('details.lesson-ask'), 15000);
-    askDetails.open = true;
-    const learnBanner = askDetails.querySelector('.missing-banner')?.textContent ?? '';
-    return { studyBanner, addLibBtn, studyAlert, writeBanner, learnBanner };
-  `), r => r.studyBanner.includes('Install an AI model in Settings') && r.addLibBtn && r.studyAlert.includes('Install an AI model in Settings') && r.writeBanner.includes('Install an AI model in Settings') && r.learnBanner.includes('Install an AI model in Settings'))
+  await check('Tutorial: opens by itself on a fresh profile; 4 welcome slides; Back and Next move between them', () => page(`
+    await __wait(() => __tour(), 15000);
+    const backDisabledAtStart = __tourBtn('Back').disabled;
+    const skipShown = Boolean(__tourBtn('Skip setup'));
+    const slides = [__tourH1()];
+    for (let i = 0; i < 3; i++) { await __tourGo('Next'); slides.push(__tourH1()) }
+    const learnChips = [...document.querySelectorAll('.tour-chip')].map(c => c.textContent);
+    await __tourGo('Back');
+    const afterBack = __tourH1();
+    await __tourGo('Next'); await __tourGo('Next');
+    return { backDisabledAtStart, skipShown, slides, afterBack, modelH1: __tourH1(), step: __tourStep(), dialog: __tour().getAttribute('role'), appInert: document.querySelector('.app-shell').inert };
+  `), r => r.backDisabledAtStart && r.skipShown && /51 file tools/.test(r.slides[0]) && r.slides[1] === 'Learn to code' && r.slides[2] === 'Study with AI'
+    && /Write, plan and focus/.test(r.slides[3]) && r.afterBack === 'Study with AI' && r.modelH1 === 'Choose your AI model' && r.step === 'AI model'
+    && r.dialog === 'dialog' && r.appInert === true)
 
-  await check('Capabilities: bottom button starts local-server download and finishes cleanly', async () => {
-    const res = await page(`
-      await __view('Capabilities');
-      const cap = await __wait(() => document.querySelector('section.capabilities-page'), 10000);
-      await __press(cap, 'Start over');
-      const noModel = [...cap.querySelectorAll('label.wizard-model-option')].find(l => l.textContent.includes('No AI model for now'));
-      noModel.click();
-      const csCard = [...cap.querySelectorAll('label.wizard-card')].find(l => l.textContent.includes('Computer Science'));
-      if (!csCard.querySelector('input').checked) csCard.click();
-      const elecCard = [...cap.querySelectorAll('label.wizard-card')].find(l => l.textContent.includes('Electrical / Electronics'));
-      if (elecCard.querySelector('input').checked) elecCard.click();
-      await __press(cap, 'Set up Prism for my needs');
-      await __wait(() => cap.textContent.includes('Prism is set up and ready offline'), 20000);
-      return { installedText: cap.textContent };
+  await check('Tutorial: AI model step shows every tier in plain words, RAM and one "Recommended for this PC"', async () => {
+    const r = await page(`
+      const cards = [...document.querySelectorAll('.tour-model')];
+      return { ids: cards.map(c => c.dataset.modelId), texts: cards.map(c => c.textContent), recommended: cards.filter(c => c.textContent.includes('Recommended for this PC')).map(c => c.dataset.modelId),
+        checked: cards.find(c => c.querySelector('input').checked)?.dataset.modelId, ram: document.querySelector('.tour-ram')?.textContent ?? '', lead: document.querySelector('.tour-lead')?.textContent ?? '' };
     `)
-    return res
-  }, r => r.installedText.includes('Computer Science Wikipedia') && existsSync(join(liteEngines, 'zim', 'wikipedia_en_computer_e2e.zim')))
+    const st = await contentState()
+    const ramTier = st.totalRamBytes < 4e9 ? 'prism-lite' : st.totalRamBytes >= 8e9 ? 'prism-quality' : 'prism-balanced'
+    return { ...r, ramTier }
+  }, r => r.ids.join() === 'prism-lite,prism-balanced,prism-quality,none' && r.recommended.length === 1 && r.recommended[0] === r.ramTier && r.checked === r.ramTier
+    && /Fastest/.test(r.texts[0]) && /Needs 8 GB RAM/.test(r.texts[2]) && /No AI for now/.test(r.texts[3]) && /This PC has \d+ GB RAM/.test(r.ram) && /Bigger/.test(r.lead) && /Smaller/.test(r.lead))
+
+  await check('Tutorial: Skip setup = tools only, opens Tools hub, is remembered (no tour or tip after reload), friendly no-model notices', async () => {
+    const skipped = await page(`
+      await __tourGo('Skip setup');
+      await __wait(() => !__tour(), 5000);
+      const crumb = document.querySelector('.breadcrumb strong')?.textContent;
+      return { crumb, record: JSON.parse(localStorage.getItem('prism.tour.v1') || '{}').status, inert: document.querySelector('.app-shell').inert };
+    `)
+    const st = await contentState()
+    await reload()
+    await evaluate(tourHelpers)
+    await sleep(1500)
+    const after = await page(`
+      const again = Boolean(__tour()) || Boolean(document.querySelector('.tour-hint'));
+      const study = await __pane('Study tutor', 'Study question');
+      const studyBanner = study.querySelector('.missing-banner')?.textContent ?? '';
+      const write = await __pane('AI writing', 'Draft text');
+      const writeBanner = write.querySelector('.missing-banner')?.textContent ?? '';
+      return { again, studyBanner, writeBanner };
+    `)
+    return { ...skipped, wizardCompleted: st.wizardCompleted, needsSetup: st.needsSetup, ...after }
+  }, r => r.crumb === 'Tools hub' && r.record === 'skipped' && r.inert === false && r.wizardCompleted === true && r.needsSetup === false && r.again === false
+    && r.studyBanner.includes('Install an AI model in Settings') && r.writeBanner.includes('Install an AI model in Settings'))
+
+  await check('Capabilities hub: AI model, field libraries and Wikipedia topics in one place, AI line, Take the tour again reopens step 1', () => page(`
+    await __view('Capabilities');
+    const cap = await __wait(() => document.querySelector('section.capabilities-page'), 10000);
+    const sections = [...cap.querySelectorAll('section[aria-label]')].map(s => s.getAttribute('aria-label'));
+    const models = [...cap.querySelectorAll('[aria-label="Your AI model"] .hub-row')].map(r => r.textContent);
+    const libs = cap.querySelector('[aria-label="Your field libraries"]').textContent;
+    const text = cap.textContent;
+    await __press(cap, 'Take the tour again');
+    await __wait(() => __tour(), 5000);
+    const h1 = __tourH1(), step = __tourStep();
+    return { sections, models, libs, text, h1, step };
+  `), r => r.sections.join('|') === 'Your AI model|Your field libraries|Wikipedia by topic' && r.models.length === 3 && r.models.every(t => t.includes('Available') && t.includes('Add'))
+    && r.libs.includes('You have not chosen a field yet') && r.text.includes('Download a topic → the AI knows it better and answers more accurately')
+    && r.text.includes('Change my field / interests') && /51 file tools/.test(r.h1) && r.step === 'Welcome')
+
+  await check('Tutorial: full walk (Small model, field preselects its libraries, switching field swaps them, Back keeps choices, interests, summary)', () => page(`
+    for (let i = 0; i < 4; i++) await __tourGo('Next');
+    document.querySelector('[data-model-id="prism-lite"]').click(); await __sleep(150);
+    await __tourGo('Next');
+    const fieldH1 = __tourH1();
+    const fieldNames = [...document.querySelectorAll('.tour-field')].map(f => f.textContent);
+    const nextBeforeField = !__tourBtn('Next').disabled;
+    document.querySelector('[data-field-id="cs"]').click(); await __sleep(200);
+    const csPicked = __picked('good-cs');
+    document.querySelector('[data-field-id="electrical"]').click(); await __sleep(200);
+    const swapped = !__picked('good-cs') && __picked('good-electrical');
+    await __tourGo('Back');
+    const modelKept = document.querySelector('[data-model-id="prism-lite"] input').checked;
+    await __tourGo('Next');
+    const fieldKept = document.querySelector('[data-field-id="electrical"] input').checked && __picked('good-electrical');
+    document.querySelector('[data-field-id="cs"]').click(); await __sleep(200);
+    const csAgain = __picked('good-cs') && !__picked('good-electrical');
+    await __tourGo('Next');
+    const interestsH1 = __tourH1();
+    const banner = document.querySelector('.tour-banner')?.textContent ?? '';
+    const hobbies = document.querySelector('[aria-label="Hobbies & interests"]')?.textContent ?? '';
+    document.querySelector('[data-pack-id="topic-knots-e2e"] input').click(); await __sleep(150);
+    await __tourGo('Next');
+    const summary = document.querySelector('[aria-label="Your choices"]')?.textContent ?? '';
+    const finishBtn = __tourBtn('Start downloads');
+    return { fieldH1, fieldNames, nextBeforeField, csPicked, swapped, modelKept, fieldKept, csAgain, interestsH1, banner, hobbies, summary,
+      finishH1: __tourH1(), step: __tourStep(), footer: document.querySelector('.tour-footer-note').textContent, canFinish: Boolean(finishBtn && !finishBtn.disabled) };
+  `), r => r.fieldH1 === 'What do you study?' && r.fieldNames.includes('General / other') && r.nextBeforeField && r.csPicked && r.swapped && r.modelKept && r.fieldKept && r.csAgain
+    && /hobbies/i.test(r.interestsH1) && r.banner.includes('The AI learns from every topic you download') && r.hobbies.includes('Knots & rope tying')
+    && r.summary.includes('Small (Qwen2.5 0.5B)') && r.summary.includes('Computer Science Wikipedia') && r.summary.includes('Knots & rope tying') && r.summary.includes('Free on this PC')
+    && r.step === 'Finish' && /3 items/.test(r.footer) && r.canFinish)
+
+  await check('Tutorial: Finish queues exactly the chosen items, lands on Capabilities, downloads them (hub shows progress, then Installed)', async () => {
+    topicRequests = 0
+    const r = await page(`
+      await __tourGo('Start downloads');
+      await __wait(() => !__tour(), 5000);
+      const cap = await __wait(() => document.querySelector('section.capabilities-page'), 10000);
+      const sawProgress = await __wait(() => cap.querySelector('.hub-row.is-downloading, .hub-row.is-queued, .download-card') ? true : null, 10000).catch(() => false);
+      await __wait(() => cap.textContent.includes('Prism is set up and ready offline'), 30000);
+      await __wait(() => cap.querySelector('[data-item="model:prism-lite"]')?.textContent.includes('In use'), 8000).catch(() => null);
+      const row = sel => cap.querySelector(sel)?.textContent ?? '';
+      return { sawProgress, model: row('[data-item="model:prism-lite"]'), lib: row('[data-item="pack:good-cs"]'), topic: row('[data-topic-id="topic-knots-e2e"]'),
+        libsHead: cap.querySelector('[aria-label="Your field libraries"]').textContent };
+    `)
+    const st = await contentState()
+    return { ...r, selectedModelId: st.selectedModelId, fields: st.selectedFieldIds, done: st.wizardCompleted,
+      models: st.installedModels.map(m => m.id), packs: st.installedPacks.map(p => p.id).sort(),
+      files: ['models/prism-qwen.gguf', 'zim/wikipedia_en_computer_e2e.zim', 'zim/wikipedia_en_knots_e2e.zim'].map(f => existsSync(join(liteEngines, f))),
+      electrical: existsSync(join(liteEngines, 'zim', 'electrical_e2e.zim')) }
+  }, r => r.sawProgress && r.model.includes('Installed') && r.model.includes('In use') && r.lib.includes('Installed') && r.topic.includes('Installed') && r.libsHead.includes('Computer Science')
+    && r.selectedModelId === 'prism-lite' && r.fields.join() === 'cs' && r.done && r.models.join() === 'prism-lite' && r.packs.join() === 'good-cs,topic-knots-e2e'
+    && r.files.every(Boolean) && !r.electrical)
+
+  await check('Capabilities hub: Remove works per row; "Change my field / interests" reopens the field step with saved choices; Skip there keeps you on Capabilities', async () => {
+    const r = await page(`
+      const cap = document.querySelector('section.capabilities-page');
+      const topicRow = cap.querySelector('[data-topic-id="topic-knots-e2e"]');
+      await __press(topicRow, 'Remove');
+      await __wait(() => __button(topicRow, 'Download'), 10000);
+      const modelRow = cap.querySelector('[data-item="model:prism-lite"]');
+      await __press(modelRow, 'Remove');
+      await __wait(() => __button(modelRow, 'Add'), 10000);
+      await __press(cap, 'Change my field / interests');
+      await __wait(() => __tour(), 5000);
+      const h1 = __tourH1(), step = __tourStep();
+      const csChecked = document.querySelector('[data-field-id="cs"] input').checked;
+      const csInstalled = document.querySelector('[data-pack-id="good-cs"]')?.textContent.includes('Installed');
+      await __tourGo('Skip setup');
+      await __wait(() => !__tour(), 5000);
+      return { h1, step, csChecked, csInstalled, stillHub: Boolean(document.querySelector('section.capabilities-page')), modelRow: modelRow.textContent };
+    `)
+    return { ...r, topicGone: !existsSync(join(liteEngines, 'zim', 'wikipedia_en_knots_e2e.zim')), modelGone: !existsSync(join(liteEngines, 'models', 'prism-qwen.gguf')) }
+  }, r => r.h1 === 'What do you study?' && r.step === 'Your field' && r.csChecked && r.csInstalled && r.stillHub && r.modelRow.includes('Available') && r.topicGone && r.modelGone)
 
   await check('Content Remove: remove CS pack from Settings before corrupt-pack check', () => page(`
     const settingsBtn = [...document.querySelectorAll('.sidebar-bottom button')].find(b => b.textContent.includes('Settings'));
@@ -1560,18 +1669,18 @@ try {
       await __wait(() => settings.textContent.includes('No AI model is installed yet'), 10000);
       await __view('Capabilities');
       const cap = await __wait(() => document.querySelector('section.capabilities-page'), 10000);
-      const startOver = __button(cap, 'Start over');
-      if (startOver) startOver.click();
-      await __sleep(300);
-      const small = [...cap.querySelectorAll('label.wizard-model-option')].find(l => l.textContent.includes('Small (Qwen2.5 0.5B)'));
-      small.click();
-      const csCard = [...cap.querySelectorAll('label.wizard-card')].find(l => l.textContent.includes('Computer Science'));
-      if (!csCard.querySelector('input').checked) csCard.click();
-      for (const name of ['Electrical / Electronics', 'General / Wikipedia']) {
-        const card = [...cap.querySelectorAll('label.wizard-card')].find(l => l.textContent.includes(name));
-        if (card && card.querySelector('input').checked) card.click();
-      }
-      await __press(cap, 'Set up Prism for my needs');
+      await __press(cap, 'Take the tour again');
+      await __wait(() => __tour(), 5000);
+      for (let i = 0; i < 4; i++) await __tourGo('Next');
+      document.querySelector('[data-model-id="prism-lite"]').click(); await __sleep(150);
+      await __tourGo('Next');
+      document.querySelector('[data-field-id="cs"]').click(); await __sleep(150);
+      if (!__picked('good-cs')) document.querySelector('[data-pack-id="good-cs"] input').click();
+      await __tourGo('Next');
+      for (const box of document.querySelectorAll('.tour-item input:checked:not(:disabled)')) box.click();
+      await __tourGo('Next');
+      await __tourGo('Start downloads');
+      await __wait(() => !__tour(), 5000);
       const pauseBtn = await __wait(() => __button(cap, 'Pause'), 10000);
       await __sleep(120);
       pauseBtn.click();
@@ -1612,6 +1721,42 @@ try {
       modelDeleted: !existsSync(join(liteEngines, 'models', 'prism-qwen.gguf')),
     }
   }, r => r.studyCleared && r.zimDeleted && r.modelDeleted)
+
+  await check('Wikipedia by topic: section lists the topic, downloads it, Study sees it, Remove deletes it', async () => {
+    const shown = await page(`
+      await __view('Capabilities');
+      const cap = await __wait(() => document.querySelector('section.capabilities-page'), 10000);
+      const sec = await __wait(() => cap.querySelector('[aria-label="Wikipedia by topic"]'), 10000);
+      const row = await __wait(() => sec.querySelector('[data-topic-id="topic-knots-e2e"]'), 5000);
+      const before = { heading: sec.querySelector('h2')?.textContent ?? '', row: row.textContent, footer: sec.querySelector('.topics-footer')?.textContent ?? '' };
+      const box = row.querySelector('input[type=checkbox]');
+      box.click();
+      await __wait(() => sec.querySelector('.topics-footer').textContent.includes('Selected: 1 topic'), 5000);
+      const plan = '';
+      await __press(sec, 'Download selected topics');
+      await __wait(() => row.textContent.includes('Installed'), 20000);
+      const installedRow = row.textContent;
+      await __view('Study tutor');
+      const study = await __pane('Study tutor', 'Study question');
+      const lib = study.querySelector('details.library-simple');
+      lib.open = true;
+      await __wait(() => /knots/i.test(lib.textContent), 10000);
+      return { ...before, plan, installedRow, studyHasTopic: /knots/i.test(lib.textContent) };
+    `)
+    const topicPath = join(liteEngines, 'zim', 'wikipedia_en_knots_e2e.zim')
+    const downloaded = { exists: existsSync(topicPath), shaMatch: existsSync(topicPath) && sha256Hex(readFileSync(topicPath)) === topicZimSha, topicRequests }
+    const removed = await page(`
+      await __view('Capabilities');
+      const sec = await __wait(() => document.querySelector('[aria-label="Wikipedia by topic"]'), 10000);
+      const row = sec.querySelector('[data-topic-id="topic-knots-e2e"]');
+      await __press(row, 'Remove');
+      await __wait(() => !row.textContent.includes('Installed') && !!__button(row, 'Download'), 10000);
+      return { afterRemove: row.textContent };
+    `)
+    return { ...shown, ...downloaded, ...removed, deleted: !existsSync(topicPath) }
+  }, r => /Wikipedia topics/.test(r.heading) && r.row.includes('Knots & rope tying') && r.row.includes('Knots, hitches')
+    && /Free on drive/.test(r.footer) && r.installedRow.includes('Installed')
+    && r.studyHasTopic && r.exists && r.shaMatch && r.topicRequests >= 1 && r.deleted && !r.afterRemove.includes('Installed'))
 
   await new Promise(resolve => server.close(resolve))
   await check('Content Offline: server down shows friendly message', () => page(`

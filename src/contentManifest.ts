@@ -24,6 +24,8 @@ export interface ContentField {
   label: string
   description: string
   packIds: string[]
+  /** Wikipedia topic packs suggested for students of this field. Each topic stays individually selectable. */
+  topicIds?: string[]
 }
 
 export interface ContentPackFile {
@@ -31,12 +33,21 @@ export interface ContentPackFile {
   bytes: number
   sha256: string
   parts?: ContentFilePart[]
+  /** Direct download from Kiwix (https://download.kiwix.org/zim/...), followed through its mirrors. */
+  url?: string
 }
+
+export type TopicCategory = 'study' | 'general' | 'interests'
+export const WIKIPEDIA_TOPICS_GROUP = 'wikipedia-topics'
 
 export interface ContentPack {
   id: string
   label: string
   kind: ContentPackKind
+  /** 'wikipedia-topics' packs are listed in Capabilities > Wikipedia by topic. */
+  group?: typeof WIKIPEDIA_TOPICS_GROUP
+  category?: TopicCategory
+  description?: string
   files: ContentPackFile[]
   license: string
   attribution: string
@@ -53,6 +64,31 @@ export interface ContentManifest {
 const SHA256_RE = /^[0-9a-f]{64}$/
 const MODEL_TIERS = new Set<ContentModelTier>(['small', 'balanced', 'high'])
 const PACK_KINDS = new Set<ContentPackKind>(['zim', 'tessdata'])
+const TOPIC_CATEGORIES = new Set<TopicCategory>(['study', 'general', 'interests'])
+
+/** A file URL is allowed only on Kiwix's own download host, over HTTPS, ending with the file's name. */
+export function isAllowedKiwixUrl(value: unknown, fileName: string): boolean {
+  if (typeof value !== 'string') return false
+  let url: URL
+  try {
+    url = new URL(value)
+  } catch {
+    return false
+  }
+  return (
+    url.protocol === 'https:' &&
+    url.hostname === 'download.kiwix.org' &&
+    url.port === '' &&
+    url.username === '' &&
+    url.password === '' &&
+    url.search === '' &&
+    url.hash === '' &&
+    url.pathname.startsWith('/zim/') &&
+    !url.pathname.includes('..') &&
+    url.pathname.endsWith(`/${fileName}`) &&
+    fileName.toLowerCase().endsWith('.zim')
+  )
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -159,6 +195,8 @@ export function validateContentManifest(raw: unknown): string[] {
   }
 
   const packIds = new Set<string>()
+  const topicPackIds = new Set<string>()
+  const allPackFileNames = new Set<string>()
   if (!Array.isArray(raw.packs) || raw.packs.length === 0) {
     errors.push('packs must be a non-empty array.')
   } else {
@@ -178,6 +216,17 @@ export function validateContentManifest(raw: unknown): string[] {
       }
       if (!isNonEmptyString(pack.license)) errors.push(`${ctx}.license must be a non-empty string.`)
       if (!isNonEmptyString(pack.attribution)) errors.push(`${ctx}.attribution must be a non-empty string.`)
+      if (pack.group !== undefined) {
+        if (pack.group !== WIKIPEDIA_TOPICS_GROUP) errors.push(`${ctx}.group must be "${WIKIPEDIA_TOPICS_GROUP}".`)
+        else if (isNonEmptyString(pack.id)) topicPackIds.add(pack.id)
+        if (pack.kind !== 'zim') errors.push(`${ctx} is a Wikipedia topic, so kind must be "zim".`)
+        if (typeof pack.category !== 'string' || !TOPIC_CATEGORIES.has(pack.category as TopicCategory)) {
+          errors.push(`${ctx}.category must be one of study, general, interests.`)
+        }
+        if (!isNonEmptyString(pack.description)) errors.push(`${ctx}.description must be a non-empty string.`)
+      } else if (pack.category !== undefined || pack.description !== undefined) {
+        errors.push(`${ctx}.category and description are only allowed on Wikipedia topic packs.`)
+      }
 
       if (!Array.isArray(pack.files) || pack.files.length === 0) {
         errors.push(`${ctx}.files must be a non-empty array.`)
@@ -191,7 +240,19 @@ export function validateContentManifest(raw: unknown): string[] {
           }
           if (!isSafeFilename(file.name)) errors.push(`${fctx}.name must be a safe file name.`)
           else if (names.has(file.name)) errors.push(`${fctx}.name "${file.name}" is duplicated.`)
-          else names.add(file.name)
+          else if (allPackFileNames.has(file.name)) errors.push(`${fctx}.name "${file.name}" is used by another pack.`)
+          else {
+            names.add(file.name)
+            allPackFileNames.add(file.name)
+          }
+          if (file.url !== undefined) {
+            if (!isAllowedKiwixUrl(file.url, typeof file.name === 'string' ? file.name : '')) {
+              errors.push(`${fctx}.url must be https://download.kiwix.org/zim/... and end with the file name.`)
+            }
+            if (file.parts !== undefined) errors.push(`${fctx} cannot have both url and parts.`)
+          } else if (pack.group !== undefined) {
+            errors.push(`${fctx}.url is required for Wikipedia topic packs (they download directly from Kiwix).`)
+          }
 
           if (!isPositiveInt(file.bytes)) errors.push(`${fctx}.bytes must be a positive integer.`)
           if (typeof file.sha256 !== 'string' || !SHA256_RE.test(file.sha256)) {
@@ -230,6 +291,17 @@ export function validateContentManifest(raw: unknown): string[] {
           }
         }
       }
+      if (field.topicIds !== undefined) {
+        if (!Array.isArray(field.topicIds)) {
+          errors.push(`${ctx}.topicIds must be an array when provided.`)
+        } else {
+          for (const topicId of field.topicIds) {
+            if (!isNonEmptyString(topicId) || !topicPackIds.has(topicId)) {
+              errors.push(`${ctx}.topicIds references unknown Wikipedia topic "${String(topicId)}".`)
+            }
+          }
+        }
+      }
     }
   }
 
@@ -263,6 +335,32 @@ export function getFieldPacks(manifest: ContentManifest, fieldIds: string[]): Co
     }
   }
   return result
+}
+
+/** Wikipedia topic packs (direct Kiwix downloads), in manifest order. */
+export function getTopicPacks(manifest: ContentManifest): ContentPack[] {
+  return manifest.packs.filter(pack => pack.group === WIKIPEDIA_TOPICS_GROUP)
+}
+
+/** Topic ids suggested by the chosen study fields, each mapped to the labels of the fields that suggest it. */
+export function getSuggestedTopics(manifest: ContentManifest, fieldIds: string[]): Map<string, string[]> {
+  const topicIds = new Set(getTopicPacks(manifest).map(pack => pack.id))
+  const result = new Map<string, string[]>()
+  for (const fieldId of fieldIds) {
+    const field = manifest.fields.find(item => item.id === fieldId)
+    if (!field?.topicIds) continue
+    for (const topicId of field.topicIds) {
+      if (!topicIds.has(topicId)) continue
+      result.set(topicId, [...(result.get(topicId) ?? []), field.label])
+    }
+  }
+  return result
+}
+
+export const TOPIC_CATEGORY_LABELS: Record<TopicCategory, string> = {
+  study: 'For your studies',
+  general: 'General knowledge & nature',
+  interests: 'Hobbies & interests',
 }
 
 export function getFieldTotalBytes(manifest: ContentManifest, fieldId: string): number {
@@ -385,6 +483,9 @@ export interface CapabilityPlan {
   targets: Array<{ kind: 'model' | 'pack'; id: string }>
   upgradeModels: Array<{ model: ContentModel; deltaBytes: number }>
   suggestedFields: Array<{ field: ContentField; bytes: number }>
+  /** Wikipedia topics chosen on their own (not already part of a chosen field). */
+  topicPacks: ContentPack[]
+  topicBytesToDownload: number
 }
 
 const TIER_ORDER: Record<ContentModelTier, number> = { small: 0, balanced: 1, high: 2 }
@@ -396,6 +497,7 @@ export function buildCapabilityPlan(
     modelId: string | null | undefined
     installedModelIds?: ReadonlySet<string>
     installedPackIds?: ReadonlySet<string>
+    topicIds?: string[]
   },
 ): CapabilityPlan {
   const installedModels = options.installedModelIds ?? new Set<string>()
@@ -405,7 +507,14 @@ export function buildCapabilityPlan(
     : null
   const modelAlreadyInstalled = selectedModel ? installedModels.has(selectedModel.id) : false
   const packs = getFieldPacks(manifest, options.fieldIds)
-  const packsToDownload = packs.filter(p => !installedPacks.has(p.id))
+  const fieldPackIds = new Set(packs.map(p => p.id))
+  const topicPacks = [...new Set(options.topicIds ?? [])]
+    .map(id => manifest.packs.find(p => p.id === id && p.group === WIKIPEDIA_TOPICS_GROUP))
+    .filter((p): p is ContentPack => Boolean(p) && !fieldPackIds.has((p as ContentPack).id))
+  const packsToDownload = [...packs, ...topicPacks].filter(p => !installedPacks.has(p.id))
+  const topicBytesToDownload = topicPacks
+    .filter(p => !installedPacks.has(p.id))
+    .reduce((sum, pack) => sum + packTotalBytes(pack), 0)
 
   const fieldSummaries = options.fieldIds
     .map(id => manifest.fields.find(f => f.id === id))
@@ -420,7 +529,7 @@ export function buildCapabilityPlan(
     manifest,
     options.fieldIds,
     selectedModel?.id ?? null,
-  )
+  ) + topicPacks.reduce((sum, pack) => sum + packTotalBytes(pack), 0)
   const downloadBytes =
     (selectedModel && !modelAlreadyInstalled ? selectedModel.bytes : 0) +
     packsToDownload.reduce((sum, pack) => sum + packTotalBytes(pack), 0)
@@ -458,5 +567,7 @@ export function buildCapabilityPlan(
     targets,
     upgradeModels,
     suggestedFields,
+    topicPacks,
+    topicBytesToDownload,
   }
 }

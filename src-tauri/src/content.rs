@@ -53,6 +53,9 @@ pub struct ManifestField {
     pub label: String,
     pub description: String,
     pub pack_ids: Vec<String>,
+    /// Wikipedia topic packs suggested for this field (each stays individually selectable).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub topic_ids: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -63,6 +66,10 @@ pub struct ManifestPackFile {
     pub sha256: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub parts: Option<Vec<ManifestPart>>,
+    /// Direct download address on Kiwix's own server (`https://download.kiwix.org/zim/...`).
+    /// Kiwix redirects it to a mirror; see `redirect_allowed`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -71,6 +78,13 @@ pub struct ManifestPack {
     pub id: String,
     pub label: String,
     pub kind: String,
+    /// `wikipedia-topics` packs are listed in Capabilities > Wikipedia by topic.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub group: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub category: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
     pub files: Vec<ManifestPackFile>,
     pub license: String,
     pub attribution: String,
@@ -275,6 +289,8 @@ pub fn validate_manifest(m: &ContentManifest) -> Result<(), String> {
         validate_parts(model.parts.as_deref(), model.bytes, &model.id)?;
     }
     let mut pack_ids = HashSet::new();
+    let mut topic_ids = HashSet::new();
+    let mut file_names = HashSet::new();
     for pack in &m.packs {
         if pack.id.trim().is_empty() || !pack_ids.insert(pack.id.as_str()) {
             return Err("Manifest contains an invalid or duplicate pack id.".into());
@@ -282,11 +298,48 @@ pub fn validate_manifest(m: &ContentManifest) -> Result<(), String> {
         if !matches!(pack.kind.as_str(), "zim" | "tessdata") || pack.files.is_empty() {
             return Err(format!("Pack {} has invalid kind or empty files.", pack.id));
         }
+        match pack.group.as_deref() {
+            None => {
+                if pack.category.is_some() || pack.description.is_some() {
+                    return Err(format!("Pack {} has topic details but is not a Wikipedia topic.", pack.id));
+                }
+            }
+            Some(TOPICS_GROUP) => {
+                let category_ok = matches!(
+                    pack.category.as_deref(),
+                    Some("study" | "general" | "interests")
+                );
+                let has_description = pack
+                    .description
+                    .as_deref()
+                    .is_some_and(|d| !d.trim().is_empty());
+                if pack.kind != "zim" || !category_ok || !has_description {
+                    return Err(format!("Wikipedia topic {} has an invalid kind, category or description.", pack.id));
+                }
+                topic_ids.insert(pack.id.as_str());
+            }
+            Some(_) => return Err(format!("Pack {} has an unknown group.", pack.id)),
+        }
         for file in &pack.files {
             if !is_safe_filename(&file.name) || file.bytes == 0 || !is_valid_sha256(&file.sha256) {
                 return Err(format!("Pack {} has invalid file metadata.", pack.id));
             }
+            if !file_names.insert(file.name.as_str()) {
+                return Err(format!("Manifest lists the file {} in more than one pack.", file.name));
+            }
             validate_parts(file.parts.as_deref(), file.bytes, &file.name)?;
+            match &file.url {
+                Some(url) => {
+                    validate_kiwix_file_url(url, &file.name)?;
+                    if file.parts.is_some() {
+                        return Err(format!("Pack file {} cannot have both a download address and parts.", file.name));
+                    }
+                }
+                None if pack.group.is_some() => {
+                    return Err(format!("Wikipedia topic {} must download directly from Kiwix.", pack.id));
+                }
+                None => {}
+            }
         }
     }
     for field in &m.fields {
@@ -298,8 +351,113 @@ pub fn validate_manifest(m: &ContentManifest) -> Result<(), String> {
                 return Err(format!("Field {} references unknown pack {pid}.", field.id));
             }
         }
+        for tid in field.topic_ids.iter().flatten() {
+            if !topic_ids.contains(tid.as_str()) {
+                return Err(format!("Field {} suggests unknown Wikipedia topic {tid}.", field.id));
+            }
+        }
     }
     Ok(())
+}
+
+pub const TOPICS_GROUP: &str = "wikipedia-topics";
+/// Kiwix's own download host. Every Kiwix item must START here; Kiwix then redirects to a mirror.
+pub const KIWIX_HOST: &str = "download.kiwix.org";
+/// Kiwix answers with two hops (load balancer, then mirror). Allow a little slack, no more.
+const KIWIX_MAX_REDIRECTS: usize = 5;
+const GITHUB_MAX_REDIRECTS: usize = 10;
+
+/// Checks a manifest file address: HTTPS on download.kiwix.org, under /zim/, ending with the file name.
+pub fn validate_kiwix_file_url(raw: &str, file_name: &str) -> Result<Url, String> {
+    let bad = || format!("The download address for {file_name} is not an official Kiwix address.");
+    let url = Url::parse(raw).map_err(|_| bad())?;
+    let ok = url.scheme() == "https"
+        && url.host_str() == Some(KIWIX_HOST)
+        && url.port().is_none()
+        && url.username().is_empty()
+        && url.password().is_none()
+        && url.query().is_none()
+        && url.fragment().is_none()
+        && url.path().starts_with("/zim/")
+        && !url.path().contains("..")
+        && url.path_segments().and_then(|mut s| s.next_back()) == Some(file_name)
+        && file_name.to_ascii_lowercase().ends_with(".zim");
+    if ok {
+        Ok(url)
+    } else {
+        Err(bad())
+    }
+}
+
+/// One redirect hop of a Kiwix download. Kiwix picks a mirror near the user (MirrorBrain), and the
+/// mirror list changes over time and by country, so mirrors are not hard-coded. Safety comes from:
+/// HTTPS only, a public host name (no IP address, no localhost), the default port, the same file name,
+/// a small redirect limit, and the mandatory size + SHA-256 check before the file is used.
+pub fn validate_kiwix_hop(url: &Url, file_name: &str) -> Result<(), String> {
+    let blocked = || "Blocked an unexpected download address from the Kiwix mirror.".to_string();
+    if url.scheme() != "https" {
+        return Err("Blocked an insecure download address. Downloads must use HTTPS.".into());
+    }
+    let host = url.host_str().unwrap_or_default().to_ascii_lowercase();
+    let ip_literal = host.starts_with('[') || host.parse::<std::net::IpAddr>().is_ok();
+    if host.is_empty() || ip_literal {
+        return Err(blocked());
+    }
+    let local = host == "localhost"
+        || host.ends_with(".localhost")
+        || host.ends_with(".local")
+        || host.ends_with(".internal")
+        || !host.contains('.');
+    if local
+        || url.port().is_some_and(|p| p != 443)
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.path_segments().and_then(|mut s| s.next_back()) != Some(file_name)
+    {
+        return Err(blocked());
+    }
+    Ok(())
+}
+
+/// Decides whether to follow a redirect. `chain` holds the addresses already requested, the first
+/// one being the address Prism asked for. Kiwix items follow Kiwix rules; everything else must stay
+/// on the official Prism release hosts (or the local test server).
+pub fn redirect_allowed(chain: &[Url], next: &Url, allowed_override: Option<&Url>) -> Result<(), String> {
+    let kiwix_start = chain
+        .first()
+        .filter(|first| allowed_override.is_none() && first.host_str() == Some(KIWIX_HOST));
+    if let Some(first) = kiwix_start {
+        if chain.len() > KIWIX_MAX_REDIRECTS {
+            return Err("Too many redirects while downloading from Kiwix.".into());
+        }
+        let name = first
+            .path_segments()
+            .and_then(|mut s| s.next_back())
+            .unwrap_or_default();
+        return validate_kiwix_hop(next, name);
+    }
+    if chain.len() > GITHUB_MAX_REDIRECTS {
+        return Err("Too many redirects while downloading.".into());
+    }
+    validate_download_url(next, allowed_override)
+}
+
+/// Friendly title and subject for a Wikipedia topic ZIM file shipped in the built-in catalog.
+pub fn topic_library_title(file_name: &str) -> Option<(String, String)> {
+    static BUNDLED: OnceLock<Option<ContentManifest>> = OnceLock::new();
+    let manifest = BUNDLED
+        .get_or_init(|| serde_json::from_str(BUNDLED_MANIFEST_JSON).ok())
+        .as_ref()?;
+    let pack = manifest.packs.iter().find(|pack| {
+        pack.group.as_deref() == Some(TOPICS_GROUP)
+            && pack.files.iter().any(|f| f.name.eq_ignore_ascii_case(file_name))
+    })?;
+    let subject = match pack.category.as_deref() {
+        Some("study") => "Wikipedia: study topics",
+        Some("general") => "Wikipedia: general knowledge",
+        _ => "Wikipedia: hobbies & interests",
+    };
+    Some((pack.label.clone(), subject.to_string()))
 }
 
 pub fn content_override_url() -> Option<Url> {
@@ -362,20 +520,32 @@ fn load_manifest_from_disk(data_dir: &Path) -> Result<ContentManifest, String> {
         validate_manifest(&parsed)?;
         return Ok(parsed);
     }
+    let bundled: ContentManifest = serde_json::from_str(BUNDLED_MANIFEST_JSON)
+        .map_err(|_| "The built-in content manifest could not be loaded.".to_string())?;
+    validate_manifest(&bundled)?;
     let cached = data_dir.join("content-manifest.json");
     if cached.is_file() {
         if let Ok(raw) = fs::read_to_string(&cached) {
             if let Ok(parsed) = serde_json::from_str::<ContentManifest>(&raw) {
-                if validate_manifest(&parsed).is_ok() {
+                // An older downloaded catalog must never hide items this version of Prism ships with.
+                if validate_manifest(&parsed).is_ok()
+                    && version_key(&parsed.version) >= version_key(&bundled.version)
+                {
                     return Ok(parsed);
                 }
             }
         }
     }
-    let bundled: ContentManifest = serde_json::from_str(BUNDLED_MANIFEST_JSON)
-        .map_err(|_| "The built-in content manifest could not be loaded.".to_string())?;
-    validate_manifest(&bundled)?;
     Ok(bundled)
+}
+
+/// Numeric parts of a catalog version ("1.0.0-seed" -> [1, 0, 0]) for comparison.
+fn version_key(version: &str) -> Vec<u64> {
+    version
+        .split(|c: char| !c.is_ascii_digit())
+        .take_while(|part| !part.is_empty())
+        .map(|part| part.parse::<u64>().unwrap_or(0))
+        .collect()
 }
 
 fn save_cached_manifest(data_dir: &Path, manifest: &ContentManifest) -> Result<(), String> {
@@ -557,7 +727,10 @@ pub(crate) fn friendly_network_error(err: &reqwest::Error, item: &str) -> String
     if text.contains("Blocked an unexpected download address")
         || text.contains("Blocked an insecure download address")
     {
-        return "Blocked an unexpected download address. Only official Prism release files are allowed.".into();
+        return format!("Blocked an unexpected download address for {item}. Only official Prism and Kiwix files are allowed.");
+    }
+    if text.contains("Too many redirects") {
+        return format!("The download server for {item} kept redirecting. Try again later.");
     }
     if err.is_timeout() {
         return format!(
@@ -583,10 +756,7 @@ pub(crate) fn friendly_network_error(err: &reqwest::Error, item: &str) -> String
 
 pub(crate) fn build_http_client(allowed_override: Option<Url>, timeout_secs: u64) -> Result<Client, String> {
     let policy = Policy::custom(move |attempt| {
-        if attempt.previous().len() > 10 {
-            return attempt.error("Too many redirects while downloading.");
-        }
-        if let Err(msg) = validate_download_url(attempt.url(), allowed_override.as_ref()) {
+        if let Err(msg) = redirect_allowed(attempt.previous(), attempt.url(), allowed_override.as_ref()) {
             return attempt.error(msg);
         }
         attempt.follow()
@@ -680,6 +850,37 @@ struct FileTarget<'a> {
     expected_sha256: &'a str,
     parts: Option<&'a [ManifestPart]>,
     label: &'a str,
+    /// Direct Kiwix address from the manifest; `None` = the Prism release (base URL + file name).
+    source_url: Option<&'a str>,
+}
+
+/// Where to fetch one whole file. The local test server (PRISM_CONTENT_URL) always wins, so tests
+/// never reach the internet; then the manifest's Kiwix address; then the Prism release.
+fn resolve_file_url(ctx: &DownloadContext<'_>, file_name: &str, source_url: Option<&str>) -> Result<Url, String> {
+    match (ctx.allowed_override, source_url) {
+        (None, Some(raw)) => validate_kiwix_file_url(raw, file_name),
+        _ => {
+            let url = join_url(ctx.base_url, file_name)?;
+            validate_download_url(&url, ctx.allowed_override)?;
+            Ok(url)
+        }
+    }
+}
+
+/// A finished offline library must be a real, complete ZIM file (magic number and the checksum
+/// position in its header match the size), or kiwix-serve would refuse it later.
+fn check_zim_file(path: &Path, label: &str) -> Result<(), String> {
+    if crate::local::zim_complete(path) {
+        Ok(())
+    } else {
+        Err(format!(
+            "{label} downloaded, but it is not a valid offline library file. The damaged file was removed. Try downloading again."
+        ))
+    }
+}
+
+fn is_zim_name(name: &str) -> bool {
+    name.to_ascii_lowercase().ends_with(".zim")
 }
 
 fn download_file_with_resume<F>(
@@ -938,6 +1139,12 @@ where
                 "Joined file failed its integrity check for {label} (checksum mismatch). Try downloading again."
             )));
         }
+        if is_zim_name(file_name) {
+            if let Err(msg) = check_zim_file(&joining_path, label) {
+                let _ = fs::remove_file(&joining_path);
+                return Err(DownloadStepError::Failed(msg));
+            }
+        }
         atomic_move(&joining_path, dest_path, label).map_err(DownloadStepError::Failed)?;
         for part in parts {
             let _ = fs::remove_file(staging.join(format!("{}.verified", part.name)));
@@ -945,8 +1152,7 @@ where
         return Ok(());
     }
 
-    let url = join_url(ctx.base_url, file_name).map_err(DownloadStepError::Failed)?;
-    validate_download_url(&url, ctx.allowed_override).map_err(DownloadStepError::Failed)?;
+    let url = resolve_file_url(ctx, file_name, target.source_url).map_err(DownloadStepError::Failed)?;
     let part_path = staging.join(format!("{file_name}.part"));
     let mut cb = |done: u64, bps: u64| {
         emit("downloading", done, expected_bytes, bps);
@@ -961,6 +1167,12 @@ where
         &mut cb,
     )?;
     emit("verifying", expected_bytes, expected_bytes, 0);
+    if is_zim_name(file_name) {
+        if let Err(msg) = check_zim_file(&part_path, label) {
+            let _ = fs::remove_file(&part_path);
+            return Err(DownloadStepError::Failed(msg));
+        }
+    }
     atomic_move(&part_path, dest_path, label).map_err(DownloadStepError::Failed)?;
     Ok(())
 }
@@ -1132,7 +1344,8 @@ pub async fn refresh_content_manifest(app: AppHandle) -> Result<ContentManifest,
             .map_err(|_| "The downloaded content catalog is not valid JSON.".to_string())?;
         validate_manifest(&parsed)?;
         save_cached_manifest(&dir, &parsed)?;
-        Ok(parsed)
+        // Returns the newer of the downloaded and the built-in catalog.
+        load_manifest_from_disk(&dir)
     })
     .await
     .map_err(|_| "Could not check for updates.".to_string())?
@@ -1250,12 +1463,21 @@ pub async fn cancel_content_download(delete_partials: bool) -> Result<(), String
 }
 
 #[derive(Clone)]
+struct QueueFile {
+    name: String,
+    bytes: u64,
+    sha256: String,
+    parts: Option<Vec<ManifestPart>>,
+    url: Option<String>,
+}
+
+#[derive(Clone)]
 struct QueueEntry {
     kind: String,
     id: String,
     label: String,
     subdir: String,
-    files: Vec<(String, u64, String, Option<Vec<ManifestPart>>)>,
+    files: Vec<QueueFile>,
     total_bytes: u64,
 }
 
@@ -1310,7 +1532,13 @@ pub async fn start_content_download(
                     id: m.id.clone(),
                     label: m.label.clone(),
                     subdir: "models".into(),
-                    files: vec![(m.file.clone(), m.bytes, m.sha256.clone(), m.parts.clone())],
+                    files: vec![QueueFile {
+                        name: m.file.clone(),
+                        bytes: m.bytes,
+                        sha256: m.sha256.clone(),
+                        parts: m.parts.clone(),
+                        url: None,
+                    }],
                     total_bytes: m.bytes,
                 });
             }
@@ -1336,7 +1564,13 @@ pub async fn start_content_download(
                     files: p
                         .files
                         .iter()
-                        .map(|f| (f.name.clone(), f.bytes, f.sha256.clone(), f.parts.clone()))
+                        .map(|f| QueueFile {
+                            name: f.name.clone(),
+                            bytes: f.bytes,
+                            sha256: f.sha256.clone(),
+                            parts: f.parts.clone(),
+                            url: f.url.clone(),
+                        })
                         .collect(),
                     total_bytes,
                 });
@@ -1372,11 +1606,11 @@ pub async fn start_content_download(
     let mut max_split_extra = 0u64;
     let overall_total: u64 = queue.iter().map(|q| q.total_bytes).sum();
     for item in &queue {
-        for (name, bytes, _, parts) in &item.files {
-            let have = partial_bytes_for_file(&staging, name, parts.as_deref());
-            needed_bytes = needed_bytes.saturating_add(bytes.saturating_sub(have));
-            if parts.is_some() {
-                max_split_extra = max_split_extra.max(*bytes);
+        for f in &item.files {
+            let have = partial_bytes_for_file(&staging, &f.name, f.parts.as_deref());
+            needed_bytes = needed_bytes.saturating_add(f.bytes.saturating_sub(have));
+            if f.parts.is_some() {
+                max_split_extra = max_split_extra.max(f.bytes);
             }
         }
     }
@@ -1439,14 +1673,17 @@ pub async fn start_content_download(
         };
         for entry in &queue {
             let mut item_done_prefix = 0u64;
-            for (file_name, file_bytes, file_sha, parts) in &entry.files {
+            for qf in &entry.files {
+                let file_name = &qf.name;
+                let file_bytes = &qf.bytes;
                 let dest = edir.join(&entry.subdir).join(file_name);
                 let target = FileTarget {
                     file_name,
-                    expected_bytes: *file_bytes,
-                    expected_sha256: file_sha,
-                    parts: parts.as_deref(),
+                    expected_bytes: qf.bytes,
+                    expected_sha256: &qf.sha256,
+                    parts: qf.parts.as_deref(),
                     label: &entry.label,
+                    source_url: qf.url.as_deref(),
                 };
                 let mut last_file_done = 0u64;
                 let step = download_and_assemble_target(
@@ -1604,11 +1841,22 @@ mod tests {
     use std::io::{BufRead, BufReader};
     use std::net::TcpListener;
 
+    /// Bytes that pass the ZIM completeness check: magic number + checksum position = len - 16.
+    fn fake_zim(len: usize) -> Vec<u8> {
+        let mut data = vec![b'A'; len];
+        data[0..4].copy_from_slice(&[0x5A, 0x49, 0x4D, 0x04]);
+        data[72..80].copy_from_slice(&((len as u64) - 16).to_le_bytes());
+        data
+    }
+
     fn sha256_hex(data: &[u8]) -> String {
         let mut h = Sha256::new();
         h.update(data);
         h.finalize().iter().map(|b| format!("{b:02x}")).collect()
     }
+
+    /// (request path, Range start) for each request the test server saw.
+    type RequestLog = Arc<Mutex<Vec<(String, Option<usize>)>>>;
 
     enum ServerMode {
         Normal(HashMap<String, Vec<u8>>),
@@ -1617,6 +1865,11 @@ mod tests {
             first_chunk: usize,
         },
         StatusCode(u16),
+        /// `r/<name>` answers 302 -> `/<name>`; every request line and Range start is logged.
+        Redirect {
+            files: HashMap<String, Vec<u8>>,
+            log: RequestLog,
+        },
     }
 
     fn spawn_test_server(mode: ServerMode) -> (String, JoinHandle<()>) {
@@ -1658,6 +1911,39 @@ mod tests {
                 }
 
                 match &mode {
+                    ServerMode::Redirect { files, log } => {
+                        log.lock().unwrap().push((path.clone(), range_start));
+                        if let Some(rest) = path.strip_prefix("r/") {
+                            let resp = format!(
+                                "HTTP/1.1 302 Found\r\nLocation: /{rest}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+                            );
+                            let _ = stream.write_all(resp.as_bytes());
+                            continue;
+                        }
+                        let Some(data) = files.get(&path) else {
+                            let _ = stream.write_all(
+                                b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+                            );
+                            continue;
+                        };
+                        let start = range_start.unwrap_or(0).min(data.len());
+                        let slice = &data[start..];
+                        let head = if range_start.is_some() {
+                            format!(
+                                "HTTP/1.1 206 Partial Content\r\nContent-Range: bytes {start}-{}/{}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+                                data.len() - 1,
+                                data.len(),
+                                slice.len()
+                            )
+                        } else {
+                            format!(
+                                "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+                                data.len()
+                            )
+                        };
+                        let _ = stream.write_all(head.as_bytes());
+                        let _ = stream.write_all(slice);
+                    }
                     ServerMode::StatusCode(code) => {
                         let resp = format!(
                             "HTTP/1.1 {code} Error\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
@@ -1746,7 +2032,19 @@ mod tests {
         validate_manifest(&bundled).unwrap();
         assert_eq!(bundled.models.len(), 3);
         assert_eq!(bundled.fields.len(), 8);
-        assert_eq!(bundled.packs.len(), 23);
+        assert_eq!(bundled.packs.len(), 46);
+        let topics: Vec<_> = bundled
+            .packs
+            .iter()
+            .filter(|p| p.group.as_deref() == Some(TOPICS_GROUP))
+            .collect();
+        assert_eq!(topics.len(), 26);
+        for topic in &topics {
+            let file = &topic.files[0];
+            let url = file.url.as_deref().expect("topic has a Kiwix address");
+            assert!(validate_kiwix_file_url(url, &file.name).is_ok(), "{url}");
+            assert!(file.parts.is_none());
+        }
 
         assert!(validate_download_url(
             &Url::parse("https://github.com/arjunsinghmehrsort-cell/Prism/releases/latest/download/prism-qwen.gguf").unwrap(),
@@ -1807,6 +2105,7 @@ mod tests {
                 expected_sha256: &sha,
                 parts: None,
                 label: "Test Model",
+                source_url: None,
             },
             |_, _, _, _| {},
         )
@@ -1824,6 +2123,7 @@ mod tests {
                 expected_sha256: &"0".repeat(64),
                 parts: None,
                 label: "Bad Model",
+                source_url: None,
             },
             |_, _, _, _| {},
         )
@@ -1840,7 +2140,7 @@ mod tests {
 
     #[test]
     fn resumes_partial_download_with_http_range_and_joins_parts() {
-        let full = vec![b'A'; 4096];
+        let full = fake_zim(4096);
         let part1 = full[..2048].to_vec();
         let part2 = full[2048..].to_vec();
         let mut files = HashMap::new();
@@ -1887,6 +2187,7 @@ mod tests {
             expected_sha256: &sha256_hex(&full),
             parts: Some(&parts),
             label: "Big Library",
+            source_url: None,
         };
         let first = download_and_assemble_target(
             &ctx,
@@ -2001,5 +2302,200 @@ mod tests {
             DownloadStepError::Failed(m) => assert!(m.contains("internet connection"), "got {m}"),
             other => panic!("expected Failed, got {other:?}"),
         }
+    }
+
+    fn u(raw: &str) -> Url {
+        Url::parse(raw).unwrap()
+    }
+
+    const KNOTS: &str = "wikipedia_en_knots_maxi_2026-10.zim";
+
+    #[test]
+    fn kiwix_file_urls_must_be_official() {
+        let good = format!("https://download.kiwix.org/zim/wikipedia/{KNOTS}");
+        assert!(validate_kiwix_file_url(&good, KNOTS).is_ok());
+        for bad in [
+            format!("http://download.kiwix.org/zim/wikipedia/{KNOTS}"),
+            format!("https://mirrors.dotsrc.org/kiwix/zim/wikipedia/{KNOTS}"),
+            format!("https://download.kiwix.org:8443/zim/wikipedia/{KNOTS}"),
+            format!("https://download.kiwix.org/other/{KNOTS}"),
+            format!("https://download.kiwix.org/zim/wikipedia/{KNOTS}?x=1"),
+            format!("https://user@download.kiwix.org/zim/wikipedia/{KNOTS}"),
+            "https://download.kiwix.org/zim/wikipedia/other.zim".to_string(),
+            format!("https://download.kiwix.org.evil.example/zim/wikipedia/{KNOTS}"),
+        ] {
+            assert!(validate_kiwix_file_url(&bad, KNOTS).is_err(), "{bad} must be refused");
+        }
+        // The general (GitHub) allow-list still refuses Kiwix: only manifest file addresses may use it.
+        assert!(validate_download_url(&u(&format!("https://download.kiwix.org/zim/wikipedia/{KNOTS}")), None).is_err());
+    }
+
+    #[test]
+    fn kiwix_redirects_follow_mirrors_but_stay_safe() {
+        let start = u(&format!("https://download.kiwix.org/zim/wikipedia/{KNOTS}"));
+        let lb = u(&format!("https://lb.download.kiwix.org/zim/wikipedia/{KNOTS}"));
+        // The real two-hop chain seen on 2026-12-18, and the other advertised mirrors.
+        assert!(redirect_allowed(std::slice::from_ref(&start), &lb, None).is_ok());
+        for mirror in [
+            format!("https://mirrors.dotsrc.org/kiwix/zim/wikipedia/{KNOTS}"),
+            format!("https://ftp.nluug.nl/pub/kiwix/zim/wikipedia/{KNOTS}"),
+            format!("https://mirror.download.kiwix.org/zim/wikipedia/{KNOTS}"),
+            format!("https://dumps.wikimedia.org/kiwix/zim/wikipedia/{KNOTS}"),
+        ] {
+            assert!(redirect_allowed(&[start.clone(), lb.clone()], &u(&mirror), None).is_ok(), "{mirror}");
+        }
+        for bad in [
+            format!("http://mirrors.dotsrc.org/kiwix/zim/wikipedia/{KNOTS}"),
+            format!("https://127.0.0.1/kiwix/{KNOTS}"),
+            format!("https://[::1]/kiwix/{KNOTS}"),
+            format!("https://localhost/kiwix/{KNOTS}"),
+            format!("https://intranet/kiwix/{KNOTS}"),
+            format!("https://mirrors.dotsrc.org:8080/kiwix/{KNOTS}"),
+            "https://mirrors.dotsrc.org/kiwix/zim/wikipedia/something-else.exe".to_string(),
+        ] {
+            assert!(redirect_allowed(&[start.clone(), lb.clone()], &u(&bad), None).is_err(), "{bad} must be refused");
+        }
+        // Redirect limit.
+        let long_chain = vec![start.clone(); KIWIX_MAX_REDIRECTS + 1];
+        assert!(redirect_allowed(&long_chain, &lb, None).is_err());
+        // A GitHub download can never be redirected to a Kiwix mirror (or anywhere else).
+        let gh = u("https://github.com/arjunsinghmehrsort-cell/Prism/releases/download/content-v1/a.zim");
+        assert!(redirect_allowed(std::slice::from_ref(&gh), &u("https://mirrors.dotsrc.org/kiwix/a.zim"), None).is_err());
+        assert!(redirect_allowed(
+            std::slice::from_ref(&gh),
+            &u("https://objects.githubusercontent.com/github-production-release-asset/1"),
+            None
+        )
+        .is_ok());
+        // With the local test server configured, only that server is allowed, even for Kiwix items.
+        let local = u("http://127.0.0.1:9/");
+        assert!(redirect_allowed(std::slice::from_ref(&start), &lb, Some(&local)).is_err());
+    }
+
+    #[test]
+    fn resume_sends_range_again_after_redirect() {
+        let data = fake_zim(5000);
+        let sha = sha256_hex(&data);
+        let log = Arc::new(Mutex::new(Vec::new()));
+        let mut files = HashMap::new();
+        files.insert("lib.zim".to_string(), data.clone());
+        let (base, handle) = spawn_test_server(ServerMode::Redirect { files, log: log.clone() });
+        let base_url = u(&base);
+        let client = build_http_client(Some(base_url.clone()), 10).unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let part = dir.path().join("lib.zim.part");
+        fs::write(&part, &data[..1234]).unwrap(); // left over from an interrupted download
+        let cancel = AtomicBool::new(false);
+        let del = AtomicBool::new(false);
+        let ctx = DownloadContext {
+            client: &client,
+            base_url: &base,
+            allowed_override: Some(&base_url),
+            staging: dir.path(),
+            cancel: &cancel,
+            delete_partials: &del,
+        };
+        download_file_with_resume(&ctx, &u(&format!("{base}/r/lib.zim")), &part, 5000, &sha, "Lib", &mut |_, _| {}).unwrap();
+        assert_eq!(fs::read(&part).unwrap(), data);
+        let seen = log.lock().unwrap().clone();
+        assert_eq!(seen[0], ("r/lib.zim".to_string(), Some(1234)));
+        assert_eq!(seen[1], ("lib.zim".to_string(), Some(1234)), "Range must survive the redirect: {seen:?}");
+        stop_server(&base, handle);
+    }
+
+    #[test]
+    fn rejects_a_download_that_is_not_a_zim_file() {
+        let payload = b"this has the right checksum but is not a ZIM library".to_vec();
+        let sha = sha256_hex(&payload);
+        let mut files = HashMap::new();
+        files.insert("fake.zim".into(), payload.clone());
+        let (base, handle) = spawn_test_server(ServerMode::Normal(files));
+        let base_url = u(&base);
+        let client = build_http_client(Some(base_url.clone()), 10).unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let staging = dir.path().join(".downloads");
+        let dest = dir.path().join("zim").join("fake.zim");
+        let cancel = AtomicBool::new(false);
+        let del = AtomicBool::new(false);
+        let ctx = DownloadContext {
+            client: &client,
+            base_url: &base,
+            allowed_override: Some(&base_url),
+            staging: &staging,
+            cancel: &cancel,
+            delete_partials: &del,
+        };
+        let err = download_and_assemble_target(
+            &ctx,
+            &dest,
+            &FileTarget {
+                file_name: "fake.zim",
+                expected_bytes: payload.len() as u64,
+                expected_sha256: &sha,
+                parts: None,
+                label: "Fake Library",
+                source_url: Some("https://download.kiwix.org/zim/wikipedia/fake.zim"),
+            },
+            |_, _, _, _| {},
+        )
+        .unwrap_err();
+        match err {
+            DownloadStepError::Failed(m) => assert!(m.contains("not a valid offline library"), "got {m}"),
+            other => panic!("expected Failed, got {other:?}"),
+        }
+        assert!(!dest.exists());
+        assert!(!staging.join("fake.zim.part").exists());
+        stop_server(&base, handle);
+    }
+
+    #[test]
+    fn older_cached_catalog_never_hides_built_in_topics() {
+        assert!(version_key("1.1.0") > version_key("1.0.0-seed"));
+        assert!(version_key("1.10.0") > version_key("1.9.3"));
+        let dir = tempfile::tempdir().unwrap();
+        let mut old: ContentManifest = serde_json::from_str(BUNDLED_MANIFEST_JSON).unwrap();
+        old.version = "1.0.0-seed".into();
+        old.packs.retain(|p| p.group.is_none());
+        for f in &mut old.fields {
+            f.topic_ids = None;
+        }
+        save_cached_manifest(dir.path(), &old).unwrap();
+        let loaded = load_manifest_from_disk(dir.path()).unwrap();
+        assert_eq!(loaded.version, "1.1.0");
+        assert_eq!(loaded.packs.len(), 46);
+        let mut newer = loaded.clone();
+        newer.version = "1.2.0".into();
+        save_cached_manifest(dir.path(), &newer).unwrap();
+        assert_eq!(load_manifest_from_disk(dir.path()).unwrap().version, "1.2.0");
+    }
+
+    #[test]
+    fn manifest_rejects_bad_topic_entries() {
+        let base: ContentManifest = serde_json::from_str(BUNDLED_MANIFEST_JSON).unwrap();
+        let topic_index = base.packs.iter().position(|p| p.group.is_some()).unwrap();
+        let mut m = base.clone();
+        m.packs[topic_index].files[0].url = Some("https://evil.example/zim/x.zim".into());
+        assert!(validate_manifest(&m).is_err());
+        let mut m = base.clone();
+        m.packs[topic_index].files[0].url = None;
+        assert!(validate_manifest(&m).is_err());
+        let mut m = base.clone();
+        m.packs[topic_index].category = Some("games".into());
+        assert!(validate_manifest(&m).is_err());
+        let mut m = base.clone();
+        let dup = m.packs[topic_index].clone();
+        m.packs.push(ManifestPack { id: "dup".into(), ..dup });
+        assert!(validate_manifest(&m).is_err(), "same file in two packs");
+        let mut m = base.clone();
+        m.fields[0].topic_ids = Some(vec!["no-such-topic".into()]);
+        assert!(validate_manifest(&m).is_err());
+    }
+
+    #[test]
+    fn topic_files_get_friendly_library_titles() {
+        let (title, subject) = topic_library_title("wikipedia_en_climate-change_maxi_2026-10.zim").unwrap();
+        assert_eq!(title, "Climate change");
+        assert_eq!(subject, "Wikipedia: study topics");
+        assert!(topic_library_title("devdocs_en_c_2026-10.zim").is_none());
     }
 }

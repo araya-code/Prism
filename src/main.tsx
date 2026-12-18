@@ -4,25 +4,25 @@ import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUp, Bell, BookOpen, Calend
 import { categories, defaults, tools, type Tool } from './catalog'
 import type { Output } from './engines'
 import { checkEngines, desktop, errorMessage, listModels, pickNativeMediaFiles, releaseOutputTokens, saveFile, type EngineStatus, type ModelTier, type SavedInfo } from './platform'
-import { bundledManifest, type ContentManifest, type ProfileGoalId, type StartLanguageId } from './contentManifest'
+import { bundledManifest, type ContentManifest, type StartLanguageId } from './contentManifest'
 import {
   cancelContentDownload,
   getContentManifest,
   getContentState,
   getSavedDefaultLanguage,
-  getSavedProfileGoals,
   listenDownloadProgress,
   refreshContentManifest,
   removeContentItem,
   saveDefaultLanguage,
-  saveProfileGoals,
   setContentPreferences,
   startContentDownload,
   type ContentState,
   type DownloadProgressEvent,
   type DownloadTarget,
 } from './contentClient'
-import { SetupWizard } from './SetupWizard'
+import { Capabilities } from './Capabilities'
+import { Tutorial } from './Tutorial'
+import { firstRunAction, hintSeen, loadTourRecord, markHintSeen, saveTourRecord, type TourStep } from './tourFlow'
 import { ContentSettings } from './ContentSettings'
 import { AboutUpdates } from './AboutUpdates'
 import { SaveSettingsPanel, SavedNotice } from './SaveSettings'
@@ -320,7 +320,18 @@ function App() {
   const [manifest, setManifest] = useState<ContentManifest>(bundledManifest)
   const [contentState, setContentState] = useState<ContentState>()
   const [defaultLanguage, setDefaultLanguage] = useState<StartLanguageId>(() => getSavedDefaultLanguage() as StartLanguageId)
-  const [profileGoals, setProfileGoals] = useState<ProfileGoalId[]>(() => getSavedProfileGoals() as ProfileGoalId[])
+  // First-run tutorial: open on a fresh profile, replayable from Capabilities.
+  const [tour, setTour] = useState<TourStep | null>(null)
+  const [tourHint, setTourHint] = useState(false)
+  const firstRunChecked = useRef(false)
+  const shell = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    // While the tour is open, the app behind it cannot be clicked, tabbed into or scrolled.
+    const el = shell.current
+    if (!el) return
+    el.inert = Boolean(tour)
+    document.documentElement.classList.toggle('tour-open', Boolean(tour))
+  }, [tour])
   const [downloadProgress, setDownloadProgress] = useState<DownloadProgressEvent | null>(null)
   const [contentError, setContentError] = useState('')
   const [contentVersion, setContentVersion] = useState(0)
@@ -332,7 +343,15 @@ function App() {
     getContentState()
       .then(next => {
         setContentState(next)
-        if (next.needsSetup) setView('capabilities')
+        if (!firstRunChecked.current) {
+          firstRunChecked.current = true
+          const action = firstRunAction(next, loadTourRecord(), hintSeen())
+          if (action === 'tour') setTour('welcome')
+          if (action === 'hint') {
+            setTourHint(true)
+            markHintSeen() // shown for this session only
+          }
+        }
       })
       .catch(() => {})
   }
@@ -455,11 +474,6 @@ function App() {
     saveDefaultLanguage(lang)
   }
 
-  const handleChangeGoals = (next: ProfileGoalId[]) => {
-    setProfileGoals(next)
-    saveProfileGoals(next)
-  }
-
   const [lastDownloadTargets, setLastDownloadTargets] = useState<DownloadTarget[]>([])
   const handleStartDownload = async (
     targets: DownloadTarget[],
@@ -500,15 +514,42 @@ function App() {
     }
   }
 
-  const handleSkipWizard = async () => {
+  const openTour = (step: TourStep) => {
+    if (busy) return
+    setTourHint(false)
+    setTour(step)
+  }
+
+  // Skip = tools only. Everything can still be set up later from Capabilities.
+  const handleTourSkip = async () => {
+    const firstRun = Boolean(contentState?.needsSetup)
+    saveTourRecord('skipped')
+    setTour(null)
+    setTourHint(false)
     setContentError('')
     try {
-      const next = await setContentPreferences({ wizardCompleted: true })
-      setContentState(next)
+      setContentState(await setContentPreferences({ wizardCompleted: true }))
     } catch {
-      // allow leaving setup even if prefs write fails
+      // leaving setup must work even if the preference cannot be written
     }
-    setView('tools')
+    if (firstRun) navigate('tools')
+  }
+
+  const handleTourFinish = async (targets: DownloadTarget[], prefs: { selectedModelId: string | null; selectedFieldIds: string[] }) => {
+    saveTourRecord('done')
+    setTour(null)
+    setTourHint(false)
+    if (targets.length) {
+      navigate('capabilities')
+      await handleStartDownload(targets, { ...prefs, wizardCompleted: true })
+      return
+    }
+    try {
+      setContentState(await setContentPreferences({ ...prefs, wizardCompleted: true }))
+    } catch {
+      // nothing to download; the tour record already stops it from coming back
+    }
+    navigate('tools')
   }
 
   const handleCheckUpdates = async () => {
@@ -542,7 +583,7 @@ function App() {
   const filtered = tools.filter(tool => (category === 'All tools' || tool.category === category) &&
     `${tool.name} ${tool.description}`.toLowerCase().includes(query.trim().toLowerCase()))
 
-  return <div className={`app-shell ${eco || busy ? 'eco' : ''}`}>
+  return <><div className={`app-shell ${eco || busy ? 'eco' : ''}`} ref={shell}>
     <aside className="sidebar">
       <button className="brand" onClick={() => navigate('tools')}><span className="brand-mark"><Logo /></span><span><strong>Prism</strong><small>Offline workspace</small></span></button>
       <nav aria-label="Workspace">{navigation.map(({id, label, icon: Icon}) =>
@@ -561,6 +602,11 @@ function App() {
           <button className="utility-button command-button" onClick={() => setPalette(true)} disabled={busy}><Command size={16} /><span>Command bar</span><kbd>Ctrl K</kbd></button></div>
       </header>
       <div className="main-content">
+      {tourHint && !tour && <div className="tour-hint" role="status">
+        <Sparkles size={17} /><span><strong>New:</strong> take a short tour of Prism and set up your AI model and libraries.</span>
+        <button type="button" className="action" onClick={() => openTour('welcome')}>Take the tour <ArrowRight size={15} /></button>
+        <button type="button" className="icon-button" aria-label="Hide this tip" onClick={() => setTourHint(false)}><X size={15} /></button>
+      </div>}
       {view === 'tools' && (selected ? <ToolForm key={selected.id} tool={selected} status={status} onBack={() => select(undefined)} busy={busy} onActivity={setBusy} /> : <>
         <section className="hero"><div className="hero-copy"><h1>Your offline toolbox.</h1><p>Work with PDFs, images, media, and data. Every file stays on your device.</p><button className="action" onClick={() => setPalette(true)} disabled={busy}><Search size={16} /> Open command bar <ArrowRight size={16} /></button></div>
           <div className="hero-art" aria-hidden="true"><Logo wide /></div>
@@ -584,21 +630,21 @@ function App() {
         {opened.write && <div hidden={view !== 'write'}><Study mode="write" model={effectiveModel} hasModel={hasModel} contentVersion={contentVersion} onOpenSettings={() => navigate('settings')} onActivity={setBusy} /></div>}
         {opened.learn && <div hidden={view !== 'learn'}><Learn model={effectiveModel} hasModel={hasModel} defaultLanguage={defaultLanguage} onOpenSettings={() => navigate('settings')} onActivity={setBusy} /></div>}
         {view === 'capabilities' && contentState && (
-          <SetupWizard
+          <Capabilities
             manifest={manifest}
             state={contentState}
-            defaultLanguage={defaultLanguage}
-            onChangeDefaultLanguage={handleChangeDefaultLanguage}
-            goals={profileGoals}
-            onChangeGoals={handleChangeGoals}
+            activeModelId={effectiveModel}
+            onUseModel={handleSelectModel}
             progress={downloadProgress}
             error={contentError}
             onClearError={() => setContentError('')}
-            onSkip={handleSkipWizard}
-            onStartDownload={handleStartDownload}
+            resumeTargets={lastDownloadTargets}
+            onStartDownload={targets => handleStartDownload(targets)}
             onPause={handlePauseDownload}
             onCancel={handleCancelDownload}
             onRemove={handleRemoveContent}
+            onTakeTour={() => openTour('welcome')}
+            onChangeField={() => openTour('field')}
             onGoToTools={() => navigate('tools')}
           />
         )}
@@ -654,6 +700,8 @@ function App() {
     {zoomShown && <div className="zoom-toast" role="status">Zoom {Math.round(zoom * 100)}%</div>}
     {palette && <CommandPalette close={() => setPalette(false)} busy={busy} model={effectiveModel} status={status} onActivity={setBusy} />}
   </div>
+    {tour && contentState && <Tutorial key={tour} manifest={manifest} state={contentState} startStep={tour} downloading={Boolean(contentState.downloading || downloadProgress?.state === 'downloading' || downloadProgress?.state === 'verifying' || downloadProgress?.state === 'joining')} onSkip={() => void handleTourSkip()} onFinish={(targets, prefs) => void handleTourFinish(targets, prefs)} />}
+  </>
 }
 
 createRoot(document.getElementById('root')!).render(<App />)

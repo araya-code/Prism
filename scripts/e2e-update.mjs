@@ -2,8 +2,8 @@
 // (PRISM_UPDATE_URL) and a throwaway signing key (PRISM_UPDATE_PUBKEY). Nothing touches GitHub or
 // the owner's real install: every scenario runs from a temp "install" folder with its own profile.
 //
-// usage: node scripts/e2e-update.mjs [prism-0.2.1.exe] [prism-0.2.2.exe]
-// The 0.2.2 exe is the same app built with Cargo.toml version 0.2.2 (see docs/HANDOFF.md).
+// usage: node scripts/e2e-update.mjs [prism-0.2.2.exe] [prism-0.2.3.exe]
+// The 0.2.3 exe is the same app built with Cargo.toml version 0.2.3 (see docs/HANDOFF.md).
 import { spawn, spawnSync } from 'node:child_process'
 import { createHash, generateKeyPairSync, sign } from 'node:crypto'
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -13,7 +13,7 @@ import { join, resolve } from 'node:path'
 import { BlobReader, Uint8ArrayWriter, ZipWriter } from '@zip.js/zip.js'
 
 const exeOld = resolve(process.argv[2] ?? 'src-tauri/target/release/prism.exe')
-const exeNew = resolve(process.argv[3] ?? join(process.env.USERPROFILE, 'prism-test-assets', 'prism-0.2.2.exe'))
+const exeNew = resolve(process.argv[3] ?? join(process.env.USERPROFILE, 'prism-test-assets', 'prism-0.2.3.exe'))
 for (const p of [exeOld, exeNew]) if (!existsSync(p)) throw new Error(`Missing ${p}`)
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 const sha256 = buf => createHash('sha256').update(buf).digest()
@@ -130,7 +130,7 @@ async function launch(name, { feedUrl, exeSource = exeOld, keepData = false } = 
     WEBVIEW2_USER_DATA_FOLDER: web, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}`,
   }
   const proc = spawn(installExe, [], { env, stdio: 'ignore', cwd: install })
-  const cdp = await attach(port, '0.2.1')
+  const cdp = await attach(port, '0.2.2')
   return { cdp, data, port, proc }
 }
 const settingsPanel = cdp => cdp.ev(`(async () => { const p = await __panel(); return p.textContent.length })()`)
@@ -181,28 +181,28 @@ try {
 
   // 2. A newer signed version is offered with its notes and size; nothing installs by itself.
   await check('Newer version is offered with notes; nothing installs until Update is pressed', async () => {
-    const zip = await makeZip('0.2.2', readFileSync(exeNew))
-    zipBytes = new Map([['prism-update-0.2.2.zip', zip]]); feedJson = feedFor('0.2.2', zip)
+    const zip = await makeZip('0.2.3', readFileSync(exeNew))
+    zipBytes = new Map([['prism-update-0.2.3.zip', zip]]); feedJson = feedFor('0.2.3', zip)
     const { cdp } = await launch('s2', { feedUrl: base })
     try {
       await clickCheck(cdp)
-      const text = await panelText(cdp, `p.textContent.includes('Prism 0.2.2 is available')`)
-      if (!text.includes('faster') || !/MB|KB/.test(text) || !text.includes('Update to 0.2.2')) throw new Error('card incomplete: ' + text.slice(0, 300))
+      const text = await panelText(cdp, `p.textContent.includes('Prism 0.2.3 is available')`)
+      if (!text.includes('faster') || !/MB|KB/.test(text) || !text.includes('Update to 0.2.3')) throw new Error('card incomplete: ' + text.slice(0, 300))
       const dot = await cdp.ev(`Boolean(document.querySelector('.sidebar-bottom .nav-dot'))`)
       if (!dot) throw new Error('no update dot on the Settings item')
       if (sha256(readFileSync(installExe)).toString('hex') !== hashOld) throw new Error('exe changed before pressing Update')
-      return 'offered 0.2.2'
+      return 'offered 0.2.3'
     } finally { cdp.close(); killInstall() }
   })
 
   // 3-5. Refusals: wrong signature, corrupted bytes, downgrade / same version.
   await check('Bad signature is refused with a clear message and nothing is installed', async () => {
-    const zip = await makeZip('0.2.2', readFileSync(exeNew))
-    zipBytes = new Map([['prism-update-0.2.2.zip', zip]]); feedJson = feedFor('0.2.2', zip, other.privateKey)
+    const zip = await makeZip('0.2.3', readFileSync(exeNew))
+    zipBytes = new Map([['prism-update-0.2.3.zip', zip]]); feedJson = feedFor('0.2.3', zip, other.privateKey)
     const { cdp, data } = await launch('s3', { feedUrl: base })
     try {
       await clickCheck(cdp)
-      const err = await cdp.ev(`(async () => { const p = await __panel(); await __press(p, 'Update to 0.2.2'); const a = await __wait(() => p.querySelector('[role="alert"]'), 60000); return a.textContent })()`)
+      const err = await cdp.ev(`(async () => { const p = await __panel(); await __press(p, 'Update to 0.2.3'); const a = await __wait(() => p.querySelector('[role="alert"]'), 60000); return a.textContent })()`)
       if (!/not signed by Prism/i.test(err)) throw new Error('wrong message: ' + err)
       const left = existsSync(join(data, 'updates')) ? readdirSync(join(data, 'updates')).filter(f => f.endsWith('.zip') || f.endsWith('.part')) : []
       if (left.length) throw new Error('refused file was kept: ' + left)
@@ -211,19 +211,19 @@ try {
     } finally { cdp.close(); killInstall() }
   })
   await check('Corrupted download is refused (checksum mismatch)', async () => {
-    const zip = await makeZip('0.2.2', readFileSync(exeNew))
+    const zip = await makeZip('0.2.3', readFileSync(exeNew))
     const damaged = Buffer.from(zip); damaged[Math.floor(damaged.length / 2)] ^= 0xff
-    zipBytes = new Map([['prism-update-0.2.2.zip', damaged]]); feedJson = feedFor('0.2.2', zip)
+    zipBytes = new Map([['prism-update-0.2.3.zip', damaged]]); feedJson = feedFor('0.2.3', zip)
     const { cdp } = await launch('s4', { feedUrl: base })
     try {
       await clickCheck(cdp)
-      const err = await cdp.ev(`(async () => { const p = await __panel(); await __press(p, 'Update to 0.2.2'); const a = await __wait(() => p.querySelector('[role="alert"]'), 60000); return a.textContent })()`)
+      const err = await cdp.ev(`(async () => { const p = await __panel(); await __press(p, 'Update to 0.2.3'); const a = await __wait(() => p.querySelector('[role="alert"]'), 60000); return a.textContent })()`)
       if (!/damaged/i.test(err)) throw new Error('wrong message: ' + err)
       if (sha256(readFileSync(installExe)).toString('hex') !== hashOld) throw new Error('exe was replaced')
       return err
     } finally { cdp.close(); killInstall() }
   })
-  for (const version of ['0.2.1', '0.1.0']) {
+  for (const version of ['0.2.2', '0.1.0']) {
     await check(`Feed advertising ${version} (same or older) is not offered`, async () => {
       const zip = await makeZip(version, readFileSync(exeNew))
       zipBytes = new Map([[`prism-update-${version}.zip`, zip]]); feedJson = feedFor(version, zip)
@@ -239,15 +239,15 @@ try {
 
   // 6. Apply: download, Restart, helper replaces prism.exe, new version runs, user data is kept.
   await check('Update applied: version changes after restart, user data kept, backup cleaned', async () => {
-    const zip = await makeZip('0.2.2', readFileSync(exeNew))
-    zipBytes = new Map([['prism-update-0.2.2.zip', zip]]); feedJson = feedFor('0.2.2', zip)
+    const zip = await makeZip('0.2.3', readFileSync(exeNew))
+    zipBytes = new Map([['prism-update-0.2.3.zip', zip]]); feedJson = feedFor('0.2.3', zip)
     const { cdp, data, port } = await launch('s6', { feedUrl: base })
     writeFileSync(join(data, 'keep-me.txt'), 'user data')
     await cdp.ev(`localStorage.setItem('e2e-keep', 'yes')`)
     await sleep(7000) // WebView2 saves local storage a few seconds after it changes
     await clickCheck(cdp)
     try {
-      await cdp.ev(`(async () => { const p = await __panel(); await __press(p, 'Update to 0.2.2'); await __wait(() => [...p.querySelectorAll('button')].find(b => b.textContent.includes('Restart to finish update')), 90000) })()`)
+      await cdp.ev(`(async () => { const p = await __panel(); await __press(p, 'Update to 0.2.3'); await __wait(() => [...p.querySelectorAll('button')].find(b => b.textContent.includes('Restart to finish update')), 90000) })()`)
     } catch (e) {
       throw new Error(e.message + ' | panel: ' + (await panelText(cdp)).slice(0, 500) + ' | updates dir: ' + (existsSync(join(data, 'updates')) ? readdirSync(join(data, 'updates')).join(',') : 'none'))
     }
@@ -255,7 +255,7 @@ try {
     await cdp.ev(`(async () => { const p = await __panel(); await __press(p, 'Restart to finish update'); return true })()`)
     await Promise.race([cdp.closed, sleep(20000)])
     let next
-    try { next = await attach(port, '0.2.2', 120000) } catch (e) {
+    try { next = await attach(port, '0.2.3', 120000) } catch (e) {
       const log = join(data, 'update.log'); throw new Error(e.message + ' | helper log: ' + (existsSync(log) ? readFileSync(log, 'utf8') : '(none)') + ' | exe running=' + running() + ' exeHash=' + sha256(readFileSync(installExe)).toString('hex').slice(0, 8) + ' install=' + readdirSync(install).join(','))
     }
     try {
@@ -268,27 +268,27 @@ try {
       const kept = await next.ev(`localStorage.getItem('e2e-keep')`)
       if (kept !== 'yes') throw new Error('browser data lost')
       if (!existsSync(join(data, 'keep-me.txt'))) throw new Error('data file lost')
-      if (sha256(readFileSync(installExe)).toString('hex') !== hashNew) throw new Error('installed exe is not the 0.2.2 build')
+      if (sha256(readFileSync(installExe)).toString('hex') !== hashNew) throw new Error('installed exe is not the 0.2.3 build')
       await sleep(1500)
       if (existsSync(join(install, '.prism-update-backup'))) throw new Error('backup folder was not cleaned up')
       if (existsSync(join(data, 'updates', 'stage'))) throw new Error('stage folder was not cleaned up')
       // The update is not offered again once installed.
       await next.ev(`(async () => { const p = await __panel(); await __press(p, 'Check for app updates'); await __wait(() => p.textContent.includes('latest version'), 30000) })()`)
-      return `0.2.2 running after ${((Date.now() - t0) / 1000).toFixed(1)}s`
+      return `0.2.3 running after ${((Date.now() - t0) / 1000).toFixed(1)}s`
     } finally { next.close(); killInstall() }
   })
 
   // 7. Rollback: a signed update whose program cannot start puts the old Prism back.
   await check('Rollback: an update that fails to start restores the previous version', async () => {
     const bad = readFileSync('C:\\Windows\\System32\\whoami.exe')
-    const zip = await makeZip('0.2.2', bad)
-    zipBytes = new Map([['prism-update-0.2.2.zip', zip]]); feedJson = feedFor('0.2.2', zip)
+    const zip = await makeZip('0.2.3', bad)
+    zipBytes = new Map([['prism-update-0.2.3.zip', zip]]); feedJson = feedFor('0.2.3', zip)
     const { cdp, data, port } = await launch('s7', { feedUrl: base })
     await clickCheck(cdp)
-    await cdp.ev(`(async () => { const p = await __panel(); await __press(p, 'Update to 0.2.2'); await __wait(() => [...p.querySelectorAll('button')].find(b => b.textContent.includes('Restart to finish update')), 90000) })()`)
+    await cdp.ev(`(async () => { const p = await __panel(); await __press(p, 'Update to 0.2.3'); await __wait(() => [...p.querySelectorAll('button')].find(b => b.textContent.includes('Restart to finish update')), 90000) })()`)
     await cdp.ev(`(async () => { const p = await __panel(); await __press(p, 'Restart to finish update'); return true })()`)
     await Promise.race([cdp.closed, sleep(20000)])
-    const next = await attach(port, '0.2.1', 120000)
+    const next = await attach(port, '0.2.2', 120000)
     try {
       const banner = await next.ev(`(async () => { const p = await __panel(); return await __wait(() => p.querySelector('.update-result.warn')?.textContent, 20000) })()`)
       if (!/went back to the previous version/i.test(banner)) throw new Error('banner: ' + banner)
@@ -301,8 +301,8 @@ try {
 
   // 8. All-users style install (folder Prism cannot write to): Prism says so and offers the installer.
   await check('Read-only install folder: clear message and installer button, no self-update', async () => {
-    const zip = await makeZip('0.2.2', readFileSync(exeNew))
-    zipBytes = new Map([['prism-update-0.2.2.zip', zip]]); feedJson = feedFor('0.2.2', zip)
+    const zip = await makeZip('0.2.3', readFileSync(exeNew))
+    zipBytes = new Map([['prism-update-0.2.3.zip', zip]]); feedJson = feedFor('0.2.3', zip)
     const user = process.env.USERNAME
     const dir = join(scratch, 'ro-install'); mkdirSync(dir, { recursive: true })
     const roExe = join(dir, 'prism.exe'); copyFileSync(exeOld, roExe)
@@ -314,11 +314,11 @@ try {
     const proc = spawn(roExe, [], { stdio: 'ignore', cwd: dir, env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('PRISM_'))), PRISM_ENGINE_DIR: engines, PRISM_CONTENT_DATA_DIR: data, PRISM_UPDATE_URL: base, PRISM_UPDATE_PUBKEY: pubHex, WEBVIEW2_USER_DATA_FOLDER: web, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}` } })
     let cdp
     try {
-      cdp = await attach(port, '0.2.1')
+      cdp = await attach(port, '0.2.2')
       await clickCheck(cdp)
-      const text = await panelText(cdp, `p.textContent.includes('Prism 0.2.2 is available')`)
+      const text = await panelText(cdp, `p.textContent.includes('Prism 0.2.3 is available')`)
       if (!/administrator rights|installed for all users/i.test(text) || !text.includes('Open download page')) throw new Error('message missing: ' + text.slice(0, 400))
-      if (text.includes('Update to 0.2.2')) throw new Error('self-update button shown for a read-only folder')
+      if (text.includes('Update to 0.2.3')) throw new Error('self-update button shown for a read-only folder')
       return 'installer offered'
     } finally {
       cdp?.close(); proc.kill()

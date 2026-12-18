@@ -451,6 +451,13 @@ fn library_title(path: &Path) -> (String, String) {
         };
         return (format!("{pretty} reference"), "Programming".into());
     }
+    if let Some(found) = path
+        .file_name()
+        .and_then(|name| name.to_str())
+        .and_then(crate::content::topic_library_title)
+    {
+        return found;
+    }
     let words: Vec<&str> = stem
         .split(['_', '.', '-'])
         .filter(|part| !part.is_empty() && !part.chars().all(|c| c.is_ascii_digit()))
@@ -461,7 +468,7 @@ fn library_title(path: &Path) -> (String, String) {
 /// True when a file is a complete ZIM archive: right magic number, and a size that matches the
 /// checksum position in its header. A partial download or damaged file would make kiwix-serve
 /// refuse to start and break every library search, so such files are skipped.
-fn zim_complete(path: &Path) -> bool {
+pub(crate) fn zim_complete(path: &Path) -> bool {
     let Ok(mut file) = std::fs::File::open(path) else {
         return false;
     };

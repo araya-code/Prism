@@ -1,9 +1,9 @@
 <#
  Builds the normal release prism.exe and ALSO a copy of the same app stamped with a different
- version (default 0.2.2) into C:\Users\Arjun\prism-test-assets, for scripts\e2e-update.mjs.
+ version (default 0.2.3) into C:\Users\Arjun\prism-test-assets, for scripts\e2e-update.mjs.
  Cargo.toml is restored to the real version afterwards and the release exe is rebuilt.
 #>
-param([string]$TestVersion = '0.2.2', [string]$OutDir = (Join-Path $env:USERPROFILE 'prism-test-assets'))
+param([string]$TestVersion = '0.2.3', [string]$OutDir = (Join-Path $env:USERPROFILE 'prism-test-assets'))
 $ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..')
 Set-Location $root

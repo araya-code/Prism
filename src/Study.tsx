@@ -220,7 +220,9 @@ export function Study({
       if (!hits.length && desktop && chosen.size) {
         setBusyState('Looking in the library')
         try {
-          const found = (await searchLibraries([...chosen], q)).slice(0, 3)
+          // Up to 9 articles come back (best match per library, round-robin); keep them all so a newly
+          // added topic is not crowded out by other libraries, then rank the excerpts below.
+          const found = await searchLibraries([...chosen], q)
           const libraryChunks = found.flatMap(hit => chunkText(safeName(`Library: ${hit.title}`), hit.text))
           hits = search(libraryChunks, q, 4)
           fromLibrary = hits.length > 0

@@ -1,5 +1,7 @@
 // Opens the real Prism app, walks through a few screens and saves screenshots, so the design can be checked by eye.
-// Usage: node scripts/ui-shots.mjs <outDir> [scenario ...]   (scenarios: tools merge learn css-tryit study zoom settings wizard)
+// Usage: node scripts/ui-shots.mjs <outDir> [scenario ...]   (scenarios: tools merge learn css-tryit study zoom settings tutorial)
+// "tutorial" walks the first-run tour on a fresh, isolated profile (light + dark, 1280x800 + 1024x700 + 125% zoom),
+// then the Capabilities hub and the one-time "take the tour" tip, and prints a layout lint (overflow / clipping).
 import { spawn, spawnSync } from 'node:child_process'
 import { readFileSync, mkdirSync, writeFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -12,7 +14,9 @@ const engines = join(process.env.USERPROFILE, 'prism-engines')
 const demo = join(process.env.USERPROFILE, 'prism-demo-files')
 const port = 9444
 mkdirSync(out, { recursive: true })
-const app = spawn(exe, [], { env: { ...process.env, PRISM_ENGINE_DIR: engines, WEBVIEW2_USER_DATA_FOLDER: join(out, 'webview-profile'), WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}` }, stdio: 'ignore' })
+const mainScenarios = ['tools', 'merge', 'learn', 'css-tryit', 'study', 'zoom', 'settings']
+const runMain = !want.length || want.some(w => mainScenarios.includes(w))
+const app = runMain && spawn(exe, [], { env: { ...process.env, PRISM_ENGINE_DIR: engines, WEBVIEW2_USER_DATA_FOLDER: join(out, 'webview-profile'), WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}` }, stdio: 'ignore' })
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 let ws, id = 0
 const pending = new Map()
@@ -50,7 +54,7 @@ window.__field = (label, value) => { const el = [...document.querySelectorAll('.
 window.__run = async () => { [...document.querySelectorAll('.active-tool button[type=submit]')].find(b => !b.disabled).click(); await __wait(() => document.querySelector('.active-tool .result, .active-tool .error'), 90000); await __sleep(1500) };
 window.__nav = async label => { [...document.querySelectorAll('nav[aria-label="Workspace"] button')].find(b => b.textContent.trim() === label).click(); await __sleep(600) };
 true`
-try {
+if (runMain) try {
   await connect()
   await send('Runtime.enable'); await send('Page.enable')
   await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: Number(process.env.SHOT_HEIGHT ?? 900), deviceScaleFactor: 1, mobile: false })
@@ -133,55 +137,125 @@ try {
   }
 } finally { try { ws?.close() } catch {} app.kill() }
 
-if (!want.length || want.includes('wizard')) {
-  const wizScratch = mkdtempSync(join(tmpdir(), 'prism-wiz-shot-'))
-  const wizEngines = join(wizScratch, 'engines')
-  const wizData = join(wizScratch, 'data')
-  mkdirSync(join(wizEngines, 'models'), { recursive: true })
-  mkdirSync(join(wizEngines, 'zim'), { recursive: true })
-  mkdirSync(wizData, { recursive: true })
-  const wizPort = 9445
-  const wizApp = spawn(exe, [], {
+// Starts prism.exe on a fresh, isolated profile (no engines content, own data and webview folders) and attaches CDP.
+async function isolatedApp(isoPort) {
+  const dir = mkdtempSync(join(tmpdir(), 'prism-shot-'))
+  const eng = join(dir, 'engines')
+  mkdirSync(join(eng, 'models'), { recursive: true })
+  mkdirSync(join(eng, 'zim'), { recursive: true })
+  mkdirSync(join(dir, 'data'), { recursive: true })
+  const child = spawn(exe, [], {
     env: {
       ...Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'PRISM_ENGINE_DIR')),
-      PRISM_ENGINE_DIR: wizEngines,
-      PRISM_CONTENT_DATA_DIR: wizData,
-      WEBVIEW2_USER_DATA_FOLDER: join(wizScratch, 'webview-profile'),
-      WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${wizPort}`,
+      PRISM_ENGINE_DIR: eng,
+      PRISM_CONTENT_DATA_DIR: join(dir, 'data'),
+      PRISM_DOWNLOADS_DIR: join(dir, 'downloads'),
+      WEBVIEW2_USER_DATA_FOLDER: join(dir, 'webview-profile'),
+      WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${isoPort}`,
     },
     stdio: 'ignore',
   })
-  try {
-    ws = null
-    pending.clear()
-    for (let i = 0; i < 60; i++) {
-      try {
-        const pages = await (await fetch(`http://127.0.0.1:${wizPort}/json`)).json()
-        const page = pages.find(p => p.type === 'page')
-        if (page) {
-          ws = new WebSocket(page.webSocketDebuggerUrl)
-          await new Promise((ok, fail) => { ws.onopen = ok; ws.onerror = fail })
-          ws.onmessage = ({ data }) => { const m = JSON.parse(data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id) } }
-          break
-        }
-      } catch {}
-      await sleep(500)
+  ws = null
+  pending.clear()
+  for (let i = 0; i < 60 && !ws; i++) {
+    try {
+      const pages = await (await fetch(`http://127.0.0.1:${isoPort}/json`)).json()
+      const page = pages.find(p => p.type === 'page')
+      if (page) {
+        const sock = new WebSocket(page.webSocketDebuggerUrl)
+        await new Promise((ok, fail) => { sock.onopen = ok; sock.onerror = fail })
+        sock.onmessage = ({ data }) => { const m = JSON.parse(data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id) } }
+        ws = sock
+      }
+    } catch {}
+    if (!ws) await sleep(500)
+  }
+  if (!ws) throw new Error('no webview (isolated)')
+  await send('Runtime.enable'); await send('Page.enable')
+  return { stop: () => { try { ws?.close() } catch {} child.kill(); try { rmSync(dir, { recursive: true, force: true }) } catch {} } }
+}
+
+// Layout lint: anything wider than the window, text cut off inside a fixed box, or a button outside its frame.
+const lint = `(() => {
+  const issues = [];
+  const W = innerWidth, H = innerHeight;
+  if (document.documentElement.scrollWidth > W + 1) issues.push('page scrolls sideways: ' + document.documentElement.scrollWidth + ' > ' + W);
+  const root = document.querySelector('.tour') || document.querySelector('.main-content');
+  for (const el of root.querySelectorAll('*')) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+    if (r.right > W + 1 || r.left < -1) issues.push('off-screen ' + el.tagName + '.' + el.className + ' ' + Math.round(r.left) + '..' + Math.round(r.right));
+    if (['BUTTON', 'STRONG', 'SPAN', 'SMALL', 'LABEL'].includes(el.tagName) && el.scrollWidth > el.clientWidth + 2 && cs.overflow !== 'visible' && el.clientWidth > 0) issues.push('clipped text ' + el.tagName + ': ' + el.textContent.trim().slice(0, 40));
+  }
+  const frame = document.querySelector('.tour-frame');
+  if (frame) for (const b of frame.querySelectorAll('.tour-header button, .tour-footer button')) { const r = b.getBoundingClientRect(), f = frame.getBoundingClientRect(); if (r.bottom > f.bottom + 1 || r.right > f.right + 1) issues.push('button outside frame: ' + b.textContent.trim()) }
+  return [...new Set(issues)].slice(0, 12);
+})()`
+
+if (want.includes('tutorial')) {
+  const iso = await isolatedApp(9446)
+  const report = []
+  const sizes = [[1280, 800], [1024, 700]]
+  const setTheme = t => ev(`document.documentElement.dataset.theme = '${t}'; true`)
+  async function capture(name) {
+    for (const theme of ['dark', 'light']) {
+      await setTheme(theme)
+      for (const [w, h] of sizes) {
+        await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false })
+        await sleep(250)
+        const file = `${name}-${theme}-${w}x${h}`
+        await shot(file)
+        const issues = await ev(lint)
+        report.push({ file, issues })
+        if (issues.length) console.log('  LINT', file, issues)
+      }
     }
-    await send('Runtime.enable'); await send('Page.enable')
-    await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: Number(process.env.SHOT_HEIGHT ?? 900), deviceScaleFactor: 1, mobile: false })
+    await setTheme('dark')
+  }
+  const next = `(async () => { [...document.querySelectorAll('.tour-footer button')].find(b => b.textContent.includes('Next')).click(); await __sleep(350) })()`
+  try {
     await sleep(2000)
     await ev(helpers)
-    await ev(`__wait(() => document.querySelector('section.capabilities-page'), 15000)`)
-    await shot('capabilities-dark')
-    await ev(`document.querySelector('.theme-button').click()`)
-    await sleep(300)
-    await shot('capabilities-light')
-    await send('Emulation.setDeviceMetricsOverride', { width: 760, height: 580, deviceScaleFactor: 1, mobile: false })
-    await sleep(300)
-    await shot('capabilities-narrow')
+    await ev(`__wait(() => document.querySelector('.tour'), 20000)`)
+    for (let i = 1; i <= 4; i++) { await capture(`tour-1-welcome-${i}`); await ev(next) }
+    await capture('tour-2-model')
+    await ev(next)
+    await capture('tour-3-field-empty')
+    await ev(`(async () => { document.querySelector('[data-field-id="cs"]').click(); await __sleep(300) })()`)
+    await capture('tour-3-field-cs')
+    await ev(`(async () => { document.querySelector('.tour-body').scrollTo(0, 99999); await __sleep(200) })()`)
+    await capture('tour-3-field-cs-bottom')
+    await ev(next)
+    await ev(`(async () => { for (const id of ['wikipedia-en-cricket', 'wikipedia-en-knots', 'wikispecies-en']) document.querySelector('[data-pack-id="' + id + '"] input').click(); await __sleep(300) })()`)
+    await capture('tour-4-interests')
+    await ev(next)
+    await capture('tour-5-finish')
+    // Zoom 125% on the busiest steps (Ctrl+= twice from 100% -> 110% -> 125%).
+    await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false })
+    for (let i = 0; i < 2; i++) await ev(`window.dispatchEvent(new KeyboardEvent('keydown', { key: '=', code: 'Equal', ctrlKey: true, bubbles: true })); true`)
+    await sleep(600)
+    await shot('tour-5-finish-zoom125'); report.push({ file: 'tour-5-finish-zoom125', issues: await ev(lint) })
+    await ev(`(async () => { [...document.querySelectorAll('.tour-footer button')].find(b => b.textContent.includes('Back')).click(); await __sleep(200); [...document.querySelectorAll('.tour-footer button')].find(b => b.textContent.includes('Back')).click(); await __sleep(200); [...document.querySelectorAll('.tour-footer button')].find(b => b.textContent.includes('Back')).click(); await __sleep(300) })()`)
+    await shot('tour-2-model-zoom125'); report.push({ file: 'tour-2-model-zoom125', issues: await ev(lint) })
+    for (let i = 0; i < 2; i++) await ev(`window.dispatchEvent(new KeyboardEvent('keydown', { key: '-', code: 'Minus', ctrlKey: true, bubbles: true })); true`)
+    await sleep(600)
+    // Skip -> Tools hub; then the Capabilities hub.
+    await ev(`(async () => { document.querySelector('.tour-skip').click(); await __wait(() => !document.querySelector('.tour'), 5000); await __nav('Capabilities'); await __wait(() => document.querySelector('section.capabilities-page'), 10000) })()`)
+    await capture('hub-capabilities')
+    await ev(`(async () => { window.scrollTo(0, 99999); await __sleep(300) })()`)
+    await capture('hub-capabilities-bottom')
+    // An old profile (set up before the tour existed) sees the one-time tip instead of the tour.
+    await ev(`localStorage.removeItem('prism.tour.v1'); localStorage.removeItem('prism.tourHint.v1'); location.reload(); true`)
+    await sleep(2500)
+    await ev(helpers)
+    await ev(`(async () => { await __wait(() => document.querySelector('.tour-hint'), 15000); window.scrollTo(0, 0); await __sleep(300) })()`)
+    await capture('hint-old-profile')
   } finally {
-    try { ws?.close() } catch {}
-    wizApp.kill()
-    try { rmSync(wizScratch, { recursive: true, force: true }) } catch {}
+    iso.stop()
+    writeFileSync(join(out, 'lint-report.json'), JSON.stringify(report, null, 2))
+    const bad = report.filter(r => r.issues.length)
+    console.log(`tutorial shots: ${report.length}, with layout issues: ${bad.length}`)
   }
 }

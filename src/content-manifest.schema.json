@@ -3,26 +3,70 @@
   "$id": "https://github.com/arjunsinghmehrsort-cell/Prism/content-manifest.schema.json",
   "title": "Prism Content Manifest",
   "type": "object",
-  "required": ["version", "releaseBaseUrl", "models", "fields", "packs"],
+  "required": [
+    "version",
+    "releaseBaseUrl",
+    "models",
+    "fields",
+    "packs"
+  ],
   "additionalProperties": false,
   "properties": {
-    "version": { "type": "string", "minLength": 1 },
-    "releaseBaseUrl": { "type": "string", "format": "uri", "pattern": "^https?://" },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "releaseBaseUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
     "models": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "label", "tier", "file", "bytes", "sha256"],
+        "required": [
+          "id",
+          "label",
+          "tier",
+          "file",
+          "bytes",
+          "sha256"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string", "minLength": 1 },
-          "label": { "type": "string", "minLength": 1 },
-          "tier": { "type": "string", "enum": ["small", "balanced", "high"] },
-          "file": { "type": "string", "minLength": 1 },
-          "bytes": { "type": "integer", "minimum": 1 },
-          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-          "parts": { "$ref": "#/$defs/partList" }
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "small",
+              "balanced",
+              "high"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "parts": {
+            "$ref": "#/$defs/partList"
+          }
         }
       }
     },
@@ -31,15 +75,40 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "label", "description", "packIds"],
+        "required": [
+          "id",
+          "label",
+          "description",
+          "packIds"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string", "minLength": 1 },
-          "label": { "type": "string", "minLength": 1 },
-          "description": { "type": "string", "minLength": 1 },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
           "packIds": {
             "type": "array",
-            "items": { "type": "string", "minLength": 1 }
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "topicIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Wikipedia topic packs suggested for this field (each stays individually selectable)."
           }
         }
       }
@@ -49,30 +118,114 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "label", "kind", "files", "license", "attribution"],
+        "required": [
+          "id",
+          "label",
+          "kind",
+          "files",
+          "license",
+          "attribution"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string", "minLength": 1 },
-          "label": { "type": "string", "minLength": 1 },
-          "kind": { "type": "string", "enum": ["zim", "tessdata"] },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "zim",
+              "tessdata"
+            ]
+          },
           "files": {
             "type": "array",
             "minItems": 1,
             "items": {
               "type": "object",
-              "required": ["name", "bytes", "sha256"],
+              "required": [
+                "name",
+                "bytes",
+                "sha256"
+              ],
               "additionalProperties": false,
               "properties": {
-                "name": { "type": "string", "minLength": 1 },
-                "bytes": { "type": "integer", "minimum": 1 },
-                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-                "parts": { "$ref": "#/$defs/partList" }
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "parts": {
+                  "$ref": "#/$defs/partList"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://download\\.kiwix\\.org/zim/[A-Za-z0-9._/-]+\\.zim$",
+                  "description": "Direct Kiwix download (followed through its mirrors). The last path segment must equal name. Files with url cannot have parts."
+                }
               }
             }
           },
-          "license": { "type": "string", "minLength": 1 },
-          "attribution": { "type": "string", "minLength": 1 }
-        }
+          "license": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attribution": {
+            "type": "string",
+            "minLength": 1
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "wikipedia-topics"
+            ],
+            "description": "Shown in Capabilities > Wikipedia by topic."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "study",
+              "general",
+              "interests"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "group"
+              ]
+            },
+            "then": {
+              "required": [
+                "category",
+                "description"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "zim"
+                }
+              }
+            }
+          }
+        ]
       }
     }
   },
@@ -82,12 +235,25 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["name", "bytes", "sha256"],
+        "required": [
+          "name",
+          "bytes",
+          "sha256"
+        ],
         "additionalProperties": false,
         "properties": {
-          "name": { "type": "string", "minLength": 1 },
-          "bytes": { "type": "integer", "minimum": 1 },
-          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
         }
       }
     }

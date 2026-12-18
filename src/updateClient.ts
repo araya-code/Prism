@@ -38,7 +38,7 @@ export type UpdateProgressEvent = {
 }
 
 /** Version shown in the browser preview, where there is no desktop app to ask. */
-export const PREVIEW_VERSION = '0.2.1'
+export const PREVIEW_VERSION = '0.2.2'
 
 const AUTO_KEY = 'prism.update.auto'
 const LAST_KEY = 'prism.update.lastAttempt'
