@@ -1,6 +1,8 @@
 // Prism Setup: one-click installer for Windows 10/11 x64.
 // Compiled with the C# compiler that ships with Windows (.NET Framework 4.x, C# 5), so it needs nothing installed.
 // Layout beside this exe:  payload\app\...  (prism.exe, prism-engines\, Examples\)  and  payload\webview2\...
+// Single-file build: the same payload is packed inside this exe (see Payload.cs). With no payload folder beside it,
+// Setup unpacks it to a private folder under %TEMP%, installs from there, and deletes that folder when it ends.
 // Switches: /keepold (do not replace an older Prism install)  /user (current user, no admin)  /silent  /dir=PATH  /payload=PATH  /nolaunch  /purge  /log=FILE  /uninstall
 using System;
 using System.Collections.Generic;
@@ -512,7 +514,7 @@ namespace PrismSetup
             Status = "Creating shortcuts...";
             string exe = Path.Combine(plan.InstallDir, "prism.exe");
             string uninstaller = Path.Combine(plan.InstallDir, "Uninstall.exe");
-            File.Copy(self, uninstaller, true);
+            PayloadInfo.CopyStub(self, uninstaller); // never the packed files: Uninstall.exe stays small
             File.SetAttributes(uninstaller, FileAttributes.Normal);
             Env.MakeShortcut(Env.StartMenuLink(plan.Machine), exe, plan.InstallDir, "Prism - offline tools and study workspace");
             Env.MakeShortcut(Env.DesktopLink(plan.Machine), exe, plan.InstallDir, "Prism - offline tools and study workspace");
@@ -781,21 +783,61 @@ namespace PrismSetup
                     if (!o.Silent) MessageBox.Show("Prism Setup is already running.", "Prism Setup", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return Exit.Failed;
                 }
-                Plan plan = Plan.Build(o, self);
-                Job job = new Job(plan, o, self);
-                if (o.Silent)
+                Unpacker unpack = null;
+                try
                 {
-                    job.Run();
-                    Log.Write(job.Error ?? "Done");
-                    if (job.Error == null && !o.NoLaunch) Env.LaunchPrism(Path.Combine(plan.InstallDir, "prism.exe"));
-                    return job.Error != null || job.Cancelled ? job.Code : Exit.Ok;
+                    unpack = EmbeddedPayload(o, self);
+                    if (o.Silent)
+                    {
+                        if (unpack != null)
+                        {
+                            unpack.Run();
+                            if (unpack.Error != null) throw new SetupException(unpack.Error, unpack.Code);
+                            o.Payload = unpack.Root;
+                        }
+                        Plan plan = Plan.Build(o, self);
+                        Job job = new Job(plan, o, self);
+                        job.Run();
+                        Log.Write(job.Error ?? "Done");
+                        if (job.Error == null && !o.NoLaunch) Env.LaunchPrism(Path.Combine(plan.InstallDir, "prism.exe"));
+                        return job.Error != null || job.Cancelled ? job.Code : Exit.Ok;
+                    }
+                    // With an embedded payload the window unpacks it first and builds the plan afterwards.
+                    Plan shown = unpack == null ? Plan.Build(o, self) : null;
+                    using (SetupForm form = new SetupForm(shown, o, self, unpack))
+                    {
+                        Application.Run(form);
+                        return form.ExitCode;
+                    }
                 }
-                using (SetupForm form = new SetupForm(plan, o, self))
+                finally
                 {
-                    Application.Run(form);
-                    return form.ExitCode;
+                    if (unpack != null) unpack.CleanUp();
                 }
             }
+        }
+
+        // The packed files inside this exe, ready to unpack, or null when Setup should use a payload folder.
+        static Unpacker EmbeddedPayload(Options o, string self)
+        {
+            if (o.Payload != null) return null;
+            if (Directory.Exists(Path.Combine(Path.GetDirectoryName(self), "payload", "app"))) return null;
+            PayloadInfo info;
+            try { info = PayloadInfo.Find(self); }
+            catch (PayloadException ex) { throw new SetupException(ex.Message, Exit.PayloadMissing); }
+            catch (IOException ex) { throw new SetupException("Setup couldn't read its own file: " + ex.Message + "\n\nCopy Prism-Setup to your PC (for example to Downloads) and run it from there.", Exit.PayloadMissing); }
+            if (info == null)
+            {
+                // The plain setup program is well under 1 MB; a big exe without the end marker is a download that stopped early.
+                if (new FileInfo(self).Length > 4L * 1024 * 1024)
+                    throw new SetupException("This Prism Setup file is incomplete (the download may have stopped early).\n\nDownload Prism-Setup again and run the new copy.", Exit.PayloadMissing);
+                return null;
+            }
+            Unpacker u = new Unpacker(info);
+            try { u.Prepare(o); }
+            catch (PayloadException ex) { u.CleanUp(); throw new SetupException(ex.Message, Exit.PayloadMissing); }
+            catch { u.CleanUp(); throw; }
+            return u;
         }
     }
 
@@ -912,12 +954,13 @@ namespace PrismSetup
         GlassBar bar;
         Button primary, secondary;
         Image logo;
-        bool finishedShown, choosing;
+        bool finishedShown, choosing, unpacking;
+        Unpacker unpack;
         public int ExitCode = Exit.Failed;
 
-        public SetupForm(Plan plan, Options opt, string self)
+        public SetupForm(Plan plan, Options opt, string self, Unpacker unpack)
         {
-            this.plan = plan; this.opt = opt; this.self = self;
+            this.plan = plan; this.opt = opt; this.self = self; this.unpack = unpack;
             AutoScaleMode = AutoScaleMode.Dpi;
             AutoScaleDimensions = new SizeF(96f, 96f);
             Text = "Prism Setup";
@@ -940,12 +983,7 @@ namespace PrismSetup
             bar.SetBounds(40, 252, 560, 12);
             Controls.Add(bar);
             stats = MakeLabel("", new Font("Segoe UI", 9.5f), Muted, 40, 272, 560, 22);
-            bool hasContent = Directory.Exists(Path.Combine(plan.PayloadApp, "prism-engines", "models"))
-                || Directory.Exists(Path.Combine(plan.PayloadApp, "prism-engines", "zim"));
-            string kindNote = hasContent
-                ? "Installs the app, the AI assistant and the offline libraries, about " + Env.FormatSize(plan.Total) + " in all, to " + plan.InstallDir + ". Prism then works without internet."
-                : "Installs Prism and its 51 local tools (about " + Env.FormatSize(plan.Total) + ") to " + plan.InstallDir + ". Choose AI models and study libraries inside the app.";
-            note = MakeLabel(kindNote, new Font("Segoe UI", 9f), Muted, 40, 312, 400, 60);
+            note = MakeLabel(plan != null ? KindNote() : "Setup first unpacks its files to a temporary folder. They are removed again when Setup finishes.", new Font("Segoe UI", 9f), Muted, 40, 312, 400, 60);
 
             primary = MakeButton("Open Prism", true);
             secondary = MakeButton("Cancel", false);
@@ -960,7 +998,79 @@ namespace PrismSetup
             timer.Interval = 120;
             timer.Tick += delegate { Tick(); };
             FormClosing += OnClosing;
-            Shown += delegate { if (plan.Old.Count > 0 && plan.ReplaceOld) ShowChoice(); else StartJob(); };
+            Shown += delegate { if (unpack != null) StartUnpack(); else BeginInstall(); };
+        }
+
+        string KindNote()
+        {
+            bool hasContent = Directory.Exists(Path.Combine(plan.PayloadApp, "prism-engines", "models"))
+                || Directory.Exists(Path.Combine(plan.PayloadApp, "prism-engines", "zim"));
+            return hasContent
+                ? "Installs the app, the AI assistant and the offline libraries, about " + Env.FormatSize(plan.Total) + " in all, to " + plan.InstallDir + ". Prism then works without internet."
+                : "Installs Prism and its 51 local tools (about " + Env.FormatSize(plan.Total) + ") to " + plan.InstallDir + ". Choose AI models and study libraries inside the app.";
+        }
+
+        void BeginInstall()
+        {
+            if (plan.Old.Count > 0 && plan.ReplaceOld) ShowChoice(); else StartJob();
+        }
+
+        void StartUnpack()
+        {
+            unpacking = true;
+            status.Text = "Unpacking Prism Setup...";
+            detail.Text = "Getting the files ready to install.";
+            secondary.Text = "Cancel";
+            secondary.Enabled = true;
+            worker = new Thread(unpack.Run);
+            worker.IsBackground = true;
+            worker.Start();
+            timer.Start();
+        }
+
+        void TickUnpack()
+        {
+            long total = Math.Max(1, unpack.Total);
+            long done = Interlocked.Read(ref unpack.Done);
+            bar.Indeterminate = false;
+            bar.Value = done / (double)total;
+            bar.Invalidate();
+            if (!unpack.Finished)
+            {
+                if (secondary.Enabled) stats.Text = Env.FormatSize(done) + " of " + Env.FormatSize(unpack.Total);
+                return;
+            }
+            timer.Stop();
+            worker.Join();
+            unpacking = false;
+            if (unpack.Cancelled)
+            {
+                ExitCode = Exit.Cancelled;
+                Close();
+                return;
+            }
+            string error = unpack.Error;
+            if (error == null)
+            {
+                opt.Payload = unpack.Root;
+                try { plan = Plan.Build(opt, self); }
+                catch (SetupException ex) { error = ex.Message; unpack.Code = ex.Code; }
+            }
+            if (error != null)
+            {
+                status.Text = "Setup couldn't finish";
+                status.ForeColor = Color.FromArgb(252, 165, 165);
+                detail.Text = error;
+                stats.Text = "Details are saved in " + Log.Path;
+                note.Text = "";
+                secondary.Text = "Close";
+                secondary.Enabled = true;
+                ExitCode = unpack.Code;
+                return;
+            }
+            stats.Text = "";
+            note.Text = KindNote();
+            BeginInstall();
         }
 
         Label MakeLabel(string text, Font font, Color color, int x, int y, int w, int h)
@@ -1066,6 +1176,7 @@ namespace PrismSetup
 
         void Tick()
         {
+            if (unpacking) { TickUnpack(); return; }
             long total = Math.Max(1, job.Total);
             bar.Indeterminate = job.Indeterminate;
             bar.Value = job.Done / (double)total;
@@ -1140,6 +1251,19 @@ namespace PrismSetup
         void OnSecondary()
         {
             if (choosing) { plan.ReplaceOld = false; Log.Write("Keeping the older install(s) next to the new one."); StartJob(); return; }
+            if (unpacking)
+            {
+                if (!secondary.Enabled) return;
+                if (MessageBox.Show(this, "Stop Prism Setup?\n\nNothing has been installed yet.", "Prism Setup", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+                // Unpacking may have finished while the question was open: stop whatever runs now.
+                if (unpacking) unpack.Cancel = true;
+                else if (choosing) { ExitCode = Exit.Cancelled; Close(); return; }
+                else if (job != null && !job.Finished) job.Cancel = true;
+                else return;
+                secondary.Enabled = false;
+                status.Text = "Stopping...";
+                return;
+            }
             if (job != null && !job.Finished)
             {
                 if (MessageBox.Show(this, "Stop installing Prism?\n\nYou can run Setup again later and it will continue where it stopped.", "Prism Setup", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
@@ -1155,6 +1279,7 @@ namespace PrismSetup
         void OnClosing(object sender, FormClosingEventArgs e)
         {
             if (choosing) { ExitCode = Exit.Cancelled; return; }
+            if (unpacking) { e.Cancel = true; OnSecondary(); return; }
             if (job != null && !job.Finished)
             {
                 e.Cancel = true;

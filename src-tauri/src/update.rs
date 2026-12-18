@@ -985,13 +985,18 @@ fn run_helper(stage: &Path, install: &Path, data: &Path, pid: u32, new_version: 
     }
     // Remove this helper copy once it has exited (best effort).
     if let Ok(me) = env::current_exe() {
-        let _ = std::process::Command::new("cmd")
-            .args(["/C", "ping", "-n", "4", "127.0.0.1", ">nul", "&", "del", "/F", "/Q"])
+        let mut cmd = std::process::Command::new("cmd");
+        cmd.args(["/C", "ping", "-n", "4", "127.0.0.1", ">nul", "&", "del", "/F", "/Q"])
             .arg(&me)
             .stdin(std::process::Stdio::null())
             .stdout(std::process::Stdio::null())
-            .stderr(std::process::Stdio::null())
-            .spawn();
+            .stderr(std::process::Stdio::null());
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            cmd.creation_flags(0x0800_0000); // CREATE_NO_WINDOW: no console flashes up after an update
+        }
+        let _ = cmd.spawn();
     }
 }
 

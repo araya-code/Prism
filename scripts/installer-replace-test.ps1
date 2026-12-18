@@ -89,7 +89,8 @@ try {
   $p = Start-Process $Setup -ArgumentList '/user', '/silent', '/nolaunch', "/payload=$payload", "/log=$log" -Wait -PassThru
   $s4 = Get-Content $log -Raw
   Check 'S4 in-place update works' ($p.ExitCode -eq 0 -and (Test-Path "$defaultDir\prism.exe") -and ((Get-ItemProperty $key).InstallLocation -eq $defaultDir))
-  Check 'S4 user content stays, nothing "replaced"' ((Test-Path "$defaultDir\prism-engines\models\mine.gguf") -and $s4 -notmatch 'Replacing old install')
+  # Only a per-user "old" install would be wrong here; an all-users copy on the PC is reported separately (and left alone without admin rights).
+  Check 'S4 user content stays, nothing "replaced"' ((Test-Path "$defaultDir\prism-engines\models\mine.gguf") -and $s4 -notmatch 'Replacing old install: .*installed for your account')
 
   # S5: the old folder cannot be deleted (a file in it is open): install still succeeds, old copy is reported in the log.
   Clean-All; New-OldInstall $defaultDir $true

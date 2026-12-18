@@ -2,15 +2,24 @@
 # Usage:
 #   Full offline bundle: powershell -ExecutionPolicy Bypass -File scripts\package-release.ps1 [-Out C:\Users\you\Prism-Setup]
 #   Lite GitHub release: powershell -ExecutionPolicy Bypass -File scripts\package-release.ps1 -Lite [-Out C:\Users\you\Prism-Setup-Lite]
+#   Single-file Lite setup (one exe, payload packed inside): powershell -ExecutionPolicy Bypass -File scripts\package-release.ps1 -SingleFile [-SingleOut C:\Users\you\Downloads\Prism-Setup-Single]
+#     -> <SingleOut>\Prism-Setup-<version>.exe (the Lite contents; staged in %TEMP% and removed afterwards)
 # The engines are hard-linked (not copied) when the output is on the same drive, so staging uses no extra disk.
 param(
   [string]$Out = '',
   [string]$Engines = "$env:USERPROFILE\prism-engines",
   [string]$Samples = "$env:USERPROFILE\prism-demo-files",
   [string]$WebView2 = "$env:USERPROFILE\prism-installer-assets\MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
-  [switch]$Lite
+  [switch]$Lite,
+  [switch]$SingleFile,
+  [string]$SingleOut = "$env:USERPROFILE\Downloads\Prism-Setup-Single"
 )
 $ErrorActionPreference = 'Stop'
+if ($SingleFile) {
+  # Same contents as -Lite, staged in a fresh private folder (same drive as the engines, so hard links work).
+  $Lite = $true
+  $Out = Join-Path $env:TEMP ("Prism-Single-stage-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
+}
 if (-not $Out) {
   $Out = if ($Lite) { "$env:USERPROFILE\Prism-Setup-Lite" } else { "$env:USERPROFILE\Prism-Setup" }
 }
@@ -65,7 +74,23 @@ if ($LASTEXITCODE -ge 8) { throw "Example copy failed ($LASTEXITCODE)." }
 $readme = Join-Path $examples 'README.txt'
 if (Test-Path $readme) { (Get-Content $readme -Raw) -replace '\bdemo\b', 'example' | Set-Content -Encoding utf8 $readme }
 
-if ($Lite) {
+if ($SingleFile) {
+  try {
+    $version = (Get-Content (Join-Path $repo 'package.json') -Raw | ConvertFrom-Json).version
+    New-Item -ItemType Directory -Force $SingleOut | Out-Null
+    Get-ChildItem -LiteralPath $SingleOut -File | Where-Object { $_.Name -like 'Prism-Setup-*.exe' -or $_.Name -like '*.part' } | Remove-Item -Force
+    $single = Join-Path $SingleOut "Prism-Setup-$version.exe"
+    & (Join-Path $repo 'installer\out\PrismPack.exe') (Join-Path $repo 'installer\out\Prism-Setup.exe') (Join-Path $Out 'payload') $single
+    if ($LASTEXITCODE -ne 0) { throw "PrismPack failed ($LASTEXITCODE)." }
+  } finally {
+    # Only the staging folder this run created (hard links: the engines themselves are not touched).
+    if ($Out -like "$env:TEMP\Prism-Single-stage-*" -and (Test-Path -LiteralPath $Out)) { Remove-Item -LiteralPath $Out -Recurse -Force }
+  }
+  $others = @(Get-ChildItem -LiteralPath $SingleOut | Where-Object { $_.FullName -ne $single })
+  if ($others.Count) { Write-Warning ("Other files are in {0}: {1}" -f $SingleOut, ($others.Name -join ', ')) }
+  $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $single).Hash
+  Write-Host ("Prism single-file setup ready: {0} ({1:N1} MB) SHA-256 {2}" -f $single, ((Get-Item $single).Length / 1MB), $hash) -ForegroundColor Green
+} elseif ($Lite) {
   @"
 PRISM FOR WINDOWS 10 / 11 (64-bit) - LITE INSTALLER
 

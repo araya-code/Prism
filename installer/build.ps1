@@ -14,6 +14,12 @@ $exe = Join-Path $Out 'Prism-Setup.exe'
   "/win32icon:$repo\src-tauri\icons\icon.ico" "/win32manifest:$PSScriptRoot\app.manifest" `
   "/resource:$repo\src-tauri\icons\128x128.png,logo.png" `
   /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:Microsoft.CSharp.dll `
-  "/out:$exe" "$PSScriptRoot\PrismSetup.cs" $gen
+  "/out:$exe" "$PSScriptRoot\PrismSetup.cs" "$PSScriptRoot\Payload.cs" $gen
 if ($LASTEXITCODE -ne 0) { throw "csc failed ($LASTEXITCODE)" }
+# PrismPack.exe (build tool only, never shipped): packs a payload folder into a single-file setup exe.
+$pack = Join-Path $Out 'PrismPack.exe'
+& $csc /nologo /target:exe /platform:x64 /optimize+ /warnaserror+ /codepage:65001 /main:PrismSetup.PackTool `
+  /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:Microsoft.CSharp.dll `
+  "/out:$pack" "$PSScriptRoot\PackTool.cs" "$PSScriptRoot\PrismSetup.cs" "$PSScriptRoot\Payload.cs" $gen
+if ($LASTEXITCODE -ne 0) { throw "csc (PrismPack) failed ($LASTEXITCODE)" }
 Write-Host ("Built {0} ({1:N0} KB)" -f $exe, ((Get-Item $exe).Length / 1KB)) -ForegroundColor Green
