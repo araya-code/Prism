@@ -16,7 +16,7 @@ Many students have low-end computers and unreliable or costly internet. Prism pu
 - **Document Editor:** Rich-text editor with font and size selection, local persistence, and export to **DOCX** and **PDF**.
 - **Daily Planner & Focus Timer:** Task list with due-date Windows toast reminders, plus a Pomodoro-style timer (25/5/15 min defaults) that persists across screens and reloads.
 - **Choose what to download (Capabilities):** The installer is small. On first start Prism asks for your study field(s), goals and an AI model size (Small 0.46 GB / Balanced 1.04 GB / High 1.96 GB) and downloads only that from GitHub Releases, with pause/resume and SHA-256 checks. Skip it and all 51 tools, Learn, the editor, planner and timer still work. After a download everything is offline again.
-- **Updates itself, safely (Settings > About & updates):** Prism checks once a day when online (can be switched off), shows what is new, and installs only when you press **Update**. Updates are signed (ed25519) and verified; if a new version does not start, Prism goes back to the old one by itself. Version **0.2.2**.
+- **Updates itself, safely (Settings > About & updates):** Prism checks once a day when online (can be switched off), shows what is new, and installs only when you press **Update**. Updates are signed (ed25519) and verified; if a new version does not start, Prism goes back to the old one by itself. Version **0.2.3**.
 - **Accessibility & Appearance:** Frosted "liquid glass" **Dark** (default) and **Light** themes, **Eco mode** (disables blur for low-end PCs), and whole-app zoom (`Ctrl + +` / `Ctrl + -`).
 
 ## Quick Install (Windows 10/11 x64)
