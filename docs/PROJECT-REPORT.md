@@ -3,7 +3,7 @@
 > **Document Status:** Final Academic & Technical Project Report  
 > **Target Platform:** Windows 10 / Windows 11 (64-bit, x64)  
 > **Application Version:** 0.2.0 (`dev.prism.workspace`)  
-> **Repository URL:** `https://github.com/arjunsinghmehrsort-cell/Prism`  
+> **Repository URL:** `https://github.com/araya-code/Prism`  
 > **Report Date:** 2026-12-18  
 
 **Status Legend Used Throughout This Report:**
@@ -26,8 +26,8 @@
 | **Version** | 0.2.0 |
 | **Target Operating System** | Windows 10 / Windows 11 (64-bit x64) `[BUILT AND VERIFIED]` |
 | **Target Hardware** | Budget student laptops (Intel Core i3/i5 10th Gen, 8 GB RAM, integrated graphics) `[BUILT BUT NOT VERIFIED]` (verified on Ryzen 9 5950X dev PC) |
-| **Source Repository** | `https://github.com/arjunsinghmehrsort-cell/Prism` |
-| **Content Release Channel** | `https://github.com/arjunsinghmehrsort-cell/Prism/releases/download/content-v1` (31 assets, SHA-256 each) `[BUILT AND VERIFIED]` — live downloads tested end to end on 2026-12-18 |
+| **Source Repository** | `https://github.com/araya-code/Prism` |
+| **Content Release Channel** | `https://github.com/araya-code/Prism/releases/download/content-v1` (31 assets, SHA-256 each) `[BUILT AND VERIFIED]` — live downloads tested end to end on 2026-12-18 |
 | **App Update Channel** | GitHub Release `app-feed` (`latest.json` + signed `prism-update-X.Y.Z.zip`) `[BUILT AND VERIFIED]` — live update tested on 2026-12-18 |
 | **Installer Release** | GitHub Release `app-v0.2.0` (`Prism-Setup-Lite.zip`, 455,123,207 bytes, SHA-256 compared after download) `[BUILT AND VERIFIED]` |
 
@@ -264,7 +264,7 @@ In the **final modular design (D34)** `[BUILT AND VERIFIED]`:
 ### 7.3 `content-manifest.json` & GitHub 2 GiB Limit `[BUILT AND VERIFIED]`
 
 - **Seed Manifest (`src/content-manifest.json`, `src/content-manifest.schema.json`, `src/contentManifest.ts`):**
-  - Bundled into both the React frontend and the Rust binary; `version: "1.0.0-seed"`, `releaseBaseUrl: "https://github.com/arjunsinghmehrsort-cell/Prism/releases/download/content-v1"`.
+  - Bundled into both the React frontend and the Rust binary; `version: "1.0.0-seed"`, `releaseBaseUrl: "https://github.com/araya-code/Prism/releases/download/content-v1"`.
   - Lists **3 models**, **8 fields**, and **23 packs** (22 Kiwix ZIMs + `tessdata-eng`), each with exact `bytes` and 64-char lowercase `sha256` digests.
   - Only refreshes over HTTPS when the user explicitly clicks **Check for updates** in Settings > Content & models.
 - **Handling GitHub Releases' 2 GiB Asset Limit (`2,147,483,648` bytes):**
@@ -279,7 +279,7 @@ In the **final modular design (D34)** `[BUILT AND VERIFIED]`:
 
 | Capability | Implementation Details |
 |---|---|
-| **Host Allow-List** | Only `https://github.com/arjunsinghmehrsort-cell/Prism/releases/...`, `https://objects.githubusercontent.com`, and `https://release-assets.githubusercontent.com` are permitted (plus `PRISM_CONTENT_URL` in automated tests). Any other host or non-HTTPS URL is blocked. |
+| **Host Allow-List** | Only `https://github.com/araya-code/Prism/releases/...`, `https://objects.githubusercontent.com`, and `https://release-assets.githubusercontent.com` are permitted (plus `PRISM_CONTENT_URL` in automated tests). Any other host or non-HTTPS URL is blocked. |
 | **Disk-Space Precheck** | Calls Windows `GetDiskFreeSpaceExW` before downloading; refuses with a clear human message if free space is insufficient. |
 | **HTTP `Range` Resume** | Downloads to `<staging>/<file>.part`. On pause or interruption, keeps `.part` and resumes with `Range: bytes=<existing>-` after validating `206 Partial Content` and `Content-Range`. |
 | **SHA-256 Verification** | Verifies every part's SHA-256, joins parts into `.joining`, verifies the joined file's full SHA-256, and rejects/deletes corrupted files. |
@@ -548,7 +548,7 @@ Instead of building a slow web browser wrapper like Electron (which ships a full
 1. **Zero Data Leaves the PC (`[BUILT AND VERIFIED]`):** All 51 tools, OCR, local AI (`llama-server`), Kiwix search, Study notes, Editor documents, and Planner tasks run locally. No analytics, telemetry, user IDs, or file names are ever transmitted.
 2. **Strict Content Security Policy (`src-tauri/tauri.conf.json`) (`[BUILT AND VERIFIED]`):**
    - `default-src 'self'; script-src 'self';`
-   - `connect-src` allows only local Tauri IPC (`ipc:`, `http://ipc.localhost`, `'self'`) and the three official GitHub release hosts (`https://github.com/arjunsinghmehrsort-cell/Prism/releases/`, `https://objects.githubusercontent.com`, `https://release-assets.githubusercontent.com`).
+   - `connect-src` allows only local Tauri IPC (`ipc:`, `http://ipc.localhost`, `'self'`) and the three official GitHub release hosts (`https://github.com/araya-code/Prism/releases/`, `https://objects.githubusercontent.com`, `https://release-assets.githubusercontent.com`).
 3. **Download Host Allow-Listing & Integrity (`src-tauri/src/content.rs`) (`[BUILT AND VERIFIED]`):**
    - `validate_download_url` enforces `https://` and rejects any host outside the official repository release path and GitHub asset CDNs (unless `PRISM_CONTENT_URL` is explicitly set for local testing).
    - Every downloaded part and joined file must match its manifest **SHA-256** hash; mismatches are deleted immediately.
@@ -965,7 +965,7 @@ Still **not verified** (cannot be checked from the development PC):
 
 ### 19.4 References
 
-- **Prism GitHub Repository:** `https://github.com/arjunsinghmehrsort-cell/Prism`
+- **Prism GitHub Repository:** `https://github.com/araya-code/Prism`
 - **Tauri 2 Framework:** `https://tauri.app/`
 - **React & TypeScript:** `https://react.dev/`, `https://www.typescriptlang.org/`
 - **llama.cpp & Qwen2.5:** `https://github.com/ggml-org/llama.cpp`, `https://huggingface.co/Qwen`

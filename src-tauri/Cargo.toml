@@ -1,6 +1,6 @@
 [package]
 name = "prism"
-version = "0.2.2"
+version = "0.2.3"
 description = "Local file tools and study workspace"
 edition = "2021"
 

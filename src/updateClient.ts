@@ -38,7 +38,7 @@ export type UpdateProgressEvent = {
 }
 
 /** Version shown in the browser preview, where there is no desktop app to ask. */
-export const PREVIEW_VERSION = '0.2.2'
+export const PREVIEW_VERSION = '0.2.3'
 
 const AUTO_KEY = 'prism.update.auto'
 const LAST_KEY = 'prism.update.lastAttempt'
@@ -134,7 +134,7 @@ export async function dismissUpdateResult(): Promise<void> {
 
 export async function openReleasesPage(): Promise<void> {
   if (!desktop) {
-    window.open('https://github.com/arjunsinghmehrsort-cell/Prism/releases', '_blank', 'noopener')
+    window.open('https://github.com/araya-code/Prism/releases', '_blank', 'noopener')
     return
   }
   await invoke('open_releases_page')

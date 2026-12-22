@@ -18,7 +18,7 @@ param(
   [string]$NotesFile = '-',
   [string]$MinVersion = '0.2.0',
   [string]$OutDir = (Join-Path $PSScriptRoot '..\release\update'),
-  [string]$Repo = 'arjunsinghmehrsort-cell/Prism',
+  [string]$Repo = 'araya-code/Prism',
   [string]$FeedTag = 'app-feed',
   [string]$TokenFile = '',
   [string]$ExtraDir = '',

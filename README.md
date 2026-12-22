@@ -25,7 +25,7 @@ Two ways to get Prism. Both install the same app.
 
 **A. One-file installer (about 378 MB):**
 
-1. Download `Prism-Setup-0.2.2.exe` from the [latest release](https://github.com/araya-code/Prism/releases/latest).
+1. Download `Prism-Setup-0.2.3.exe` from the [latest release](https://github.com/araya-code/Prism/releases/latest).
 2. Double-click it and follow the steps.
 3. On first start, choose your study field and AI model size (needs internet once), or skip and use the tools only.
 

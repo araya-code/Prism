@@ -504,7 +504,7 @@ test('formatBytes output matches expected unit pattern for representative sizes'
 test('bundledManifest releaseBaseUrl points to content-v1 release', () => {
   assert.equal(
     bundledManifest.releaseBaseUrl,
-    'https://github.com/arjunsinghmehrsort-cell/Prism/releases/download/content-v1',
+    'https://github.com/araya-code/Prism/releases/download/content-v1',
   )
 })
 

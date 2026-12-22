@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Prism",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "identifier": "dev.prism.workspace",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [{ "title": "Prism", "width": 1280, "height": 860, "minWidth": 760, "minHeight": 580, "dragDropEnabled": false }],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: prismfile: http://prismfile.localhost; worker-src 'self' blob:; media-src 'self' blob: prismfile: http://prismfile.localhost; connect-src ipc: http://ipc.localhost 'self' https://github.com/arjunsinghmehrsort-cell/Prism/releases/ https://objects.githubusercontent.com https://release-assets.githubusercontent.com; font-src 'self' data:"
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: prismfile: http://prismfile.localhost; worker-src 'self' blob:; media-src 'self' blob: prismfile: http://prismfile.localhost; connect-src ipc: http://ipc.localhost 'self' https://github.com/araya-code/Prism/releases/ https://objects.githubusercontent.com https://release-assets.githubusercontent.com; font-src 'self' data:"
     }
   },
   "bundle": {

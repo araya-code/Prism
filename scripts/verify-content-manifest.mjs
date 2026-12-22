@@ -12,7 +12,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const REPO = 'arjunsinghmehrsort-cell/Prism'
+const REPO = 'araya-code/Prism'
 const MAX_ASSET_BYTES = 2147483648
 const DEFAULT_TOKEN_FILE = ''
 

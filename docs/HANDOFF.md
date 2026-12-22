@@ -79,7 +79,7 @@ Final `prism.exe`: built with `npx tauri build --no-bundle`, SHA-256 `1A7488194A
 
 ## Where things are
 
-- Repo: `C:\Users\Arjun\Prism` (GitHub `arjunsinghmehrsort-cell/Prism`, branch `main`).
+- Repo: `C:\Users\Arjun\Prism` (GitHub `araya-code/Prism`, branch `main`).
 - **Lite installer (small, needs internet for optional content):** `C:\Users\Arjun\Prism-Setup-Lite.zip` (434 MB) = folder `C:\Users\Arjun\Prism-Setup-Lite`. Also on GitHub: Release **`app-v0.2.0`** (`Prism-Setup-Lite.zip`, downloaded back and SHA-256 compared: `745B955A6BCED82B69E0B87682927F47BB8274243B5E598BFE28174BE7681982`).
 - **Full offline installer (USB / disc, 17.15 GB):** folder `C:\Users\Arjun\Prism-Setup` (`Prism-Setup.exe` + `payload\`, includes the AI models and offline libraries; keep the folder together).
 - Known-good backups: `C:\Users\Arjun\Prism-known-good\` (newest `2026-12-18-0230-v0.2.0-final`: prism.exe, both setup exes, Lite zip, update zip, latest.json, README with hashes).
