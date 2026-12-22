@@ -486,7 +486,7 @@ pub fn validate_download_url(url: &Url, allowed_override: Option<&Url>) -> Resul
     let allowed = match host.as_str() {
         "github.com" => url
             .path()
-            .starts_with("/arjunsinghmehrsort-cell/Prism/releases/"),
+            .starts_with("/araya-code/Prism/releases/"),
         "objects.githubusercontent.com" | "release-assets.githubusercontent.com" => true,
         _ => false,
     };
@@ -2047,7 +2047,7 @@ mod tests {
         }
 
         assert!(validate_download_url(
-            &Url::parse("https://github.com/arjunsinghmehrsort-cell/Prism/releases/latest/download/prism-qwen.gguf").unwrap(),
+            &Url::parse("https://github.com/araya-code/Prism/releases/latest/download/prism-qwen.gguf").unwrap(),
             None
         ).is_ok());
         assert!(validate_download_url(
@@ -2059,7 +2059,15 @@ mod tests {
             None
         ).is_err());
         assert!(validate_download_url(
-            &Url::parse("http://github.com/arjunsinghmehrsort-cell/Prism/releases/latest/download/a").unwrap(),
+            &Url::parse("http://github.com/araya-code/Prism/releases/latest/download/a").unwrap(),
+            None
+        ).is_err());
+        // The bundled catalog must point at the current repository.
+        let base = Url::parse(&format!("{}/content-manifest.json", bundled.release_base_url)).unwrap();
+        assert!(validate_download_url(&base, None).is_ok(), "{base}");
+        // The repository moved from arjunsinghmehrsort-cell to araya-code; the old owner is not trusted.
+        assert!(validate_download_url(
+            &Url::parse("https://github.com/arjunsinghmehrsort-cell/Prism/releases/download/content-v1/a.zim").unwrap(),
             None
         ).is_err());
     }
@@ -2359,7 +2367,7 @@ mod tests {
         let long_chain = vec![start.clone(); KIWIX_MAX_REDIRECTS + 1];
         assert!(redirect_allowed(&long_chain, &lb, None).is_err());
         // A GitHub download can never be redirected to a Kiwix mirror (or anywhere else).
-        let gh = u("https://github.com/arjunsinghmehrsort-cell/Prism/releases/download/content-v1/a.zim");
+        let gh = u("https://github.com/araya-code/Prism/releases/download/content-v1/a.zim");
         assert!(redirect_allowed(std::slice::from_ref(&gh), &u("https://mirrors.dotsrc.org/kiwix/a.zim"), None).is_err());
         assert!(redirect_allowed(
             std::slice::from_ref(&gh),

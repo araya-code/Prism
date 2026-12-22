@@ -33,8 +33,8 @@ use tauri::{AppHandle, Emitter};
 pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
 const PUBLIC_KEY_HEX: &str = include_str!("update-public-key.txt");
 const FEED_URL: &str =
-    "https://github.com/arjunsinghmehrsort-cell/Prism/releases/download/app-feed/latest.json";
-const RELEASES_PAGE: &str = "https://github.com/arjunsinghmehrsort-cell/Prism/releases";
+    "https://github.com/araya-code/Prism/releases/download/app-feed/latest.json";
+const RELEASES_PAGE: &str = "https://github.com/araya-code/Prism/releases";
 const MAX_FEED_BYTES: usize = 64 * 1024;
 const MAX_UPDATE_BYTES: u64 = 300 * 1024 * 1024;
 const MAX_UNPACKED_BYTES: u64 = 600 * 1024 * 1024;
@@ -1095,6 +1095,12 @@ mod tests {
             }
         });
         base
+    }
+
+    #[test]
+    fn feed_address_passes_the_download_allow_list() {
+        assert!(FEED_URL.starts_with("https://github.com/araya-code/Prism/releases/"));
+        assert!(validate_download_url(&Url::parse(FEED_URL).unwrap(), None).is_ok());
     }
 
     #[test]

@@ -134,12 +134,14 @@ pub fn looks_runnable(path: &Path) -> bool {
 fn binary_candidates(name: &str) -> Vec<PathBuf> {
     #[cfg(windows)]
     let name = format!("{name}.exe");
+    #[cfg(windows)]
+    let name = name.as_str();
     let path = env::var_os("PATH").unwrap_or_default();
     pack_dir()
         .into_iter()
         .flat_map(|dir| [dir.clone(), dir.join("bin")])
         .chain(env::split_paths(&path))
-        .map(|dir| dir.join(&name))
+        .map(|dir| dir.join(name))
         .filter(|candidate| candidate.is_file())
         .collect()
 }

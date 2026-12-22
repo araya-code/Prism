@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "releaseBaseUrl": "https://github.com/arjunsinghmehrsort-cell/Prism/releases/download/content-v1",
+  "releaseBaseUrl": "https://github.com/araya-code/Prism/releases/download/content-v1",
   "models": [
     {
       "id": "prism-lite",
