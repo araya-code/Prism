@@ -14,10 +14,10 @@
 #>
 param(
   [Parameter(Mandatory = $true)][string]$Version,
-  [string]$ExePath = (Join-Path $PSScriptRoot '..\src-tauri\target\release\prism.exe'),
+  [string]$ExePath = '',
   [string]$NotesFile = '-',
   [string]$MinVersion = '0.2.0',
-  [string]$OutDir = (Join-Path $PSScriptRoot '..\release\update'),
+  [string]$OutDir = '',
   [string]$Repo = 'araya-code/Prism',
   [string]$FeedTag = 'app-feed',
   [string]$TokenFile = '',
@@ -26,6 +26,10 @@ param(
   [switch]$KeepOldAssets
 )
 $ErrorActionPreference = 'Stop'
+# $PSScriptRoot can be empty inside param() defaults on Windows PowerShell 5.1, so resolve defaults here.
+$here = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+if (-not $ExePath) { $ExePath = Join-Path $here '..\src-tauri\target\release\prism.exe' }
+if (-not $OutDir) { $OutDir = Join-Path $here '..\release\update' }
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw "Version must look like 1.2.3, got '$Version'." }
 if (-not (Test-Path $ExePath)) { throw "Missing $ExePath. Build first: npx tauri build --no-bundle" }
 $ExePath = (Resolve-Path $ExePath).Path

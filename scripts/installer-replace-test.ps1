@@ -5,8 +5,11 @@
  Usage: powershell -ExecutionPolicy Bypass -File scripts\installer-replace-test.ps1 [-Setup path\Prism-Setup.exe]
  Not covered (needs administrator rights): removing an all-users copy in C:\Program Files\Prism.
 #>
-param([string]$Setup = (Join-Path $PSScriptRoot '..\installer\out\Prism-Setup.exe'))
+param([string]$Setup = '')
 $ErrorActionPreference = 'Stop'
+# $PSScriptRoot can be empty inside param() defaults on Windows PowerShell 5.1, so resolve the default here.
+$here = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+if (-not $Setup) { $Setup = Join-Path $here '..\installer\out\Prism-Setup.exe' }
 $Setup = (Resolve-Path $Setup).Path
 $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Prism'
 $defaultDir = Join-Path $env:LOCALAPPDATA 'Programs\Prism'

@@ -10,12 +10,15 @@
 param(
   [string]$Engines = "$env:USERPROFILE\prism-engines",
   [string]$Out = "$env:USERPROFILE\Prism-Release-Assets",
-  [string]$SeedManifest = (Join-Path $PSScriptRoot '..\src\content-manifest.json'),
+  [string]$SeedManifest = '',
   [string]$ReleaseBaseUrl = '',
   [string]$Version = '',
   [int64]$MaxPartBytes = 1900000000
 )
 $ErrorActionPreference = 'Stop'
+# $PSScriptRoot can be empty inside param() defaults on Windows PowerShell 5.1, so resolve the default here.
+$here = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+if (-not $SeedManifest) { $SeedManifest = Join-Path $here '..\src\content-manifest.json' }
 
 if ($MaxPartBytes -le 0) { throw 'MaxPartBytes must be positive.' }
 if (-not (Test-Path -LiteralPath $SeedManifest)) { throw "Missing SeedManifest: $SeedManifest" }
