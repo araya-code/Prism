@@ -2,6 +2,10 @@
 
 **Prism** is an offline-first desktop workspace built for **Windows 10/11 (64-bit)** for computer science students. It combines **51 file, PDF, image, media, and data tools**, an **approval-based command bar**, a **10-course interactive coding curriculum**, an **offline Study tutor** backed by local AI and Kiwix libraries, an **AI writing assistant**, a **rich-text document editor**, a **daily planner with Windows reminders**, and a **focus timer** — all working with Wi-Fi turned off.
 
+## Why Prism
+
+Many students have low-end computers and unreliable or costly internet. Prism puts study help, coding lessons and everyday file tools in one app that works offline.
+
 ## Key Features
 
 - **51 Offline Tools (Tools Hub):** Split across PDF (13), Image (13), Media (9), and File & Data (16). Every tool shows an in-app preview before you save.
@@ -12,18 +16,18 @@
 - **Document Editor:** Rich-text editor with font and size selection, local persistence, and export to **DOCX** and **PDF**.
 - **Daily Planner & Focus Timer:** Task list with due-date Windows toast reminders, plus a Pomodoro-style timer (25/5/15 min defaults) that persists across screens and reloads.
 - **Choose what to download (Capabilities):** The installer is small. On first start Prism asks for your study field(s), goals and an AI model size (Small 0.46 GB / Balanced 1.04 GB / High 1.96 GB) and downloads only that from GitHub Releases, with pause/resume and SHA-256 checks. Skip it and all 51 tools, Learn, the editor, planner and timer still work. After a download everything is offline again.
-- **Updates itself, safely (Settings > About & updates):** Prism checks once a day when online (can be switched off), shows what is new, and installs only when you press **Update**. Updates are signed (ed25519) and verified; if a new version does not start, Prism goes back to the old one by itself. Version **0.2.0**.
+- **Updates itself, safely (Settings > About & updates):** Prism checks once a day when online (can be switched off), shows what is new, and installs only when you press **Update**. Updates are signed (ed25519) and verified; if a new version does not start, Prism goes back to the old one by itself. Version **0.2.2**.
 - **Accessibility & Appearance:** Frosted "liquid glass" **Dark** (default) and **Light** themes, **Eco mode** (disables blur for low-end PCs), and whole-app zoom (`Ctrl + +` / `Ctrl + -`).
 
 ## Quick Install (Windows 10/11 x64)
 
 Two ways to get Prism. Both install the same app.
 
-**A. Lite installer (small, about 0.4 GB download):**
+**A. One-file installer (about 378 MB):**
 
-1. Download `Prism-Setup-Lite.zip` from the [Releases page](https://github.com/arjunsinghmehrsort-cell/Prism/releases/tag/app-v0.2.0) and extract the **whole** folder.
-2. Double-click `Prism-Setup-Lite.exe` and click **Yes** when Windows asks for permission (decline to install just for your user account in `%LOCALAPPDATA%\Programs\Prism`).
-3. Click **Open Prism**. On first start, pick your study fields and AI size to download (needs internet once), or skip for tools only.
+1. Download `Prism-Setup-0.2.2.exe` from the [latest release](https://github.com/araya-code/Prism/releases/latest).
+2. Double-click it and follow the steps.
+3. On first start, choose your study field and AI model size (needs internet once), or skip and use the tools only.
 
 **B. Full offline installer (about 17 GB, for a USB stick or disc):** copy the entire `Prism-Setup` folder (`Prism-Setup.exe` + `payload\`, with the AI models and offline libraries included) and double-click `Prism-Setup.exe`. No internet needed at all.
 
@@ -65,3 +69,7 @@ node scripts\e2e-windows.mjs
 ```
 
 To build the installers, run `scripts\package-release.ps1` (full offline) or `scripts\package-release.ps1 -Lite` (small, with downloadable content). To publish an app update, see `scripts\make-update-release.ps1` and `docs\HANDOFF.md`. The update-signing private key is kept outside the repository and is never committed.
+
+## License
+
+Prism's own code is under the [MIT License](LICENSE). Bundled third-party tools and content keep their own licenses (see the [Project Report](docs/PROJECT-REPORT.md)).
