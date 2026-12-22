@@ -1,10 +1,18 @@
 # Prism handoff
 
-Last updated: 2026-12-18, evening (Claude Opus). Version **0.2.2** (release files built and verified locally, NOT committed, NOT published: the app-feed still serves 0.2.0). Rules: `CLAUDE.md`. Owner decisions: `docs/DECISIONS.md` (D1–D40). Night log with every result and time: `docs/NIGHT-LOG.md`. The long history of earlier sessions is kept in `docs/HANDOFF-history-2026-12-17.md`.
+Last updated: 2026-12-22 (Claude Opus). Version **0.2.3**, published: repo moved to github.com/araya-code/Prism; release app-v0.2.3 (single-file setup), app-feed serves 0.2.3, content-v1/content-manifest.json replaced with the bundled 1.1.0 catalog. Installed 0.2.1/0.2.2 cannot update or download (their allow-list blocks the redirect to araya-code), so those users must install 0.2.3 by hand. Rules: `CLAUDE.md`. Owner decisions: `docs/DECISIONS.md` (D1-D40). Night log: `docs/NIGHT-LOG.md`. Older history: `docs/HANDOFF-history-2026-12-17.md`.
 
 ## Goal
 
 A Windows 10/11 x64 app for the college demo and real daily use: 51 offline tools, command bar, 10-course Learn to code (526 small lessons), offline Study tutor (local AI + Kiwix), AI writing, document editor, planner, focus timer. Small installer; study fields and AI models are optional downloads from GitHub Releases; it updates itself safely. Everything works with Wi-Fi off once installed/downloaded.
+
+## Release 0.2.3 (2026-12-22, published)
+
+- Windows gate: npm run check 168/168, clippy -D warnings clean, cargo test 44/44 (Linux runs 42: two tests are Windows-only).
+- prism.exe 0.2.3; Prism-Setup-0.2.3.exe 396,214,008 bytes, SHA-256 E6581DD3A1F4B6713490B9A099D9B6A3BB68692F4CD0E0727F9A032D410B532F; update zip 6,500,451 bytes.
+- Installed-copy test (silent per-user install, isolated profile, real internet): tutorial shows on a fresh profile, engines found, devdocs-bash and Small model downloaded from araya-code with verified hashes, Check for app updates OK, no page errors.
+- Known script bug: make-update-release.ps1 default -ExePath uses $PSScriptRoot inside param(), which is empty in Windows PowerShell 5.1; always pass -ExePath.
+- Not verified: self-update 0.2.3 -> newer through the new feed, GUI/all-users install, SmartScreen.
 
 ## Release 0.2.2 (2026-12-18, evening; NOT committed, NOT published)
 
