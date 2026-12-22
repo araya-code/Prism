@@ -11,6 +11,7 @@ A Windows 10/11 x64 app for the college demo and real daily use: 51 offline tool
 - Windows gate: npm run check 168/168, clippy -D warnings clean, cargo test 44/44 (Linux runs 42: two tests are Windows-only).
 - prism.exe 0.2.3; Prism-Setup-0.2.3.exe 396,214,008 bytes, SHA-256 E6581DD3A1F4B6713490B9A099D9B6A3BB68692F4CD0E0727F9A032D410B532F; update zip 6,500,451 bytes.
 - Installed-copy test (silent per-user install, isolated profile, real internet): tutorial shows on a fresh profile, engines found, devdocs-bash and Small model downloaded from araya-code with verified hashes, Check for app updates OK, no page errors.
+- Owner check (2026-12-22, reported by Arjun): `npm run check`, `cargo test` and the install and download test with the 0.2.3 setup passed.
 - Fixed after release: make-update-release.ps1, installer-replace-test.ps1 and make-release-assets.ps1 built default paths from $PSScriptRoot inside param(), which can be empty in Windows PowerShell 5.1. Defaults are now resolved in the script body. Verified: make-update-release without -ExePath from another folder builds the update; installer-replace-test with its default path 17/17. make-release-assets: parse-checked only (not run).
 - Not verified: self-update 0.2.3 -> newer through the new feed, GUI/all-users install, SmartScreen.
 
