@@ -2,6 +2,15 @@
 
 **Prism** is an offline-first desktop workspace built for **Windows 10/11 (64-bit)** for computer science students. It combines **51 file, PDF, image, media, and data tools**, an **approval-based command bar**, a **10-course interactive coding curriculum**, an **offline Study tutor** backed by local AI and Kiwix libraries, an **AI writing assistant**, a **rich-text document editor**, a **daily planner with Windows reminders**, and a **focus timer** — all working with Wi-Fi turned off.
 
+**Website:** https://araya-code.github.io/Prism/ · **Download:** [latest release](https://github.com/araya-code/Prism/releases/latest) · **FAQ:** [docs/FAQ.md](docs/FAQ.md)
+
+## Who it is for
+
+- Students who need to **study without internet** or on a **slow, old or low-end Windows laptop**.
+- Anyone who wants to **merge, compress, sign or convert PDFs, images and videos offline**, without uploading files to websites like iLovePDF or Smallpdf.
+- Beginners who want to **learn coding offline** (HTML, CSS, JavaScript, Python, Java, C, C++, React, SQL, Excel).
+- Students who want a **private, free, offline AI tutor** that runs on their own PC and cites their notes.
+
 ## Why Prism
 
 Many students have low-end computers and unreliable or costly internet. Prism puts study help, coding lessons and everyday file tools in one app that works offline.

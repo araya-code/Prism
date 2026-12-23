@@ -1,0 +1,19 @@
+{
+  "repo": "araya-code/Prism",
+  "name": "Prism",
+  "title": "Prism: free offline study, coding and PDF/image/video tools app for students (Windows)",
+  "description": "Free open-source offline desktop app for students on low-end Windows PCs: 51 offline PDF, image, video and file tools, 10 interactive coding courses (526 lessons), an offline AI study tutor with Wikipedia and Kiwix libraries, a document editor, planner and focus timer. Works with Wi-Fi off.",
+  "keywords": ["offline study app", "offline PDF tools", "merge PDF offline", "compress PDF offline", "learn coding offline", "offline AI tutor", "local LLM study app", "Kiwix", "offline Wikipedia", "student app for low-end PC", "iLovePDF alternative offline", "Pomodoro timer", "Windows", "open source"],
+  "category": "EducationalApplication",
+  "os": "Windows 10, Windows 11",
+  "license": "MIT",
+  "licenseUrl": "https://opensource.org/licenses/MIT",
+  "version": "0.2.3",
+  "downloadUrl": "https://github.com/araya-code/Prism/releases/latest",
+  "pages": [
+    { "src": "docs/FAQ.md", "out": "faq.html", "title": "FAQ", "nav": "FAQ" },
+    { "src": "docs/TESTING-ON-ANOTHER-PC.md", "out": "install-guide.html", "title": "Install and test guide", "nav": "Install guide" },
+    { "src": "docs/PROJECT-REPORT.md", "out": "project-report.html", "title": "Project report", "nav": "Project report" }
+  ],
+  "fullText": []
+}
